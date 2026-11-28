@@ -15,6 +15,8 @@ import { type PortName, storyPath, type Tag } from "./story.ts";
 
 export type BenchStory = {
     name: string;
+    /** What the list shows (storyTitle). */
+    title: string;
     /** Its own tags and its group's. */
     tags: Tag[];
     /** As markup, from storySource(). */
@@ -47,6 +49,35 @@ export type Pick = {
     group: string;
     story: string | null;
     query: string;
+};
+
+const words = (text: string): string[] =>
+    text.toLowerCase().split(/\s+/).filter(Boolean);
+
+/**
+ * The groups with only the stories that match `query`: every word of it
+ * (case aside) is in the story's title or name or the group's title, and a
+ * group whose title has every word keeps all its stories. A group left with
+ * none is dropped. A blank query matches everything.
+ */
+export const filterGroups = (
+    groups: BenchGroup[],
+    query: string,
+): BenchGroup[] => {
+    const needles = words(query);
+    if (needles.length === 0) return groups;
+
+    const hasAll = (text: string) =>
+        needles.every((needle) => text.toLowerCase().includes(needle));
+
+    return groups.flatMap((group) => {
+        if (hasAll(group.title)) return [group];
+        const stories = group.stories.filter((story) =>
+            hasAll(`${group.title} ${story.title} ${story.name}`),
+        );
+
+        return stories.length > 0 ? [{ ...group, stories }] : [];
+    });
 };
 
 /** What the stage's stories stand on. */

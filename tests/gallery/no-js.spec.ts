@@ -72,7 +72,8 @@ test("a story link in the list loads its page into the stage", async ({
     await page.goto("/gallery/buttons/");
     await page
         .getByRole("navigation", { name: "Stories" })
-        .getByRole("link", { name: "sm", exact: true })
+        .getByRole("link")
+        .and(page.locator('[href$="/button-size/sm/"]'))
         .click();
     await expect(page.locator('iframe[name="stage"]')).toHaveCount(1);
     await expect

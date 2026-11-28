@@ -67,7 +67,7 @@ const parts = $derived([
         {/if}
     {:else if story.controls.length === 0}
         <p class="bench-props__note">
-            The <code>{story.name}</code> story has no controls.
+            The {story.title} story has no controls.
         </p>
     {:else}
         {#if mounted}

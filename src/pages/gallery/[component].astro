@@ -15,7 +15,7 @@ import GalleryLayout from "../../gallery/gallery-layout.astro";
 import GalleryMenu from "../../gallery/gallery-menu.astro";
 import SchemeSwitch from "../../gallery/scheme-switch.astro";
 import { displayName, storySource } from "../../gallery/source.ts";
-import { playPath } from "../../gallery/story.ts";
+import { playPath, storyTitle } from "../../gallery/story.ts";
 
 /**
  * One component's page: its stories as a bench (bench.svelte), which has the
@@ -53,6 +53,7 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
 
         return {
             name: story.name,
+            title: storyTitle(story),
             tags: tagsOf(group, story),
             source: storySource(story),
             component: displayName(story),

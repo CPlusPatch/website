@@ -5,6 +5,7 @@ import {
     type BenchGroup,
     type BenchStory,
     controlRows,
+    filterGroups,
     firstPick,
     fixedProps,
     liveSource,
@@ -23,8 +24,9 @@ const empty: BenchGroup = {
     stories: [],
 };
 
-const plain = (name: string): BenchStory => ({
+const plain = (name: string, title = name): BenchStory => ({
     name,
+    title,
     tags: [],
     source: "",
     component: "Button",
@@ -33,6 +35,7 @@ const plain = (name: string): BenchStory => ({
 
 const variant: BenchStory = {
     name: "default",
+    title: "Default",
     tags: [],
     source: "",
     component: "Button",
@@ -245,4 +248,67 @@ Deno.test("a preview is the port with the story's props and the values on stage,
         props: { variant: "solid", tone: "danger" },
     });
     assertEquals(previewOf(variant, {}), undefined);
+});
+
+Deno.test("filtering keeps the stories with every word in their title or name, in any case", () => {
+    const list: BenchGroup[] = [
+        {
+            id: "button-size",
+            title: "Size and state",
+            tags: [],
+            stories: [
+                plain("icon-lg", "Large with icon"),
+                plain("sm", "Small"),
+            ],
+        },
+        {
+            id: "button-variant",
+            title: "Variant",
+            tags: [],
+            stories: [plain("default", "Default")],
+        },
+    ];
+    const names = (query: string) =>
+        filterGroups(list, query).map((g) => g.stories.map((s) => s.name));
+
+    assertEquals(names("LARGE icon"), [["icon-lg"]]);
+    assertEquals(names("lg"), [["icon-lg"]]);
+    assertEquals(names("  small "), [["sm"]]);
+    assertEquals(names("small icon"), []);
+    assertEquals(names("   "), [["icon-lg", "sm"], ["default"]]);
+});
+
+Deno.test("a group whose title matches keeps all its stories, and a group with no match is dropped", () => {
+    const list: BenchGroup[] = [
+        {
+            id: "button-size",
+            title: "Size and state",
+            tags: [],
+            stories: [plain("sm"), plain("lg")],
+        },
+        {
+            id: "button-variant",
+            title: "Variant",
+            tags: [],
+            stories: [plain("sm")],
+        },
+    ];
+
+    assertEquals(
+        filterGroups(list, "state").map((g) => g.id),
+        ["button-size"],
+    );
+    assertEquals(filterGroups(list, "state")[0]?.stories.length, 2);
+    assertEquals(
+        filterGroups(list, "sm").map((g) => [g.id, g.stories.length]),
+        [
+            ["button-size", 1],
+            ["button-variant", 1],
+        ],
+    );
+    assertEquals(filterGroups(list, "nothing"), []);
+    assertEquals(
+        filterGroups(list, "state sm").map((g) => [g.id, g.stories.length]),
+        [["button-size", 1]],
+    );
 });

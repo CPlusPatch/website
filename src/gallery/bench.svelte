@@ -164,13 +164,13 @@ onMount(() => {
 
 <div class="bench">
     <div class="bench__panel">
-        <BenchBar {title} current={id} {position} {previous} {next} {actions} />
+        <BenchBar {title} {position} {previous} {next} {actions} />
         <div class="bench__columns">
             <nav class="bench__list" aria-label="Stories">
                 <BenchList
                     {groups}
                     current={id}
-                    label={id}
+                    label={story?.title ?? `All ${group.title} stories`}
                     onpick={(pick) => {
                         location.hash = pickHash(pick);
                     }}

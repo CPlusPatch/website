@@ -216,10 +216,17 @@ test.describe("a component's bench", () => {
             (frame: HTMLIFrameElement) =>
                 frame.contentWindow?.location.pathname,
         );
-    const item = (page: import("@playwright/test").Page, name: string) =>
-        page
-            .getByRole("navigation", { name: "Stories" })
-            .getByRole("link", { name, exact: true });
+    const list = (page: import("@playwright/test").Page) =>
+        page.getByRole("navigation", { name: "Stories" });
+    // By address, not name, so the story titles can change.
+    const item = (page: import("@playwright/test").Page, id: string) =>
+        list(page)
+            .getByRole("link")
+            .and(page.locator(`[href$="/${id}/"]`));
+    const filter = (page: import("@playwright/test").Page) =>
+        list(page).getByRole("searchbox", { name: "Filter stories" });
+    const gridLink = (page: import("@playwright/test").Page, title: string) =>
+        list(page).getByRole("link", { name: `All ${title} stories` });
 
     test("puts the story in the hash on the stage", async ({ page }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
@@ -227,7 +234,10 @@ test.describe("a component's bench", () => {
         await expect
             .poll(() => framePath(page))
             .toBe("/gallery/story/button-size/sm/");
-        await expect(item(page, "sm")).toHaveAttribute("aria-current", "true");
+        await expect(item(page, "button-size/sm")).toHaveAttribute(
+            "aria-current",
+            "true",
+        );
     });
 
     test("has one bar, with working menus and links to the next component", async ({
@@ -257,21 +267,96 @@ test.describe("a component's bench", () => {
 
     test("moves to another story, and Back returns", async ({ page }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
-        await expect(item(page, "sm")).toHaveAttribute("aria-current", "true");
+        await expect(item(page, "button-size/sm")).toHaveAttribute(
+            "aria-current",
+            "true",
+        );
 
-        await item(page, "lg").click();
+        await item(page, "button-size/lg").click();
         await expect(page).toHaveURL(/#button-size\/lg$/);
-        await expect(item(page, "lg")).toHaveAttribute("aria-current", "true");
+        await expect(item(page, "button-size/lg")).toHaveAttribute(
+            "aria-current",
+            "true",
+        );
         await expect
             .poll(() => framePath(page))
             .toBe("/gallery/story/button-size/lg/");
 
         await page.goBack();
         await expect(page).toHaveURL(/#button-size\/sm$/);
-        await expect(item(page, "sm")).toHaveAttribute("aria-current", "true");
+        await expect(item(page, "button-size/sm")).toHaveAttribute(
+            "aria-current",
+            "true",
+        );
         await expect
             .poll(() => framePath(page))
             .toBe("/gallery/story/button-size/sm/");
+    });
+
+    test("a section's grid link puts all its stories on the stage", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+        const grid = gridLink(page, "Size and state");
+        await expect(grid).toHaveAttribute(
+            "title",
+            "All Size and state stories",
+        );
+        await expect(grid).not.toHaveAttribute("aria-current", "true");
+
+        await grid.click();
+        await expect(page).toHaveURL(/#button-size$/);
+        await expect(grid).toHaveAttribute("aria-current", "true");
+        await expect(item(page, "button-size/sm")).not.toHaveAttribute(
+            "aria-current",
+            "true",
+        );
+        await expect
+            .poll(() => framePath(page))
+            .toBe("/gallery/story/button-size/");
+    });
+
+    test("filters the story list, and Escape brings it back", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+        const rows = list(page).getByRole("link").and(page.locator("li > a"));
+        const all = await rows.count();
+        const sections = list(page).getByRole("heading", { level: 2 });
+        const sectionCount = await sections.count();
+
+        await filter(page).fill("anchor");
+        await expect(item(page, "button-size/anchor")).toBeVisible();
+        await expect(item(page, "button-size/sm")).toHaveCount(0);
+        await expect(sections).toHaveCount(1);
+        await expect(list(page).getByRole("status")).toBeEmpty();
+        // The filter doesn't move the pick.
+        await expect(page).toHaveURL(/#button-size\/sm$/);
+
+        await filter(page).fill("zzz");
+        await expect(rows).toHaveCount(0);
+        await expect(sections).toHaveCount(0);
+        await expect(list(page).getByRole("status")).toHaveText(
+            "No stories match.",
+        );
+
+        await filter(page).press("Escape");
+        await expect(filter(page)).toHaveValue("");
+        await expect(rows).toHaveCount(all);
+        await expect(sections).toHaveCount(sectionCount);
+        await expect(item(page, "button-size/sm")).toHaveAttribute(
+            "aria-current",
+            "true",
+        );
+    });
+
+    test("/ focuses the story filter", async ({ page }) => {
+        await page.goto("/gallery/buttons/");
+        await expect(filter(page)).not.toBeFocused();
+
+        await page.keyboard.press("/");
+        await expect(filter(page)).toBeFocused();
+        await expect(filter(page)).toHaveValue("");
     });
 
     const inspector = (page: import("@playwright/test").Page) =>
@@ -489,7 +574,7 @@ test.describe("a component's bench", () => {
         await expect.poll(() => frameAttr(page, "galleryStage")).toBe("dots");
         await expect.poll(() => frameAttr(page, "galleryOutline")).toBe("");
 
-        await item(page, "lg").click();
+        await item(page, "button-size/lg").click();
         await expect
             .poll(() => framePath(page))
             .toBe("/gallery/story/button-size/lg/");
@@ -697,7 +782,7 @@ test.describe("a component's bench", () => {
     }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
         await expect(inspector(page)).toContainText(
-            "The sm story has no controls.",
+            "The Small story has no controls.",
         );
 
         await page.goto("/gallery/buttons/#button-size");
@@ -769,7 +854,7 @@ test.describe("a component's bench", () => {
         await page.goto("/gallery/buttons/#button-size/sm");
         await expect(copies(page)).toHaveCount(2);
 
-        await item(page, "lg").click();
+        await item(page, "button-size/lg").click();
 
         await expect
             .poll(() => copySrcs(page))

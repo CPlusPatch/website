@@ -5,15 +5,12 @@ import type { Snippet } from "svelte";
 
 /**
  * The bar across the top of the bench, and the page's only one: the way
- * back to the gallery, the component, what's on the stage, where the
- * component sits in its category, the components either side of it, and the
- * menus.
+ * back to the gallery, the component, where the component sits in its
+ * category, the components either side of it, and the menus.
  */
 type Props = {
     /** The component's title, which is the page's heading. */
     title: string;
-    /** The id of what's on the stage, like `button-size/sm`. */
-    current: string;
     /** Where the component sits, like "Primitives · 1 of 16". */
     position: string;
     /** The component before this one in its category, if any. */
@@ -24,7 +21,7 @@ type Props = {
     actions?: Snippet;
 };
 
-const { title, current, position, previous, next, actions }: Props = $props();
+const { title, position, previous, next, actions }: Props = $props();
 </script>
 
 <div class="bench-bar">
@@ -39,7 +36,6 @@ const { title, current, position, previous, next, actions }: Props = $props();
         <Icon name="lucide:layout-grid" aria-hidden="true" />
     </Button>
     <h1 class="bench-bar__title text-title">{title}</h1>
-    <code class="bench-bar__current text-meta">{current}</code>
     <span class="bench-bar__spacer"></span>
     <div class="bench-bar__pager">
         <p class="bench-bar__position text-meta">{position}</p>
@@ -95,14 +91,6 @@ const { title, current, position, previous, next, actions }: Props = $props();
 .bench-bar__title {
     flex-shrink: 0;
     margin: 0;
-}
-
-.bench-bar__current {
-    min-width: 0;
-    overflow: hidden;
-    font-family: var(--font-mono);
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .bench-bar__spacer {

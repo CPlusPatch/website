@@ -9,6 +9,7 @@ import BenchInspector from "../bench-inspector.svelte";
 import BenchList from "../bench-list.svelte";
 import BenchLook from "../bench-look.svelte";
 import BenchProps from "../bench-props.svelte";
+import BenchSection from "../bench-section.svelte";
 import BenchSettings from "../bench-settings.svelte";
 import BenchStage from "../bench-stage.svelte";
 import BenchTags from "../bench-tags.svelte";
@@ -26,6 +27,7 @@ const sizes: BenchGroup = {
     stories: [
         {
             name: "lg",
+            title: "Large",
             tags: [],
             source: '<Button size="lg">Lg</Button>',
             component: "Button",
@@ -33,6 +35,7 @@ const sizes: BenchGroup = {
         },
         {
             name: "sm",
+            title: "Small",
             tags: [],
             source: '<Button size="sm">Sm</Button>',
             component: "Button",
@@ -40,6 +43,7 @@ const sizes: BenchGroup = {
         },
         {
             name: "spinning",
+            title: "Spinning",
             tags: ["animated"],
             source: "<Button loading>Saving</Button>",
             component: "Button",
@@ -50,6 +54,7 @@ const sizes: BenchGroup = {
 
 const variant: BenchStory = {
     name: "default",
+    title: "Default",
     tags: [],
     source: '<Button variant="solid" tone="primary">Button</Button>',
     component: "Button",
@@ -74,6 +79,7 @@ const variant: BenchStory = {
 // What the Buttons page has: one of each widget.
 const buttonsDefault: BenchStory = {
     name: "default",
+    title: "Default",
     tags: [],
     source: '<Button variant="solid" tone="primary" size="default">\n    <Icon name="lucide:heart" />\n    Button\n</Button>',
     component: "Button",
@@ -126,6 +132,7 @@ const buttonsDefault: BenchStory = {
 // Its props the controls don't reach: `as` and `href`.
 const anchor: BenchStory = {
     name: "anchor",
+    title: "As a link",
     tags: [],
     source: '<Button as="a" href="#main">Anchor</Button>',
     component: "Button",
@@ -172,6 +179,7 @@ const groups: BenchGroup[] = [
         stories: [
             {
                 name: "segmented",
+                title: "Segmented",
                 tags: [],
                 source: "<ButtonGroup>…</ButtonGroup>",
                 component: "ButtonGroup",
@@ -181,6 +189,31 @@ const groups: BenchGroup[] = [
     },
     sizes,
 ];
+
+// Titles that wrap, and a group title that does.
+const wordy: BenchGroup = {
+    id: "button-wordy",
+    title: "A group with a long title that wraps onto a second line",
+    tags: [],
+    stories: [
+        {
+            name: "very-long",
+            title: "A story with a long title that wraps onto a second line",
+            tags: [],
+            source: "<Button>Long</Button>",
+            component: "Button",
+            controls: [],
+        },
+        {
+            name: "short",
+            title: "Short",
+            tags: [],
+            source: "<Button>Short</Button>",
+            component: "Button",
+            controls: [],
+        },
+    ],
+};
 
 const sources = ["packages/ui/src/astro/ui/button.astro"];
 
@@ -216,32 +249,83 @@ export const bench: StoryGroup[] = [
         stories: [
             svelteStory("default", BenchBar, {
                 title: "Buttons",
-                current: "button-size/sm",
                 position: "Primitives · 2 of 16",
                 previous: { href: "/gallery/badges/", title: "Badges" },
                 next: { href: "/gallery/cards/", title: "Cards" },
             }),
             svelteStory("next-only", BenchBar, {
                 title: "Badges",
-                current: "badge-variant/solid",
                 position: "Primitives · 1 of 16",
                 next: { href: "/gallery/buttons/", title: "Buttons" },
             }),
-            svelteStory("no-neighbours", BenchBar, {
-                title: "Footer",
-                current: "footer/default",
-                position: "Layout · 1 of 1",
-            }),
+            svelteStory(
+                "no-neighbours",
+                BenchBar,
+                { title: "Footer", position: "Layout · 1 of 1" },
+                { title: "No previous or next" },
+            ),
             svelteStory("long-names", BenchBar, {
                 title: "Interactive messages",
-                current:
-                    "interactive-message/a-very-long-story-name-that-runs-past-the-bar",
                 position: "Chat · 12 of 12",
                 previous: {
                     href: "/gallery/message/",
                     title: "Messages with a very long name",
                 },
             }),
+        ],
+    },
+    {
+        id: "bench-section",
+        title: "Bench section",
+        category: "gallery",
+        source: "src/gallery/bench-section.svelte",
+        stories: [
+            svelteStory("default", BenchSection, {
+                group: sizes,
+                current: "button-variant/default",
+                onpick: ignore,
+            }),
+            svelteStory(
+                "current-story",
+                BenchSection,
+                {
+                    group: sizes,
+                    current: "button-size/sm",
+                    onpick: ignore,
+                },
+                { title: "With a current story" },
+            ),
+            svelteStory(
+                "current-group",
+                BenchSection,
+                {
+                    group: sizes,
+                    current: "button-size",
+                    onpick: ignore,
+                },
+                { title: "With all its stories on stage" },
+            ),
+            svelteStory(
+                "filtered",
+                BenchSection,
+                {
+                    group: { ...sizes, stories: sizes.stories.slice(1, 2) },
+                    total: sizes.stories.length,
+                    current: "button-size/sm",
+                    onpick: ignore,
+                },
+                { title: "Filtered, with some of its stories" },
+            ),
+            svelteStory(
+                "long-names",
+                BenchSection,
+                {
+                    group: wordy,
+                    current: "button-size/sm",
+                    onpick: ignore,
+                },
+                { title: "With long titles" },
+            ),
         ],
     },
     {
@@ -253,15 +337,39 @@ export const bench: StoryGroup[] = [
             svelteStory("one-group", BenchList, {
                 groups: [sizes],
                 current: "button-size/sm",
-                label: "button-size/sm",
+                label: "Small",
                 onpick: ignore,
             }),
             svelteStory("several-groups", BenchList, {
                 groups,
                 current: "button-size",
-                label: "button-size",
+                label: "All Size and state stories",
                 onpick: ignore,
             }),
+            svelteStory(
+                "filtered",
+                BenchList,
+                {
+                    groups,
+                    current: "button-size/sm",
+                    label: "Small",
+                    filter: "sm",
+                    onpick: ignore,
+                },
+                { title: "Filtered to what matches" },
+            ),
+            svelteStory(
+                "no-match",
+                BenchList,
+                {
+                    groups,
+                    current: "button-size/sm",
+                    label: "Small",
+                    filter: "zzz",
+                    onpick: ignore,
+                },
+                { title: "Filtered to nothing" },
+            ),
         ],
     },
     {
@@ -314,20 +422,25 @@ export const bench: StoryGroup[] = [
         source: "src/gallery/bench-inspector.svelte",
         min: 20,
         stories: [
-            svelteStory("story", BenchInspector, {
-                title: "Buttons",
-                description: "Buttons, and links that look like them.",
-                sources,
-                site: false,
-                tags: [],
-                group: sizes,
-                current: {
-                    group: "button-size",
-                    story: "spinning",
-                    query: "",
+            svelteStory(
+                "story",
+                BenchInspector,
+                {
+                    title: "Buttons",
+                    description: "Buttons, and links that look like them.",
+                    sources,
+                    site: false,
+                    tags: [],
+                    group: sizes,
+                    current: {
+                        group: "button-size",
+                        story: "spinning",
+                        query: "",
+                    },
+                    ...inspector,
                 },
-                ...inspector,
-            }),
+                { title: "One story on stage" },
+            ),
             svelteStory("all-stories", BenchInspector, {
                 title: "Buttons",
                 description: "Buttons, and links that look like them.",
@@ -338,15 +451,20 @@ export const bench: StoryGroup[] = [
                 current: { group: "button-size", story: null, query: "" },
                 ...inspector,
             }),
-            svelteStory("site-only", BenchInspector, {
-                title: "Terminal",
-                sources: ["src/components/blocks/terminal/terminal.astro"],
-                site: true,
-                tags: ["live"],
-                group: sizes,
-                current: { group: "button-size", story: "lg", query: "" },
-                ...inspector,
-            }),
+            svelteStory(
+                "site-only",
+                BenchInspector,
+                {
+                    title: "Terminal",
+                    sources: ["src/components/blocks/terminal/terminal.astro"],
+                    site: true,
+                    tags: ["live"],
+                    group: sizes,
+                    current: { group: "button-size", story: "lg", query: "" },
+                    ...inspector,
+                },
+                { title: "Site-only component" },
+            ),
             svelteStory("with-controls", BenchInspector, {
                 title: "Buttons",
                 description: "Buttons, and links that look like them.",
@@ -409,7 +527,12 @@ export const bench: StoryGroup[] = [
         category: "gallery",
         source: "src/gallery/bench-tags.svelte",
         stories: [
-            svelteStory("both", BenchTags, { tags: ["animated", "live"] }),
+            svelteStory(
+                "both",
+                BenchTags,
+                { tags: ["animated", "live"] },
+                { title: "Both tags" },
+            ),
         ],
     },
     {
@@ -419,13 +542,18 @@ export const bench: StoryGroup[] = [
         source: "src/gallery/bench-props.svelte",
         min: 20,
         stories: [
-            svelteStory("controls", BenchProps, {
-                group: widgets,
-                story: buttonsDefault,
-                values: { variant: "outline", tone: "success", size: "sm" },
-                mounted: true,
-                onchange: ignore,
-            }),
+            svelteStory(
+                "controls",
+                BenchProps,
+                {
+                    group: widgets,
+                    story: buttonsDefault,
+                    values: { variant: "outline", tone: "success", size: "sm" },
+                    mounted: true,
+                    onchange: ignore,
+                },
+                { title: "With controls" },
+            ),
             svelteStory("fixed-props", BenchProps, {
                 group: widgets,
                 story: anchor,
@@ -638,12 +766,17 @@ export const bench: StoryGroup[] = [
                 compare: "off",
                 onchange: ignore,
             }),
-            svelteStory("compare-schemes", BenchLook, {
-                name: "bench-look-compare-schemes",
-                look: { ...DEFAULT_LOOK, scheme: "dark" },
-                compare: "schemes",
-                onchange: ignore,
-            }),
+            svelteStory(
+                "compare-schemes",
+                BenchLook,
+                {
+                    name: "bench-look-compare-schemes",
+                    look: { ...DEFAULT_LOOK, scheme: "dark" },
+                    compare: "schemes",
+                    onchange: ignore,
+                },
+                { title: "Compared light and dark" },
+            ),
         ],
     },
     {
