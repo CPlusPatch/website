@@ -55,6 +55,11 @@ export interface Story {
      * part of the story's own page, and of its `data-story` hook.
      */
     name: string;
+    /**
+     * A sentence saying what the story shows, like "Large with icon". Set it
+     * when the one derived from the name (storyTitle) doesn't say it.
+     */
+    title?: string;
     component: Component;
     props: Record<string, unknown>;
     /** Icon rendered before the slot content, for components that take one in a slot. */
@@ -202,6 +207,14 @@ export const slug = (s: string) =>
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
+
+/** A story's title: its own, or its name as a sentence ("disabled-member" is "Disabled member"). */
+export const storyTitle = (story: Pick<Story, "name" | "title">): string => {
+    if (story.title) return story.title;
+    const words = story.name.replaceAll("-", " ");
+
+    return words.charAt(0).toUpperCase() + words.slice(1);
+};
 
 /** A story's own page, with nothing else on it. */
 export const storyPath = (groupId: string, name: string) =>

@@ -11,10 +11,15 @@ export const scrollCue: StoryGroup[] = [
         min: 10,
         stories: [
             story("default", ScrollCue, { href: "#scroll-cue" }),
-            story("label", ScrollCue, {
-                href: "#scroll-cue",
-                label: "More below",
-            }),
+            story(
+                "label",
+                ScrollCue,
+                {
+                    href: "#scroll-cue",
+                    label: "More below",
+                },
+                { title: "With label" },
+            ),
         ],
     },
 ];

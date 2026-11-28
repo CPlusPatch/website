@@ -184,6 +184,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...RODRICK, variant, time: "now" },
         {
+            title: "No avatar, short text",
             slot: text("no"),
             slots: { actions: [actions()] },
         },
@@ -193,6 +194,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "5h" },
         {
+            title: "All actions pressed",
             slot: text("Pressed states: boosted, favorited and bookmarked."),
             slots: {
                 actions: [
@@ -215,6 +217,7 @@ const posts = (variant: Variant): Story[] => [
             profileHref: "#",
         },
         {
+            title: "Long name and link",
             slot:
                 text(
                     "A very long unbroken link: https://example.com/a/really/long/path/that/keeps/going/and/going/and/going/forever/and/ever?with=query&and=more&and=even-more",
@@ -227,6 +230,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "1d" },
         {
+            title: "With picture",
             slot: text("Look what Rodrick left in the basement."),
             slots: {
                 media: [picture],
@@ -240,6 +244,7 @@ const posts = (variant: Variant): Story[] => [
             Post,
             { ...GREG, variant, time: "1d" },
             {
+                title: `${n} pictures`,
                 slot: text(`${n} pictures in one post.`),
                 slots: {
                     media: pictures(n),
@@ -253,6 +258,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...RODRICK, variant, time: "2h" },
         {
+            title: "Boosting disabled",
             slot: text("Followers only: it cannot be boosted."),
             slots: {
                 actions: [
@@ -266,6 +272,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "2d" },
         {
+            title: "With attachment",
             slot: text("The rules, for anyone who asks."),
             slots: { media: [file], actions: [actions({ replies: 1 })] },
         },
@@ -275,6 +282,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "2d" },
         {
+            title: "With several attachments",
             slot: text("Evidence, in several formats."),
             slots: { media: [files], actions: [actions({ favourites: 6 })] },
         },
@@ -284,6 +292,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "1d", cw: "Spoilers for Twisted Wizard" },
         {
+            title: "Content warning",
             slot: text("The dragon level is a lot harder than it looks."),
             slots: { media: [picture], actions: [actions({ favourites: 2 })] },
         },
@@ -299,6 +308,7 @@ const posts = (variant: Variant): Story[] => [
             open: true,
         },
         {
+            title: "Content warning, open",
             slot: text("The dragon level is a lot harder than it looks."),
             slots: { media: [picture], actions: [actions({ favourites: 2 })] },
         },
@@ -308,6 +318,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "3h" },
         {
+            title: "Quoting a post",
             slot: text("Quoting this because it needs to be said."),
             slots: {
                 quote: [quoted],
@@ -320,6 +331,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...GREG, variant, time: "3h" },
         {
+            title: "Quoted post unavailable",
             slot: text("They deleted it, but I remember."),
             slots: {
                 quote: [
@@ -339,6 +351,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...ROWLEY, variant, time: "6h" },
         {
+            title: "Boosted",
             slot: text(
                 "Greg's journal is not a diary, it is a <em>journal</em>.",
             ),
@@ -370,6 +383,7 @@ const posts = (variant: Variant): Story[] => [
         Post,
         { ...RODRICK, variant, time: "30m" },
         {
+            title: "Boosted reply, followers only",
             slot: text("Nobody reads it, dweeb."),
             slots: {
                 context: [
@@ -389,6 +403,7 @@ const thread = (variant: Variant): Story[] => [
         PostThread,
         { variant, label: "Thread by Greg Heffley" },
         {
+            title: "Thread by one author",
             children: [
                 story(
                     "one",

@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { allStories } from "../../../../../gallery/components.ts";
+import { storyTitle } from "../../../../../gallery/story.ts";
 import StoryPage from "../../../../../gallery/story-page.astro";
 import StoryPreview from "../../../../../gallery/story-preview.astro";
 
@@ -17,8 +18,8 @@ const { group, story } = Astro.props;
 ---
 
 <StoryPage
-    title={`${group.title}: ${story.name} · Component gallery`}
-    description={`The "${story.name}" story of ${group.title}, on its own.`}
+    title={`${group.title}: ${storyTitle(story)} · Component gallery`}
+    description={`${storyTitle(story)}, a story of ${group.title}, on its own.`}
     story={`${group.id}/${story.name}`}
     centre={group.min !== "full"}
 >

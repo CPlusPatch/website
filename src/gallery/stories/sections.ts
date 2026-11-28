@@ -99,6 +99,7 @@ export const sections: StoryGroup[] = [
                     align: "center",
                 },
                 {
+                    title: "Centered",
                     slot: `<p class="lead">Lead copy, centered under its heading.</p>`,
                 },
             ),
@@ -114,7 +115,10 @@ export const sections: StoryGroup[] = [
                 side,
                 SideHero,
                 { side, image: { src: greg, alt: "Greg Heffley" } },
-                { slot: `<h2>Image on the ${side}</h2>${BODY}` },
+                {
+                    slot: `<h2>Image on the ${side}</h2>${BODY}`,
+                    title: `Image on the ${side}`,
+                },
             ),
         ),
     },
@@ -125,27 +129,37 @@ export const sections: StoryGroup[] = [
         min: "full",
         stories: [
             story("default", Navbar, { title: "CPlusPatch", links: NAV_LINKS }),
-            story("final-link", Navbar, {
-                title: "CPlusPatch",
-                links: NAV_LINKS,
-                finalLink: { href: "/contact", label: "Contact" },
-            }),
-            story("external", Navbar, {
-                title: "CPlusPatch",
-                links: [
-                    ...NAV_LINKS,
-                    {
-                        href: "https://github.com/cpluspatch",
-                        label: "GitHub",
+            story(
+                "final-link",
+                Navbar,
+                {
+                    title: "CPlusPatch",
+                    links: NAV_LINKS,
+                    finalLink: { href: "/contact", label: "Contact" },
+                },
+                { title: "With final link" },
+            ),
+            story(
+                "external",
+                Navbar,
+                {
+                    title: "CPlusPatch",
+                    links: [
+                        ...NAV_LINKS,
+                        {
+                            href: "https://github.com/cpluspatch",
+                            label: "GitHub",
+                            external: true,
+                        },
+                    ],
+                    finalLink: {
+                        href: "https://example.com",
+                        label: "Elsewhere",
                         external: true,
                     },
-                ],
-                finalLink: {
-                    href: "https://example.com",
-                    label: "Elsewhere",
-                    external: true,
                 },
-            }),
+                { title: "With external links" },
+            ),
             story("no-links", Navbar, { title: "CPlusPatch", links: [] }),
             story("many-links", Navbar, {
                 title: "A rather long site title",

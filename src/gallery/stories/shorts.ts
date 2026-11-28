@@ -14,12 +14,17 @@ export const shorts: StoryGroup[] = [
         min: 30,
         stories: [
             story("default", Shorts, { label: "Shorts", videos: samples }),
-            story("secondary", Shorts, {
-                label: "Shorts, secondary",
-                videos: samples.slice(1, 3),
-                tone: "secondary",
-                style: "--shorts-height: 30rem",
-            }),
+            story(
+                "secondary",
+                Shorts,
+                {
+                    label: "Shorts, secondary",
+                    videos: samples.slice(1, 3),
+                    tone: "secondary",
+                    style: "--shorts-height: 30rem",
+                },
+                { title: "Secondary tone" },
+            ),
         ],
     },
 ];

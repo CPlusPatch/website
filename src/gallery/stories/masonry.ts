@@ -25,6 +25,7 @@ export const masonry: StoryGroup[] = [
                 Masonry,
                 {},
                 {
+                    title: "Quotes of uneven height",
                     children: QUOTES.map((text, i) =>
                         story(
                             `quote-${i + 1}`,

@@ -17,6 +17,7 @@ export const blueprintFrame: StoryGroup[] = [
                 BlueprintFrame,
                 {},
                 {
+                    title: "Around a terminal",
                     children: [
                         story("terminal", Terminal, {
                             entries: [{ command: "whoami", output: "jessew" }],
@@ -29,6 +30,7 @@ export const blueprintFrame: StoryGroup[] = [
                 BlueprintFrame,
                 {},
                 {
+                    title: "Around a card",
                     children: [
                         story(
                             "card",

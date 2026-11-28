@@ -25,6 +25,7 @@ export const figures: StoryGroup[] = [
                 Figure,
                 { src: greg, alt: "Greg Heffley", tone: "secondary" },
                 {
+                    title: "Portrait with linked caption",
                     slot: 'Greg Heffley, from <a href="https://example.com">Diary of a Wimpy Kid</a>.',
                 },
             ),
@@ -37,6 +38,7 @@ export const figures: StoryGroup[] = [
                     ratio: "21 / 9",
                 },
                 {
+                    title: "Custom ratio",
                     slot: "Cropped to 21 / 9 with <code>ratio</code>. A longer caption wraps under the image without pushing the frame any wider than it is.",
                 },
             ),

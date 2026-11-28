@@ -142,13 +142,17 @@ export const messages: StoryGroup[] = [
                 "start",
                 Message,
                 { ...GREG, time: "09:41", datetime: "2026-10-09T09:41" },
-                { slot: "<p>Did you finish the history project yet?</p>" },
+                {
+                    title: "Received",
+                    slot: "<p>Did you finish the history project yet?</p>",
+                },
             ),
             story(
                 "end",
                 Message,
                 { align: "end", time: "09:42", datetime: "2026-10-09T09:42" },
                 {
+                    title: "Sent",
                     slot: "<p>Not even close. Rowley spilled juice on the poster.</p>",
                 },
             ),
@@ -157,6 +161,7 @@ export const messages: StoryGroup[] = [
                 Message,
                 { align: "end", status: "Read" },
                 {
+                    title: "Sent with status",
                     slot: '<p>Here\'s the <a href="#message">draft</a>, tell me what you think.</p>',
                 },
             ),
@@ -171,6 +176,7 @@ export const messages: StoryGroup[] = [
                     datetime: "2026-10-09T16:20",
                 },
                 {
+                    title: "Ghost with actions",
                     slot: "<p>New Zoo-Wee Mama strip is up on the class board! This one finally has a sidekick.</p><p>Greg says the ending is too predictable but I think it's the best one yet.</p>",
                     slots: {
                         footer: [
@@ -185,7 +191,7 @@ export const messages: StoryGroup[] = [
                 "typing",
                 Message,
                 { ...GREG, typing: true },
-                { tags: ["animated"] },
+                { title: "Typing indicator", tags: ["animated"] },
             ),
             story(
                 "error",
@@ -196,13 +202,17 @@ export const messages: StoryGroup[] = [
                     tone: "destructive",
                     status: "Not delivered",
                 },
-                { slot: "<p>Can you send me your notes?</p>" },
+                {
+                    title: "Not delivered",
+                    slot: "<p>Can you send me your notes?</p>",
+                },
             ),
             story(
                 "attachment",
                 Message,
                 { ...GREG, time: "09:44" },
                 {
+                    title: "With attachment",
                     slot: "<p>Found the old one, use this.</p>",
                     children: [
                         story(
@@ -223,6 +233,7 @@ export const messages: StoryGroup[] = [
                 Message,
                 { align: "end" },
                 {
+                    title: "Long link without spaces",
                     slot: "<p>https://example.com/an/extremely/long/link/that/has/no/spaces/to/break/at/whatsoever</p>",
                 },
             ),
@@ -240,7 +251,10 @@ export const messages: StoryGroup[] = [
                     `${variant}-${tone}`,
                     MessageBubble,
                     { variant, tone },
-                    { slot: `<p>${title(variant)} bubble, ${tone} tone.</p>` },
+                    {
+                        slot: `<p>${title(variant)} bubble, ${tone} tone.</p>`,
+                        title: `${title(variant)}, ${tone} tone`,
+                    },
                 ),
             ),
         ),
@@ -258,6 +272,7 @@ export const messages: StoryGroup[] = [
                 MessageGroup,
                 {},
                 {
+                    title: "Received messages",
                     children: [
                         "Hey.",
                         "Are you coming to the Halloween party?",
@@ -277,6 +292,7 @@ export const messages: StoryGroup[] = [
                 MessageGroup,
                 {},
                 {
+                    title: "Ghost messages",
                     children: [
                         "Who took the last juice box from the fridge?",
                         "It was labeled.",
@@ -301,6 +317,7 @@ export const messages: StoryGroup[] = [
                 MessageGroup,
                 {},
                 {
+                    title: "Sent messages",
                     children: [
                         "Maybe.",
                         "Only if we skip the haunted house.",
@@ -328,10 +345,15 @@ export const messages: StoryGroup[] = [
                 tree: DIALOGUE,
                 author: "Rowley Jefferson",
             }),
-            story("page-actions", InteractiveMessage, {
-                tree: RODRICK,
-                author: "Rodrick Heffley",
-            }),
+            story(
+                "page-actions",
+                InteractiveMessage,
+                {
+                    tree: RODRICK,
+                    author: "Rodrick Heffley",
+                },
+                { title: "With page actions" },
+            ),
             story("capped-height", InteractiveMessage, {
                 tree: DIALOGUE,
                 author: "Greg Heffley",

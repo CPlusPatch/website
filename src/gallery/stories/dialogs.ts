@@ -49,6 +49,7 @@ const addBody = (name: string, id: string, inline: boolean) =>
             trigger: inline ? undefined : "Open form (md)",
         },
         {
+            title: inline ? undefined : "Form as modal",
             children: [
                 story("name", Input, {
                     label: "Name",
@@ -115,6 +116,7 @@ export const dialogs: StoryGroup[] = [
                     inline: true,
                 },
                 {
+                    title: "Long content",
                     slot: Array.from({ length: 6 }, () => PARAGRAPH).join(""),
                     slots: {
                         footer: [
@@ -142,6 +144,7 @@ export const dialogs: StoryGroup[] = [
                     inline: true,
                 },
                 {
+                    title: "No close button",
                     slot: "<p>Your changes are saved.</p>",
                     slots: {
                         footer: [
@@ -168,6 +171,7 @@ export const dialogs: StoryGroup[] = [
                     trigger: "Open confirm (sm)",
                 },
                 {
+                    title: "Confirm as modal",
                     slot: "<p>This also removes its 2 moons. You can't undo this.</p>",
                     slots: {
                         footer: [
@@ -189,6 +193,7 @@ export const dialogs: StoryGroup[] = [
                     lightDismiss: true,
                 },
                 {
+                    title: "Closes on outside click",
                     slot: "<p>Click anywhere outside this dialog to close it.</p>",
                 },
             ),

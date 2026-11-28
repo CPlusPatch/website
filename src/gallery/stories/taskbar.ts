@@ -43,6 +43,7 @@ export const taskbar: StoryGroup[] = [
                     style: "inline-size: 100%",
                 },
                 {
+                    title: "With windows",
                     slot: [
                         item("file", "README", "active"),
                         item("message-circle", "Chat"),

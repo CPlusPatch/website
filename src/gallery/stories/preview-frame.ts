@@ -23,9 +23,14 @@ export const previewFrame: StoryGroup[] = [
                 "narrow",
                 PreviewFrame,
                 { widths: PREVIEW_SNAPS, value: 32 },
-                { slot: CONTENT },
+                { title: "Starts narrow", slot: CONTENT },
             ),
-            story("no-widths", PreviewFrame, {}, { slot: CONTENT }),
+            story(
+                "no-widths",
+                PreviewFrame,
+                {},
+                { title: "Without named widths", slot: CONTENT },
+            ),
         ],
     },
 ];

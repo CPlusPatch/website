@@ -27,7 +27,7 @@ export const dropdowns: StoryGroup[] = [
                     icon: "lucide:settings",
                     title: "Settings",
                 },
-                { slot: CONTENT },
+                { slot: CONTENT, title: "With icon and title" },
             ),
             story(
                 "align-end",
@@ -37,7 +37,7 @@ export const dropdowns: StoryGroup[] = [
                     label: "Aligned to the end",
                     align: "end",
                 },
-                { slot: CONTENT },
+                { slot: CONTENT, title: "Aligned to the end" },
             ),
             story(
                 "solid",

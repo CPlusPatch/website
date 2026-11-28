@@ -5,6 +5,8 @@ import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { SIZES, type StoryGroup, story } from "../story.ts";
 
+const SIZE_TITLES = { lg: "Large", default: "Default", sm: "Small" } as const;
+
 /** An icon action, as it would sit in the `actions` slot. */
 const action = (name: string, icon: string, label: string) =>
     story(
@@ -107,6 +109,7 @@ export const attachments: StoryGroup[] = [
                     download: true,
                 },
                 {
+                    title: "Download link",
                     slot: "Click to download",
                     slots: { actions: [remove("test-pattern.jpg")] },
                 },
@@ -126,6 +129,7 @@ export const attachments: StoryGroup[] = [
                     Attachment,
                     { title: "main.ts", icon: "lucide:file-code", size },
                     {
+                        title: SIZE_TITLES[size],
                         slot: "TypeScript · 3 KB",
                         slots: { actions: [remove("main.ts")] },
                     },
@@ -151,6 +155,7 @@ export const attachments: StoryGroup[] = [
                         size,
                     },
                     {
+                        title: SIZE_TITLES[size],
                         slot: "JPG · 184 KB",
                         slots: { actions: [remove("greg.jpg")] },
                     },
@@ -164,7 +169,7 @@ export const attachments: StoryGroup[] = [
                     icon: "lucide:presentation",
                     orientation: "vertical",
                 },
-                { slot: "Keynote · 12 MB" },
+                { title: "With icon", slot: "Keynote · 12 MB" },
             ),
             story(
                 "uploading",
@@ -249,6 +254,7 @@ export const attachments: StoryGroup[] = [
                 AttachmentGroup,
                 { label: "Images" },
                 {
+                    title: "Vertical images",
                     children: [greg, testPattern, greg, testPattern, greg].map(
                         (image, i) =>
                             story(`image-${i}`, Attachment, {

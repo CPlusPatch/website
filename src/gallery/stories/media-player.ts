@@ -20,25 +20,35 @@ export const mediaPlayer: StoryGroup[] = [
         min: 24,
         stories: [
             story("default", MediaPlayer, { src: mp4 }),
-            story("titled", MediaPlayer, {
-                src,
-                poster,
-                title: "Test pattern",
-            }),
-            story("captions", MediaPlayer, {
-                src,
-                poster,
-                title: "Test pattern",
-                tracks: [
-                    {
-                        src: captions,
-                        srclang: "en",
-                        label: "English",
-                        default: true,
-                    },
-                ],
-                tone: "secondary",
-            }),
+            story(
+                "titled",
+                MediaPlayer,
+                {
+                    src,
+                    poster,
+                    title: "Test pattern",
+                },
+                { title: "With poster and title" },
+            ),
+            story(
+                "captions",
+                MediaPlayer,
+                {
+                    src,
+                    poster,
+                    title: "Test pattern",
+                    tracks: [
+                        {
+                            src: captions,
+                            srclang: "en",
+                            label: "English",
+                            default: true,
+                        },
+                    ],
+                    tone: "secondary",
+                },
+                { title: "With captions" },
+            ),
         ],
     },
 ];

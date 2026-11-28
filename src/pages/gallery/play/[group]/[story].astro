@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { allStories } from "../../../../gallery/components.ts";
 import { normaliseControls } from "../../../../gallery/controls.ts";
 import Playground from "../../../../gallery/playground.svelte";
+import { storyTitle } from "../../../../gallery/story.ts";
 import StoryPage from "../../../../gallery/story-page.astro";
 import StoryPreview from "../../../../gallery/story-preview.astro";
 
@@ -30,8 +31,8 @@ const { group, story, controls, port } = Astro.props;
 ---
 
 <StoryPage
-    title={`${group.title}: ${story.name} (live) · Component gallery`}
-    description={`The "${story.name}" story of ${group.title}, with its props set from the query.`}
+    title={`${group.title}: ${storyTitle(story)} (live) · Component gallery`}
+    description={`${storyTitle(story)}, a story of ${group.title}, with its props set from the query.`}
     story={`${group.id}/${story.name}`}
     centre={group.min !== "full"}
 >

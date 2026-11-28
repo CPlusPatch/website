@@ -14,19 +14,25 @@ export const status: StoryGroup[] = [
         stories: [
             story("default", Status, {}, { slot: "Offline" }),
             ...TONES.map((tone) =>
-                story(tone, Status, { tone }, { slot: title(tone) }),
+                story(
+                    tone,
+                    Status,
+                    { tone },
+                    { slot: title(tone), title: `${title(tone)} tone` },
+                ),
             ),
             story(
                 "pulse",
                 Status,
                 { tone: "success", pulse: true },
-                { slot: "Live", tags: ["animated"] },
+                { title: "Pulsing light", slot: "Live", tags: ["animated"] },
             ),
             story(
                 "in-badge",
                 Badge,
                 { variant: "outline", tone: "success" },
                 {
+                    title: "In a badge",
                     tags: ["animated"],
                     children: [
                         story(

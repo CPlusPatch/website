@@ -1,7 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import { storySource } from "./source.ts";
-import { type Story, storyPath } from "./story.ts";
+import { type Story, storyPath, storyTitle } from "./story.ts";
 import StoryPreview from "./story-preview.astro";
 import StoryTags from "./story-tags.astro";
 
@@ -17,6 +17,7 @@ interface Props {
 
 const { group, story } = Astro.props;
 const name = story.name;
+const title = storyTitle(story);
 const id = `${group}/${name}`;
 const path = storyPath(group, name);
 ---
@@ -25,16 +26,14 @@ const path = storyPath(group, name);
     <figcaption class="story__caption">
         <span class="story__title">
             {/* A link to itself: where to point someone at this story. */}
-            <a class="story__name" href={`#${id}`} title={name}
-                ><code>{name}</code></a
-            >
+            <a class="story__name" href={`#${id}`}>{title}</a>
             <StoryTags tags={story.tags ?? []} />
         </span>
         <span class="story__actions">
             <details class="story__props">
                 <summary class="story__action" title="Props">
                     <Icon name="lucide:code-xml" aria-hidden="true" />
-                    <span class="visually-hidden">Props of {name}</span>
+                    <span class="visually-hidden">Props of {title}</span>
                 </summary>
                 <pre
                     class="story__source"
@@ -74,6 +73,8 @@ const path = storyPath(group, name);
 }
 
 .story__caption {
+    /* The Props panel opens just below it, whatever height a wrapped title gives it. */
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -84,32 +85,30 @@ const path = storyPath(group, name);
     border-bottom: var(--border-width) solid var(--border-color);
 }
 
-/* Only the story's own tags: its group's are in the page or section header. */
+/*
+ * Only the story's own tags: its group's are in the page or section header.
+ * The name wraps rather than truncates, and the tags follow it, on the next
+ * line when they don't fit.
+ */
 .story__title {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xs);
+    gap: 0 var(--space-xs);
     min-width: 0;
+    padding-block: var(--space-xs);
 }
 
 .story__name {
     min-width: 0;
-    overflow: hidden;
-    /* The code's font, which the ellipsis is drawn in too. */
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     color: inherit;
+    overflow-wrap: anywhere;
     text-decoration: none;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 
     &:hover {
         color: var(--color-primary);
         background-color: transparent;
-    }
-
-    code {
-        font-size: inherit;
     }
 }
 
@@ -157,7 +156,7 @@ const path = storyPath(group, name);
 
 .story__source {
     position: absolute;
-    inset: 2rem 0 auto;
+    inset: 100% 0 auto;
     z-index: 1;
     max-height: 20rem;
     margin: 0;

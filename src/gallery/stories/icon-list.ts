@@ -15,15 +15,26 @@ export const iconList: StoryGroup[] = [
                     { icon: "lucide:git-branch", label: "Open source first" },
                 ],
             }),
-            story("wrapping", IconList, {
-                items: [
-                    { icon: "lucide:briefcase", label: "Full-stack developer" },
-                    { icon: "lucide:languages", label: "English, French" },
-                    { icon: "lucide:coffee", label: "Runs on tea" },
-                    { icon: "lucide:heart", label: "Likes accessible things" },
-                    { icon: "lucide:music", label: "Portal soundtrack" },
-                ],
-            }),
+            story(
+                "wrapping",
+                IconList,
+                {
+                    items: [
+                        {
+                            icon: "lucide:briefcase",
+                            label: "Full-stack developer",
+                        },
+                        { icon: "lucide:languages", label: "English, French" },
+                        { icon: "lucide:coffee", label: "Runs on tea" },
+                        {
+                            icon: "lucide:heart",
+                            label: "Likes accessible things",
+                        },
+                        { icon: "lucide:music", label: "Portal soundtrack" },
+                    ],
+                },
+                { title: "Many items wrap" },
+            ),
         ],
     },
 ];

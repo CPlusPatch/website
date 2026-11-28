@@ -63,6 +63,7 @@ export const windows: StoryGroup[] = [
                     style: "block-size: 14rem",
                 },
                 {
+                    title: "Scrolling content",
                     slot: Array.from(
                         { length: 6 },
                         (_, i) =>

@@ -36,21 +36,36 @@ export const radio: StoryGroup[] = [
         min: 24,
         stories: [
             story("default", Radio, { tracks, name: "CPlusPatch FM" }),
-            story("secondary", Radio, {
-                tracks,
-                name: "CPlusPatch FM",
-                tone: "secondary",
-            }),
-            story("capped", Radio, {
-                tracks: [...tracks, ...tracks],
-                style: "max-block-size: 22rem",
-            }),
+            story(
+                "secondary",
+                Radio,
+                {
+                    tracks,
+                    name: "CPlusPatch FM",
+                    tone: "secondary",
+                },
+                { title: "Secondary tone" },
+            ),
+            story(
+                "capped",
+                Radio,
+                {
+                    tracks: [...tracks, ...tracks],
+                    style: "max-block-size: 22rem",
+                },
+                { title: "Capped height" },
+            ),
             story("single-track", Radio, { tracks: tracks.slice(0, 1) }),
-            story("unframed", Radio, {
-                tracks,
-                name: "CPlusPatch FM",
-                framed: false,
-            }),
+            story(
+                "unframed",
+                Radio,
+                {
+                    tracks,
+                    name: "CPlusPatch FM",
+                    framed: false,
+                },
+                { title: "Without frame" },
+            ),
         ],
     },
 ];

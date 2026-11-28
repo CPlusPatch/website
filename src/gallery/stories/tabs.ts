@@ -13,12 +13,14 @@ const tabs = (
     id: string,
     items: { value: string; label: string; changed?: boolean }[],
     actions: Story[] = [],
+    title?: string,
 ): Story =>
     story(
         name,
         Stack,
         { style: INSPECTOR_WIDTH },
         {
+            title,
             children: [
                 story(
                     "list",
@@ -66,13 +68,20 @@ export const tabsGroup: StoryGroup[] = [
                     { value: "look", label: "Look", changed: true },
                 ],
                 [RESET],
+                "Changed tab with action",
             ),
-            tabs("many", "tabs-many", [
-                { value: "props", label: "Props", changed: true },
-                { value: "look", label: "Look" },
-                { value: "events", label: "Events" },
-                { value: "source", label: "Source" },
-            ]),
+            tabs(
+                "many",
+                "tabs-many",
+                [
+                    { value: "props", label: "Props", changed: true },
+                    { value: "look", label: "Look" },
+                    { value: "events", label: "Events" },
+                    { value: "source", label: "Source" },
+                ],
+                [],
+                "Many tabs",
+            ),
         ],
     },
 ];

@@ -64,13 +64,14 @@ const FONT_OPTIONS = [
 /** A combobox in a box with room for its open list, which floats over the page. */
 const comboboxStory = (
     name: string,
+    title: string,
     props: ComponentProps<typeof Combobox>,
 ): Story =>
     story(
         name,
         Stack,
         { style: `${INSPECTOR_WIDTH}; min-height: 15rem` },
-        { children: [story("field", Combobox, props)] },
+        { title, children: [story("field", Combobox, props)] },
     );
 
 const TONE_SWATCHES = [
@@ -190,11 +191,16 @@ export const forms: StoryGroup[] = [
             story("default", Toggle, { label: "Example" }),
             story("checked", Toggle, { label: "Example", checked: true }),
             story("disabled", Toggle, { label: "Example", disabled: true }),
-            story("checked-disabled", Toggle, {
-                label: "Example",
-                checked: true,
-                disabled: true,
-            }),
+            story(
+                "checked-disabled",
+                Toggle,
+                {
+                    label: "Example",
+                    checked: true,
+                    disabled: true,
+                },
+                { title: "Checked and disabled" },
+            ),
             story(
                 "with-text",
                 Toggle,
@@ -236,12 +242,17 @@ export const forms: StoryGroup[] = [
                 placeholder: "Placeholder",
             }),
             story("filled", Input, { label: "Example", value: "Some text" }),
-            story("email", Input, {
-                label: "Email",
-                type: "email",
-                placeholder: "you@example.com",
-                required: true,
-            }),
+            story(
+                "email",
+                Input,
+                {
+                    label: "Email",
+                    type: "email",
+                    placeholder: "you@example.com",
+                    required: true,
+                },
+                { title: "Required email" },
+            ),
             story("password", Input, {
                 label: "Password",
                 type: "password",
@@ -257,11 +268,16 @@ export const forms: StoryGroup[] = [
                 value: "Not quite right",
                 "aria-invalid": "true",
             }),
-            story("readonly", Input, {
-                label: "Example",
-                value: "Read only",
-                readonly: true,
-            }),
+            story(
+                "readonly",
+                Input,
+                {
+                    label: "Example",
+                    value: "Read only",
+                    readonly: true,
+                },
+                { title: "Read only" },
+            ),
             story("disabled", Input, {
                 label: "Example",
                 placeholder: "Disabled",
@@ -278,10 +294,15 @@ export const forms: StoryGroup[] = [
         min: 16,
         stories: [
             story("default", SearchField, { label: "Filter stories" }),
-            story("shortcut", SearchField, {
-                label: "Filter stories",
-                shortcut: "/",
-            }),
+            story(
+                "shortcut",
+                SearchField,
+                {
+                    label: "Filter stories",
+                    shortcut: "/",
+                },
+                { title: "With shortcut hint" },
+            ),
             story("filled", SearchField, {
                 label: "Filter stories",
                 shortcut: "/",
@@ -303,12 +324,17 @@ export const forms: StoryGroup[] = [
                 label: "Example",
                 value: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.",
             }),
-            story("max-rows", Textarea, {
-                label: "Example",
-                rows: 2,
-                maxRows: 5,
-                value: "Grows with its content up to five lines, then scrolls.\nTwo\nThree\nFour\nFive\nSix\nSeven",
-            }),
+            story(
+                "max-rows",
+                Textarea,
+                {
+                    label: "Example",
+                    rows: 2,
+                    maxRows: 5,
+                    value: "Grows with its content up to five lines, then scrolls.\nTwo\nThree\nFour\nFive\nSix\nSeven",
+                },
+                { title: "Grows to five rows" },
+            ),
             story("required", Textarea, {
                 label: "Example",
                 placeholder: "Required, at least 10 characters",
@@ -320,11 +346,16 @@ export const forms: StoryGroup[] = [
                 value: "Not quite right",
                 "aria-invalid": "true",
             }),
-            story("readonly", Textarea, {
-                label: "Example",
-                value: "Read only",
-                readonly: true,
-            }),
+            story(
+                "readonly",
+                Textarea,
+                {
+                    label: "Example",
+                    value: "Read only",
+                    readonly: true,
+                },
+                { title: "Read only" },
+            ),
             story("disabled", Textarea, {
                 label: "Example",
                 placeholder: "Disabled",
@@ -339,18 +370,28 @@ export const forms: StoryGroup[] = [
         description:
             "One raised bar of plain radios: they submit with a form and can drive CSS via :has(). Too many options scroll inside the bar.",
         stories: [
-            story("text", SegmentedControl, {
-                name: "story-segmented-text",
-                label: "View",
-                options: VIEW_OPTIONS,
-                value: "grid",
-            }),
-            story("icons", SegmentedControl, {
-                name: "story-segmented-icons",
-                label: "Alignment",
-                options: ALIGN_OPTIONS,
-                value: "left",
-            }),
+            story(
+                "text",
+                SegmentedControl,
+                {
+                    name: "story-segmented-text",
+                    label: "View",
+                    options: VIEW_OPTIONS,
+                    value: "grid",
+                },
+                { title: "Text options" },
+            ),
+            story(
+                "icons",
+                SegmentedControl,
+                {
+                    name: "story-segmented-icons",
+                    label: "Alignment",
+                    options: ALIGN_OPTIONS,
+                    value: "left",
+                },
+                { title: "Icon options" },
+            ),
             story("small", SegmentedControl, {
                 name: "story-segmented-small",
                 label: "View",
@@ -365,39 +406,64 @@ export const forms: StoryGroup[] = [
                 value: "grid",
                 disabled: true,
             }),
-            story("subtle", SegmentedControl, {
-                name: "story-segmented-subtle",
-                label: "View",
-                options: VIEW_OPTIONS,
-                value: "grid",
-                variant: "subtle",
-                size: "sm",
-            }),
-            story("icon-label", SegmentedControl, {
-                name: "story-segmented-icon-label",
-                label: "Layout",
-                options: LAYOUT_OPTIONS,
-                value: "grid",
-            }),
-            story("none-picked", SegmentedControl, {
-                name: "story-segmented-none",
-                label: "View",
-                options: VIEW_OPTIONS,
-            }),
-            story("fill", SegmentedControl, {
-                name: "story-segmented-fill",
-                label: "View",
-                options: VIEW_OPTIONS,
-                value: "list",
-                fill: true,
-            }),
-            story("overflow", SegmentedControl, {
-                name: "story-segmented-overflow",
-                label: "Period",
-                options: PERIOD_OPTIONS,
-                value: "year",
-                style: "max-width: 14rem",
-            }),
+            story(
+                "subtle",
+                SegmentedControl,
+                {
+                    name: "story-segmented-subtle",
+                    label: "View",
+                    options: VIEW_OPTIONS,
+                    value: "grid",
+                    variant: "subtle",
+                    size: "sm",
+                },
+                { title: "Subtle and small" },
+            ),
+            story(
+                "icon-label",
+                SegmentedControl,
+                {
+                    name: "story-segmented-icon-label",
+                    label: "Layout",
+                    options: LAYOUT_OPTIONS,
+                    value: "grid",
+                },
+                { title: "Icons with labels" },
+            ),
+            story(
+                "none-picked",
+                SegmentedControl,
+                {
+                    name: "story-segmented-none",
+                    label: "View",
+                    options: VIEW_OPTIONS,
+                },
+                { title: "Nothing selected" },
+            ),
+            story(
+                "fill",
+                SegmentedControl,
+                {
+                    name: "story-segmented-fill",
+                    label: "View",
+                    options: VIEW_OPTIONS,
+                    value: "list",
+                    fill: true,
+                },
+                { title: "Fills the width" },
+            ),
+            story(
+                "overflow",
+                SegmentedControl,
+                {
+                    name: "story-segmented-overflow",
+                    label: "Period",
+                    options: PERIOD_OPTIONS,
+                    value: "year",
+                    style: "max-width: 14rem",
+                },
+                { title: "Scrolls when narrow" },
+            ),
             story(
                 "playground",
                 SegmentedControl,
@@ -431,24 +497,39 @@ export const forms: StoryGroup[] = [
             "Colour swatches as plain radios. An option with an accent is a two-colour theme swatch. An option's attributes go on its label.",
         min: 16,
         stories: [
-            story("tones", SwatchPicker, {
-                name: "story-swatch-tones",
-                label: "Tone",
-                options: TONE_SWATCHES,
-                value: "primary",
-            }),
-            story("themes", SwatchPicker, {
-                name: "story-swatch-themes",
-                label: "Theme",
-                options: THEME_SWATCHES,
-                value: "nord",
-            }),
-            story("theme-previews", SwatchPicker, {
-                name: "story-swatch-theme-previews",
-                label: "Theme",
-                options: THEME_PREVIEW_SWATCHES,
-                value: "default",
-            }),
+            story(
+                "tones",
+                SwatchPicker,
+                {
+                    name: "story-swatch-tones",
+                    label: "Tone",
+                    options: TONE_SWATCHES,
+                    value: "primary",
+                },
+                { title: "Tone colors" },
+            ),
+            story(
+                "themes",
+                SwatchPicker,
+                {
+                    name: "story-swatch-themes",
+                    label: "Theme",
+                    options: THEME_SWATCHES,
+                    value: "nord",
+                },
+                { title: "Two-color themes" },
+            ),
+            story(
+                "theme-previews",
+                SwatchPicker,
+                {
+                    name: "story-swatch-theme-previews",
+                    label: "Theme",
+                    options: THEME_PREVIEW_SWATCHES,
+                    value: "default",
+                },
+                { title: "Previews in each theme" },
+            ),
             story("disabled", SwatchPicker, {
                 name: "story-swatch-disabled",
                 label: "Tone",
@@ -466,21 +547,21 @@ export const forms: StoryGroup[] = [
             "A text field with a list to pick from, which narrows as you type. Only an option can be the value, so leaving the field puts the last pick back.",
         min: 20,
         stories: [
-            comboboxStory("icons", {
+            comboboxStory("icons", "With icons", {
                 id: "story-combobox-icons",
                 name: "story-combobox-icons",
                 label: "Icon",
                 options: ICON_OPTIONS,
                 value: "heart",
             }),
-            comboboxStory("text", {
+            comboboxStory("text", "Text only", {
                 id: "story-combobox-text",
                 name: "story-combobox-text",
                 label: "Font",
                 options: FONT_OPTIONS,
                 value: "serif",
             }),
-            comboboxStory("empty", {
+            comboboxStory("empty", "Empty with placeholder", {
                 id: "story-combobox-empty",
                 name: "story-combobox-empty",
                 label: "Icon",
@@ -501,25 +582,37 @@ export const forms: StoryGroup[] = [
                 "specimens",
                 TilePicker,
                 { label: "Typeface", style: INSPECTOR_WIDTH },
-                { children: specimenTiles("story-tiles-specimens", "soft") },
+                {
+                    title: "Typefaces as cards",
+                    children: specimenTiles("story-tiles-specimens", "soft"),
+                },
             ),
             story(
                 "sizes",
                 TilePicker,
                 { label: "Size", style: INSPECTOR_WIDTH },
-                { children: boxTiles("story-tiles-sizes", "medium") },
+                {
+                    title: "Sizes as cards",
+                    children: boxTiles("story-tiles-sizes", "medium"),
+                },
             ),
             story(
                 "joined",
                 TilePicker,
                 { label: "Size", variant: "joined", style: INSPECTOR_WIDTH },
-                { children: boxTiles("story-tiles-joined", "medium") },
+                {
+                    title: "Sizes in one frame",
+                    children: boxTiles("story-tiles-joined", "medium"),
+                },
             ),
             story(
                 "small",
                 TilePicker,
                 { label: "Size", size: "sm", style: INSPECTOR_WIDTH },
-                { children: boxTiles("story-tiles-small", "small") },
+                {
+                    title: "Small cards",
+                    children: boxTiles("story-tiles-small", "small"),
+                },
             ),
             story(
                 "disabled",
@@ -578,7 +671,10 @@ export const forms: StoryGroup[] = [
                     label: "Serif",
                     caption: "Print",
                 },
-                { slot: specimenPreview("Georgia, serif") },
+                {
+                    title: "Label differs from caption",
+                    slot: specimenPreview("Georgia, serif"),
+                },
             ),
             story(
                 "disabled",
@@ -644,6 +740,7 @@ export const forms: StoryGroup[] = [
                 ControlRow,
                 { label: "variant", mono: true, labelId: "story-row-label" },
                 {
+                    title: "Label names the control",
                     children: [
                         story("control", SegmentedControl, {
                             name: "story-row-labelled",

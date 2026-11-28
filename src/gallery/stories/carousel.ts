@@ -110,7 +110,7 @@ export const carousel: StoryGroup[] = [
                 "many",
                 Carousel,
                 { label: "Many slides" },
-                { children: slides(MANY) },
+                { children: slides(MANY), title: "Many slides" },
             ),
         ],
     },

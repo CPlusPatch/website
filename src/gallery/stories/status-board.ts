@@ -62,6 +62,7 @@ export const statusBoard: StoryGroup[] = [
         min: 30,
         stories: [
             story("live", StatusBoard, status, {
+                title: "Live feed",
                 slot: "Live from Prometheus",
                 tags: ["animated", "live"],
             }),
@@ -69,7 +70,7 @@ export const statusBoard: StoryGroup[] = [
                 "healthy",
                 StatusBoard,
                 { ...snapshot, label: "Status, all up", feed: healthy },
-                { slot: "A snapshot" },
+                { title: "All up", slot: "A snapshot" },
             ),
             story(
                 "outage",
@@ -79,7 +80,7 @@ export const statusBoard: StoryGroup[] = [
                     label: "Status during an outage",
                     feed: outage,
                 },
-                { slot: "A snapshot" },
+                { title: "One probe down", slot: "A snapshot" },
             ),
             story(
                 "host-down",
@@ -99,14 +100,22 @@ export const statusBoard: StoryGroup[] = [
                 "unavailable",
                 StatusBoard,
                 { ...status, src: "data:application/json,{" },
-                { slot: "Live from Prometheus", tags: ["animated", "live"] },
+                {
+                    title: "Feed unavailable",
+                    slot: "Live from Prometheus",
+                    tags: ["animated", "live"],
+                },
             ),
             // At its own height: /status shows the rows sharing a screen
             story(
                 "fill",
                 StatusBoard,
                 { ...status, fill: true },
-                { slot: "Live from Prometheus", tags: ["animated", "live"] },
+                {
+                    title: "Fills its height",
+                    slot: "Live from Prometheus",
+                    tags: ["animated", "live"],
+                },
             ),
         ],
     },

@@ -4,6 +4,8 @@ import ButtonGroup from "@cpluspatch/ui/astro/ui/button-group.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
 import { SIZES, type StoryGroup, story, title } from "../story.ts";
 
+const SIZE_TITLES = { lg: "Large", default: "Default", sm: "Small" } as const;
+
 const VARIANTS = ["solid", "outline", "ghost", "link"] as const;
 
 /** Icon-only members of a group, the first of them pressed. */
@@ -71,27 +73,26 @@ export const buttons: StoryGroup[] = [
         min: 10,
         stories: [
             ...SIZES.map((size) =>
-                story(size, Button, { size }, { slot: title(size) }),
+                story(
+                    size,
+                    Button,
+                    { size },
+                    { slot: title(size), title: SIZE_TITLES[size] },
+                ),
             ),
             story(
                 "icon",
                 Button,
                 { size: "icon", "aria-label": "Favorite" },
-                { icon: "lucide:star" },
+                { icon: "lucide:star", title: "Icon only" },
             ),
             story(
                 "icon-lg",
                 Button,
                 { size: "icon-lg", "aria-label": "Favorite" },
-                { icon: "lucide:star" },
+                { icon: "lucide:star", title: "Large icon only" },
             ),
             story("disabled", Button, { disabled: true }, { slot: "Disabled" }),
-            story(
-                "anchor",
-                Button,
-                { as: "a", href: "#main" },
-                { slot: "Anchor" },
-            ),
             story(
                 "disabled-outline",
                 Button,
@@ -103,6 +104,12 @@ export const buttons: StoryGroup[] = [
                 Button,
                 { variant: "ghost", disabled: true },
                 { slot: "Disabled" },
+            ),
+            story(
+                "anchor",
+                Button,
+                { as: "a", href: "#main" },
+                { slot: "Anchor", title: "Anchor element" },
             ),
             story(
                 "busy",
@@ -117,6 +124,7 @@ export const buttons: StoryGroup[] = [
                 {
                     icon: "lucide:check",
                     slot: "Save changes",
+                    title: "Busy with icon",
                     tags: ["animated"],
                 },
             ),
@@ -135,6 +143,7 @@ export const buttons: StoryGroup[] = [
                 {},
                 {
                     slot: "Open",
+                    title: "Icon after label",
                     children: [
                         story("arrow", Icon, {
                             name: "lucide:external-link",
@@ -147,7 +156,7 @@ export const buttons: StoryGroup[] = [
                 "link",
                 Button,
                 { variant: "link" },
-                { slot: "Edit profile" },
+                { slot: "Edit profile", title: "Link variant" },
             ),
         ],
     },
@@ -177,6 +186,7 @@ export const buttons: StoryGroup[] = [
                 ButtonGroup,
                 { label: "View" },
                 {
+                    title: "Icon only",
                     children: ["list", "layout-grid", "columns-2"].map((icon) =>
                         story(
                             icon,
@@ -197,6 +207,7 @@ export const buttons: StoryGroup[] = [
                 ButtonGroup,
                 { label: "View" },
                 {
+                    title: "With pressed button",
                     children: pressedMembers("outline"),
                 },
             ),
@@ -205,6 +216,7 @@ export const buttons: StoryGroup[] = [
                 ButtonGroup,
                 { label: "View" },
                 {
+                    title: "Ghost with pressed button",
                     children: pressedMembers("ghost"),
                 },
             ),

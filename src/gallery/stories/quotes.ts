@@ -40,7 +40,7 @@ export const quotes: StoryGroup[] = [
                     author: { name: "Greg Heffley", avatar: greg },
                     cite: "https://example.com",
                 },
-                { slot: `${BODY}${BODY}` },
+                { title: "Long quote with source", slot: `${BODY}${BODY}` },
             ),
             story(
                 "featured",

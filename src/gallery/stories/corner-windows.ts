@@ -48,7 +48,7 @@ export const cornerWindows: StoryGroup[] = [
                     label: "Chat with Greg",
                     inline: true,
                 },
-                { children: [chat] },
+                { title: "With a chat", children: [chat] },
             ),
             story(
                 "content",
@@ -62,6 +62,7 @@ export const cornerWindows: StoryGroup[] = [
                     inline: true,
                 },
                 {
+                    title: "With plain content",
                     slot: "<p>Any content goes here: a note, some links or a short form.</p>",
                 },
             ),
@@ -77,6 +78,7 @@ export const cornerWindows: StoryGroup[] = [
                     inline: true,
                 },
                 {
+                    title: "Start corner",
                     slot: "<p>Lines up with the button's start edge, for the bottom-left corner.</p>",
                 },
             ),

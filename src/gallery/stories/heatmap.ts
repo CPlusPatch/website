@@ -27,14 +27,19 @@ export const heatmap: StoryGroup[] = [
                 },
                 { slot: "<span>2,236 contributions in the last year</span>" },
             ),
-            story("small-secondary", Heatmap, {
-                columns: 20,
-                rows: 7,
-                // The last 20 weeks of each day's row.
-                values: year.filter((_, i) => i % 52 >= 32),
-                label: "Commits over the last 20 weeks",
-                tone: "secondary",
-            }),
+            story(
+                "small-secondary",
+                Heatmap,
+                {
+                    columns: 20,
+                    rows: 7,
+                    // The last 20 weeks of each day's row.
+                    values: year.filter((_, i) => i % 52 >= 32),
+                    label: "Commits over the last 20 weeks",
+                    tone: "secondary",
+                },
+                { title: "20 weeks, secondary tone" },
+            ),
             story(
                 "life",
                 Heatmap,
@@ -47,7 +52,7 @@ export const heatmap: StoryGroup[] = [
                     label: "A year of commits, playing the Game of Life",
                     tone: "success",
                 },
-                { tags: ["animated"] },
+                { title: "Game of Life", tags: ["animated"] },
             ),
         ],
     },

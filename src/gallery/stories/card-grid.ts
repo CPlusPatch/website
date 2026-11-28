@@ -21,9 +21,24 @@ export const cardGrid: StoryGroup[] = [
             "One, two, then three columns. A short last row is centered; narrow the preview to see two columns.",
         min: "full",
         stories: [
-            story("full-rows", CardGrid, {}, { children: cards(6) }),
-            story("two-left-over", CardGrid, {}, { children: cards(8) }),
-            story("one-left-over", CardGrid, {}, { children: cards(7) }),
+            story(
+                "full-rows",
+                CardGrid,
+                {},
+                { title: "All rows full", children: cards(6) },
+            ),
+            story(
+                "two-left-over",
+                CardGrid,
+                {},
+                { title: "Last row with two", children: cards(8) },
+            ),
+            story(
+                "one-left-over",
+                CardGrid,
+                {},
+                { title: "Last row with one", children: cards(7) },
+            ),
         ],
     },
 ];

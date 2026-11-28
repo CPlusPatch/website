@@ -31,7 +31,10 @@ export const cards: StoryGroup[] = [
                     `rule-${tone}`,
                     Card,
                     { tone, rule: true },
-                    { slot: `<h3>${title(tone)} rule</h3>${BODY}` },
+                    {
+                        slot: `<h3>${title(tone)} rule</h3>${BODY}`,
+                        title: `${title(tone)} rule`,
+                    },
                 ),
             ),
             story(
@@ -98,7 +101,10 @@ export const cards: StoryGroup[] = [
                     tone: "secondary",
                     links: MEDIA_LINKS,
                 },
-                { slot: "<p>Tone passes straight through to Card.</p>" },
+                {
+                    slot: "<p>Tone passes straight through to Card.</p>",
+                    title: "Secondary tone",
+                },
             ),
         ],
     },

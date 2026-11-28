@@ -30,7 +30,7 @@ export const accordion: StoryGroup[] = [
                 "exclusive",
                 Accordion,
                 { tone: "secondary" },
-                { children: items("exclusive") },
+                { children: items("exclusive"), title: "One open at a time" },
             ),
         ],
     },
