@@ -20,6 +20,7 @@ import { dropdownClasses, dropdownPanelClasses } from "./dropdown.ts";
 import { formatCount, postActionClasses, postClasses } from "./post.ts";
 import { previewFrameClasses } from "./preview-frame.ts";
 import { progressClasses } from "./progress.ts";
+import { searchFieldClasses } from "./search-field.ts";
 import { segmentedClasses } from "./segmented-control.ts";
 import { statusClasses, statusLightClasses } from "./status.ts";
 import {
@@ -297,4 +298,9 @@ Deno.test("combobox classes and ids", () => {
     assertEquals(comboboxOptionId("icons", 3), "icons-option-3");
     assertEquals(showsValue({ value: "heart", label: "Heart" }), false);
     assertEquals(showsValue({ value: "eu-west", label: "Europe" }), true);
+});
+
+Deno.test("search field classes", () => {
+    assertEquals(searchFieldClasses(), ["search-field"]);
+    assertEquals(searchFieldClasses("wide"), ["search-field", "wide"]);
 });

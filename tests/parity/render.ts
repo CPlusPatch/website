@@ -4,7 +4,9 @@ import AstroButton from "@cpluspatch/ui/astro/ui/button.astro";
 import AstroCombobox from "@cpluspatch/ui/astro/ui/combobox.astro";
 import AstroControlRow from "@cpluspatch/ui/astro/ui/control-row.astro";
 import AstroInput from "@cpluspatch/ui/astro/ui/input.astro";
+import AstroKbd from "@cpluspatch/ui/astro/ui/kbd.astro";
 import AstroPreviewFrame from "@cpluspatch/ui/astro/ui/preview-frame.astro";
+import AstroSearchField from "@cpluspatch/ui/astro/ui/search-field.astro";
 import AstroSegmentedControl from "@cpluspatch/ui/astro/ui/segmented-control.astro";
 import AstroSelect from "@cpluspatch/ui/astro/ui/select.astro";
 import AstroSwatchPicker from "@cpluspatch/ui/astro/ui/swatch-picker.astro";
@@ -35,7 +37,9 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroCombobox, PORTS.combobox],
     [AstroControlRow, PORTS["control-row"]],
     [AstroInput, PORTS.input],
+    [AstroKbd, PORTS.kbd],
     [AstroPreviewFrame, PORTS["preview-frame"]],
+    [AstroSearchField, PORTS["search-field"]],
     [AstroSegmentedControl, PORTS["segmented-control"]],
     [AstroSelect, PORTS.select],
     [AstroSwatchPicker, PORTS["swatch-picker"]],

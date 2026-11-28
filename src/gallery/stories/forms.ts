@@ -1,6 +1,7 @@
 import Combobox from "@cpluspatch/ui/astro/ui/combobox.astro";
 import ControlRow from "@cpluspatch/ui/astro/ui/control-row.astro";
 import Input from "@cpluspatch/ui/astro/ui/input.astro";
+import SearchField from "@cpluspatch/ui/astro/ui/search-field.astro";
 import SegmentedControl from "@cpluspatch/ui/astro/ui/segmented-control.astro";
 import Select from "@cpluspatch/ui/astro/ui/select.astro";
 import SwatchPicker from "@cpluspatch/ui/astro/ui/swatch-picker.astro";
@@ -265,6 +266,26 @@ export const forms: StoryGroup[] = [
                 label: "Example",
                 placeholder: "Disabled",
                 disabled: true,
+            }),
+        ],
+    },
+    {
+        id: "search-field",
+        title: "Search fields",
+        category: "forms",
+        description:
+            "A search input with a hint for the key that focuses it. The hint shows while the field is empty and idle.",
+        min: 16,
+        stories: [
+            story("default", SearchField, { label: "Filter stories" }),
+            story("shortcut", SearchField, {
+                label: "Filter stories",
+                shortcut: "/",
+            }),
+            story("filled", SearchField, {
+                label: "Filter stories",
+                shortcut: "/",
+                value: "button",
             }),
         ],
     },

@@ -1,0 +1,37 @@
+@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+
+@layer ui.components {
+    /* The field's look is .field in utilities.css, its geometry .input; this adds the hint. */
+    .search-field {
+        position: relative;
+        min-width: 0;
+
+        /* Room for the hint, so the text never runs under it. */
+        &:has(> .search-field__hint) .search-field__input {
+            padding-inline-end: calc(var(--space-sm) * 2 + 1.5rem);
+        }
+
+        .search-field__hint {
+            position: absolute;
+            inset-block: 0;
+            inset-inline-end: var(--space-sm);
+            block-size: fit-content;
+            margin-block: auto;
+            pointer-events: none;
+
+            /* A hint, so quieter than the text typed in the field. */
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+            background-color: transparent;
+            border-color: var(--color-border);
+        }
+
+        /* The key only works with the script, and is only for an empty, idle field. */
+        &:not([data-ready]) .search-field__hint,
+        &:focus-within .search-field__hint,
+        &:has(.search-field__input:not(:placeholder-shown))
+            .search-field__hint {
+            display: none;
+        }
+    }
+}

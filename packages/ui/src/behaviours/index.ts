@@ -24,6 +24,7 @@ import { initNavbars } from "./navbar.ts";
 import { initPauseButtons } from "./pause-button.ts";
 import { initPreviewFrames } from "./preview-frame.ts";
 import { initScrollCues } from "./scroll-cue.ts";
+import { initSearchFields } from "./search-field.ts";
 import { initSegmentedControls } from "./segmented-control.ts";
 import { initSidebarNavs } from "./sidebar-nav.ts";
 import { initStats } from "./stat.ts";
@@ -70,6 +71,11 @@ export {
 } from "./preview-frame.ts";
 export { initScrollCue, initScrollCues } from "./scroll-cue.ts";
 export {
+    initSearchField,
+    initSearchFields,
+    opensField,
+} from "./search-field.ts";
+export {
     initSegmentedControl,
     initSegmentedControls,
 } from "./segmented-control.ts";
@@ -108,6 +114,7 @@ export const initAll = (scope: ParentNode = document): (() => void) => {
         initPauseButtons,
         initPreviewFrames,
         initScrollCues,
+        initSearchFields,
         initSegmentedControls,
         initSidebarNavs,
         initStats,

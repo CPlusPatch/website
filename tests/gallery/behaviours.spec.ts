@@ -1039,3 +1039,68 @@ test.describe("a combobox", () => {
         await expect(list).toBeHidden();
     });
 });
+
+test.describe("a search field", () => {
+    const setup = async (page: import("@playwright/test").Page) => {
+        await open(page, "search-field/shortcut");
+
+        return {
+            input: page.getByRole("searchbox", { name: "Filter stories" }),
+            hint: page.locator(".search-field__hint"),
+        };
+    };
+
+    test("takes focus on its shortcut, which hides the hint", async ({
+        page,
+    }) => {
+        const { input, hint } = await setup(page);
+        await expect(input).toHaveAttribute("aria-keyshortcuts", "/");
+        await expect(hint).toBeVisible();
+        await expect(input).not.toBeFocused();
+
+        await page.keyboard.press("/");
+        await expect(input).toBeFocused();
+        await expect(input).toHaveValue("");
+        await expect(hint).toBeHidden();
+    });
+
+    test("types the key when a field already has the focus", async ({
+        page,
+    }) => {
+        const { input } = await setup(page);
+        await input.focus();
+        await page.keyboard.press("/");
+        await expect(input).toHaveValue("/");
+    });
+
+    test("clears on Escape and says so, and hides the hint while filled", async ({
+        page,
+    }) => {
+        const { input, hint } = await setup(page);
+        const inputs = await input.evaluateHandle((el) => {
+            const seen = { count: 0 };
+            el.parentElement?.addEventListener("input", () => seen.count++);
+            return seen;
+        });
+
+        await page.keyboard.press("/");
+        await page.keyboard.type("but");
+        await expect(input).toHaveValue("but");
+
+        await page.keyboard.press("Escape");
+        await expect(input).toHaveValue("");
+        await expect(input).toBeFocused();
+        expect(await inputs.evaluate((seen) => seen.count)).toBe(4);
+
+        await page.keyboard.press("Escape");
+        await expect(input).toHaveValue("");
+
+        await input.blur();
+        await expect(hint).toBeVisible();
+    });
+
+    test("hides the hint on a filled field", async ({ page }) => {
+        await open(page, "search-field/filled");
+        await expect(page.locator(".search-field__hint")).toBeHidden();
+    });
+});

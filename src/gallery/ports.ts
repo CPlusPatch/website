@@ -8,7 +8,9 @@ import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
 import Combobox from "@cpluspatch/ui/svelte/ui/combobox.svelte";
 import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
 import Input from "@cpluspatch/ui/svelte/ui/input.svelte";
+import Kbd from "@cpluspatch/ui/svelte/ui/kbd.svelte";
 import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
+import SearchField from "@cpluspatch/ui/svelte/ui/search-field.svelte";
 import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
 import Select from "@cpluspatch/ui/svelte/ui/select.svelte";
 import SwatchPicker from "@cpluspatch/ui/svelte/ui/swatch-picker.svelte";
@@ -30,7 +32,9 @@ export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     combobox: port(Combobox),
     "control-row": port(ControlRow),
     input: port(Input),
+    kbd: port(Kbd),
     "preview-frame": port(PreviewFrame),
+    "search-field": port(SearchField),
     "segmented-control": port(SegmentedControl),
     select: port(Select),
     "swatch-picker": port(SwatchPicker),
