@@ -1,6 +1,7 @@
 /**
- * The window manager's parts that need no DOM: types, constants and the
- * maths for the arrow keys and the window list's wheel.
+ * The window manager's parts that need no DOM: types, constants, the stack
+ * of open windows and the maths for the arrow keys and the window list's
+ * wheel.
  *
  * @module
  */
@@ -142,3 +143,22 @@ export const wheelDelta = (wheel: WheelInput, box: ScrollBox): number => {
 
     return atEnd ? 0 : delta;
 };
+
+/**
+ * The windows from bottom to top, by id. The last one is on top and has
+ * focus.
+ */
+export type Stack = readonly string[];
+
+/** The stack with `id` brought to the top, opening it if it wasn't open. */
+export const raise = (stack: Stack, id: string): Stack => [
+    ...stack.filter((w) => w !== id),
+    id,
+];
+
+/** The stack without `id`. */
+export const remove = (stack: Stack, id: string): Stack =>
+    stack.filter((w) => w !== id);
+
+/** The window on top, which gets focus after another closes. */
+export const top = (stack: Stack): string | undefined => stack.at(-1);

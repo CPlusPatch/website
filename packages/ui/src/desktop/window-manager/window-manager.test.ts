@@ -1,7 +1,15 @@
 /// <reference types="deno" />
 import { assertEquals } from "@std/assert";
 import { DEFAULT_CASCADE, type Rect } from "../../lib/window-layout.ts";
-import { changed, idOf, keyRect, wheelDelta } from "./window-manager.ts";
+import {
+    changed,
+    idOf,
+    keyRect,
+    raise,
+    remove,
+    top,
+    wheelDelta,
+} from "./window-manager.ts";
 
 const desk = { width: 1000, height: 600 };
 const rect: Rect = { x: 100, y: 100, width: 400, height: 300 };
@@ -109,4 +117,18 @@ Deno.test("a wheel is left alone at the end of the list it scrolls toward", () =
     assertEquals(wheelDelta(wheel, atEnd), 0);
     assertEquals(wheelDelta(wheel, atStart), 10);
     assertEquals(wheelDelta({ ...wheel, deltaY: -10 }, atEnd), -10);
+});
+
+Deno.test("raising moves a window to the top, and opens it if it was closed", () => {
+    assertEquals(raise(["a", "b", "c"], "a"), ["b", "c", "a"]);
+    assertEquals(raise(["a"], "b"), ["a", "b"]);
+});
+
+Deno.test("after a window closes, the one now on top gets focus", () => {
+    const stack = remove(["a", "b", "c"], "c");
+
+    assertEquals(stack, ["a", "b"]);
+    assertEquals(top(stack), "b");
+    assertEquals(top(remove(stack, "missing")), "b");
+    assertEquals(top([]), undefined);
 });

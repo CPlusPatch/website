@@ -1,7 +1,7 @@
 /**
- * Where windows go and which one is on top, for the window manager. Pure, so
- * it's tested without a DOM: the manager measures, calls these, and writes
- * the results back as styles.
+ * Where windows go, for the window manager. Pure, so it's tested without a
+ * DOM: the manager measures, calls these, and writes the results back as
+ * styles.
  *
  * Every rect is in CSS pixels, relative to the desktop's top-left corner.
  *
@@ -620,22 +620,3 @@ export const reveal = (
         ),
     };
 };
-
-/**
- * The windows from bottom to top, by id. The last one is on top and has
- * focus.
- */
-export type Stack = readonly string[];
-
-/** The stack with `id` brought to the top, opening it if it wasn't open. */
-export const raise = (stack: Stack, id: string): Stack => [
-    ...stack.filter((w) => w !== id),
-    id,
-];
-
-/** The stack without `id`. */
-export const remove = (stack: Stack, id: string): Stack =>
-    stack.filter((w) => w !== id);
-
-/** The window on top, which gets focus after another closes. */
-export const top = (stack: Stack): string | undefined => stack.at(-1);

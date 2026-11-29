@@ -39,18 +39,22 @@ import {
     DEFAULT_CASCADE,
     place,
     type Rect,
-    raise,
-    remove,
     reveal,
     type Size,
-    type Stack,
-    top,
 } from "../../lib/window-layout.ts";
 import { FRAMED_BODY_CLASSES } from "../window/window.ts";
 import { bindWindowDrag } from "./window-drag.ts";
 import { bindWindowKeys } from "./window-keys.ts";
 import { bindWindowList } from "./window-list.ts";
-import { EDITABLE, idOf, type Managed } from "./window-manager.ts";
+import {
+    EDITABLE,
+    idOf,
+    type Managed,
+    raise,
+    remove,
+    type Stack,
+    top,
+} from "./window-manager.ts";
 
 /** `focusVisible` is in Chromium and Firefox, but not yet in TypeScript's DOM types. */
 type FocusOptionsWithVisible = FocusOptions & { focusVisible?: boolean };

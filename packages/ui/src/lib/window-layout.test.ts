@@ -10,12 +10,9 @@ import {
     GRIP,
     place,
     type Rect,
-    raise,
-    remove,
     resize,
     reveal,
     type Size,
-    top,
 } from "./window-layout.ts";
 
 const desktop = { width: 1000, height: 600 };
@@ -592,20 +589,6 @@ Deno.test("revealing the rect a window is meant to have gives it back after the 
     assertEquals(small.x + small.width <= 761 - 16, true);
     assertEquals(small.y + small.height <= 419 - 16, true);
     assertEquals(reveal(meant, { width: 1280, height: 739 }, cascade), meant);
-});
-
-Deno.test("raising moves a window to the top, and opens it if it was closed", () => {
-    assertEquals(raise(["a", "b", "c"], "a"), ["b", "c", "a"]);
-    assertEquals(raise(["a"], "b"), ["a", "b"]);
-});
-
-Deno.test("after a window closes, the one now on top gets focus", () => {
-    const stack = remove(["a", "b", "c"], "c");
-
-    assertEquals(stack, ["a", "b"]);
-    assertEquals(top(stack), "b");
-    assertEquals(top(remove(stack, "missing")), "b");
-    assertEquals(top([]), undefined);
 });
 
 // The opening windows are README and Terminal, then each next app in turn.
