@@ -169,17 +169,10 @@
         }
 
         .combobox__option {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
             min-block-size: var(--control-height-md);
             padding: var(--space-xs) var(--space-sm);
             font: var(--type-ui);
             cursor: pointer;
-
-            svg {
-                flex: none;
-            }
 
             &[hidden] {
                 display: none;
@@ -223,14 +216,6 @@
                     background-color: currentColor;
                 }
             }
-        }
-
-        .combobox__label {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
         .combobox__value {

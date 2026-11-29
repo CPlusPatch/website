@@ -28,13 +28,13 @@ const {
 
 <li class="sidebar-link">
     <a
-        class:list={["sidebar-link__anchor", "text-ui", className]}
+        class:list={["bar", "sidebar-link__anchor", "text-ui", className]}
         href={href}
         aria-current={current ? "page" : undefined}
         data-section={section}
         {...rest}
     >
-        <span class="sidebar-link__label"><slot /></span>
+        <span class="bar__fill sidebar-link__label"><slot /></span>
         {meta !== undefined && (
             <span class="sidebar-link__meta text-meta">{meta}</span>
         )}

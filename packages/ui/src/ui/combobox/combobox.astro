@@ -98,14 +98,16 @@ const picked = options.find((option) => option.value === value);
     >
         {options.map((option, index) => (
             <li
-                class="combobox__option"
+                class="bar combobox__option"
                 role="option"
                 id={comboboxOptionId(prefix, index)}
                 data-value={option.value}
                 aria-selected={option === picked ? "true" : "false"}
             >
                 {option.icon && <Icon name={option.icon} aria-hidden="true" />}
-                <span class="combobox__label">{option.label}</span>
+                <span class="bar__fill bar__fill--truncate combobox__label">
+                    {option.label}
+                </span>
                 {showsValue(option) && (
                     <span class="combobox__value" aria-hidden="true">
                         {option.value}

@@ -58,7 +58,6 @@
         }
 
         .taskbar__icon {
-            flex: none;
             width: 1rem;
             height: 1rem;
             color: var(--color-primary);
@@ -66,13 +65,6 @@
             @media (forced-colors: active) {
                 color: CanvasText;
             }
-        }
-
-        .taskbar__label {
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
         }
 
         /* Visually hidden, as it's still part of the button's name. */
@@ -87,15 +79,14 @@
 
         .taskbar__item {
             position: relative;
-            display: flex;
             flex: 1;
-            align-items: center;
-            gap: var(--space-sm);
             min-width: 0;
             /* A 44px hit area. */
             min-block-size: 2.75rem;
             padding-inline: var(--space-sm);
             font: var(--type-ui);
+            /* The label fills the button, so a centred button would centre it. */
+            text-align: start;
             color: var(--color-text);
             background: none;
             border: 0;

@@ -14,10 +14,6 @@
      */
     .sidebar-link {
         .sidebar-link__anchor {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-sm);
             /* Sit on the guide, so the marker replaces that stretch of it. */
             margin-left: calc(var(--border-width) * -1);
             padding: var(--space-xs) var(--space-md);
@@ -80,10 +76,6 @@
         /* A label wider than a narrow group wraps instead of sticking out. */
         .sidebar-link__label {
             overflow-wrap: anywhere;
-        }
-
-        .sidebar-link__meta {
-            flex-shrink: 0;
         }
     }
 }

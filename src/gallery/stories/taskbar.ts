@@ -14,11 +14,11 @@ const items = [
 
 /** A window button as the window manager makes it, in the state a story shows. */
 const item = (icon: IconName, title: string, state?: "active" | "minimised") =>
-    `<li><button type="button" class="taskbar__item${
+    `<li><button type="button" class="bar taskbar__item${
         state === "minimised" ? " taskbar__item--minimised" : ""
     }"${state === "active" ? ' aria-current="true"' : ""}>${iconSvg(icon, {
         class: "taskbar__icon",
-    })}<span class="taskbar__label">${title}</span>${
+    })}<span class="bar__fill bar__fill--truncate taskbar__label">${title}</span>${
         state === "minimised"
             ? '<span class="taskbar__state"> (minimised)</span>'
             : ""

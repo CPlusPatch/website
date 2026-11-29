@@ -194,7 +194,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
 
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "taskbar__item";
+        button.className = "bar taskbar__item";
         button.dataset.window = id;
 
         const icon = win.el.querySelector(".window__icon")?.cloneNode(true);
@@ -205,7 +205,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         }
 
         const label = document.createElement("span");
-        label.className = "taskbar__label";
+        label.className = "bar__fill bar__fill--truncate taskbar__label";
         label.textContent = win.title?.textContent?.trim() ?? id;
         // The full title, for when a crowded bar leaves only the icon.
         button.title = label.textContent;

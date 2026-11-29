@@ -262,7 +262,7 @@ const onfocusout = (event: FocusEvent) => {
         hidden={!expanded}
         >{#each shown as option, index (option.value)}<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
             <li
-                class="combobox__option"
+                class="bar combobox__option"
                 role="option"
                 id={comboboxOptionId(prefix, options.indexOf(option))}
                 data-value={option.value}
@@ -270,7 +270,7 @@ const onfocusout = (event: FocusEvent) => {
                 aria-selected={option === picked ? "true" : "false"}
                 onclick={() => pick(option)}
                 onpointermove={() => onpointermove(index)}
-                >{#if option.icon}<Icon name={option.icon as IconName} aria-hidden="true" />{/if}<span class="combobox__label">{option.label}</span
+                >{#if option.icon}<Icon name={option.icon as IconName} aria-hidden="true" />{/if}<span class="bar__fill bar__fill--truncate combobox__label">{option.label}</span
                 >{#if showsValue(option)}<span class="combobox__value" aria-hidden="true">{option.value}</span>{/if}</li
             >{/each}</ul
     ><div class="combobox__empty" role="status">{emptyText}</div
