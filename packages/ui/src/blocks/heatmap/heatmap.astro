@@ -76,7 +76,8 @@ const months = (() => {
             ? []
             : [{ column, name: month.format(week) }];
     });
-    // As GitHub does, drop a month with too few weeks shown to fit its name.
+    // As GitHub does, drop a month with too few weeks shown to fit its name. A
+    // name spans 3 weeks, so its box is as wide as its text.
     return starts.filter(
         (start, i) => (starts[i + 1]?.column ?? columns) - start.column >= 3,
     );
@@ -100,7 +101,7 @@ const days = Array.from({ length: 7 }, (_, day) =>
                 <>
                     <div class="heatmap__months text-meta" aria-hidden="true">
                         {months.map(({ column, name }) => (
-                            <span style={`grid-column-start: ${column + 1}`}>
+                            <span style={`grid-column: ${column + 1} / span 3`}>
                                 {name}
                             </span>
                         ))}

@@ -14,12 +14,8 @@ const NARROW = PREVIEW_WIDTHS.filter((w) => w.id !== "tablet").map((w) => ({
  * primitives to fix.
  */
 const CLIPS: Record<string, string> = {
-    "heatmap/calendar": "month labels run past their column",
-    "heatmap/life": "month labels run past their column",
     "logos/default":
         "on purpose: the marquee's track is wider than the window onto it",
-    "sidebar/collapsed": "a link's label is wider than the collapsed group",
-    "terminal/default": "a long output line doesn't wrap",
 };
 
 /**

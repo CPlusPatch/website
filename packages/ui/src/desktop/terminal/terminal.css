@@ -29,6 +29,8 @@
         .terminal__pair {
             display: flex;
             flex-direction: column;
+            /* As wide as its longest line, so the terminal scrolls instead of the lines overhanging. */
+            min-inline-size: max-content;
 
             .terminal__command {
                 color: var(--color-text);
