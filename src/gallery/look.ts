@@ -1,6 +1,6 @@
 /*
  * The bench's Look: the theme, mode, style, spacing, radius and font size of
- * the stage frame and the compare copies. It never touches the bench page.
+ * the stage frame and the compare panes. It never touches the bench page.
  * A frame reads each as a URL param (story-page.astro). This is the pure
  * part; bench-look.svelte draws it.
  */
@@ -85,7 +85,7 @@ export const parseLook = (saved: unknown): Look => {
 
 /**
  * The URL params for a look, without the defaults. The schemes compare sets
- * each copy's scheme itself, so it takes none from the look.
+ * each pane's scheme itself, so it takes none from the look.
  */
 export const lookParams = (
     look: Look,

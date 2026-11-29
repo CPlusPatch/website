@@ -3,6 +3,7 @@ import { isFill } from "@cpluspatch/ui/lib/preview-width.ts";
 import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
 import { onMount } from "svelte";
 import type { Backdrop } from "./bench.ts";
+import BenchChip from "./bench-chip.svelte";
 import { applyStage, fit } from "./fit-frame.ts";
 import { followQuery, frameUrl, sendQuery, splitUrl } from "./play-frame.ts";
 import { PREVIEW_SNAPS } from "./widths.ts";
@@ -21,6 +22,8 @@ type Props = {
     params?: Record<string, string>;
     /** Names what's on the stage, for the frame's title. */
     title: string;
+    /** Names the stage in a chip over its frame, while it's one of the compare panes. */
+    label?: string;
     /** A story link in the page, as its hash. True if handled. */
     onhashlink?: (hash: string) => boolean;
     /** The frame's width in px, when it changes. */
@@ -33,6 +36,7 @@ const {
     url,
     params = {},
     title,
+    label,
     onhashlink,
     onwidth,
     onresize,
@@ -77,18 +81,31 @@ onMount(() => {
     fit(frame, { onHashLink: (hash) => onhashlink?.(hash) ?? false });
     const unfollow = followQuery(frame, () => shown.query);
 
-    // The compare strip's copies follow the frame's width, and the toolbar's text.
+    // The compare panes follow the frame's width, and the toolbar's text.
     const observer = new ResizeObserver(() => {
         onwidth?.(Math.round(frame?.getBoundingClientRect().width ?? 0));
         report();
     });
     observer.observe(frame);
+    // The chip sticks below the ruler, once the ruler shows and where it sticks.
+    const ruler = root?.querySelector<HTMLElement>(".preview-frame__ruler");
+    const clearRuler = new ResizeObserver(() => {
+        if (!ruler) return;
+
+        const sticks = getComputedStyle(ruler).position === "sticky";
+        root?.style.setProperty(
+            "--bench-chip-top",
+            `${sticks ? ruler.offsetHeight : 0}px`,
+        );
+    });
+    if (ruler) clearRuler.observe(ruler);
     // The ruler's and the edge's changes, and the keys', all fire input on the range.
     root?.addEventListener("input", report);
     report();
 
     return () => {
         observer.disconnect();
+        clearRuler.disconnect();
         root?.removeEventListener("input", report);
         unfollow();
     };
@@ -120,10 +137,13 @@ $effect(() => {
         storageKey="gallery-preview-width"
         readout={false}
     >
+        {#if label}
+            <BenchChip {label} {params} />
+        {/if}
         <iframe
             bind:this={frame}
             name="stage"
-            title={`Stage: ${title}`}
+            title={label ? `${label}: ${title}` : `Stage: ${title}`}
             src={initial}
         ></iframe>
     </PreviewFrame>
@@ -131,7 +151,8 @@ $effect(() => {
 
 <style>
 /*
- * At least the column's height (less with the compare strip, which follows);
+ * At least the column's height; with the compare panes, its frame is half
+ * of that, as each pane's is, and the ruler is on top of that.
  * fit() grows the frame past it for a tall story.
  * A dot grid shows beside a narrowed frame, as a flat surface is too close
  * to most stories' backgrounds to mark where the frame ends.
@@ -171,8 +192,10 @@ $effect(() => {
 
     /* The frame's content is as tall as the stage, for the iframe to fill. */
     :global(.preview-frame__content) {
+        position: relative;
         display: flex;
         flex-direction: column;
+        min-height: var(--bench-stage-height, 0px);
     }
 
     iframe {

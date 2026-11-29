@@ -97,6 +97,6 @@ Add a story for each state worth looking at, not each combination of props. The 
 
 Each story also has a bare page at `/gallery/story/<group-id>/<story>/`, and each group at `/gallery/story/<group-id>/`. Tests load these. They take `?theme=`, `?style=`, `?scheme=light|dark`, `?spacing=`, `?radius=`, `?font-size=` and `?width=` (`tablet`, `phone`, `tiny` or rem). `spacing`, `radius` and `font-size` take an override's option, like `?spacing=compact`. Gallery pages ignore the Display choices a visitor saved on the site, so without params they have the default look. `/gallery/manifest.json` lists every story, with its id and title.
 
-On a component's page, the inspector's Look tab sets these params for the stage and the compare strip, and never for the page itself. The sun and moon switch in the bar sets the page's own light or dark scheme for the tab, and leaves the stage alone.
+On a component's page, the inspector's Look tab sets these params for the stage and the compare panes, and never for the page itself. The sun and moon switch in the bar sets the page's own light or dark scheme for the tab, and leaves the stage alone.
 
 To check a change, see [Development workflow](workflow.md).

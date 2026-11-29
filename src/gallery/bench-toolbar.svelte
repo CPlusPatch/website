@@ -1,11 +1,13 @@
 <script lang="ts">
+import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
 import type { Backdrop } from "./bench.ts";
 import BenchStageButtons from "./bench-stage-buttons.svelte";
 import BenchWidths from "./bench-widths.svelte";
+import { COMPARE_MODES, type CompareMode } from "./compare.ts";
 
 /**
- * The bench's toolbar over the stage: its width on the left, its settings on
- * the right. The controls need JS, so they wait for `mounted`, and the row
+ * The bench's toolbar over the stage: its width on the left, then the compare
+ * mode and the stage's settings on the right. The controls need JS, so they wait for `mounted`, and the row
  * keeps its height until then.
  */
 type Props = {
@@ -16,11 +18,13 @@ type Props = {
     rem: number | null;
     /** The widest the frame goes in rem, or null before it's known. */
     maxRem: number | null;
+    compare: CompareMode;
     stage: Backdrop;
     outline: boolean;
     /** The pick's page with the look, for Open alone. */
     href: string;
     onwidth: (width: number | "fill") => void;
+    oncompare: (mode: CompareMode) => void;
     onstage: (stage: Backdrop) => void;
     onoutline: (outline: boolean) => void;
     /** Prefix of the control names. Unique in a page. */
@@ -32,10 +36,12 @@ const {
     width,
     rem,
     maxRem,
+    compare,
     stage,
     outline,
     href,
     onwidth,
+    oncompare,
     onstage,
     onoutline,
     name = "bench",
@@ -52,6 +58,21 @@ const {
             onpick={onwidth}
         />
         <div class="bench-toolbar__end">
+            <div
+                onchange={(event) =>
+                    oncompare(
+                        (event.target as HTMLInputElement).value as CompareMode,
+                    )}
+            >
+                <SegmentedControl
+                    name={`${name}-compare`}
+                    label="Compare"
+                    options={COMPARE_MODES}
+                    value={compare}
+                    size="sm"
+                    variant="subtle"
+                />
+            </div>
             <BenchStageButtons
                 {name}
                 {stage}
@@ -67,6 +88,10 @@ const {
 <style>
 /* Room for the controls, so the stage doesn't move when they appear. */
 .bench-toolbar {
+    /* Never shrunk by the stage column, or a wrapped row hides under the stage. */
+    flex: none;
+    /* In a row (the story page), flex: none would keep it at its one-row width. */
+    max-width: 100%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -83,6 +108,10 @@ const {
 }
 
 .bench-toolbar__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-md);
     margin-inline-start: auto;
 }
 </style>

@@ -9,9 +9,9 @@ import { LOOK_OPTIONS, type Look } from "./look.ts";
 
 /**
  * The inspector's look settings: the theme, mode, style, spacing, radius and
- * font size of the stage and the compare copies. Each is a row of the
+ * font size of the stage and the compare panes. Each is a row of the
  * toolkit's control-row, and the bench applies the look in the frames only.
- * The mode is the compare strip's while it shows light and dark.
+ * The mode is Compare's while it shows light and dark.
  */
 type Props = {
     look: Look;

@@ -11,12 +11,17 @@ import {
     pickPath,
 } from "./bench.ts";
 import BenchBar from "./bench-bar.svelte";
-import BenchCompare from "./bench-compare.svelte";
 import BenchInspector from "./bench-inspector.svelte";
 import BenchList from "./bench-list.svelte";
+import BenchPane from "./bench-pane.svelte";
 import BenchStage from "./bench-stage.svelte";
 import BenchToolbar from "./bench-toolbar.svelte";
-import { COMPARE_MODES, type CompareMode } from "./compare.ts";
+import {
+    COMPARE_MODES,
+    type CompareMode,
+    copies,
+    stageCopy,
+} from "./compare.ts";
 import { controlQuery } from "./controls.ts";
 import { DEFAULT_LOOK, type Look, lookParams, parseLook } from "./look.ts";
 import { frameUrl, splitUrl } from "./play-frame.ts";
@@ -67,14 +72,14 @@ const first = firstPick(groups);
 
 let current = $state<Pick>(first);
 let stage: BenchStage | undefined = $state();
-let compareStrip: BenchCompare | undefined = $state();
+let panes: (BenchPane | undefined)[] = $state([]);
 // The inspector's controls and the toolbar need JS, so they wait for this.
 let mounted = $state(false);
 let backdrop = $state<Backdrop>("plain");
 let outline = $state(false);
-let compare = $state<CompareMode>("schemes");
+let compare = $state<CompareMode>("off");
 let look = $state<Look>({ ...DEFAULT_LOOK });
-// The stage frame's width, which the compare strip's copies follow.
+// The stage frame's width, which the compare panes follow.
 let stageWidth = $state<number | null>(null);
 // The same, as the toolbar says it: the preview frame's width in rem, and "fill" at the container's.
 let width = $state<number | "fill" | null>(null);
@@ -90,12 +95,13 @@ const story = $derived(group.stories.find((s) => s.name === current.story));
 const path = $derived(pickPath(current, story));
 // The look reaches the frames as URL params, and not the bench page.
 const params = $derived(lookParams(look, compare));
+// The stage is one of the compare panes, and takes its own params over the look's.
+const stagePane = $derived(stageCopy(compare, look));
+const stageParams = $derived({ ...params, ...stagePane?.params });
+const panesShown = $derived(copies(compare, look));
+const pathParts = $derived(splitUrl(path));
 // The page opened alone has the look too, as the stage has.
-const alone = $derived.by(() => {
-    const { path: page, query } = splitUrl(path);
-
-    return frameUrl(page, params, query);
-});
+const alone = $derived(frameUrl(pathParts.path, stageParams, pathParts.query));
 
 const fromHash = () => parseHash(groups, location.hash) ?? first;
 
@@ -119,7 +125,7 @@ const saveSetting = (key: string, value: string | null) => {
 
 const applyStage = () => {
     stage?.setStage(backdrop, outline);
-    compareStrip?.setStage(backdrop, outline);
+    for (const pane of panes) pane?.setStage(backdrop, outline);
 };
 
 const setStage = (next: Backdrop) => {
@@ -195,24 +201,27 @@ onMount(() => {
                     {width}
                     {rem}
                     {maxRem}
+                    {compare}
                     stage={backdrop}
                     {outline}
                     href={alone}
                     onwidth={(next) => stage?.setWidth(next)}
+                    oncompare={setCompare}
                     onstage={setStage}
                     onoutline={setOutline}
                 />
                 <div
                     class="bench__scroll"
                     style:--bench-stage-height={mounted && compare !== "off"
-                        ? "70%"
+                        ? "50cqh"
                         : null}
                 >
                     <BenchStage
                         bind:this={stage}
                         url={path}
-                        {params}
+                        params={stageParams}
                         title={id}
+                        label={mounted ? stagePane?.label : undefined}
                         onhashlink={followHash}
                         onwidth={(px) => {
                             stageWidth = px;
@@ -224,15 +233,17 @@ onMount(() => {
                         }}
                     />
                     {#if mounted}
-                        <BenchCompare
-                            bind:this={compareStrip}
-                            url={path}
-                            {params}
-                            title={id}
-                            width={stageWidth}
-                            mode={compare}
-                            onmode={setCompare}
-                        />
+                        <!-- Keyed on the path too: a new page needs a new frame, since a new src on a loaded one would add a history entry. -->
+                        {#each panesShown as pane, index (`${pane.label}${pathParts.path}`)}
+                            <BenchPane
+                                bind:this={panes[index]}
+                                url={path}
+                                {params}
+                                {pane}
+                                title={id}
+                                width={stageWidth}
+                            />
+                        {/each}
                     {/if}
                 </div>
             </div>
@@ -292,7 +303,7 @@ onMount(() => {
     overflow-y: auto;
 }
 
-/* The toolbar, then the stage and compare strip scrolling under it. */
+/* The toolbar, then the stage and the compare panes scrolling under it. */
 .bench__stage {
     display: flex;
     flex-direction: column;
@@ -301,9 +312,11 @@ onMount(() => {
     border-inline: var(--border-width) solid var(--border-color);
 }
 
+/* A size container, so the stage's frame and each pane can be half its height (50cqh), with the ruler on top. */
 .bench__scroll {
     flex: 1 1 auto;
     min-width: 0;
+    container-type: size;
 }
 
 .bench__list {
@@ -337,6 +350,11 @@ onMount(() => {
     .bench__scroll,
     .bench__inspector {
         overflow-y: visible;
+    }
+
+    /* Its height is its content's here. */
+    .bench__scroll {
+        container-type: normal;
     }
 
     .bench__stage {

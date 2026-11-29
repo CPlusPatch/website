@@ -1,6 +1,6 @@
 /*
  * A frame can't size itself to its content, so this grows one to its page's
- * height. Used by the bench's stage and compare strip.
+ * height. Used by the bench's stage and compare panes.
  */
 
 import type { Backdrop } from "./bench.ts";

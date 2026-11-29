@@ -27,7 +27,7 @@ type Props = {
     /** Whether JS has run, which the controls and the look need. */
     mounted: boolean;
     look: Look;
-    /** The compare strip's mode, which sets the look's Mode while it compares schemes. */
+    /** The compare mode, which sets the look's Mode while it compares schemes. */
     compare: CompareMode;
     /** The controls' values after a pick. */
     oncontrols: (values: ControlValues) => void;

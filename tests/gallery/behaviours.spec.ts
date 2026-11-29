@@ -924,60 +924,87 @@ test.describe("a component's bench", () => {
         await expect(inspector(page)).not.toContainText("The story fixes");
     });
 
-    const copies = (page: import("@playwright/test").Page) =>
-        page.locator(".bench-compare iframe");
+    const panes = (page: import("@playwright/test").Page) =>
+        page.locator(".bench-pane iframe");
     const compareMode = (page: import("@playwright/test").Page, name: string) =>
-        page
-            .getByRole("region", { name: "Compare" })
+        toolbar(page)
+            .getByRole("group", { name: "Compare" })
             .getByText(name, { exact: true })
             .click();
-    const copySrcs = (page: import("@playwright/test").Page) =>
-        copies(page).evaluateAll((frames) =>
+    const paneSrcs = (page: import("@playwright/test").Page) =>
+        panes(page).evaluateAll((frames) =>
             frames.map((frame) => frame.getAttribute("src")),
         );
 
-    test("compares the pick in light and dark under the stage", async ({
+    test("compares nothing until a mode is picked", async ({ page }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+
+        await expect(
+            toolbar(page).getByRole("radio", { name: "Off" }),
+        ).toBeChecked();
+        await expect(panes(page)).toHaveCount(0);
+        await expect(page.locator(".bench-chip")).toHaveCount(0);
+    });
+
+    test("compares light and dark, the stage being the dark pane", async ({
         page,
     }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
-        await expect(copies(page)).toHaveCount(2);
+        await compareMode(page, "Light · Dark");
 
-        expect(await copySrcs(page)).toEqual([
+        await expect(panes(page)).toHaveCount(1);
+        expect(await paneSrcs(page)).toEqual([
             "/gallery/story/button-size/sm/?scheme=light",
-            "/gallery/story/button-size/sm/?scheme=dark",
         ]);
+        await expect.poll(() => frameRoot(page, "scheme")).toBe("dark");
+        await expect(page.locator(".bench-chip")).toHaveText(["Dark", "Light"]);
     });
 
-    test("compares every theme", async ({ page }) => {
+    test("compares every theme, the stage being the look's", async ({
+        page,
+    }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
         await compareMode(page, "Themes");
 
-        await expect(copies(page)).toHaveCount(THEMES.length);
+        await expect(panes(page)).toHaveCount(THEMES.length - 1);
+        await expect(page.locator(".bench-chip").first()).toHaveText(
+            THEMES[0]?.label ?? "",
+        );
     });
 
-    test("moves the copies to another story", async ({ page }) => {
+    test("moves the panes to another story", async ({ page }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
-        await expect(copies(page)).toHaveCount(2);
+        await compareMode(page, "Light · Dark");
+        await expect(panes(page)).toHaveCount(1);
 
         await item(page, "button-size/lg").click();
 
         await expect
-            .poll(() => copySrcs(page))
-            .toEqual([
-                "/gallery/story/button-size/lg/?scheme=light",
-                "/gallery/story/button-size/lg/?scheme=dark",
-            ]);
+            .poll(() => paneSrcs(page))
+            .toEqual(["/gallery/story/button-size/lg/?scheme=light"]);
     });
 
     test("keeps the compare mode on the next component", async ({ page }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
         await compareMode(page, "Themes");
-        await expect(copies(page)).toHaveCount(THEMES.length);
+        await expect(panes(page)).toHaveCount(THEMES.length - 1);
 
         await page.locator('a[rel="next"]').click();
 
         await expect(page.locator("h1")).not.toHaveText("Buttons");
-        await expect(copies(page)).toHaveCount(THEMES.length);
+        await expect(panes(page)).toHaveCount(THEMES.length - 1);
+    });
+
+    test("takes a saved Styles mode as off", async ({ page }) => {
+        await page.addInitScript(() =>
+            sessionStorage.setItem("gallery-compare", "styles"),
+        );
+        await page.goto("/gallery/buttons/#button-size/sm");
+
+        await expect(
+            toolbar(page).getByRole("radio", { name: "Off" }),
+        ).toBeChecked();
+        await expect(panes(page)).toHaveCount(0);
     });
 
     const frameRoot = (

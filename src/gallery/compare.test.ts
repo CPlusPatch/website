@@ -1,35 +1,55 @@
 /// <reference types="deno" />
 
-import { STYLES } from "@cpluspatch/ui/styles/styles/index.ts";
 import { THEMES } from "@cpluspatch/ui/styles/themes/index.ts";
 import { assertEquals } from "@std/assert";
-import { COMPARE_MODES, copies } from "./compare.ts";
+import { COMPARE_MODES, copies, stageCopy } from "./compare.ts";
+import { DEFAULT_LOOK } from "./look.ts";
 
-Deno.test("copies: light and dark by scheme", () => {
-    assertEquals(copies("schemes"), [
+const look = (theme: string) => ({ ...DEFAULT_LOOK, theme });
+
+Deno.test("stageCopy: the stage is the dark pane by scheme", () => {
+    assertEquals(stageCopy("schemes", DEFAULT_LOOK), {
+        label: "Dark",
+        params: { scheme: "dark" },
+    });
+});
+
+Deno.test("stageCopy: the stage keeps the look's theme", () => {
+    assertEquals(stageCopy("themes", look("ocean")), {
+        label: "Ocean",
+        params: {},
+    });
+});
+
+Deno.test("stageCopy: none when off", () => {
+    assertEquals(stageCopy("off", DEFAULT_LOOK), undefined);
+});
+
+Deno.test("copies: light under the dark stage by scheme", () => {
+    assertEquals(copies("schemes", DEFAULT_LOOK), [
         { label: "Light", params: { scheme: "light" } },
-        { label: "Dark", params: { scheme: "dark" } },
     ]);
 });
 
-Deno.test("copies: one per theme, and one per style", () => {
+Deno.test("copies: every theme but the stage's, in order", () => {
     assertEquals(
-        copies("themes").map((c) => c.params),
-        THEMES.map((t) => ({ theme: t.value })),
+        copies("themes", look("nord")).map((c) => c.params.theme),
+        THEMES.map((t) => t.value).filter((value) => value !== "nord"),
     );
-    assertEquals(
-        copies("styles").map((c) => c.params),
-        STYLES.map((s) => ({ style: s.value })),
-    );
+    assertEquals(copies("themes", look("nord")).length, THEMES.length - 1);
 });
 
 Deno.test("copies: none when off", () => {
-    assertEquals(copies("off"), []);
+    assertEquals(copies("off", DEFAULT_LOOK), []);
 });
 
-Deno.test("COMPARE_MODES: light and dark first, off last", () => {
+Deno.test("COMPARE_MODES: off first, with the labels the picker shows", () => {
     assertEquals(
-        COMPARE_MODES.map((m) => m.value),
-        ["schemes", "themes", "styles", "off"],
+        COMPARE_MODES.map((m) => [m.value, m.label]),
+        [
+            ["off", "Off"],
+            ["schemes", "Light · Dark"],
+            ["themes", "Themes"],
+        ],
     );
 });

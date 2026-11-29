@@ -2,12 +2,12 @@ import type { BenchGroup, BenchStory, Preview } from "../bench.ts";
 import BenchAbout from "../bench-about.svelte";
 import BenchBar from "../bench-bar.svelte";
 import BenchCode from "../bench-code.svelte";
-import BenchCompare from "../bench-compare.svelte";
 import BenchControl from "../bench-control.svelte";
 import BenchControls from "../bench-controls.svelte";
 import BenchInspector from "../bench-inspector.svelte";
 import BenchList from "../bench-list.svelte";
 import BenchLook from "../bench-look.svelte";
+import BenchPane from "../bench-pane.svelte";
 import BenchProps from "../bench-props.svelte";
 import BenchSection from "../bench-section.svelte";
 import BenchStage from "../bench-stage.svelte";
@@ -241,10 +241,12 @@ const toolbar = {
     mounted: true,
     width: null,
     rem: null,
+    compare: "off",
     stage: "plain",
     outline: false,
     href: storyPath("button-size", "sm"),
     onwidth: ignore,
+    oncompare: ignore,
     onstage: ignore,
     onoutline: ignore,
 } as const;
@@ -420,6 +422,18 @@ export const bench: StoryGroup[] = [
                 },
                 { title: "Before the script runs" },
             ),
+            svelteStory(
+                "compare",
+                BenchToolbar,
+                {
+                    ...toolbar,
+                    compare: "schemes",
+                    width: 32,
+                    rem: 32,
+                    maxRem: 53.14,
+                },
+                { title: "Comparing light and dark" },
+            ),
         ],
     },
     {
@@ -500,32 +514,23 @@ export const bench: StoryGroup[] = [
         ],
     },
     {
-        id: "bench-compare",
-        title: "Bench compare",
+        id: "bench-pane",
+        title: "Bench pane",
         category: "gallery",
-        source: "src/gallery/bench-compare.svelte",
+        source: "src/gallery/bench-pane.svelte",
         min: "full",
         stories: [
-            svelteStory("light-and-dark", BenchCompare, {
+            svelteStory("light-pane", BenchPane, {
                 url: storyPath("button-size", "sm"),
+                pane: { label: "Light", params: { scheme: "light" } },
                 title: "button-size/sm",
                 width: 320,
-                mode: "schemes",
-                onmode: ignore,
             }),
-            svelteStory("themes", BenchCompare, {
+            svelteStory("theme-pane", BenchPane, {
                 url: storyPath("button-size", "sm"),
+                pane: { label: "Dracula", params: { theme: "dracula" } },
                 title: "button-size/sm",
                 width: 320,
-                mode: "themes",
-                onmode: ignore,
-            }),
-            svelteStory("off", BenchCompare, {
-                url: storyPath("button-size", "sm"),
-                title: "button-size/sm",
-                width: 320,
-                mode: "off",
-                onmode: ignore,
             }),
         ],
     },
@@ -854,7 +859,7 @@ export const bench: StoryGroup[] = [
         title: "Bench look",
         category: "gallery",
         description:
-            "The look settings of the stage and the compare copies: theme, mode, style, spacing, radius and font size.",
+            "The look settings of the stage and the compare panes: theme, mode, style, spacing, radius and font size.",
         source: "src/gallery/bench-look.svelte",
         min: 20,
         stories: [
