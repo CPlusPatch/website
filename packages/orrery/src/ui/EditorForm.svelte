@@ -1,5 +1,5 @@
 <script lang="ts">
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 import type { Snippet } from "svelte";
 import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";

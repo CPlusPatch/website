@@ -1,4 +1,4 @@
-import MediaPlayer from "@cpluspatch/ui/astro/blocks/media-player.astro";
+import MediaPlayer from "@cpluspatch/ui/blocks/media-player/media-player.astro";
 import poster from "../../images/test-pattern.jpg";
 import captions from "../../video/test-pattern.en.vtt?url";
 import mp4 from "../../video/test-pattern.mp4";

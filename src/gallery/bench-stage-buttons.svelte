@@ -1,9 +1,9 @@
 <script lang="ts">
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
-import Dropdown from "@cpluspatch/ui/svelte/ui/dropdown.svelte";
-import OptionItem from "@cpluspatch/ui/svelte/ui/option-item.svelte";
-import OptionList from "@cpluspatch/ui/svelte/ui/option-list.svelte";
+import Button from "@cpluspatch/ui/ui/button/button.svelte";
+import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.svelte";
+import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
+import OptionItem from "@cpluspatch/ui/ui/option-item/option-item.svelte";
+import OptionList from "@cpluspatch/ui/ui/option-list/option-list.svelte";
 import type { Backdrop } from "./bench.ts";
 
 /**

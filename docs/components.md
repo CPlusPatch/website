@@ -2,41 +2,46 @@
 
 ## Where it goes
 
-| Folder                         | What goes there                                                  |
-| ------------------------------ | ---------------------------------------------------------------- |
-| `packages/ui/src/astro/ui/`       | Small standalone components                                      |
-| `packages/ui/src/astro/blocks/`   | Bigger components built from those                               |
-| `packages/ui/src/astro/sections/` | Page-level parts, like the navbar                                |
-| `src/components/`              | Anything tied to this site: its content, data or media           |
-| `src/components/page/`         | Sections of one page. Their content lives in `src/data/`         |
+| Folder                              | What goes there                                          |
+| ----------------------------------- | -------------------------------------------------------- |
+| `packages/ui/src/ui/`               | Small standalone components                              |
+| `packages/ui/src/blocks/`           | Bigger components built from those                       |
+| `packages/ui/src/sections/`         | Page-level parts, like the navbar                        |
+| `packages/ui/src/desktop/`          | The desktop: windows, taskbar, launcher, terminal        |
+| `src/components/`                   | Anything tied to this site: its content, data or media   |
+| `src/components/page/`              | Sections of one page. Their content lives in `src/data/` |
 
-Library components are imported as `@cpluspatch/ui/astro/<path>`, and must not import from the site's `src/`. They get what the site supplies through props and slots.
+Each component has one folder named after it, holding all its files. Library components are imported as `@cpluspatch/ui/<tier>/<name>/<name>.astro`, and must not import from the site's `src/`. They get what the site supplies through props and slots.
 
-A component with several files gets its own folder:
+A folder can also hold a group of components that belong together:
 
 ```text
-astro/blocks/message/
-├── message.astro               the main component
-├── message-bubble.astro        parts it's built from
+blocks/message/
+├── message.astro                      the main component
+├── message.css
+├── message-bubble.astro               parts it's built from
+├── message-bubble.css
 ├── message-group.astro
 ├── message-typing.astro
-└── interactive-message.astro   a bigger component built on it
+├── interactive-message.astro          a bigger component built on it
+└── interactive-message.behaviour.ts
 ```
 
 ## Files
 
 Copy a similar component and start from there. Each part has its own file:
 
-| File                                         | Contents                                                              |
-| -------------------------------------------- | --------------------------------------------------------------------- |
-| `packages/ui/src/components/<name>.css`      | Plain CSS in `@layer ui.components`, every selector under the component's BEM class |
-| `packages/ui/src/components/<name>.ts`       | Pure functions the markup calls: class lists (`buttonClasses`), variant types, small decisions like `isAnchor` |
-| `packages/ui/src/behaviours/<name>.ts`       | The script, written with `behaviour(selector, setup)`                 |
-| `packages/ui/src/astro/.../<name>.astro`     | Thin markup over the above                                            |
+| File                                                | Contents                                                              |
+| --------------------------------------------------- | --------------------------------------------------------------------- |
+| `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, every selector under the component's BEM class |
+| `packages/ui/src/<tier>/<name>/<name>.ts`           | Pure functions the markup calls: class lists (`buttonClasses`), variant types, small decisions like `isAnchor` |
+| `packages/ui/src/<tier>/<name>/<name>.behaviour.ts` | The script, written with `behaviour(selector, setup)`                 |
+| `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                            |
+| `packages/ui/src/<tier>/<name>/<name>.svelte`       | The Svelte port, if there is one                                      |
 
 Add the CSS to `packages/ui/src/components.css`, after any component it styles the parts of. The site imports that stylesheet once (`src/styles/index.css`), so components don't import it.
 
-A behaviour binds one root element, is safe to call twice, registers its listeners on the `signal` it's given and returns a cleanup. Its JSDoc names the root selector and the `data-*` hooks the markup renders. Add it to `initAll()` in `behaviours/index.ts`. Anything the site supplies, like the terminal's commands, is an option and never an import.
+A behaviour binds one root element, is safe to call twice, registers its listeners on the `signal` it's given and returns a cleanup. Its JSDoc names the root selector and the `data-*` hooks the markup renders. Add it to `initAll()` in `behaviours.ts`. Anything the site supplies, like the terminal's commands, is an option and never an import.
 
 Rules every component follows:
 
@@ -47,13 +52,13 @@ Rules every component follows:
 
 ## Icons, images and code
 
-Only `astro/` imports `astro` or `astro-icon`. These three have plain contracts so other frameworks can fill them:
+Only the `.astro` files import `astro` or `astro-icon`. These three have plain contracts so other frameworks can fill them:
 
 | Need            | How                                                                                    |
 | --------------- | -------------------------------------------------------------------------------------- |
-| Icon            | `<Icon>` from `astro/icon.astro`. `lucide:` names come from `ICONS` in `packages/ui/src/icons.ts`, other names fall through to `astro-icon`. A test fails on a `lucide:` name that isn't in `ICONS`. |
-| Image           | Props take `ImageMetadata` or an `ImageSource` (a URL or `{ src, width, height, srcset? }`). `astro/image.astro` picks between them; `lib/image.ts` has the same logic for other frameworks. |
-| Highlighted code | `blocks/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `lib/code-theme.ts`. |
+| Icon            | `<Icon>` from `ui/icon/icon.astro`. `lucide:` names come from `ICONS` in `packages/ui/src/icons.ts`, other names fall through to `astro-icon`. A test fails on a `lucide:` name that isn't in `ICONS`. |
+| Image           | Props take `ImageMetadata` or an `ImageSource` (a URL or `{ src, width, height, srcset? }`). `ui/image/image.astro` picks between them; `lib/image.ts` has the same logic for other frameworks. |
+| Highlighted code | `blocks/code/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `lib/code-theme.ts`. |
 
 ## Slots
 
@@ -64,7 +69,7 @@ List each named slot in the component's doc comment. Check whether one is empty 
 Every component needs a story file in `src/gallery/stories/`, listed in `src/gallery/stories/index.ts`:
 
 ```ts
-import Badge from "@cpluspatch/ui/astro/ui/badge.astro";
+import Badge from "@cpluspatch/ui/ui/badge/badge.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const badges: StoryGroup[] = [

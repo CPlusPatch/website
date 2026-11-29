@@ -1,5 +1,5 @@
-import Progress from "@cpluspatch/ui/astro/ui/progress.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
+import Progress from "@cpluspatch/ui/ui/progress/progress.astro";
 import { type StoryGroup, story, title } from "../story.ts";
 
 export const progress: StoryGroup[] = [

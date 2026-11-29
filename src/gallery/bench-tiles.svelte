@@ -1,6 +1,6 @@
 <script lang="ts">
-import Tile from "@cpluspatch/ui/svelte/ui/tile.svelte";
-import TilePicker from "@cpluspatch/ui/svelte/ui/tile-picker.svelte";
+import Tile from "@cpluspatch/ui/ui/tile/tile.svelte";
+import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
 import type { Preview } from "./bench.ts";
 import PortView from "./port-view.svelte";
 import type { PortName } from "./story.ts";

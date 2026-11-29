@@ -1,5 +1,5 @@
 <script lang="ts">
-import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
+import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
 import { PREVIEW_SNAPS } from "./widths.ts";
 
 /**

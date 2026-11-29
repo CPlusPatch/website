@@ -1,7 +1,7 @@
 <script lang="ts">
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
-import TabList from "@cpluspatch/ui/svelte/ui/tab-list.svelte";
-import TabPanel from "@cpluspatch/ui/svelte/ui/tab-panel.svelte";
+import Button from "@cpluspatch/ui/ui/button/button.svelte";
+import TabList from "@cpluspatch/ui/ui/tabs/tab-list.svelte";
+import TabPanel from "@cpluspatch/ui/ui/tabs/tab-panel.svelte";
 import { tick } from "svelte";
 import { type BenchGroup, liveSource, type Pick, valuesOf } from "./bench.ts";
 import BenchAbout from "./bench-about.svelte";

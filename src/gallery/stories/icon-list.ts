@@ -1,4 +1,4 @@
-import IconList from "@cpluspatch/ui/astro/ui/icon-list.astro";
+import IconList from "@cpluspatch/ui/ui/icon-list/icon-list.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const iconList: StoryGroup[] = [

@@ -761,14 +761,14 @@ test.describe("a component's bench", () => {
         await expect(about).not.toHaveAttribute("open");
         await expect(about.locator("summary")).toContainText("About Buttons");
         await expect(about.locator("summary")).toContainText("button.astro");
-        await expect(about.getByText("ui/button.astro")).toBeHidden();
+        await expect(about.getByText("ui/button/button.astro")).toBeHidden();
 
         await about.locator("summary").click();
 
         await expect(about).toHaveAttribute("open");
         await expect(
             about.locator(".bench-about__meta code").first(),
-        ).toContainText("packages/ui/src/astro/ui/button.astro");
+        ).toContainText("packages/ui/src/ui/button/button.astro");
     });
 
     test("says what each tag means in the open About disclosure", async ({

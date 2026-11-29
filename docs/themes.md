@@ -23,6 +23,6 @@ Text should have at least 4.5:1 contrast with the background, and input borders 
 
 ## Styles
 
-A style sets `--radius`, `--border-width`, `--transition` and the fonts (`--font-base`, `--font-mono`, `--font-display`, with `--weight-display` and `--display-scale` for titles in a wider face). Poster, the default, is `tokens.css` itself; Soft, Print and Mono are in `packages/ui/src/styles/styles/`. Set one with `data-style` on `<html>`, or from the Display menu's Style row. The Radius, Spacing and Font size overrides still win over a style.
+A style sets `--radius`, `--border-width`, `--transition` and the fonts (`--font-base`, `--font-mono`, `--font-display`, with `--weight-display` and `--display-scale` for titles in a wider face). Poster, the default, is `tokens.css` itself; Soft, Print and Mono are in `packages/ui/src/styles/looks/`. Set one with `data-style` on `<html>`, or from the Display menu's Style row. The Radius, Spacing and Font size overrides still win over a style.
 
-To add one, copy a file there, import it in `packages/ui/src/styles/styles.css` and add it to `STYLES` in `packages/ui/src/styles/styles/index.ts`. Register any font it names in `astro.config.mjs` and render it in `head.astro` without preload, so it only downloads while the style is on. Repeat the reduced-motion opt-out if it sets `--transition`.
+To add one, copy a file there, import it in `packages/ui/src/styles/styles.css` and add it to `STYLES` in `packages/ui/src/styles/looks/index.ts`. Register any font it names in `astro.config.mjs` and render it in `head.astro` without preload, so it only downloads while the style is on. Repeat the reduced-motion opt-out if it sets `--transition`.

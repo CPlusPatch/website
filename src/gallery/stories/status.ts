@@ -1,6 +1,6 @@
-import Badge from "@cpluspatch/ui/astro/ui/badge.astro";
-import Status from "@cpluspatch/ui/astro/ui/status.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
+import Badge from "@cpluspatch/ui/ui/badge/badge.astro";
+import Status from "@cpluspatch/ui/ui/status/status.astro";
 import { type StoryGroup, story, title } from "../story.ts";
 
 export const status: StoryGroup[] = [

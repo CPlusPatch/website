@@ -7,14 +7,14 @@
  * into windows (see `<Window>` in @cpluspatch/ui).
  */
 
-import DeskIcons from "@cpluspatch/ui/astro/blocks/desk-icons.astro";
-import Launcher from "@cpluspatch/ui/astro/blocks/launcher.astro";
-import InteractiveMessage from "@cpluspatch/ui/astro/blocks/message/interactive-message.astro";
-import Stat from "@cpluspatch/ui/astro/blocks/stat.astro";
-import Taskbar from "@cpluspatch/ui/astro/blocks/taskbar.astro";
-import DisplayMenu from "@cpluspatch/ui/astro/sections/display/display-menu.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
-import Window from "@cpluspatch/ui/astro/ui/window.astro";
+import InteractiveMessage from "@cpluspatch/ui/blocks/message/interactive-message.astro";
+import Stat from "@cpluspatch/ui/blocks/stat/stat.astro";
+import DeskIcons from "@cpluspatch/ui/desktop/desk-icons/desk-icons.astro";
+import Launcher from "@cpluspatch/ui/desktop/launcher/launcher.astro";
+import Taskbar from "@cpluspatch/ui/desktop/taskbar/taskbar.astro";
+import Window from "@cpluspatch/ui/desktop/window/window.astro";
+import DisplayMenu from "@cpluspatch/ui/sections/display/display-menu.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import { Icon } from "astro-icon/components";
 import Destructor from "../components/blocks/destructor.astro";
 import Radio from "../components/blocks/radio/radio.astro";
@@ -158,7 +158,7 @@ const items = apps.map(({ id, title, icon }) => ({
 // The page-wide easter eggs Verity's chat runs.
 import "../components/page/dialogue-actions.ts";
 
-import { initWindowManager } from "@cpluspatch/ui/behaviours/window-manager.ts";
+import { initWindowManager } from "@cpluspatch/ui/desktop/window-manager/window-manager.behaviour.ts";
 
 // Wide enough for windows. Also in the inline script in the <head>.
 const DESKTOP = "(min-width: 760px)";

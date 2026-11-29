@@ -4,7 +4,7 @@
     "include": [
         ".astro/types.d.ts",
         "packages/orrery/**/*",
-        "packages/ui/src/svelte/**/*",
+        "packages/ui/src/**/*.svelte",
         "src/gallery/**/*.svelte",
         "tests/parity/**/*.svelte"
     ],

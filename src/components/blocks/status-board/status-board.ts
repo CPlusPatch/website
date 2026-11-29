@@ -1,4 +1,4 @@
-import { playWhileVisible } from "@cpluspatch/ui/behaviours/pause-button.ts";
+import { playWhileVisible } from "@cpluspatch/ui/ui/pause-button/pause-button.behaviour.ts";
 import {
     beatState,
     beatsOf,

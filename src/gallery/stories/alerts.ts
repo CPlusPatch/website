@@ -1,4 +1,4 @@
-import Alert from "@cpluspatch/ui/astro/ui/alert.astro";
+import Alert from "@cpluspatch/ui/ui/alert/alert.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const alerts: StoryGroup[] = [

@@ -3,7 +3,7 @@
  * The site's terminal: the library's, with this site's prompt and commands.
  */
 
-import Terminal from "@cpluspatch/ui/astro/blocks/terminal.astro";
+import Terminal from "@cpluspatch/ui/desktop/terminal/terminal.astro";
 import { type Entry, promptFor } from "./terminal.ts";
 
 interface Props {
@@ -17,7 +17,7 @@ const { entries = [], cwd = "~", interactive = false } = Astro.props;
 <Terminal {entries} prompt={promptFor(cwd)} {interactive} />
 
 <script>
-import { initTerminals } from "@cpluspatch/ui/behaviours/terminal.ts";
+import { initTerminals } from "@cpluspatch/ui/desktop/terminal/terminal.behaviour.ts";
 import { run } from "./terminal.ts";
 
 initTerminals(document, { run });

@@ -1,5 +1,5 @@
-import OptionItem from "@cpluspatch/ui/astro/ui/option-item.astro";
-import OptionList from "@cpluspatch/ui/astro/ui/option-list.astro";
+import OptionItem from "@cpluspatch/ui/ui/option-item/option-item.astro";
+import OptionList from "@cpluspatch/ui/ui/option-list/option-list.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const SQUARE =

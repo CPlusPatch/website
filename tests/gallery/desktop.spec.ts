@@ -1321,7 +1321,7 @@ test("holding Ctrl and Left stops at the minimum width, and Ctrl and Right at th
     await press(page, "Control+Shift+ArrowUp", 30);
     const least = await box(page.locator("#w-terminal"));
 
-    // --window-min-width and --window-min-height in components/window-manager.css
+    // --window-min-width and --window-min-height in desktop/window-manager/window-manager.css
     expect(least.width).toBe(256);
     expect(least.height).toBe(160);
 

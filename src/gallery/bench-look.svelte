@@ -1,9 +1,9 @@
 <script lang="ts">
-import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
-import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
-import SwatchPicker from "@cpluspatch/ui/svelte/ui/swatch-picker.svelte";
-import Tile from "@cpluspatch/ui/svelte/ui/tile.svelte";
-import TilePicker from "@cpluspatch/ui/svelte/ui/tile-picker.svelte";
+import ControlRow from "@cpluspatch/ui/ui/control-row/control-row.svelte";
+import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
+import SwatchPicker from "@cpluspatch/ui/ui/swatch-picker/swatch-picker.svelte";
+import Tile from "@cpluspatch/ui/ui/tile/tile.svelte";
+import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
 import type { CompareMode } from "./compare.ts";
 import { LOOK_OPTIONS, type Look } from "./look.ts";
 
@@ -24,7 +24,7 @@ type Props = {
 
 const { look, compare, onchange, name = "bench-look" }: Props = $props();
 
-// Each style's display font, as its stylesheet sets it (styles/styles/).
+// Each style's display font, as its stylesheet sets it (styles/looks/).
 const STYLE_FONTS: Record<string, string> = {
     poster: "var(--font-big-shoulders, var(--font-base))",
     soft: "var(--font-nunito, system-ui, sans-serif)",

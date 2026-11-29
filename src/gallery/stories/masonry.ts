@@ -1,5 +1,5 @@
-import Masonry from "@cpluspatch/ui/astro/blocks/masonry.astro";
-import Quote from "@cpluspatch/ui/astro/blocks/quote.astro";
+import Masonry from "@cpluspatch/ui/blocks/masonry/masonry.astro";
+import Quote from "@cpluspatch/ui/blocks/quote/quote.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const QUOTES = [

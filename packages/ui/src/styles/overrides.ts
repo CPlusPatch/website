@@ -6,7 +6,7 @@
  * built from one list.
  */
 
-import { STYLES } from "./styles/index.ts";
+import { STYLES } from "./looks/index.ts";
 
 interface Override {
     /** Radio group name, and the choice's name when saved. */
@@ -66,7 +66,7 @@ export const OVERRIDES: Override[] = [
         ],
     },
     /*
-     * The style's CSS is its own stylesheet (styles/styles/), as it holds
+     * The style's CSS is its own stylesheet (styles/looks/), as it holds
      * fonts and media queries, so its options declare nothing here: this
      * gives it the menu's control, the saved choice and data-style.
      */

@@ -6,7 +6,7 @@
 import {
     type DialogueAction,
     defineDialogueActions,
-} from "@cpluspatch/ui/behaviours/interactive-message.ts";
+} from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
 import { shake, swear, uwuify } from "../../lib/page-effects.ts";
 
 /**

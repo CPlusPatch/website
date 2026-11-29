@@ -33,7 +33,7 @@ export type Cascade = {
     /**
      * The least room a spot must have left for a window to open there. The
      * same as `--window-min-width` and `--window-min-height` in
-     * components/window-manager.css.
+     * desktop/window-manager/window-manager.css.
      */
     min: Size;
 };
@@ -46,7 +46,7 @@ export const DEFAULT_CASCADE: Cascade = {
 
 /**
  * The room a window's focus ring needs outside its frame: the 2px outline at
- * a 2px offset in components/window.css. The desktop clips what's outside it,
+ * a 2px offset in desktop/window/window.css. The desktop clips what's outside it,
  * so a window can't go closer to the top or left edge than this.
  */
 export const FOCUS_RING = 4;

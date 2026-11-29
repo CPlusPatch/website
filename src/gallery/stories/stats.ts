@@ -1,4 +1,4 @@
-import Stat from "@cpluspatch/ui/astro/blocks/stat.astro";
+import Stat from "@cpluspatch/ui/blocks/stat/stat.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const stats: StoryGroup[] = [

@@ -1,6 +1,6 @@
-import Attachment from "@cpluspatch/ui/astro/blocks/attachment/attachment.astro";
-import AttachmentGroup from "@cpluspatch/ui/astro/blocks/attachment/attachment-group.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
+import Attachment from "@cpluspatch/ui/blocks/attachment/attachment.astro";
+import AttachmentGroup from "@cpluspatch/ui/blocks/attachment/attachment-group.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { SIZES, type StoryGroup, story } from "../story.ts";

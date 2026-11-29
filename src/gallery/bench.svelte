@@ -1,5 +1,5 @@
 <script lang="ts">
-import type { ComboboxOption } from "@cpluspatch/ui/components/combobox.ts";
+import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 import { onMount, type Snippet } from "svelte";
 import {
     type Backdrop,

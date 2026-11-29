@@ -1,4 +1,4 @@
-import Heatmap from "@cpluspatch/ui/astro/blocks/heatmap/heatmap.astro";
+import Heatmap from "@cpluspatch/ui/blocks/heatmap/heatmap.astro";
 import { commits } from "../../data/home.ts";
 import { type StoryGroup, story } from "../story.ts";
 

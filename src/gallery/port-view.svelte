@@ -1,5 +1,5 @@
 <script lang="ts">
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
+import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { PORTS } from "./ports.ts";
 import type { PortName } from "./story.ts";
 

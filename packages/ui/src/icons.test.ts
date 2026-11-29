@@ -38,7 +38,7 @@ Deno.test("every lucide icon the Astro components name is built in", async () =>
             }
         }
     };
-    await walk(new URL("./astro/", import.meta.url));
+    await walk(new URL("./", import.meta.url));
     assert(used.size > 0);
     for (const name of used)
         assert(isIconName(name), `${name} is not built in`);

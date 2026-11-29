@@ -1,4 +1,4 @@
-import ScrollCue from "@cpluspatch/ui/astro/ui/scroll-cue.astro";
+import ScrollCue from "@cpluspatch/ui/ui/scroll-cue/scroll-cue.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const scrollCue: StoryGroup[] = [

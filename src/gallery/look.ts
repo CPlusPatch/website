@@ -5,8 +5,8 @@
  * part; bench-look.svelte draws it.
  */
 
+import { STYLES } from "@cpluspatch/ui/styles/looks/index.ts";
 import { OVERRIDES } from "@cpluspatch/ui/styles/overrides.ts";
-import { STYLES } from "@cpluspatch/ui/styles/styles/index.ts";
 import { THEMES } from "@cpluspatch/ui/styles/themes/index.ts";
 import type { CompareMode } from "./compare.ts";
 

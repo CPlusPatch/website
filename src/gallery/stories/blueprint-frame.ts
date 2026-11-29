@@ -1,5 +1,5 @@
-import BlueprintFrame from "@cpluspatch/ui/astro/blocks/blueprint-frame.astro";
-import Card from "@cpluspatch/ui/astro/ui/card.astro";
+import BlueprintFrame from "@cpluspatch/ui/blocks/blueprint-frame/blueprint-frame.astro";
+import Card from "@cpluspatch/ui/ui/card/card.astro";
 import Terminal from "../../components/blocks/terminal/terminal.astro";
 import { BODY, type StoryGroup, story } from "../story.ts";
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-import Badge from "@cpluspatch/ui/svelte/ui/badge.svelte";
+import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
 import { TAG_HINTS } from "./bench.ts";
 import type { Tag } from "./story.ts";
 

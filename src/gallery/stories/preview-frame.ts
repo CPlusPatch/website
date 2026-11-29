@@ -1,4 +1,4 @@
-import PreviewFrame from "@cpluspatch/ui/astro/ui/preview-frame.astro";
+import PreviewFrame from "@cpluspatch/ui/ui/preview-frame/preview-frame.astro";
 import { BODY, type StoryGroup, story } from "../story.ts";
 import { PREVIEW_SNAPS } from "../widths.ts";
 

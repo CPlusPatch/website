@@ -1,4 +1,4 @@
-import Dropdown from "@cpluspatch/ui/astro/ui/dropdown.astro";
+import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.astro";
 import { type StoryGroup, story } from "../story.ts";
 import Stack from "../story-stack.astro";
 

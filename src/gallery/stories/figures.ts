@@ -1,4 +1,4 @@
-import Figure from "@cpluspatch/ui/astro/blocks/figure.astro";
+import Figure from "@cpluspatch/ui/blocks/figure/figure.astro";
 import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { type StoryGroup, story } from "../story.ts";

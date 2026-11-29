@@ -1,5 +1,5 @@
 <script lang="ts">
-import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
+import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
 import type { Backdrop } from "./bench.ts";
 import BenchStageButtons from "./bench-stage-buttons.svelte";
 import BenchWidths from "./bench-widths.svelte";

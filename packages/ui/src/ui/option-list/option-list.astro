@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { optionListClasses } from "./option-list.ts";
+
+/**
+ * A menu-like list of choices, for a panel: <OptionItem> rows with a small
+ * visible label above them and no frame. The rows are plain radios, so it
+ * submits with a form, and the arrow keys move the pick. Give each list's
+ * rows the same `name`, and each list its own.
+ */
+interface Props extends HTMLAttributes<"fieldset"> {
+    /** The group's name, shown above the rows. */
+    label: string;
+    disabled?: boolean;
+}
+
+const { label, disabled = false, class: className, ...rest } = Astro.props;
+---
+
+<fieldset class:list={optionListClasses(className)} {disabled} {...rest}>
+    <legend class="option-list__label">{label}</legend>
+    <slot />
+</fieldset>

@@ -1,8 +1,8 @@
 import { type IconName, iconSvg } from "@cpluspatch/ui";
-import DeskIcons from "@cpluspatch/ui/astro/blocks/desk-icons.astro";
-import Launcher from "@cpluspatch/ui/astro/blocks/launcher.astro";
-import Taskbar from "@cpluspatch/ui/astro/blocks/taskbar.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
+import DeskIcons from "@cpluspatch/ui/desktop/desk-icons/desk-icons.astro";
+import Launcher from "@cpluspatch/ui/desktop/launcher/launcher.astro";
+import Taskbar from "@cpluspatch/ui/desktop/taskbar/taskbar.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const items = [

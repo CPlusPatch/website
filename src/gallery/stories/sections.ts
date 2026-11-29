@@ -1,10 +1,10 @@
-import Footer from "@cpluspatch/ui/astro/sections/footer.astro";
-import Navbar from "@cpluspatch/ui/astro/sections/navbar.astro";
-import Section from "@cpluspatch/ui/astro/sections/section.astro";
-import SideHero from "@cpluspatch/ui/astro/sections/side-hero.astro";
-import Sidebar from "@cpluspatch/ui/astro/sections/sidebar/sidebar.astro";
-import SidebarGroup from "@cpluspatch/ui/astro/sections/sidebar/sidebar-group.astro";
-import SidebarLink from "@cpluspatch/ui/astro/sections/sidebar/sidebar-link.astro";
+import Footer from "@cpluspatch/ui/sections/footer/footer.astro";
+import Navbar from "@cpluspatch/ui/sections/navbar/navbar.astro";
+import Section from "@cpluspatch/ui/sections/section/section.astro";
+import SideHero from "@cpluspatch/ui/sections/side-hero/side-hero.astro";
+import Sidebar from "@cpluspatch/ui/sections/sidebar/sidebar.astro";
+import SidebarGroup from "@cpluspatch/ui/sections/sidebar/sidebar-group.astro";
+import SidebarLink from "@cpluspatch/ui/sections/sidebar/sidebar-link.astro";
 import FooterBranding from "../../components/page/footer-branding.astro";
 import FooterFriend from "../../components/page/footer-friend.astro";
 import { friends } from "../../data/friends.ts";

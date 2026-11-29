@@ -2,8 +2,8 @@
 import { ORBIT_CLASS_COLORS, type RoleKey } from "@cpluspatch/render";
 import type { OrbitClass } from "@cpluspatch/sim";
 import { iconSvg } from "@cpluspatch/ui";
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
-import { cardClasses } from "@cpluspatch/ui/components/card.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
+import { cardClasses } from "@cpluspatch/ui/ui/card/card.ts";
 import type { Attachment } from "svelte/attachments";
 import { TRACKS } from "../audio/music.ts";
 import { roleMarker } from "./body-marker.ts";

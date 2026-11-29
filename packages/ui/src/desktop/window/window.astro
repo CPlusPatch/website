@@ -1,0 +1,92 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "../../ui/button/button.astro";
+import Icon from "../../ui/icon/icon.astro";
+import { windowClasses } from "./window.ts";
+
+/**
+ * One app's window. Without a window manager it is a plain titled section
+ * of the page; `framed` gives it the window chrome: a border, a ruled bar
+ * and a shadow. Its heading has `tabindex="-1"` so a window manager can move
+ * focus to it.
+ */
+interface Props extends HTMLAttributes<"section"> {
+    /** Unique on the page. Used as the section's id; the heading is `<id>-title`. */
+    id: string;
+    title: string;
+    /** The icon on the app's tile and taskbar button. */
+    icon: string;
+    /** Shown dimmed after the title, like a path. */
+    path?: string;
+    /** The chrome a window manager shows, in the flow of the page. */
+    framed?: boolean;
+    /** Open when a window manager starts. */
+    open?: boolean;
+    /** The title's heading level, so it nests under the page's headings. */
+    level?: 2 | 3 | 4 | 5 | 6;
+}
+
+const {
+    id,
+    title,
+    icon,
+    path,
+    framed = false,
+    open = false,
+    level = 2,
+    class: className,
+    ...rest
+} = Astro.props;
+
+const Heading = `h${level}` as const;
+// A focusable body needs a name: the path, not the title, which would double
+// the section's own name.
+const bodyName =
+    framed && path
+        ? { role: "group" as const, "aria-labelledby": `${id}-path` }
+        : undefined;
+---
+
+<section
+    class:list={windowClasses({ framed, class: className })}
+    {id}
+    aria-labelledby={`${id}-title`}
+    data-icon={icon}
+    data-window-open={open ? "" : undefined}
+    {...rest}
+>
+    <header class="window__bar">
+        <Icon class="window__icon" name={icon} aria-hidden="true" />
+        <div class="window__label">
+            <Heading id={`${id}-title`} class="window__title" tabindex="-1">
+                {title}
+            </Heading>
+            {path && (
+                <span class="window__path" id={`${id}-path`}>
+                    {/* Wrap a long path after a slash rather than mid-name. */}
+                    {path.split(/(?<=\/)/).map((part) => (
+                        <>
+                            {part}
+                            <wbr />
+                        </>
+                    ))}
+                </span>
+            )}
+        </div>
+        {/* A window manager shows it. */}
+        <Button
+            size="icon"
+            variant="ghost"
+            tone="neutral"
+            class="window__close"
+            hidden
+            aria-label={`Close ${title}`}
+        >
+            <Icon name="lucide:x" aria-hidden="true" />
+        </Button>
+    </header>
+    {/* A scroller isn't a tab stop in Safari, so a framed one is made to be. */}
+    <div class="window__body" tabindex={framed ? 0 : undefined} {...bodyName}>
+        <slot />
+    </div>
+</section>

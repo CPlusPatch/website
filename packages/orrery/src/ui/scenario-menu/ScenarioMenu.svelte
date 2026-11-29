@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { Document } from "@cpluspatch/sim";
 import { iconSvg } from "@cpluspatch/ui";
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";
 import { cue } from "../../audio/cues.ts";

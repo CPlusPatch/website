@@ -1,4 +1,4 @@
-import Quote from "@cpluspatch/ui/astro/blocks/quote.astro";
+import Quote from "@cpluspatch/ui/blocks/quote/quote.astro";
 import greg from "../../images/greg.jpg";
 import { BODY, type StoryGroup, story } from "../story.ts";
 

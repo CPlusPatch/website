@@ -1,7 +1,7 @@
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
-import Dialog from "@cpluspatch/ui/astro/ui/dialog.astro";
-import Input from "@cpluspatch/ui/astro/ui/input.astro";
-import Select from "@cpluspatch/ui/astro/ui/select.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
+import Dialog from "@cpluspatch/ui/ui/dialog/dialog.astro";
+import Input from "@cpluspatch/ui/ui/input/input.astro";
+import Select from "@cpluspatch/ui/ui/select/select.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const BODY_KINDS = [

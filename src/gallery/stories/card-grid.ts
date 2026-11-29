@@ -1,5 +1,5 @@
-import CardGrid from "@cpluspatch/ui/astro/blocks/card-grid.astro";
-import Card from "@cpluspatch/ui/astro/ui/card.astro";
+import CardGrid from "@cpluspatch/ui/blocks/card-grid/card-grid.astro";
+import Card from "@cpluspatch/ui/ui/card/card.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const cards = (count: number) =>

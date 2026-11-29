@@ -1,8 +1,8 @@
+import { playVideo } from "@cpluspatch/ui/desktop/terminal/programs/video.ts";
 import {
     CLEAR,
     type TerminalResult,
-} from "@cpluspatch/ui/behaviours/terminal.ts";
-import { playVideo } from "@cpluspatch/ui/behaviours/terminal-video.ts";
+} from "@cpluspatch/ui/desktop/terminal/terminal.behaviour.ts";
 import { currentTheme, setTheme } from "@cpluspatch/ui/lib/display.ts";
 import { THEMES } from "@cpluspatch/ui/styles/themes/index.ts";
 import badApple from "../../../data/bad-apple/video.webm?url";

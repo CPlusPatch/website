@@ -1,4 +1,4 @@
-import AudioPlayer from "@cpluspatch/ui/astro/blocks/audio-player.astro";
+import AudioPlayer from "@cpluspatch/ui/blocks/audio-player/audio-player.astro";
 import testTone from "../../audio/test-tone.ogg";
 import { type StoryGroup, story } from "../story.ts";
 

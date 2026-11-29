@@ -1,6 +1,6 @@
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
-import TabList from "@cpluspatch/ui/astro/ui/tab-list.astro";
-import TabPanel from "@cpluspatch/ui/astro/ui/tab-panel.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
+import TabList from "@cpluspatch/ui/ui/tabs/tab-list.astro";
+import TabPanel from "@cpluspatch/ui/ui/tabs/tab-panel.astro";
 import { type Story, type StoryGroup, story } from "../story.ts";
 import Stack from "../story-stack.astro";
 

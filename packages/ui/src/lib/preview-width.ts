@@ -1,5 +1,5 @@
 /*
- * The maths of a preview frame (behaviours/preview-frame.ts): snapping,
+ * The maths of a preview frame (ui/preview-frame/preview-frame.behaviour.ts): snapping,
  * stepping and the text that says the width. All widths are in rem.
  */
 

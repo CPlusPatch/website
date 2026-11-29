@@ -1,4 +1,4 @@
-import type { AlertVariant } from "@cpluspatch/ui/components/alert.ts";
+import type { AlertVariant } from "@cpluspatch/ui/ui/alert/alert.ts";
 
 /** The kinds of notice. */
 export type NoticeVariant = Extract<

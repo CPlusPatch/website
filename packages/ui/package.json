@@ -19,16 +19,15 @@
     ],
     "exports": {
         ".": "./src/index.ts",
-        "./behaviours": "./src/behaviours/index.ts",
-        "./behaviours/*": "./src/behaviours/*",
+        "./behaviours": "./src/behaviours.ts",
         "./styles.css": "./src/styles.css",
         "./styles/*": "./src/styles/*",
         "./lib/*": "./src/lib/*",
         "./components.css": "./src/components.css",
-        "./components/*.css": "./src/components/*.css",
-        "./components/*.ts": "./src/components/*.ts",
-        "./astro/*": "./src/astro/*",
-        "./svelte/*": "./src/svelte/*"
+        "./ui/*": "./src/ui/*",
+        "./blocks/*": "./src/blocks/*",
+        "./sections/*": "./src/sections/*",
+        "./desktop/*": "./src/desktop/*"
     },
     "files": [
         "src",

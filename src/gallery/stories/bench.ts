@@ -219,7 +219,7 @@ const wordy: BenchGroup = {
     ],
 };
 
-const sources = ["packages/ui/src/astro/ui/button.astro"];
+const sources = ["packages/ui/src/ui/button/button.astro"];
 
 // Stories render on the server only, so a pick goes nowhere.
 const ignore = () => undefined;

@@ -1,4 +1,4 @@
-import Window from "@cpluspatch/ui/astro/ui/window.astro";
+import Window from "@cpluspatch/ui/desktop/window/window.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const windows: StoryGroup[] = [

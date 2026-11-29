@@ -1,5 +1,5 @@
-import Badge from "@cpluspatch/ui/astro/ui/badge.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
+import Badge from "@cpluspatch/ui/ui/badge/badge.astro";
 import Badge88x31 from "../../components/blocks/badge-88x31.astro";
 import { friends } from "../../data/friends.ts";
 import { SIZES, type StoryGroup, slug, story, title } from "../story.ts";

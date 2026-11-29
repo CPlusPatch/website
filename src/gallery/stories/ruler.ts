@@ -1,4 +1,4 @@
-import Ruler from "@cpluspatch/ui/astro/ui/ruler.astro";
+import Ruler from "@cpluspatch/ui/ui/ruler/ruler.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const TICKS = [

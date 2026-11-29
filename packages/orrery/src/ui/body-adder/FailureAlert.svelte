@@ -1,5 +1,5 @@
 <script lang="ts">
-import { alertClasses, alertPrefix } from "@cpluspatch/ui/components/alert.ts";
+import { alertClasses, alertPrefix } from "@cpluspatch/ui/ui/alert/alert.ts";
 
 type Props = {
     text: string;

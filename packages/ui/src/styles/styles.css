@@ -6,6 +6,6 @@
  */
 @layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
 
-@import "./styles/soft.css";
-@import "./styles/print.css";
-@import "./styles/mono.css";
+@import "./looks/soft.css";
+@import "./looks/print.css";
+@import "./looks/mono.css";

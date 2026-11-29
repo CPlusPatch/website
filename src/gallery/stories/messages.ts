@@ -1,10 +1,10 @@
-import Attachment from "@cpluspatch/ui/astro/blocks/attachment/attachment.astro";
-import InteractiveMessage from "@cpluspatch/ui/astro/blocks/message/interactive-message.astro";
-import Message from "@cpluspatch/ui/astro/blocks/message/message.astro";
-import MessageBubble from "@cpluspatch/ui/astro/blocks/message/message-bubble.astro";
-import MessageGroup from "@cpluspatch/ui/astro/blocks/message/message-group.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
-import type { DialogueNode } from "@cpluspatch/ui/behaviours/interactive-message.ts";
+import Attachment from "@cpluspatch/ui/blocks/attachment/attachment.astro";
+import InteractiveMessage from "@cpluspatch/ui/blocks/message/interactive-message.astro";
+import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import Message from "@cpluspatch/ui/blocks/message/message.astro";
+import MessageBubble from "@cpluspatch/ui/blocks/message/message-bubble.astro";
+import MessageGroup from "@cpluspatch/ui/blocks/message/message-group.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import greg from "../../images/greg.jpg";
 import { type StoryGroup, story, title } from "../story.ts";
 

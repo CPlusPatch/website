@@ -1,6 +1,6 @@
-import MediaCard from "@cpluspatch/ui/astro/blocks/media-card.astro";
-import Card from "@cpluspatch/ui/astro/ui/card.astro";
+import MediaCard from "@cpluspatch/ui/blocks/media-card/media-card.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
+import Card from "@cpluspatch/ui/ui/card/card.astro";
 import greg from "../../images/greg.jpg";
 import { BODY, type StoryGroup, story, title } from "../story.ts";
 

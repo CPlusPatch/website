@@ -1,6 +1,6 @@
 <script lang="ts">
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
-import SearchField from "@cpluspatch/ui/svelte/ui/search-field.svelte";
+import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
+import SearchField from "@cpluspatch/ui/ui/search-field/search-field.svelte";
 import { type BenchGroup, filterGroups, type Pick } from "./bench.ts";
 import BenchSection from "./bench-section.svelte";
 

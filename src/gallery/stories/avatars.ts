@@ -1,4 +1,4 @@
-import Avatar from "@cpluspatch/ui/astro/ui/avatar.astro";
+import Avatar from "@cpluspatch/ui/ui/avatar/avatar.astro";
 import greg from "../../images/greg.jpg";
 import { SIZES, type StoryGroup, story } from "../story.ts";
 

@@ -1,7 +1,7 @@
-import Carousel from "@cpluspatch/ui/astro/blocks/carousel/carousel.astro";
-import CarouselItem from "@cpluspatch/ui/astro/blocks/carousel/carousel-item.astro";
-import SideHero from "@cpluspatch/ui/astro/sections/side-hero.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
+import Carousel from "@cpluspatch/ui/blocks/carousel/carousel.astro";
+import CarouselItem from "@cpluspatch/ui/blocks/carousel/carousel-item.astro";
+import SideHero from "@cpluspatch/ui/sections/side-hero/side-hero.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { type Story, type StoryGroup, story } from "../story.ts";

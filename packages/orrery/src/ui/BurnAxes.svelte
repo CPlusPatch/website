@@ -1,6 +1,6 @@
 <script lang="ts">
 import type { Burn } from "@cpluspatch/orbit";
-import { segmentedClasses } from "@cpluspatch/ui/components/segmented-control.ts";
+import { segmentedClasses } from "@cpluspatch/ui/ui/segmented-control/segmented-control.ts";
 import { STEPS } from "../burning.ts";
 import NumberField from "./NumberField.svelte";
 

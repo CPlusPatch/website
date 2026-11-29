@@ -1,6 +1,6 @@
 <script lang="ts">
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
+import Button from "@cpluspatch/ui/ui/button/button.svelte";
+import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { type BenchGroup, type Pick, pickId, pickPath } from "./bench.ts";
 
 /**

@@ -3,12 +3,12 @@
  * The sections in components/page/ read it from here.
  */
 
-import type Heatmap from "@cpluspatch/ui/astro/blocks/heatmap/heatmap.astro";
-import type MediaCard from "@cpluspatch/ui/astro/blocks/media-card.astro";
-import type Quote from "@cpluspatch/ui/astro/blocks/quote.astro";
-import type Stat from "@cpluspatch/ui/astro/blocks/stat.astro";
-import type { DisplayEffect } from "@cpluspatch/ui/astro/sections/display/display-menu.astro";
-import type { DialogueNode } from "@cpluspatch/ui/behaviours/interactive-message.ts";
+import type Heatmap from "@cpluspatch/ui/blocks/heatmap/heatmap.astro";
+import type MediaCard from "@cpluspatch/ui/blocks/media-card/media-card.astro";
+import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import type Quote from "@cpluspatch/ui/blocks/quote/quote.astro";
+import type Stat from "@cpluspatch/ui/blocks/stat/stat.astro";
+import type { DisplayEffect } from "@cpluspatch/ui/sections/display/display-menu.astro";
 import type { ComponentProps } from "astro/types";
 import flaviScreenshot from "../images/assets/flavi-screenshot.png";
 import homeDark from "../images/assets/home-dark.webp";

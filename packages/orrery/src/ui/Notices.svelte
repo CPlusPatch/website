@@ -1,7 +1,7 @@
 <script lang="ts">
 import { iconSvg } from "@cpluspatch/ui";
-import { alertClasses, alertPrefix } from "@cpluspatch/ui/components/alert.ts";
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
+import { alertClasses, alertPrefix } from "@cpluspatch/ui/ui/alert/alert.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 import { onDestroy } from "svelte";
 import type { NoticeVariant } from "./notices.ts";
 

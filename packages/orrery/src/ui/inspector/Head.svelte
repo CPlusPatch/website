@@ -2,7 +2,7 @@
 import { styleOf } from "@cpluspatch/render";
 import type { Body } from "@cpluspatch/sim";
 import { iconSvg } from "@cpluspatch/ui";
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";
 import { getDocument, getView } from "../../state/context.ts";

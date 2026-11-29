@@ -5,7 +5,7 @@ const REFRESH_MS = 250;
 
 <script lang="ts">
 import type { EditScene, Units } from "@cpluspatch/render";
-import { cardClasses } from "@cpluspatch/ui/components/card.ts";
+import { cardClasses } from "@cpluspatch/ui/ui/card/card.ts";
 import { tick, untrack } from "svelte";
 import { getDocument, getView } from "../../state/context.ts";
 import BurnEditor from "../BurnEditor.svelte";

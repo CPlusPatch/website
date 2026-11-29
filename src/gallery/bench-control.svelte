@@ -1,11 +1,11 @@
 <script lang="ts">
-import Combobox from "@cpluspatch/ui/svelte/ui/combobox.svelte";
-import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
-import Input from "@cpluspatch/ui/svelte/ui/input.svelte";
-import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
-import Select from "@cpluspatch/ui/svelte/ui/select.svelte";
-import SwatchPicker from "@cpluspatch/ui/svelte/ui/swatch-picker.svelte";
-import Toggle from "@cpluspatch/ui/svelte/ui/toggle.svelte";
+import Combobox from "@cpluspatch/ui/ui/combobox/combobox.svelte";
+import ControlRow from "@cpluspatch/ui/ui/control-row/control-row.svelte";
+import Input from "@cpluspatch/ui/ui/input/input.svelte";
+import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
+import Select from "@cpluspatch/ui/ui/select/select.svelte";
+import SwatchPicker from "@cpluspatch/ui/ui/swatch-picker/swatch-picker.svelte";
+import Toggle from "@cpluspatch/ui/ui/toggle/toggle.svelte";
 import { ICONS } from "../../packages/ui/src/icons.ts";
 import type { Preview } from "./bench.ts";
 import BenchTiles from "./bench-tiles.svelte";

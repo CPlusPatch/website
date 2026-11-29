@@ -7,7 +7,7 @@ import {
     type Units,
     type View,
 } from "@cpluspatch/render";
-import { alertClasses, alertPrefix } from "@cpluspatch/ui/components/alert.ts";
+import { alertClasses, alertPrefix } from "@cpluspatch/ui/ui/alert/alert.ts";
 import { onDestroy } from "svelte";
 import type { Attachment } from "svelte/attachments";
 import { cue } from "../audio/cues.ts";

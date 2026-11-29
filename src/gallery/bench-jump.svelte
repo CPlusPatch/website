@@ -1,6 +1,6 @@
 <script lang="ts">
-import type { ComboboxOption } from "@cpluspatch/ui/components/combobox.ts";
-import Combobox from "@cpluspatch/ui/svelte/ui/combobox.svelte";
+import Combobox from "@cpluspatch/ui/ui/combobox/combobox.svelte";
+import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 
 /**
  * The bar's field for going to another component: type a name and press

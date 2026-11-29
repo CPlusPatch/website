@@ -1,7 +1,7 @@
-import Icon from "@cpluspatch/ui/astro/icon.astro";
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
-import ButtonGroup from "@cpluspatch/ui/astro/ui/button-group.astro";
 import { TONES } from "@cpluspatch/ui/lib/tone.ts";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
+import ButtonGroup from "@cpluspatch/ui/ui/button-group/button-group.astro";
+import Icon from "@cpluspatch/ui/ui/icon/icon.astro";
 import { SIZES, type StoryGroup, story, title } from "../story.ts";
 
 const SIZE_TITLES = { lg: "Large", default: "Default", sm: "Small" } as const;

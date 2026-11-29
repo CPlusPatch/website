@@ -1,4 +1,4 @@
-import Kbd from "@cpluspatch/ui/astro/ui/kbd.astro";
+import Kbd from "@cpluspatch/ui/ui/kbd/kbd.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 export const kbd: StoryGroup[] = [

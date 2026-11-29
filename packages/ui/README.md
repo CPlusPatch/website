@@ -13,12 +13,12 @@ Licensed under the [LGPL-3.0-only](COPYING.LESSER), with the [GPL](COPYING) it b
 | Import | What |
 |---|---|
 | `@cpluspatch/ui/styles.css` | Reset, tokens, themes, typography |
-| `@cpluspatch/ui/components.css` | The CSS of every component (or `components/<name>.css` for one) |
+| `@cpluspatch/ui/components.css` | The CSS of every component (or `<tier>/<name>/<name>.css` for one) |
 | `@cpluspatch/ui` | Class builders, types and helpers. Safe on the server |
-| `@cpluspatch/ui/behaviours/<name>.ts` | The scripts, as `initX(root)` functions |
+| `@cpluspatch/ui/<tier>/<name>/<name>.behaviour.ts` | The scripts, as `initX(root)` functions |
 | `@cpluspatch/ui/lib/<name>.ts` | Smaller helpers (`theme-init.ts`, `image.ts`, ...) |
-| `@cpluspatch/ui/astro/<path>` | Astro components, in `ui/`, `blocks/` and `sections/` |
-| `@cpluspatch/ui/svelte/<path>` | Svelte components: a subset of the Astro ones, at the same paths |
+| `@cpluspatch/ui/<tier>/<name>/<name>.astro` | Astro components, in `ui/`, `blocks/`, `sections/` and `desktop/` |
+| `@cpluspatch/ui/<tier>/<name>/<name>.svelte` | Svelte components: a subset of the Astro ones, in the same folders |
 
 It ships source as written (`.ts`, `.astro`, `.css`), so you need a bundler like Astro or Vite.
 
@@ -63,7 +63,7 @@ The library doesn't load any fonts. It uses `--font-inter` and `--font-jetbrains
 A behaviour is a function that attaches to markup that already exists, whoever rendered it:
 
 ```ts
-import { initDropdown, initDropdowns } from "@cpluspatch/ui/behaviours/dropdown.ts";
+import { initDropdown, initDropdowns } from "@cpluspatch/ui/ui/dropdown/dropdown.behaviour.ts";
 
 const stop = initDropdown(element); // one element, returns a cleanup
 const stopAll = initDropdowns(document); // everything inside a scope
@@ -90,7 +90,7 @@ Three things the Astro components take from outside:
 
 - **Icons.** The icons a component draws itself (a dropdown's chevron, say) are a built-in set of 22 Lucide icons, in `ICONS` and `iconSvg()`. Icons you choose are an `icon="lucide:name"` prop, and any name outside the built-in set goes to `astro-icon`.
 - **Images.** Props take a URL or `{ src, width, height, srcset? }`. The Astro components also take an imported `ImageMetadata` and optimize it with `astro:assets`.
-- **Code.** `blocks/code.astro` shows whatever HTML is in its slot, so any highlighter works. With an empty slot it uses Astro's `<Code>` (Shiki).
+- **Code.** `blocks/code/code.astro` shows whatever HTML is in its slot, so any highlighter works. With an empty slot it uses Astro's `<Code>` (Shiki).
 
 ## Astro
 
@@ -98,7 +98,7 @@ Three things the Astro components take from outside:
 
 ```astro
 ---
-import Button from "@cpluspatch/ui/astro/ui/button.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 ---
 <Button href="/about" variant="outline">About</Button>
 ```
@@ -109,7 +109,7 @@ import Button from "@cpluspatch/ui/astro/ui/button.astro";
 
 ```svelte
 <script lang="ts">
-    import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
+    import Button from "@cpluspatch/ui/ui/button/button.svelte";
 </script>
 
 <Button href="/about" variant="outline">About</Button>

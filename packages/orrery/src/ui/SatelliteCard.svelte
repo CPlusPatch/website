@@ -8,8 +8,8 @@ import {
 } from "@cpluspatch/render";
 import type { SatelliteFacts } from "@cpluspatch/sim";
 import { iconSvg } from "@cpluspatch/ui";
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
-import { cardClasses } from "@cpluspatch/ui/components/card.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
+import { cardClasses } from "@cpluspatch/ui/ui/card/card.ts";
 import { flushSync, onMount, untrack } from "svelte";
 import { FOCUS_ICON } from "./buttons.ts";
 import { LABELS } from "./satellite-groups.ts";

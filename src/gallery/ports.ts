@@ -3,26 +3,26 @@
  * playground.svelte). Only Svelte imports, since a client island loads it.
  */
 
-import Badge from "@cpluspatch/ui/svelte/ui/badge.svelte";
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
-import Combobox from "@cpluspatch/ui/svelte/ui/combobox.svelte";
-import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
-import Dropdown from "@cpluspatch/ui/svelte/ui/dropdown.svelte";
-import Input from "@cpluspatch/ui/svelte/ui/input.svelte";
-import Kbd from "@cpluspatch/ui/svelte/ui/kbd.svelte";
-import OptionItem from "@cpluspatch/ui/svelte/ui/option-item.svelte";
-import OptionList from "@cpluspatch/ui/svelte/ui/option-list.svelte";
-import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
-import Ruler from "@cpluspatch/ui/svelte/ui/ruler.svelte";
-import SearchField from "@cpluspatch/ui/svelte/ui/search-field.svelte";
-import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
-import Select from "@cpluspatch/ui/svelte/ui/select.svelte";
-import SwatchPicker from "@cpluspatch/ui/svelte/ui/swatch-picker.svelte";
-import TabList from "@cpluspatch/ui/svelte/ui/tab-list.svelte";
-import TabPanel from "@cpluspatch/ui/svelte/ui/tab-panel.svelte";
-import Tile from "@cpluspatch/ui/svelte/ui/tile.svelte";
-import TilePicker from "@cpluspatch/ui/svelte/ui/tile-picker.svelte";
-import Toggle from "@cpluspatch/ui/svelte/ui/toggle.svelte";
+import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
+import Button from "@cpluspatch/ui/ui/button/button.svelte";
+import Combobox from "@cpluspatch/ui/ui/combobox/combobox.svelte";
+import ControlRow from "@cpluspatch/ui/ui/control-row/control-row.svelte";
+import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.svelte";
+import Input from "@cpluspatch/ui/ui/input/input.svelte";
+import Kbd from "@cpluspatch/ui/ui/kbd/kbd.svelte";
+import OptionItem from "@cpluspatch/ui/ui/option-item/option-item.svelte";
+import OptionList from "@cpluspatch/ui/ui/option-list/option-list.svelte";
+import PreviewFrame from "@cpluspatch/ui/ui/preview-frame/preview-frame.svelte";
+import Ruler from "@cpluspatch/ui/ui/ruler/ruler.svelte";
+import SearchField from "@cpluspatch/ui/ui/search-field/search-field.svelte";
+import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
+import Select from "@cpluspatch/ui/ui/select/select.svelte";
+import SwatchPicker from "@cpluspatch/ui/ui/swatch-picker/swatch-picker.svelte";
+import TabList from "@cpluspatch/ui/ui/tabs/tab-list.svelte";
+import TabPanel from "@cpluspatch/ui/ui/tabs/tab-panel.svelte";
+import Tile from "@cpluspatch/ui/ui/tile/tile.svelte";
+import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
+import Toggle from "@cpluspatch/ui/ui/toggle/toggle.svelte";
 import type { Component } from "svelte";
 import type { PortName } from "./story.ts";
 

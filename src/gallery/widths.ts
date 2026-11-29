@@ -1,4 +1,4 @@
-import type { PreviewWidth } from "@cpluspatch/ui/components/preview-frame.ts";
+import type { PreviewWidth } from "@cpluspatch/ui/ui/preview-frame/preview-frame.ts";
 
 /**
  * Typical viewport widths, for the `?width=` of a story's page

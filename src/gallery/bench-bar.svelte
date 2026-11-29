@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { ComboboxOption } from "@cpluspatch/ui/components/combobox.ts";
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
+import Button from "@cpluspatch/ui/ui/button/button.svelte";
+import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
+import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import type { Snippet } from "svelte";
 import BenchJump from "./bench-jump.svelte";
 

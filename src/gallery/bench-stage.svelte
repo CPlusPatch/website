@@ -1,6 +1,6 @@
 <script lang="ts">
 import { isFill } from "@cpluspatch/ui/lib/preview-width.ts";
-import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
+import PreviewFrame from "@cpluspatch/ui/ui/preview-frame/preview-frame.svelte";
 import { onMount } from "svelte";
 import type { Backdrop } from "./bench.ts";
 import BenchChip from "./bench-chip.svelte";

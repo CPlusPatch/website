@@ -1,4 +1,4 @@
-import { buttonClasses } from "@cpluspatch/ui/components/button.ts";
+import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 
 /** The classes of a small button in the dialog. */
 export const classes = (

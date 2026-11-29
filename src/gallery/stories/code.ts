@@ -1,4 +1,4 @@
-import Code from "@cpluspatch/ui/astro/blocks/code.astro";
+import Code from "@cpluspatch/ui/blocks/code/code.astro";
 import { type StoryGroup, story } from "../story.ts";
 
 const TS = `/** Writes the pointer position on each subscriber, once a frame. */

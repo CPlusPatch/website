@@ -1,5 +1,5 @@
-import Accordion from "@cpluspatch/ui/astro/blocks/accordion/accordion.astro";
-import AccordionItem from "@cpluspatch/ui/astro/blocks/accordion/accordion-item.astro";
+import Accordion from "@cpluspatch/ui/blocks/accordion/accordion.astro";
+import AccordionItem from "@cpluspatch/ui/blocks/accordion/accordion-item.astro";
 import { BODY, type StoryGroup, story } from "../story.ts";
 
 const ITEMS = [
