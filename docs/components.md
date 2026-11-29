@@ -50,6 +50,22 @@ Rules every component follows:
 - It works without JavaScript. A control that needs JS stays hidden until the script runs.
 - Animations stop under `prefers-reduced-motion: reduce`.
 
+## Layout
+
+A component never sizes or places itself. It fills the box it's given, and the parent places it with a layout class. The classes are in `packages/ui/src/styles/layout.css`, in `@layer ui.layout`. They're plain CSS, so any framework can use them. See [Every Layout](https://every-layout.dev) for the ideas behind them.
+
+Each class reads its own properties, set in a `style` attribute or a rule. They don't inherit, so a layout inside another one keeps its own defaults.
+
+| Class | What it does | Properties (default) |
+| --- | --- | --- |
+| `.stack` | Children in a column | `--stack-gap` (`--space-md`) |
+| `.cluster` | Children in a row that wraps, centered on the cross axis | `--cluster-gap` (`--space-sm`), `--cluster-justify` (`flex-start`) |
+| `.bar` | One row that never wraps. Children keep their size, and `.bar__fill` takes the rest. Add `.bar__fill--truncate` to the `.bar__fill` element to cut its text with an ellipsis instead of wrapping | `--bar-gap` (`--space-sm`) |
+| `.grid` | As many equal columns as fit | `--grid-gap` (`--space-md`), `--grid-min` (`16rem`, the narrowest column) |
+| `.reel` | One row that scrolls sideways and snaps to each child, with a fade on the edge that hides content | `--reel-gap` (`--space-sm`), `--reel-fade` (`--space-md`, `0` turns it off) |
+
+A reel needs a focusable child, or `tabindex="0"` and an accessible name on the reel itself, so keyboard users can scroll it.
+
 ## Icons, images and code
 
 Only the `.astro` files import `astro` or `astro-icon`. These three have plain contracts so other frameworks can fill them:

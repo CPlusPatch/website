@@ -1,0 +1,189 @@
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
+
+/*
+ * Layout primitives: classes that place their children, and nothing else.
+ *
+ * Each has its own custom properties, registered without an initial value
+ * and without inheriting, so a primitive inside another never picks up the
+ * outer one's setting.
+ */
+
+@layer ui.layout {
+    @property --stack-gap {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --cluster-gap {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --cluster-justify {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --bar-gap {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --grid-gap {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --grid-min {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --reel-gap {
+        syntax: "*";
+        inherits: false;
+    }
+
+    @property --reel-fade {
+        syntax: "*";
+        inherits: false;
+    }
+
+    /* Registered, so the fade lengths can animate. */
+    @property --reel-fade-start {
+        syntax: "<length>";
+        inherits: false;
+        initial-value: 0px;
+    }
+
+    @property --reel-fade-end {
+        syntax: "<length>";
+        inherits: false;
+        initial-value: 0px;
+    }
+
+    @keyframes reel-fade {
+        0% {
+            --reel-fade-start: 0px;
+            --reel-fade-end: var(--reel-fade, var(--space-md));
+        }
+
+        5%,
+        95% {
+            --reel-fade-start: var(--reel-fade, var(--space-md));
+            --reel-fade-end: var(--reel-fade, var(--space-md));
+        }
+
+        100% {
+            --reel-fade-start: var(--reel-fade, var(--space-md));
+            --reel-fade-end: 0px;
+        }
+    }
+
+    /* Children in a column, a gap apart. */
+    .stack {
+        display: flex;
+        flex-direction: column;
+        gap: var(--stack-gap, var(--space-md));
+    }
+
+    /* Children in a row that wraps. */
+    .cluster {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: var(--cluster-justify, flex-start);
+        gap: var(--cluster-gap, var(--space-sm));
+    }
+
+    /* One row that never wraps: children keep their size, .bar__fill takes the rest. */
+    .bar {
+        display: flex;
+        align-items: center;
+        gap: var(--bar-gap, var(--space-sm));
+
+        > * {
+            flex: none;
+        }
+
+        > .bar__fill {
+            flex: 1 1 0;
+            /* Lets the text wrap or truncate instead of holding the row open. */
+            min-inline-size: 0;
+        }
+    }
+
+    .bar__fill--truncate {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* As many columns as fit, each at least --grid-min wide. */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, var(--grid-min, 16rem)), 1fr)
+            );
+        gap: var(--grid-gap, var(--space-md));
+    }
+
+    /* One row that scrolls sideways, snapping to each child. */
+    .reel {
+        display: flex;
+        gap: var(--reel-gap, var(--space-sm));
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        /* Proximity: mandatory pulls focus scrolling back to the first child. */
+        scroll-snap-type: inline proximity;
+        /* Snapped children land clear of the fade. */
+        scroll-padding-inline: var(--reel-fade, var(--space-md));
+
+        /*
+         * Snapping undoes the scroll that reveals a focused child (the last snap
+         * points are clamped), and the fade hides its focus ring at the edge.
+         */
+        &:has(:focus-visible) {
+            --reel-fade: 0px;
+
+            scroll-snap-type: none;
+        }
+
+        > * {
+            flex: none;
+            scroll-snap-align: start;
+        }
+
+        /* Fade the edge that hides children. Without overflow there's no timeline. */
+        @supports (animation-timeline: scroll()) {
+            mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 var(--reel-fade-start),
+                #000 calc(100% - var(--reel-fade-end)),
+                transparent
+            );
+            animation-name: reel-fade;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: scroll(self inline);
+
+            &:dir(rtl) {
+                mask-image: linear-gradient(
+                    to left,
+                    transparent,
+                    #000 var(--reel-fade-start),
+                    #000 calc(100% - var(--reel-fade-end)),
+                    transparent
+                );
+            }
+        }
+    }
+}

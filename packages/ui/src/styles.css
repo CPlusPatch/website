@@ -20,4 +20,5 @@
 @import "./styles/styles.css";
 @import "./styles/containers.css";
 @import "./styles/typography.css";
+@import "./styles/layout.css";
 @import "./styles/utilities.css";
