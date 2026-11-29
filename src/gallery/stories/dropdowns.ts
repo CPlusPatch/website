@@ -1,5 +1,6 @@
 import Dropdown from "@cpluspatch/ui/astro/ui/dropdown.astro";
 import { type StoryGroup, story } from "../story.ts";
+import Stack from "../story-stack.astro";
 
 const CONTENT =
     "<p>Any content goes here: settings, links or a short form.</p>";
@@ -38,6 +39,27 @@ export const dropdowns: StoryGroup[] = [
                     align: "end",
                 },
                 { slot: CONTENT, title: "Aligned to the end" },
+            ),
+            story(
+                "right-edge",
+                Stack,
+                {
+                    style: "width: 100%; display: flex; flex-direction: column; align-items: flex-end; min-height: 15rem",
+                },
+                {
+                    title: "Aligned to the start, at the right edge of the page",
+                    children: [
+                        story(
+                            "panel",
+                            Dropdown,
+                            {
+                                id: "story-dropdown-right-edge",
+                                label: "Options",
+                            },
+                            { slot: CONTENT },
+                        ),
+                    ],
+                },
             ),
             story(
                 "hide-label",

@@ -121,7 +121,7 @@ The Svelte icon only draws the built-in icons. It has no `astro-icon` fallback.
 
 Current browsers. The CSS uses nesting, `@layer`, `:has()`, container queries, `popover` and `@property`, and doesn't downlevel any of it. If you need older ones, run it through lightningcss with your own targets, like this site does.
 
-A few things are only an improvement where supported. Dropdown panels sit under their button with anchor positioning, and are centered on screen without it. Textareas grow with their content through `field-sizing`, and without it they stay at `rows` lines.
+A few things are only an improvement where supported. Dropdown and launcher panels and the combobox list float in the top layer by their trigger with anchor positioning, and flip to another side when there's no room. Without it, dropdown panels are centered on screen and the combobox list sits under its field in the page. Textareas grow with their content through `field-sizing`, and without it they stay at `rows` lines.
 
 ## Without JavaScript
 

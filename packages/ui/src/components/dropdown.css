@@ -84,17 +84,12 @@
 
         .dropdown__panel {
             width: min(20rem, 100vw - 2 * var(--space-md));
-            margin: 0;
             padding: var(--space-md);
             color: var(--color-text);
             background-color: var(--color-surface-raised);
             border: var(--border-width) solid var(--color-border-strong);
             border-radius: var(--radius);
             box-shadow: 0 var(--space-sm) var(--space-lg) rgb(0 0 0 / 0.2);
-            /* Within the space around the button (or the viewport, centred). */
-            max-height: calc(100% - var(--space-md));
-            overflow-y: auto;
-            overscroll-behavior: contain;
 
             &:popover-open {
                 display: flex;
@@ -102,22 +97,9 @@
                 gap: var(--space-md);
             }
 
-            /* Under the button where anchor positioning exists; centred otherwise. */
-            @supports (position-area: bottom) {
-                margin-top: var(--space-xs);
-                position-try-fallbacks: flip-block;
-
-                &.dropdown__panel--align-start {
-                    position-area: bottom span-right;
-                }
-
-                &.dropdown__panel--align-end {
-                    position-area: bottom span-left;
-                }
-            }
-
-            @supports not (position-area: bottom) {
-                margin: auto;
+            /* The side it lines up with; components/floating.css flips it when there's no room. */
+            &.dropdown__panel--align-end {
+                --floating-inline: span-inline-start;
             }
         }
 

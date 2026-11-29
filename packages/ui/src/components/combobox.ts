@@ -11,6 +11,10 @@ export interface ComboboxOption {
 export const comboboxClasses = (className?: ClassValue): string[] =>
     cx("combobox", className);
 
+/** The classes of a <Combobox>'s listbox: a popover that floats by the field. */
+export const comboboxListClasses = (): string[] =>
+    cx("combobox__listbox", "floating");
+
 /** The prefix of the listbox and option ids: `id`, or one made from `name` so renders match. */
 export const comboboxPrefix = (id: string | undefined, name: string): string =>
     id ?? `combobox-${name}`;

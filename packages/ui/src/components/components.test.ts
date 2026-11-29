@@ -180,6 +180,7 @@ Deno.test("dropdown collapse and panel alignment", () => {
     assertEquals(dropdownPanelClasses(), [
         "dropdown__panel",
         "dropdown__panel--align-start",
+        "floating",
     ]);
     assertEquals(dropdownPanelClasses("end")[1], "dropdown__panel--align-end");
 });

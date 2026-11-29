@@ -3,6 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import {
     type ComboboxOption,
     comboboxClasses,
+    comboboxListClasses,
     comboboxListId,
     comboboxOptionId,
     comboboxPrefix,
@@ -74,7 +75,8 @@ const picked = options.find((option) => option.value === value);
     {/* biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: it's a <ul> so the list keeps its semantics */}
     {/* biome-ignore-start lint/a11y/useFocusableInteractive: the options are never focused; the input points at them with aria-activedescendant */}
     <ul
-        class="combobox__listbox"
+        class:list={comboboxListClasses()}
+        popover="manual"
         role="listbox"
         id={comboboxListId(prefix)}
         aria-label={label}

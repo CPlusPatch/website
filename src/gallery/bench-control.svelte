@@ -139,10 +139,3 @@ const read = (event: Event) => {
         />
     {/if}
 </ControlRow>
-
-<style>
-/* The icon field sits at the inspector's start edge, so its list may be as wide as the inspector's content. */
-:global(.bench-combobox .combobox__listbox) {
-    max-inline-size: 18rem;
-}
-</style>

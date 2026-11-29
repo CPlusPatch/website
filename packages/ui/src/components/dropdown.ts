@@ -31,4 +31,5 @@ export const dropdownLabelClasses = (hideLabel?: boolean): string[] =>
 /** The classes of a <Dropdown>'s panel. */
 export const dropdownPanelClasses = (
     align: DropdownAlign = "start",
-): string[] => cx("dropdown__panel", `dropdown__panel--align-${align}`);
+): string[] =>
+    cx("dropdown__panel", `dropdown__panel--align-${align}`, "floating");

@@ -3,12 +3,14 @@ import type { ComponentProps } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 import {
     filterOptions,
+    floatList,
     nextActiveIndex,
     startIndex,
 } from "../../behaviours/combobox.ts";
 import {
     type ComboboxOption,
     comboboxClasses,
+    comboboxListClasses,
     comboboxListId,
     comboboxOptionId,
     comboboxPrefix,
@@ -75,6 +77,11 @@ const expanded = $derived(open && shown.length > 0);
 const current = $derived(expanded ? shown[active] : undefined);
 // Blank it has no box (see the CSS), so it can't have so much as a space in it.
 const emptyText = $derived(open && shown.length === 0 ? "No matches" : "");
+
+// Top layer, so nothing covers or clips the list. Before the scroll below, which needs it shown.
+$effect(() => {
+    if (list) floatList(list, expanded);
+});
 
 // Set when the pointer made an option active: it's under the pointer already.
 let skipScroll = false;
@@ -218,7 +225,8 @@ const onfocusout = (event: FocusEvent) => {
         ><Icon name="lucide:chevron-down" aria-hidden="true" /></span
     ><ul
         bind:this={list}
-        class="combobox__listbox"
+        class={comboboxListClasses()}
+        popover="manual"
         role="listbox"
         id={comboboxListId(prefix)}
         aria-label={label}

@@ -61,6 +61,10 @@ const FONT_OPTIONS = [
     { value: "display", label: "Display" },
 ];
 
+/** Pushes a story's one child to the right edge of the page. */
+const AT_RIGHT_EDGE =
+    "width: 100%; display: flex; flex-direction: column; align-items: flex-end";
+
 /** A combobox in a box with room for its open list, which floats over the page. */
 const comboboxStory = (
     name: string,
@@ -582,6 +586,58 @@ export const forms: StoryGroup[] = [
                 options: ICON_OPTIONS,
                 placeholder: "heart",
             }),
+            story(
+                "right-edge",
+                Stack,
+                { style: `${AT_RIGHT_EDGE}; min-height: 15rem` },
+                {
+                    title: "At the right edge of the page",
+                    children: [
+                        story("field", Combobox, {
+                            id: "story-combobox-right-edge",
+                            name: "story-combobox-right-edge",
+                            label: "Icon",
+                            options: ICON_OPTIONS,
+                            style: "width: 12rem",
+                        }),
+                    ],
+                },
+            ),
+            story(
+                "clipped",
+                Stack,
+                {},
+                {
+                    title: "In a box that scrolls, before a sticky bar",
+                    children: [
+                        story(
+                            "box",
+                            Stack,
+                            {
+                                style: `${INSPECTOR_WIDTH}; height: 5rem; padding: var(--space-sm); overflow: auto; border: var(--border-width) solid var(--color-border)`,
+                            },
+                            {
+                                children: [
+                                    story("field", Combobox, {
+                                        id: "story-combobox-clipped",
+                                        name: "story-combobox-clipped",
+                                        label: "Icon",
+                                        options: ICON_OPTIONS,
+                                    }),
+                                ],
+                            },
+                        ),
+                        story(
+                            "bar",
+                            Stack,
+                            {
+                                style: `${INSPECTOR_WIDTH}; position: sticky; inset-block-start: 0; z-index: 1; padding: var(--space-md); background-color: var(--color-surface-raised)`,
+                            },
+                            { slot: "A sticky bar with a z-index" },
+                        ),
+                    ],
+                },
+            ),
         ],
     },
     {

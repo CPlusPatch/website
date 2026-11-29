@@ -9,9 +9,22 @@
  * Typing filters the options. Only an option can be the value: leaving the
  * field puts the last pick back. A pick fires a bubbling `comboboxchange`
  * event on the root, with the value in `detail.value`. The root gets
- * `data-ready`, which the CSS waits for before it shows the chevron.
+ * `data-ready`, which the CSS waits for before it shows the chevron. Where
+ * CSS anchor positioning exists, the listbox is a manual popover that floats
+ * by the field, shown and hidden here. Elsewhere it's an ordinary list under
+ * the field.
  */
 import { behaviour } from "./behaviour.ts";
+
+/** Whether the listbox can be a popover anchored to the field: the CSS only floats it then. */
+export const canFloat = (): boolean =>
+    typeof CSS !== "undefined" &&
+    CSS.supports("(position-area: bottom) and (anchor-scope: all)");
+
+/** Opens or closes the listbox as a popover, where the browser floats it. */
+export const floatList = (list: HTMLElement, expanded: boolean): void => {
+    if (canFloat()) list.togglePopover(expanded);
+};
 
 /** The options whose label or value has the query in it, in any case. */
 export const filterOptions = <T extends { value: string; label: string }>(
@@ -97,6 +110,7 @@ const combobox = behaviour(".combobox", (root, signal) => {
         const expanded = open && shown.length > 0;
 
         listbox.hidden = !expanded;
+        floatList(listbox, expanded);
         input.setAttribute("aria-expanded", String(expanded));
         empty.textContent = open && shown.length === 0 ? "No matches" : "";
         for (const choice of choices) {
@@ -278,7 +292,10 @@ const combobox = behaviour(".combobox", (root, signal) => {
 
     root.toggleAttribute("data-ready", true);
 
-    return () => root.removeAttribute("data-ready");
+    return () => {
+        root.removeAttribute("data-ready");
+        floatList(listbox, false);
+    };
 });
 
 export const initCombobox = combobox.init;

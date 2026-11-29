@@ -28,27 +28,14 @@
 
         .launcher__panel {
             width: min(16rem, 100vw - 2 * var(--space-md));
-            margin: 0;
             padding: var(--space-sm);
             color: var(--color-text);
             background-color: var(--color-surface-raised);
             border: var(--border-width) solid var(--color-border-strong);
             border-radius: var(--radius);
             box-shadow: var(--shadow-overlay);
-            max-height: calc(100% - var(--space-md));
-            overflow-y: auto;
-            overscroll-behavior: contain;
-
-            /* Above the button where anchor positioning exists; centred otherwise. */
-            @supports (position-area: top) {
-                margin-bottom: var(--space-xs);
-                position-area: top span-right;
-                position-try-fallbacks: flip-block;
-            }
-
-            @supports not (position-area: top) {
-                margin: auto;
-            }
+            /* Above the button, as it's meant for the bottom of the screen. */
+            --floating-block: block-start;
         }
 
         .launcher__list {

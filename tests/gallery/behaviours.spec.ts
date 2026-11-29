@@ -1321,3 +1321,80 @@ test.describe("a search field", () => {
         await expect(page.locator(".search-field__hint")).toBeHidden();
     });
 });
+
+test.describe("a floating panel", () => {
+    const stories = [
+        {
+            id: "combobox/right-edge",
+            trigger: (page: import("@playwright/test").Page) =>
+                page.getByRole("combobox", { name: "Icon" }),
+            panel: (page: import("@playwright/test").Page) =>
+                page.getByRole("listbox", { name: "Icon" }),
+        },
+        {
+            id: "combobox/clipped",
+            trigger: (page: import("@playwright/test").Page) =>
+                page.getByRole("combobox", { name: "Icon" }),
+            panel: (page: import("@playwright/test").Page) =>
+                page.getByRole("listbox", { name: "Icon" }),
+        },
+        {
+            id: "dropdown/right-edge",
+            trigger: (page: import("@playwright/test").Page) =>
+                page.getByRole("button", { name: "Options" }),
+            panel: (page: import("@playwright/test").Page) =>
+                page.locator(".dropdown__panel"),
+        },
+    ];
+
+    for (const { id, trigger, panel } of stories) {
+        for (const width of [1280, 390]) {
+            test(`${id} stays on the page and on top at ${width} wide`, async ({
+                page,
+            }) => {
+                await page.setViewportSize({ width, height: 800 });
+                await open(page, id);
+                await trigger(page).click();
+                if (id.startsWith("combobox"))
+                    await page.keyboard.press("ArrowDown");
+                const box = panel(page);
+                await expect(box).toBeVisible();
+
+                const rect = await box.boundingBox();
+                expect(rect).not.toBeNull();
+                const {
+                    x,
+                    y,
+                    width: w,
+                    height: h,
+                } = rect as NonNullable<typeof rect>;
+                const view = await page.evaluate(() => ({
+                    scroll: document.documentElement.scrollWidth,
+                    client: document.documentElement.clientWidth,
+                    height: innerHeight,
+                }));
+                expect(view.scroll).toBeLessThanOrEqual(view.client);
+                expect(x).toBeGreaterThanOrEqual(0);
+                expect(y).toBeGreaterThanOrEqual(0);
+                expect(x + w).toBeLessThanOrEqual(view.client);
+                expect(y + h).toBeLessThanOrEqual(view.height);
+
+                const points = [
+                    { px: x + 4, py: y + 4 },
+                    { px: x + w / 2, py: y + h / 2 },
+                    { px: x + w - 4, py: y + h - 4 },
+                ];
+                for (const { px, py } of points) {
+                    const onTop = await box.evaluate(
+                        (el, at) =>
+                            el.contains(
+                                document.elementFromPoint(at.px, at.py),
+                            ),
+                        { px, py },
+                    );
+                    expect(onTop, `at ${px}, ${py}`).toBe(true);
+                }
+            });
+        }
+    }
+});
