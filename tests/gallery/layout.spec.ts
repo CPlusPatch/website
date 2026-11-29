@@ -14,7 +14,6 @@ const NARROW = PREVIEW_WIDTHS.filter((w) => w.id !== "tablet").map((w) => ({
  * primitives to fix.
  */
 const CLIPS: Record<string, string> = {
-    "carousel/many": "the pips clip under a mask instead of scrolling",
     "heatmap/calendar": "month labels run past their column",
     "heatmap/life": "month labels run past their column",
     "logos/default":

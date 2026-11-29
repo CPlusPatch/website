@@ -242,7 +242,7 @@ export const layout: StoryGroup[] = [
         title: "Reel",
         category: "primitives",
         description:
-            "One row that scrolls sideways and fades the edge that hides children. --reel-gap sets the space and --reel-fade the fade, 0 for none.",
+            "One row that scrolls sideways and fades the edge that hides children. --reel-gap sets the space and --scroll-fade the fade, 0 for none.",
         min: "full",
         stories: [
             story(

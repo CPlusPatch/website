@@ -50,39 +50,41 @@
         inherits: false;
     }
 
-    @property --reel-fade {
+    @property --scroll-fade {
         syntax: "*";
         inherits: false;
     }
 
     /* Registered, so the fade lengths can animate. */
-    @property --reel-fade-start {
+    @property --scroll-fade-start {
         syntax: "<length>";
         inherits: false;
         initial-value: 0px;
     }
 
-    @property --reel-fade-end {
+    @property --scroll-fade-end {
         syntax: "<length>";
         inherits: false;
         initial-value: 0px;
     }
 
-    @keyframes reel-fade {
-        0% {
-            --reel-fade-start: 0px;
-            --reel-fade-end: var(--reel-fade, var(--space-md));
+    @keyframes scroll-fade-start {
+        from {
+            --scroll-fade-start: 0px;
         }
 
-        5%,
-        95% {
-            --reel-fade-start: var(--reel-fade, var(--space-md));
-            --reel-fade-end: var(--reel-fade, var(--space-md));
+        to {
+            --scroll-fade-start: var(--scroll-fade, var(--space-md));
+        }
+    }
+
+    @keyframes scroll-fade-end {
+        from {
+            --scroll-fade-end: var(--scroll-fade, var(--space-md));
         }
 
-        100% {
-            --reel-fade-start: var(--reel-fade, var(--space-md));
-            --reel-fade-end: 0px;
+        to {
+            --scroll-fade-end: 0px;
         }
     }
 
@@ -139,19 +141,15 @@
     .reel {
         display: flex;
         gap: var(--reel-gap, var(--space-sm));
-        overflow-x: auto;
-        overscroll-behavior-inline: contain;
         /* Proximity: mandatory pulls focus scrolling back to the first child. */
         scroll-snap-type: inline proximity;
-        /* Snapped children land clear of the fade. */
-        scroll-padding-inline: var(--reel-fade, var(--space-md));
 
         /*
          * Snapping undoes the scroll that reveals a focused child (the last snap
          * points are clamped), and the fade hides its focus ring at the edge.
          */
         &:has(:focus-visible) {
-            --reel-fade: 0px;
+            --scroll-fade: 0px;
 
             scroll-snap-type: none;
         }
@@ -160,30 +158,86 @@
             flex: none;
             scroll-snap-align: start;
         }
+    }
 
-        /* Fade the edge that hides children. Without overflow there's no timeline. */
-        @supports (animation-timeline: scroll()) {
+    /* Scrolls on one axis and fades the edge that hides content. */
+    :is(.reel, .scroll-fade) {
+        overflow-x: auto;
+        overscroll-behavior-inline: contain;
+        /* Scrolled-to content lands clear of the fade. */
+        scroll-padding-inline: var(--scroll-fade, var(--space-md));
+    }
+
+    .scroll-fade--block {
+        overflow-y: auto;
+        overscroll-behavior-block: contain;
+        scroll-padding-block: var(--scroll-fade, var(--space-md));
+    }
+
+    /*
+     * The fade follows the scroll, so it isn't motion. Without overflow
+     * there's no timeline, so both fades stay 0.
+     */
+    @supports (animation-timeline: scroll()) {
+        :is(.reel, .scroll-fade, .scroll-fade--block) {
+            animation-name: scroll-fade-start, scroll-fade-end;
+            /*
+             * Longhands, with the duration `auto`: the minifier turns the
+             * shorthand into a duration of 0s, which ends the animations
+             * before they start.
+             */
+            animation-duration: auto;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-range:
+                0 var(--scroll-fade, var(--space-md)),
+                calc(100% - var(--scroll-fade, var(--space-md))) 100%;
+
+            /* The mask would grey the text at the edges. */
+            @media (forced-colors: active) {
+                /* biome-ignore lint/complexity/noImportantStyles: beats the later RTL and block masks */
+                mask-image: none !important;
+            }
+        }
+
+        :is(.reel, .scroll-fade) {
             mask-image: linear-gradient(
                 to right,
                 transparent,
-                #000 var(--reel-fade-start),
-                #000 calc(100% - var(--reel-fade-end)),
+                #000 var(--scroll-fade-start),
+                #000 calc(100% - var(--scroll-fade-end)),
                 transparent
             );
-            animation-name: reel-fade;
-            animation-timing-function: linear;
-            animation-fill-mode: both;
             animation-timeline: scroll(self inline);
 
             &:dir(rtl) {
                 mask-image: linear-gradient(
                     to left,
                     transparent,
-                    #000 var(--reel-fade-start),
-                    #000 calc(100% - var(--reel-fade-end)),
+                    #000 var(--scroll-fade-start),
+                    #000 calc(100% - var(--scroll-fade-end)),
                     transparent
                 );
             }
+        }
+
+        /* Also undoes the RTL flip, since the block axis has none. */
+        .scroll-fade--block,
+        .scroll-fade--block:dir(rtl) {
+            mask-image: linear-gradient(
+                to bottom,
+                transparent,
+                #000 var(--scroll-fade-start),
+                #000 calc(100% - var(--scroll-fade-end)),
+                transparent
+            );
+            animation-timeline: scroll(self block);
+        }
+
+        .scroll-fade--end {
+            animation-name: scroll-fade-end;
+            animation-range: calc(100% - var(--scroll-fade, var(--space-md)))
+                100%;
         }
     }
 }

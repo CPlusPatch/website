@@ -73,40 +73,11 @@
             /* Equal columns the width of the widest label. min-width would hide the label from 1fr's minimum. */
             grid-auto-columns: minmax(max-content, 1fr);
             min-width: 0;
-            overflow-x: auto;
-            overscroll-behavior-inline: contain;
             scrollbar-width: none;
             border-radius: var(--segmented-inner-radius);
 
             /* No background: the fade shows the fieldset's surface, and its edge stays unmasked. */
             padding-block-end: var(--segmented-edge-size);
-
-            /* Fade the edge that hides options. Without overflow there's no timeline. */
-            @supports (animation-timeline: scroll()) {
-                --segmented-fade: var(--space-md);
-
-                mask-image: linear-gradient(
-                    to right,
-                    transparent,
-                    #000 var(--segmented-fade-start),
-                    #000 calc(100% - var(--segmented-fade-end)),
-                    transparent
-                );
-                animation-name: segmented-fade;
-                animation-timing-function: linear;
-                animation-fill-mode: both;
-                animation-timeline: scroll(self inline);
-
-                &:dir(rtl) {
-                    mask-image: linear-gradient(
-                        to left,
-                        transparent,
-                        #000 var(--segmented-fade-start),
-                        #000 calc(100% - var(--segmented-fade-end)),
-                        transparent
-                    );
-                }
-            }
         }
 
         .segmented__option {
@@ -272,37 +243,6 @@
                 background-color: HighlightText;
                 forced-color-adjust: none;
             }
-        }
-    }
-
-    /* Registered, so the fade lengths can animate. */
-    @property --segmented-fade-start {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0px;
-    }
-
-    @property --segmented-fade-end {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0px;
-    }
-
-    @keyframes segmented-fade {
-        0% {
-            --segmented-fade-start: 0px;
-            --segmented-fade-end: var(--segmented-fade);
-        }
-
-        5%,
-        95% {
-            --segmented-fade-start: var(--segmented-fade);
-            --segmented-fade-end: var(--segmented-fade);
-        }
-
-        100% {
-            --segmented-fade-start: var(--segmented-fade);
-            --segmented-fade-end: 0px;
         }
     }
 }

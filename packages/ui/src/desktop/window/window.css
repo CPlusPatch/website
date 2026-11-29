@@ -232,12 +232,11 @@
             }
 
             .window__body {
+                --scroll-fade: var(--space-lg);
+
                 flex: 1 1 auto;
                 min-height: 0;
                 padding: var(--space-md);
-                /* A focused link scrolls in with room around it, not flush with the bar. */
-                scroll-padding-block: var(--space-md);
-                overflow: auto;
                 overscroll-behavior: contain;
 
                 /*
@@ -247,43 +246,6 @@
                 &:focus-visible {
                     outline: none;
                 }
-            }
-        }
-    }
-
-    /*
-     * Fades the bottom edge of a framed body while there's more to scroll to.
-     * With no overflow the timeline is inactive and the fade stays at 0.
-     */
-    @supports (animation-timeline: scroll()) {
-        @property --window-fade {
-            syntax: "<length>";
-            inherits: false;
-            initial-value: 0px;
-        }
-
-        /* No `to`: the animation ends on the underlying 0px. */
-        @keyframes window-fade {
-            from {
-                --window-fade: var(--space-lg);
-            }
-        }
-
-        .window--framed .window__body {
-            mask-image: linear-gradient(
-                to bottom,
-                #000 calc(100% - var(--window-fade)),
-                transparent
-            );
-            animation-name: window-fade;
-            animation-timing-function: linear;
-            animation-fill-mode: both;
-            animation-timeline: scroll(self);
-            animation-range: calc(100% - var(--space-lg)) 100%;
-
-            /* The mask would grey the last line. */
-            @media (forced-colors: active) {
-                mask-image: none;
             }
         }
     }

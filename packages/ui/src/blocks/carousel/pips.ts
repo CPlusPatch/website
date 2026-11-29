@@ -41,26 +41,11 @@ export const bindPips = (
         });
     };
 
-    // It fades at an end only while pips are hidden past it. scrollLeft runs
-    // negative in RTL, so its size is the distance from the start.
-    const edges = () => {
-        const at = Math.abs(row.scrollLeft);
-        const max = row.scrollWidth - row.clientWidth;
-        row.toggleAttribute("data-fade-start", at > 1);
-        row.toggleAttribute("data-fade-end", at < max - 1);
-    };
-    row.addEventListener("scroll", edges, { passive: true, signal });
-
-    const resizes = new ResizeObserver(() => {
-        reveal();
-        edges();
-    });
+    const resizes = new ResizeObserver(reveal);
     resizes.observe(row);
     signal.addEventListener("abort", () => {
         resizes.disconnect();
         for (const pip of pips) pip.remove();
-        row.removeAttribute("data-fade-start");
-        row.removeAttribute("data-fade-end");
     });
 
     track.onChange((current) => {

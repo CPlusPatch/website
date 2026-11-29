@@ -2337,10 +2337,10 @@ test("a crowded window list fades the edge with more buttons past it, and a list
             const css = getComputedStyle(el);
             return {
                 start: Number.parseFloat(
-                    css.getPropertyValue("--taskbar-fade-start"),
+                    css.getPropertyValue("--scroll-fade-start"),
                 ),
                 end: Number.parseFloat(
-                    css.getPropertyValue("--taskbar-fade-end"),
+                    css.getPropertyValue("--scroll-fade-end"),
                 ),
             };
         });
@@ -2349,7 +2349,7 @@ test("a crowded window list fades the edge with more buttons past it, and a list
     await openAll(page);
     // The newest button is last, so the list is scrolled to its end.
     const atEnd = await fades();
-    // The keyframes read --taskbar-fade, one button and a gap wide.
+    // The keyframes read --scroll-fade, one button and a gap wide.
     expect(atEnd.start).toBe(48);
     expect(atEnd.end).toBe(0);
 
@@ -2520,7 +2520,8 @@ test("the desktop logs no errors", async ({ page, problems }) => {
 const fadeWidth = (page: Page) =>
     page.locator("#taskbar-windows").evaluate((list) => {
         const probe = document.createElement("div");
-        probe.style.inlineSize = "var(--taskbar-fade)";
+        probe.style.inlineSize =
+            getComputedStyle(list).getPropertyValue("--scroll-fade");
         // The list is a flex row, which would shrink it.
         probe.style.flex = "none";
         list.append(probe);

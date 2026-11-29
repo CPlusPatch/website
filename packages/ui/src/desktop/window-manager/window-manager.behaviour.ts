@@ -45,6 +45,7 @@ import {
     type Stack,
     top,
 } from "../../lib/window-layout.ts";
+import { FRAMED_BODY_CLASSES } from "../window/window.ts";
 
 type Managed = {
     id: string;
@@ -539,6 +540,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
     inset = length("--window-manager-inset-end");
     for (const { el, body, close: button } of managed.values()) {
         el.classList.add("window--framed");
+        body?.classList.add(...FRAMED_BODY_CLASSES);
         if (button) button.hidden = false;
         if (body && !body.hasAttribute("tabindex")) body.tabIndex = 0;
         // A focusable body needs a name: the path, not the title, which would
@@ -1047,7 +1049,10 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
             el.hidden = was.hidden;
             el.classList.remove("window--dragging");
             el.classList.remove("window--active");
-            if (!was.framed) el.classList.remove("window--framed");
+            if (!was.framed) {
+                el.classList.remove("window--framed");
+                body?.classList.remove(...FRAMED_BODY_CLASSES);
+            }
             el.style.removeProperty("z-index");
             el.style.removeProperty("--window-x");
             el.style.removeProperty("--window-y");

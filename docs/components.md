@@ -62,9 +62,10 @@ Each class reads its own properties, set in a `style` attribute or a rule. They 
 | `.cluster` | Children in a row that wraps, centered on the cross axis | `--cluster-gap` (`--space-sm`), `--cluster-justify` (`flex-start`) |
 | `.bar` | One row that never wraps. Children keep their size, and `.bar__fill` takes the rest. Add `.bar__fill--truncate` to the `.bar__fill` element to cut its text with an ellipsis instead of wrapping | `--bar-gap` (`--space-sm`) |
 | `.grid` | As many equal columns as fit | `--grid-gap` (`--space-md`), `--grid-min` (`16rem`, the narrowest column) |
-| `.reel` | One row that scrolls sideways and snaps to each child, with a fade on the edge that hides content | `--reel-gap` (`--space-sm`), `--reel-fade` (`--space-md`, `0` turns it off) |
+| `.reel` | One row that scrolls sideways and snaps to each child, with the same fade as `.scroll-fade` | `--reel-gap` (`--space-sm`), `--scroll-fade` |
+| `.scroll-fade` | Scrolls sideways and fades the edge that hides content. Add `.scroll-fade--block` to scroll up and down, and `.scroll-fade--end` to fade the end edge only. The modifiers need the base class | `--scroll-fade` (`--space-md`, `0` turns it off) |
 
-A reel needs a focusable child, or `tabindex="0"` and an accessible name on the reel itself, so keyboard users can scroll it.
+A reel or a `.scroll-fade` element needs a focusable child, or `tabindex="0"` and an accessible name on itself, so keyboard users can scroll it.
 
 ## Icons, images and code
 

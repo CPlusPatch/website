@@ -18,7 +18,11 @@ interface Props extends HTMLAttributes<"nav"> {
 const { label, class: className, ...rest } = Astro.props;
 ---
 
-<nav class:list={["sidebar-nav", className]} aria-label={label} {...rest}>
+<nav
+    class:list={["sidebar-nav", "scroll-fade", "scroll-fade--block", className]}
+    aria-label={label}
+    {...rest}
+>
     <slot />
 </nav>
 

@@ -23,7 +23,7 @@ const { id, label = "Open windows", class: className, ...rest } = Astro.props;
 
 <header class:list={["taskbar", className]} {...rest}>
     <div class="taskbar__start"><slot name="start" /></div>
-    <ul class="taskbar__windows" {id} aria-label={label}>
+    <ul class="taskbar__windows reel" {id} aria-label={label}>
         <slot />
     </ul>
     <div class="taskbar__tray"><slot name="tray" /></div>

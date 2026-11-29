@@ -6,6 +6,13 @@ export interface WindowOptions {
     class?: ClassValue;
 }
 
+/** What a framed body scrolls and fades with. A window manager adds them when it frames a window. */
+export const FRAMED_BODY_CLASSES = [
+    "scroll-fade",
+    "scroll-fade--block",
+    "scroll-fade--end",
+];
+
 /** The classes of a <Window>. */
 export const windowClasses = ({
     framed = false,

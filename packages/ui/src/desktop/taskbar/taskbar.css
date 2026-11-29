@@ -7,49 +7,11 @@
     ui.utilities;
 
 @layer ui.components {
-    /* Registered, so a scroll-driven animation can move them (see the list's fade). */
-    @property --taskbar-fade-start {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0px;
-    }
-
-    @property --taskbar-fade-end {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0px;
-    }
-
-    @keyframes taskbar-fade-start {
-        from {
-            --taskbar-fade-start: 0px;
-        }
-
-        to {
-            --taskbar-fade-start: var(--taskbar-fade);
-        }
-    }
-
-    @keyframes taskbar-fade-end {
-        from {
-            --taskbar-fade-end: var(--taskbar-fade);
-        }
-
-        to {
-            --taskbar-fade-end: 0px;
-        }
-    }
-
     /*
      * A bar of a launcher, the window buttons a window manager fills in, and
      * a tray. Until a script adds .taskbar--on, it's only its tray.
      */
     .taskbar {
-        /*
-         * A fade's width: a 44px button and the gap after it, so part of a
-         * button's icon or label is always under it.
-         */
-        --taskbar-fade: calc(var(--space-lg) + var(--space-md));
         /* The active rule's 3px and 2px more, so a ring clears the rule. */
         --taskbar-focus-inset: -5px;
 
@@ -69,57 +31,27 @@
         }
 
         .taskbar__windows {
-            display: flex;
+            /*
+             * A fade's width: a 44px button and the gap after it, so part of a
+             * button's icon or label is always under it.
+             */
+            --scroll-fade: calc(var(--space-lg) + var(--space-md));
+            --reel-gap: var(--space-xs);
+
             flex: 1;
             align-items: stretch;
             align-self: stretch;
-            gap: var(--space-xs);
             min-width: 0;
             margin: 0;
             padding: 0;
             list-style: none;
-            /* Not squeezed past 44px a button, so a crowded bar scrolls. */
-            overflow-x: auto;
             scrollbar-width: thin;
-            /* Scrolling stops on a button's edge, not through its icon. */
-            scroll-snap-type: x proximity;
-            /* The fade's width, so a button scrolled to clears it. */
-            scroll-padding-inline: var(--taskbar-fade);
-
-            /*
-             * A fade at each edge that has buttons past it. It follows the
-             * scroll, so it isn't motion. A list that doesn't overflow has no
-             * scroll range, so its animations are inactive and both fades
-             * stay 0.
-             */
-            @supports (animation-timeline: scroll()) {
-                mask-image: linear-gradient(
-                    to right,
-                    transparent,
-                    #000 var(--taskbar-fade-start),
-                    #000 calc(100% - var(--taskbar-fade-end)),
-                    transparent
-                );
-                /*
-                 * Longhands, with the duration `auto`: the minifier turns
-                 * the shorthand into a duration of 0s, which ends the
-                 * animations before they start.
-                 */
-                animation-name: taskbar-fade-start, taskbar-fade-end;
-                animation-duration: auto;
-                animation-timing-function: linear;
-                animation-fill-mode: both;
-                animation-timeline: scroll(self inline);
-                animation-range:
-                    0 var(--taskbar-fade),
-                    calc(100% - var(--taskbar-fade)) 100%;
-            }
 
             > li {
                 display: flex;
                 flex: 0 1 11rem;
+                /* Not squeezed past 44px a button, so a crowded bar scrolls. */
                 min-width: 2.75rem;
-                scroll-snap-align: start;
                 /* So a button can drop its label when it's too narrow for one. */
                 container-type: inline-size;
             }

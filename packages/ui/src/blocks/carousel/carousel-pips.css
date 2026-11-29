@@ -8,30 +8,12 @@
 
 @layer ui.components {
     .carousel-pips {
+        --scroll-fade: var(--space-lg);
+
         display: flex;
         flex: 1;
         min-inline-size: 0;
-        overflow: hidden;
-        mask-image: linear-gradient(
-            calc(var(--fade-flip, 1) * 90deg),
-            transparent,
-            #000 var(--fade-start, 0),
-            #000 calc(100% - var(--fade-end, 0)),
-            transparent
-        );
-
-        /* The gradient runs left to right; -90deg turns it round for RTL. */
-        &:dir(rtl) {
-            --fade-flip: -1;
-        }
-
-        &[data-fade-start] {
-            --fade-start: var(--space-lg);
-        }
-
-        &[data-fade-end] {
-            --fade-end: var(--space-lg);
-        }
+        scrollbar-width: none;
 
         /* The carousel's autoplay state, as hooks for the pips below. */
         .carousel[data-held] & {

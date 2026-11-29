@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import Button from "../../ui/button/button.astro";
 import Icon from "../../ui/icon/icon.astro";
-import { windowClasses } from "./window.ts";
+import { FRAMED_BODY_CLASSES, windowClasses } from "./window.ts";
 
 /**
  * One app's window. Without a window manager it is a plain titled section
@@ -86,7 +86,11 @@ const bodyName =
         </Button>
     </header>
     {/* A scroller isn't a tab stop in Safari, so a framed one is made to be. */}
-    <div class="window__body" tabindex={framed ? 0 : undefined} {...bodyName}>
+    <div
+        class:list={["window__body", framed && FRAMED_BODY_CLASSES]}
+        tabindex={framed ? 0 : undefined}
+        {...bodyName}
+    >
         <slot />
     </div>
 </section>
