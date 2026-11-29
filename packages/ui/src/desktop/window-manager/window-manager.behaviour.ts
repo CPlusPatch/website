@@ -2,6 +2,9 @@
  * A window manager for a desktop of <Window>s. It turns the plain sections
  * into draggable, resizable windows that stack, open and close, and undoes
  * all of it on cleanup. Placing and clamping are in lib/window-layout.ts.
+ * This file holds the state and the core. The window list, the arrow keys
+ * and dragging are in window-list.ts, window-keys.ts and window-drag.ts, and
+ * the maths without a DOM is in window-manager.ts.
  *
  * Root: `.window-manager`, the desktop. Its direct `.window` children, each
  * with an `id`, are the windows. A `<a href="#id">` anywhere on the page
@@ -33,76 +36,24 @@
 import { behaviour } from "../../lib/behaviour.ts";
 import {
     arrange,
-    clamp,
     DEFAULT_CASCADE,
     place,
     type Rect,
     raise,
     remove,
-    resize,
     reveal,
     type Size,
     type Stack,
     top,
 } from "../../lib/window-layout.ts";
 import { FRAMED_BODY_CLASSES } from "../window/window.ts";
-
-type Managed = {
-    id: string;
-    el: HTMLElement;
-    title: HTMLElement | null;
-    body: HTMLElement | null;
-    close: HTMLElement | null;
-    /** What was there before, to put back on cleanup. */
-    was: {
-        framed: boolean;
-        hidden: boolean;
-        bodyTabindex: boolean;
-        bodyRole: boolean;
-        bodyLabel: boolean;
-        /** The title's `aria-describedby`, or null if it had none. */
-        titleDescribedby: string | null;
-    };
-};
-
-type Drag = {
-    id: string;
-    pointerId: number;
-    /** The pointer and the window where the drag began. */
-    from: { x: number; y: number; rect: Rect };
-};
-
-/** The id a hash or `#href` names, or "" if it isn't valid percent-encoding. */
-const idOf = (hash: string) => {
-    try {
-        return decodeURIComponent(hash.slice(1));
-    } catch {
-        return "";
-    }
-};
+import { bindWindowDrag } from "./window-drag.ts";
+import { bindWindowKeys } from "./window-keys.ts";
+import { bindWindowList } from "./window-list.ts";
+import { EDITABLE, idOf, type Managed } from "./window-manager.ts";
 
 /** `focusVisible` is in Chromium and Firefox, but not yet in TypeScript's DOM types. */
 type FocusOptionsWithVisible = FocusOptions & { focusVisible?: boolean };
-
-/** How far an arrow key moves or resizes a window, in pixels, and with Shift. */
-const KEY_STEP = 16;
-const KEY_STEP_SHIFT = 64;
-
-const KEY_HINT =
-    "Arrow keys move the window, with Shift further. Control and the arrow keys resize it. Escape closes it.";
-
-/** The direction of each arrow key. */
-const ARROWS: Record<string, { x: number; y: number } | undefined> = {
-    ArrowLeft: { x: -1, y: 0 },
-    ArrowRight: { x: 1, y: 0 },
-    ArrowUp: { x: 0, y: -1 },
-    ArrowDown: { x: 0, y: 1 },
-};
-
-// Gives each manager's hint an id of its own.
-let hints = 0;
-
-const EDITABLE = "input, textarea, select, [contenteditable]";
 
 const windowManager = behaviour(".window-manager", (root, signal) => {
     const managed = new Map<string, Managed>();
@@ -145,7 +96,6 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
     const drawn = new Map<string, Size>();
     // Windows whose size is written as pixels: shrunk when placed, or resized.
     const sized = new Set<string>();
-    let drag: Drag | undefined;
     // Whether a window was opened, closed, moved or resized since the start.
     // Until then, the desk resizing lays out the opening windows afresh.
     let touched = false;
@@ -181,89 +131,20 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
     });
 
     const list = document.getElementById(root.dataset.windowList ?? "");
-    const listWasHidden = list?.hidden ?? false;
-    const items = new Map<
-        string,
-        { button: HTMLElement; state: HTMLElement }
-    >();
-
-    /** Makes a window's button: its icon, its title, and a note for when it's minimised. */
-    const makeItem = (id: string) => {
-        const win = managed.get(id);
-        if (!win) return;
-
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "bar taskbar__item";
-        button.dataset.window = id;
-
-        const icon = win.el.querySelector(".window__icon")?.cloneNode(true);
-        if (icon instanceof SVGElement) {
-            icon.setAttribute("class", "taskbar__icon");
-            icon.setAttribute("aria-hidden", "true");
-            button.append(icon);
-        }
-
-        const label = document.createElement("span");
-        label.className = "bar__fill bar__fill--truncate taskbar__label";
-        label.textContent = win.title?.textContent?.trim() ?? id;
-        // The full title, for when a crowded bar leaves only the icon.
-        button.title = label.textContent;
-
-        const state = document.createElement("span");
-        state.className = "taskbar__state";
-        state.textContent = " (minimised)";
-        state.hidden = true;
-        button.append(label, state);
-
-        items.set(id, { button, state });
-        const li = document.createElement("li");
-        li.append(button);
-        list?.append(li);
-    };
-
-    /** A crowded list scrolls: keeps the top window's button in view. */
-    const keepInView = (button: HTMLElement) => {
-        if (list && list.scrollWidth > list.clientWidth) {
-            button.scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
-    };
-
-    /** Brings the window list in step with the windows. */
-    const renderList = () => {
-        if (!list) return;
-
-        for (const [id, item] of items) {
-            if (rects.has(id)) continue;
-
-            item.button.closest("li")?.remove();
-            items.delete(id);
-        }
-
-        const active = top(stack);
-        let arrived: HTMLElement | undefined;
-        for (const id of opened) {
-            if (!items.has(id)) makeItem(id);
-
-            const item = items.get(id);
-            if (!item) continue;
-
-            const hidden = minimised.has(id);
-            item.button.classList.toggle("taskbar__item--minimised", hidden);
-            item.state.hidden = !hidden;
-            if (id === active) {
-                if (item.button.getAttribute("aria-current") !== "true") {
-                    arrived = item.button;
-                }
-                item.button.setAttribute("aria-current", "true");
-            } else item.button.removeAttribute("aria-current");
-        }
-
-        // An empty list would be announced as one, so it's hidden.
-        list.hidden = items.size === 0;
-
-        if (arrived) keepInView(arrived);
-    };
+    const windowList = list
+        ? bindWindowList(
+              list,
+              {
+                  managed,
+                  top: () => top(stack),
+                  // Wrapped: these are declared further down.
+                  minimise: (id) => minimise(id),
+                  show: (id, visible) => show(id, visible),
+                  dropStaleHash: () => dropStaleHash(),
+              },
+              signal,
+          )
+        : undefined;
 
     const render = () => {
         const active = top(stack);
@@ -309,7 +190,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
             else drawn.delete(id);
         }
 
-        renderList();
+        windowList?.render({ opened, minimised, active });
     };
 
     /** Sets where a window is meant to be, and shows it there. */
@@ -475,6 +356,31 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         rects.set(id, { ...meant, x: next.x, y: next.y });
         touched = true;
     };
+    /** Moves a window to `next`'s place, and makes that where it's meant to be. */
+    const move = (id: string, next: Rect) => {
+        const meant = rects.get(id);
+        if (!meant) return;
+
+        // A window shrunk by the desk keeps the size it's meant to have.
+        shown.set(id, next);
+        rects.set(id, { ...meant, x: next.x, y: next.y });
+        touched = true;
+        render();
+    };
+
+    /** Gives a window `next`'s size, and makes that what it's meant to be. */
+    const resizeTo = (id: string, next: Rect) => {
+        const meant = rects.get(id);
+        if (!meant) return;
+
+        // Like the native handle: a window moved in by a smaller
+        // desk keeps the place it's meant to have.
+        rects.set(id, { ...meant, width: next.width, height: next.height });
+        sized.add(id);
+        shown.set(id, next);
+        touched = true;
+        render();
+    };
 
     const show = (id: string, visible = true, opener?: string) => {
         open(id, opener);
@@ -488,10 +394,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         const win = managed.get(id);
         if (!win) return;
 
-        if (drag?.id === id) {
-            drag = undefined;
-            win.el.classList.remove("window--dragging");
-        }
+        drag.cancel(id);
         stack = remove(stack, id);
         minimised.delete(id);
         opened = opened.filter((other) => other !== id);
@@ -522,10 +425,7 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         const win = managed.get(id);
         if (!win || !rects.has(id) || minimised.has(id)) return;
 
-        if (drag?.id === id) {
-            drag = undefined;
-            win.el.classList.remove("window--dragging");
-        }
+        drag.cancel(id);
         minimised.add(id);
         stack = remove(stack, id);
         touched = true;
@@ -552,22 +452,6 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
                 body.setAttribute("aria-labelledby", pathId);
             }
         }
-    }
-
-    // Both sit outside every window, so `:scope > .window` doesn't find them.
-    const hint = document.createElement("div");
-    hint.className = "visually-hidden";
-    hint.id = `window-manager-hint-${hints++}`;
-    hint.textContent = KEY_HINT;
-    const status = document.createElement("div");
-    status.className = "visually-hidden";
-    status.setAttribute("role", "status");
-    root.append(hint, status);
-    for (const { title, was } of managed.values()) {
-        title?.setAttribute(
-            "aria-describedby",
-            [was.titleDescribedby, hint.id].filter(Boolean).join(" "),
-        );
     }
 
     // Side by side in document order, then stacked with the first on top.
@@ -712,74 +596,6 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         { signal },
     );
 
-    // The window list
-    list?.addEventListener(
-        "click",
-        (event) => {
-            if (!(event.target instanceof Element)) return;
-
-            const id =
-                event.target.closest<HTMLElement>("button")?.dataset.window;
-            if (!id || !items.has(id)) return;
-
-            // A click with no pointer, from a key, keeps the focus ring.
-            const visible = event.detail === 0;
-            if (id === top(stack)) {
-                minimise(id);
-                items.get(id)?.button.focus({ preventScroll: true });
-            } else {
-                show(id, visible);
-                dropStaleHash();
-            }
-        },
-        { signal },
-    );
-
-    // The browser only scrolls a focused button in once it's hidden entirely,
-    // so this also scrolls one that's partly under an edge fade.
-    list?.addEventListener(
-        "focusin",
-        (event) => {
-            if (!(event.target instanceof HTMLElement)) return;
-            if (list.scrollWidth <= list.clientWidth) return;
-
-            event.target.scrollIntoView({
-                block: "nearest",
-                inline: "nearest",
-            });
-        },
-        { signal },
-    );
-
-    // A wheel turns vertical scrolling into horizontal, as the list has no
-    // vertical scroll of its own. Not at the end it's scrolling toward, so the
-    // page isn't trapped.
-    list?.addEventListener(
-        "wheel",
-        (event) => {
-            if (event.ctrlKey || event.deltaX !== 0 || event.deltaY === 0)
-                return;
-
-            const room = list.scrollWidth - list.clientWidth;
-            if (room <= 0) return;
-
-            const unit =
-                event.deltaMode === WheelEvent.DOM_DELTA_LINE
-                    ? 16
-                    : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
-                      ? list.clientWidth
-                      : 1;
-            const delta = event.deltaY * unit;
-            const atEnd =
-                delta > 0 ? list.scrollLeft >= room - 1 : list.scrollLeft <= 0;
-            if (atEnd) return;
-
-            list.scrollLeft += delta;
-            event.preventDefault();
-        },
-        { signal },
-    );
-
     // Closing
     root.addEventListener(
         "click",
@@ -807,152 +623,35 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         { signal },
     );
 
-    // Moving and resizing with the keys
-    let announcing = 0;
-    /** Says what a key did. The text is cleared first, so the same one is read again. */
-    const announce = (text: string) => {
-        cancelAnimationFrame(announcing);
-        status.textContent = "";
-        announcing = requestAnimationFrame(() => {
-            status.textContent = text;
-        });
-    };
-    root.addEventListener(
-        "keydown",
-        (event) => {
-            const arrow = ARROWS[event.key];
-            if (!arrow || event.altKey || event.metaKey) return;
-            if (event.defaultPrevented) return;
-
-            const win = [...managed.values()].find(
-                ({ title }) => title === event.target,
-            );
-            const rect = win && shown.get(win.id);
-            const meant = win && rects.get(win.id);
-            if (!win || !rect || !meant) return;
-
-            // The page would scroll otherwise.
-            event.preventDefault();
-            const step = event.shiftKey ? KEY_STEP_SHIFT : KEY_STEP;
-            const name = win.title?.textContent?.trim() || win.id;
-            const next = event.ctrlKey
-                ? resize(
-                      rect,
-                      { width: arrow.x * step, height: arrow.y * step },
-                      desk(),
-                      cascade,
-                  )
-                : clamp(
-                      {
-                          ...rect,
-                          x: rect.x + arrow.x * step,
-                          y: rect.y + arrow.y * step,
-                      },
-                      desk(),
-                  );
-            const moved =
-                next.x !== rect.x ||
-                next.y !== rect.y ||
-                next.width !== rect.width ||
-                next.height !== rect.height;
-
-            if (!moved) {
-                announce(
-                    `${name} can't ${event.ctrlKey ? "resize" : "move"} further that way`,
-                );
-                return;
-            }
-
-            if (event.ctrlKey) {
-                // Like the native handle: a window moved in by a smaller
-                // desk keeps the place it's meant to have.
-                rects.set(win.id, {
-                    ...meant,
-                    width: next.width,
-                    height: next.height,
-                });
-                sized.add(win.id);
-            } else {
-                // A window shrunk by the desk keeps the size it's meant to have.
-                rects.set(win.id, { ...meant, x: next.x, y: next.y });
-            }
-            shown.set(win.id, next);
-            touched = true;
-            render();
-
-            if (event.ctrlKey) {
-                announce(`${name} resized to ${next.width} by ${next.height}`);
-            } else {
-                announce(`${name} moved to ${next.x}, ${next.y}`);
-            }
+    bindWindowKeys(
+        root,
+        {
+            managed,
+            rectOf: (id) => shown.get(id),
+            desk,
+            cascade: () => cascade,
+            move,
+            resizeTo,
         },
-        { signal },
+        signal,
     );
 
-    // Dragging
-    root.addEventListener(
-        "pointerdown",
-        (event) => {
-            if (event.button !== 0 || !event.isPrimary) return;
-            if (!(event.target instanceof Element)) return;
-
-            const bar = event.target.closest<HTMLElement>(".window__bar");
-            if (!bar || event.target.closest("button, a, input")) return;
-
-            const id = windowOf(bar);
-            const rect = id && shown.get(id);
-            if (!id || !rect) return;
-
-            // Focus the title so Escape closes this window. The press would
-            // otherwise move focus to the page, so it's cancelled.
-            event.preventDefault();
-            focusTitle(id, false);
-
-            touched = true;
-            bar.setPointerCapture(event.pointerId);
-            managed.get(id)?.el.classList.add("window--dragging");
-            drag = {
-                id,
-                pointerId: event.pointerId,
-                from: { x: event.clientX, y: event.clientY, rect },
-            };
+    const drag = bindWindowDrag(
+        root,
+        {
+            managed,
+            rectOf: (id) => shown.get(id),
+            desk,
+            windowOf,
+            focusTitle,
+            touched: () => {
+                touched = true;
+            },
+            move,
+            render,
         },
-        { signal },
+        signal,
     );
-    root.addEventListener(
-        "pointermove",
-        (event) => {
-            if (event.pointerId !== drag?.pointerId) return;
-
-            const { id, from } = drag;
-            const meant = rects.get(id);
-            if (!meant) return;
-
-            const next = clamp(
-                {
-                    ...from.rect,
-                    x: from.rect.x + event.clientX - from.x,
-                    y: from.rect.y + event.clientY - from.y,
-                },
-                desk(),
-            );
-            // A window shrunk by the desk keeps the size it's meant to have.
-            shown.set(id, next);
-            rects.set(id, { ...meant, x: next.x, y: next.y });
-            render();
-        },
-        { signal },
-    );
-    const drop = (event: PointerEvent) => {
-        if (event.pointerId !== drag?.pointerId) return;
-
-        const { id } = drag;
-        drag = undefined;
-        managed.get(id)?.el.classList.remove("window--dragging");
-        render();
-    };
-    root.addEventListener("pointerup", drop, { signal });
-    root.addEventListener("pointercancel", drop, { signal });
 
     // Resizing
     const deskObserver = new ResizeObserver(() => {
@@ -971,13 +670,6 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
         render();
     });
     deskObserver.observe(root);
-
-    // A narrower list can push the top window's button out of view.
-    const listObserver = new ResizeObserver(() => {
-        const current = list?.querySelector<HTMLElement>("[aria-current]");
-        if (current) keepInView(current);
-    });
-    if (list) listObserver.observe(list);
 
     // The native handle writes the window's own width and height as styles, so
     // only note them: rendering here would fight the drag of the handle.
@@ -1022,30 +714,10 @@ const windowManager = behaviour(".window-manager", (root, signal) => {
 
     return () => {
         deskObserver.disconnect();
-        listObserver.disconnect();
         windowObserver.disconnect();
-        cancelAnimationFrame(announcing);
-        hint.remove();
-        status.remove();
-
-        for (const { button } of items.values()) button.closest("li")?.remove();
-        items.clear();
-        if (list) list.hidden = listWasHidden;
-
         root.classList.remove("window-manager--on");
         if (rootTabindex) root.removeAttribute("tabindex");
-        for (const {
-            el,
-            title,
-            body,
-            close: button,
-            was,
-        } of managed.values()) {
-            if (was.titleDescribedby === null) {
-                title?.removeAttribute("aria-describedby");
-            } else {
-                title?.setAttribute("aria-describedby", was.titleDescribedby);
-            }
+        for (const { el, body, close: button, was } of managed.values()) {
             el.hidden = was.hidden;
             el.classList.remove("window--dragging");
             el.classList.remove("window--active");
