@@ -79,7 +79,7 @@
              * column scrolls and would clip it.
              */
             &:focus-visible {
-                outline: 2px solid var(--color-primary);
+                outline: var(--focus-ring-width) solid var(--focus-ring-color);
                 outline-offset: 0;
 
                 @media (forced-colors: active) {

@@ -10,9 +10,4 @@
     .tab-panel {
         padding-block-start: var(--space-sm);
     }
-
-    .tab-panel:focus-visible {
-        outline: 2px solid var(--color-primary);
-        outline-offset: 2px;
-    }
 }

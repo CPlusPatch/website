@@ -75,9 +75,6 @@
             }
 
             &:focus-visible {
-                outline: 2px solid var(--color-primary);
-                outline-offset: 2px;
-
                 @media (forced-colors: active) {
                     outline-color: Highlight;
                 }
@@ -127,7 +124,7 @@
              * window's flush outline and shows in every theme.
              */
             &:has(> .window__body:focus-visible) {
-                outline: 2px solid var(--color-primary);
+                outline: var(--focus-ring-width) solid var(--focus-ring-color);
                 outline-offset: 2px;
 
                 @media (forced-colors: active) {
@@ -152,7 +149,8 @@
                  * separates it from the active window's frame.
                  */
                 &:has(> .window__label .window__title:focus-visible) {
-                    outline: 2px solid var(--color-primary);
+                    outline: var(--focus-ring-width) solid
+                        var(--focus-ring-color);
                     outline-offset: -4px;
 
                     @media (forced-colors: active) {

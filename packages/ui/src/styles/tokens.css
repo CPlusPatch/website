@@ -124,6 +124,8 @@
         --radius: 0;
         --border-width: 1px;
         --border-color: var(--color-border);
+        --focus-ring-width: 2px;
+        --focus-ring-color: var(--color-primary);
         /* The shadow of a floating panel: the corner window, a framed window. */
         --shadow-overlay: 0 var(--space-sm) var(--space-lg) rgb(0 0 0 / 0.2);
         /* Behind a modal or sheet; darker in dark, where 0.4 barely dims. */

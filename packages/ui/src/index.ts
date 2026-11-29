@@ -7,6 +7,7 @@
  */
 
 export * from "./blocks/carousel/carousel.ts";
+export * from "./blocks/post/post.ts";
 export * from "./desktop/corner-window/corner-window.ts";
 export * from "./desktop/launcher/launcher.ts";
 export * from "./desktop/window/window.ts";
@@ -29,11 +30,13 @@ export * from "./ui/button/button.ts";
 export * from "./ui/card/card.ts";
 export * from "./ui/combobox/combobox.ts";
 export * from "./ui/control-row/control-row.ts";
+export * from "./ui/dialog/dialog.ts";
 export * from "./ui/dropdown/dropdown.ts";
 export * from "./ui/option-list/option-list.ts";
 export * from "./ui/preview-frame/preview-frame.ts";
 export * from "./ui/progress/progress.ts";
 export * from "./ui/ruler/ruler.ts";
+export * from "./ui/search-field/search-field.ts";
 export * from "./ui/segmented-control/segmented-control.ts";
 export * from "./ui/status/status.ts";
 export * from "./ui/swatch-picker/swatch-picker.ts";

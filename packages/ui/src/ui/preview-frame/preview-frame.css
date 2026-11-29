@@ -70,7 +70,7 @@
                     2
                 );
                 height: var(--preview-frame-thumb-height);
-                outline: 2px solid var(--color-primary);
+                outline: var(--focus-ring-width) solid var(--focus-ring-color);
                 outline-offset: -2px;
                 pointer-events: none;
             }

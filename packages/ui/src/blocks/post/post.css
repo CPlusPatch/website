@@ -305,11 +305,6 @@
                     block-size: 1rem;
                     color: var(--color-text-muted);
                 }
-
-                &:focus-visible {
-                    outline: 2px solid var(--color-primary);
-                    outline-offset: 2px;
-                }
             }
 
             .post__cw-text {

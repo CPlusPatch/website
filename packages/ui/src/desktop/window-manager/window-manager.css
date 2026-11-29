@@ -36,7 +36,6 @@
 
         /* Shown when every window is closed and focus is on the desk. */
         &:focus-visible {
-            outline: 2px solid var(--color-primary);
             outline-offset: -2px;
 
             @media (forced-colors: active) {
