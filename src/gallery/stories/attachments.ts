@@ -266,6 +266,37 @@ export const attachments: StoryGroup[] = [
                     ),
                 },
             ),
+            story(
+                "stacked",
+                AttachmentGroup,
+                { label: "Attachments", stacked: true },
+                {
+                    title: "Stacked",
+                    children: [
+                        story(
+                            "pdf",
+                            Attachment,
+                            {
+                                title: "cool-dashboard.pdf",
+                                icon: "lucide:file-text",
+                            },
+                            { slot: "PDF · 2.4 MB" },
+                        ),
+                        story(
+                            "image",
+                            Attachment,
+                            { title: "greg.jpg", image: greg },
+                            { slot: "JPG · 184 KB" },
+                        ),
+                        story(
+                            "code",
+                            Attachment,
+                            { title: "main.ts", icon: "lucide:file-code" },
+                            { slot: "TypeScript · 3 KB" },
+                        ),
+                    ],
+                },
+            ),
         ],
     },
 ];
