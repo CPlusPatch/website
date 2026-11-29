@@ -92,6 +92,16 @@ const reelItems = (count: number, width: string) =>
         ),
     );
 
+const scrollNotes = (count: number) =>
+    Array.from({ length: count }, (_, i) =>
+        story(
+            `note-${i + 1}`,
+            Card,
+            {},
+            { slot: `<h3>Note ${i + 1}</h3><p>Scrolls under the fade.</p>` },
+        ),
+    );
+
 const gridCards = (count: number) =>
     Array.from({ length: count }, (_, i) =>
         story(
@@ -258,6 +268,55 @@ export const layout: StoryGroup[] = [
                 {
                     title: "Fits without scrolling",
                     children: reelItems(2, "8rem"),
+                },
+            ),
+        ],
+    },
+    {
+        id: "scroll-fade",
+        title: "Scroll fade",
+        category: "primitives",
+        description:
+            "Scrolls on one axis and fades the edge that hides content. --scroll-fade sets the fade. Add scroll-fade--block for the block axis and scroll-fade--end to fade the end only.",
+        min: "full",
+        stories: [
+            story(
+                "block",
+                LayoutDemo,
+                {
+                    layout: "scroll-fade",
+                    class: "scroll-fade--block",
+                    style: "block-size: 12rem",
+                    role: "group",
+                    "aria-label": "Notes",
+                    tabindex: 0,
+                },
+                {
+                    title: "Block axis",
+                    children: [
+                        story(
+                            "list",
+                            LayoutDemo,
+                            { layout: "stack" },
+                            { children: scrollNotes(6) },
+                        ),
+                    ],
+                },
+            ),
+            story(
+                "end-only",
+                LayoutDemo,
+                {
+                    layout: "scroll-fade",
+                    class: "scroll-fade--end",
+                    role: "group",
+                    "aria-label": "Notes",
+                    tabindex: 0,
+                    style: "display: grid; grid-auto-flow: column; grid-auto-columns: 14rem; gap: var(--space-sm)",
+                },
+                {
+                    title: "End edge only",
+                    children: scrollNotes(8),
                 },
             ),
         ],

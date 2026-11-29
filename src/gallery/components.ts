@@ -85,8 +85,8 @@ const SEVERAL: Several[] = [
         id: "layout",
         title: "Layout",
         description:
-            "Classes that place their children: a column, a wrapping row, a one-line bar, a grid and a scrolling reel.",
-        groups: ["stack", "cluster", "bar", "grid", "reel"],
+            "Classes that place their children: a column, a wrapping row, a one-line bar, a grid, a scrolling reel and a fading scroller.",
+        groups: ["stack", "cluster", "bar", "grid", "reel", "scroll-fade"],
     },
 ];
 
