@@ -4,12 +4,12 @@ import { stack } from "../../data/technologies.ts";
 ---
 
 <Section id="stack" title="What I reach for">
-    <dl class="stack">
+    <dl class="tech-stack">
         {stack.map(({ label, items }) => (
-            <div class="stack__group">
-                <dt class="stack__label text-label">{label}</dt>
+            <div class="tech-stack__group">
+                <dt class="tech-stack__label text-label">{label}</dt>
                 <dd>
-                    <ul class="stack__items">
+                    <ul class="tech-stack__items">
                         {items.map((item) => (
                             <li>{item}</li>
                         ))}
@@ -23,13 +23,13 @@ import { stack } from "../../data/technologies.ts";
 <style>
 /* A plain list by how often each is used, rather than a wall of logos: the
 grouping says more than the brands do */
-.stack {
+.tech-stack {
     display: grid;
     width: 100%;
     container-type: inline-size;
 }
 
-.stack__group {
+.tech-stack__group {
     display: grid;
     gap: var(--space-xs) var(--space-lg);
     padding-block: var(--space-md);
@@ -45,11 +45,11 @@ grouping says more than the brands do */
     }
 }
 
-.stack__label {
+.tech-stack__label {
     color: var(--color-text-muted);
 }
 
-.stack__items {
+.tech-stack__items {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs) 0;
@@ -68,11 +68,11 @@ grouping says more than the brands do */
 }
 
 /* The most used, set heavier */
-.stack__group:first-child .stack__items {
+.tech-stack__group:first-child .tech-stack__items {
     font-weight: 600;
 }
 
-.stack__group:last-child .stack__items {
+.tech-stack__group:last-child .tech-stack__items {
     color: var(--color-text-muted);
 }
 </style>
