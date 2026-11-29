@@ -39,6 +39,8 @@ export type PortName =
     | "dropdown"
     | "input"
     | "kbd"
+    | "option-item"
+    | "option-list"
     | "preview-frame"
     | "ruler"
     | "search-field"

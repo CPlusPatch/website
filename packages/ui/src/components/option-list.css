@@ -1,0 +1,77 @@
+@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+
+@layer ui.components {
+    /* A menu-like list of radios, with no frame of its own: it sits in a panel. */
+    .option-list {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+
+        .option-list__label {
+            padding: var(--space-xs) var(--space-sm);
+            font: var(--type-meta);
+            color: var(--color-text-muted);
+        }
+    }
+
+    .option-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: 2rem;
+        padding: var(--space-xs) var(--space-sm);
+        font: var(--type-ui);
+        color: var(--color-text);
+        /* Concentric with a panel that pads its rows by --space-xs. */
+        border-radius: calc(var(--radius) - var(--space-xs));
+        cursor: pointer;
+        transition: background-color var(--transition);
+
+        /* Gated, since a tap would leave :hover stuck on. */
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--color-surface-raised);
+            }
+        }
+
+        &:has(:focus-visible) {
+            outline: 2px solid var(--color-primary);
+            outline-offset: -2px;
+        }
+
+        .option-item__preview {
+            display: flex;
+            flex: none;
+
+            /* No preview given. */
+            &:empty {
+                display: none;
+            }
+        }
+
+        .option-item__label {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .option-item__check {
+            flex: none;
+            width: 1em;
+            height: 1em;
+        }
+
+        /* Hidden but kept, so a pick doesn't change the row's width. */
+        &:not(:has(:checked)) .option-item__check {
+            visibility: hidden;
+        }
+
+        @media (forced-colors: active) {
+            &:has(:focus-visible) {
+                outline-color: Highlight;
+            }
+        }
+    }
+}

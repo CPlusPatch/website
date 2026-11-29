@@ -17,6 +17,7 @@ import { controlRowClasses, controlRowLabelClasses } from "./control-row.ts";
 import { cornerWindowClasses } from "./corner-window.ts";
 import { dialogClasses } from "./dialog.ts";
 import { dropdownClasses, dropdownPanelClasses } from "./dropdown.ts";
+import { optionItemClasses, optionListClasses } from "./option-list.ts";
 import { formatCount, postActionClasses, postClasses } from "./post.ts";
 import { previewFrameClasses } from "./preview-frame.ts";
 import { progressClasses } from "./progress.ts";
@@ -214,6 +215,12 @@ Deno.test("swatches", () => {
         swatchStyle(theme),
         "--swatch-color: red; --swatch-accent: blue",
     );
+});
+
+Deno.test("option list and item classes", () => {
+    assertEquals(optionListClasses(), ["option-list"]);
+    assertEquals(optionListClasses("x"), ["option-list", "x"]);
+    assertEquals(optionItemClasses("x"), ["option-item", "x"]);
 });
 
 Deno.test("tile classes and title", () => {

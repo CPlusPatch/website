@@ -10,6 +10,8 @@ import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
 import Dropdown from "@cpluspatch/ui/svelte/ui/dropdown.svelte";
 import Input from "@cpluspatch/ui/svelte/ui/input.svelte";
 import Kbd from "@cpluspatch/ui/svelte/ui/kbd.svelte";
+import OptionItem from "@cpluspatch/ui/svelte/ui/option-item.svelte";
+import OptionList from "@cpluspatch/ui/svelte/ui/option-list.svelte";
 import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
 import Ruler from "@cpluspatch/ui/svelte/ui/ruler.svelte";
 import SearchField from "@cpluspatch/ui/svelte/ui/search-field.svelte";
@@ -36,6 +38,8 @@ export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     dropdown: port(Dropdown),
     input: port(Input),
     kbd: port(Kbd),
+    "option-item": port(OptionItem),
+    "option-list": port(OptionList),
     "preview-frame": port(PreviewFrame),
     ruler: port(Ruler),
     "search-field": port(SearchField),

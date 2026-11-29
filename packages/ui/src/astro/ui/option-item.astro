@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { optionItemClasses } from "../../components/option-list.ts";
+import Icon from "../icon.astro";
+
+/**
+ * One row of an <OptionList>: a radio, a `label` and a check that shows
+ * when it's picked. The default slot is an optional preview before the
+ * label, hidden from assistive tech since it's only a picture.
+ */
+interface Props extends HTMLAttributes<"label"> {
+    /** Which radio group it belongs to. */
+    name: string;
+    value: string;
+    checked?: boolean;
+    label: string;
+}
+
+const {
+    name,
+    value,
+    checked = false,
+    label,
+    class: className,
+    ...rest
+} = Astro.props;
+---
+
+<label class:list={optionItemClasses(className)} {...rest}>
+    <input
+        class="visually-hidden"
+        type="radio"
+        name={name}
+        value={value}
+        checked={checked}
+    >
+    <span class="option-item__preview" aria-hidden="true"><slot /></span>
+    <span class="option-item__label">{label}</span>
+    <Icon name="lucide:check" class="option-item__check" aria-hidden="true" />
+</label>

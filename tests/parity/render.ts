@@ -6,6 +6,8 @@ import AstroControlRow from "@cpluspatch/ui/astro/ui/control-row.astro";
 import AstroDropdown from "@cpluspatch/ui/astro/ui/dropdown.astro";
 import AstroInput from "@cpluspatch/ui/astro/ui/input.astro";
 import AstroKbd from "@cpluspatch/ui/astro/ui/kbd.astro";
+import AstroOptionItem from "@cpluspatch/ui/astro/ui/option-item.astro";
+import AstroOptionList from "@cpluspatch/ui/astro/ui/option-list.astro";
 import AstroPreviewFrame from "@cpluspatch/ui/astro/ui/preview-frame.astro";
 import AstroRuler from "@cpluspatch/ui/astro/ui/ruler.astro";
 import AstroSearchField from "@cpluspatch/ui/astro/ui/search-field.astro";
@@ -41,6 +43,8 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroDropdown, PORTS.dropdown],
     [AstroInput, PORTS.input],
     [AstroKbd, PORTS.kbd],
+    [AstroOptionItem, PORTS["option-item"]],
+    [AstroOptionList, PORTS["option-list"]],
     [AstroPreviewFrame, PORTS["preview-frame"]],
     [AstroRuler, PORTS.ruler],
     [AstroSearchField, PORTS["search-field"]],

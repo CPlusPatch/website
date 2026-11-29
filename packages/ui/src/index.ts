@@ -17,6 +17,7 @@ export * from "./components/control-row.ts";
 export * from "./components/corner-window.ts";
 export * from "./components/dropdown.ts";
 export * from "./components/launcher.ts";
+export * from "./components/option-list.ts";
 export * from "./components/preview-frame.ts";
 export * from "./components/progress.ts";
 export * from "./components/ruler.ts";

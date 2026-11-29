@@ -26,6 +26,7 @@ import { logos } from "./logos.ts";
 import { masonry } from "./masonry.ts";
 import { mediaPlayer } from "./media-player.ts";
 import { messages } from "./messages.ts";
+import { optionList } from "./option-list.ts";
 import { postStories } from "./posts.ts";
 import { previewFrame } from "./preview-frame.ts";
 import { progress } from "./progress.ts";
@@ -60,6 +61,7 @@ export const groups: StoryGroup[] = [
     ...progress,
     ...tabsGroup,
     ...previewFrame,
+    ...optionList,
     ...ruler,
     ...scrollCue,
     ...forms,
