@@ -6,7 +6,13 @@
  * Opt out of the reset by importing the parts you want instead
  * (styles/tokens.css, styles/themes.css, ...); components.css is separate.
  */
-@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
 
 @import "./styles/preflight.css";
 @import "./styles/tokens.css";

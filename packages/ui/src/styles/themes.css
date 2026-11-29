@@ -4,7 +4,13 @@
  * Later themes override the default; to ship only some, import
  * themes/default.css plus the ones you want.
  */
-@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
 
 @import "./themes/default.css";
 @import "./themes/ocean.css";

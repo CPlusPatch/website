@@ -1,4 +1,10 @@
-@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
 
 @layer ui.components {
     .scroll-cue {

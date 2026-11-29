@@ -1,4 +1,10 @@
-@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
 
 @layer ui.components {
     /* The bar's border runs under the tabs and the actions; the selected tab's underline sits on it. */

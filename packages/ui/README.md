@@ -32,7 +32,7 @@ It ships source as written (`.ts`, `.astro`, `.css`), so you need a bundler like
 Everything is in a cascade layer, in this order:
 
 ```
-ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities
+ui.preflight, ui.tokens, ui.themes, ui.base, ui.layout, ui.components, ui.utilities
 ```
 
 Your own unlayered CSS always wins over the library's, so overriding something is just writing a rule.

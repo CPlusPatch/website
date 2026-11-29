@@ -4,7 +4,13 @@
  * parts (dropdown over button, navbar over dropdown) come after it; within
  * the ui.components layer, equal specificity is decided by this order.
  */
-@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
 
 @import "./ui/alert/alert.css";
 @import "./ui/avatar/avatar.css";
