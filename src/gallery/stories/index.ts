@@ -22,6 +22,7 @@ import { forms } from "./forms.ts";
 import { heatmap } from "./heatmap.ts";
 import { iconList } from "./icon-list.ts";
 import { kbd } from "./kbd.ts";
+import { layout } from "./layout.ts";
 import { logos } from "./logos.ts";
 import { masonry } from "./masonry.ts";
 import { mediaPlayer } from "./media-player.ts";
@@ -49,6 +50,7 @@ export const groups: StoryGroup[] = [
     ...buttons,
     ...badges,
     ...kbd,
+    ...layout,
     ...status,
     ...avatars,
     ...alerts,

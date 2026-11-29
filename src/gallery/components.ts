@@ -81,6 +81,13 @@ const SEVERAL: Several[] = [
             "Microblog posts, as they look in a feed and boxed on their own.",
         groups: ["post", "post-boxed"],
     },
+    {
+        id: "layout",
+        title: "Layout",
+        description:
+            "Classes that place their children: a column, a wrapping row, a one-line bar, a grid and a scrolling reel.",
+        groups: ["stack", "cluster", "bar", "grid", "reel"],
+    },
 ];
 
 /** Path segments the gallery keeps for itself. */
