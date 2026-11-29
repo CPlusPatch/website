@@ -1,6 +1,136 @@
 import { PREVIEW_WIDTHS } from "../../src/gallery/widths.ts";
 import { expect, test } from "./fixtures.ts";
-import { stories } from "./stories.ts";
+import { groups, stories } from "./stories.ts";
+
+/** The narrow widths the clipping check runs at, in px. */
+const NARROW = PREVIEW_WIDTHS.filter((w) => w.id !== "tablet").map((w) => ({
+    id: w.id,
+    px: Number.parseFloat(w.width) * 16,
+}));
+
+/**
+ * Stories with a box whose content is wider than it at a narrow width, by
+ * story id, and why: the baseline from 2026-11-29, for the layout
+ * primitives to fix.
+ */
+const CLIPS: Record<string, string> = {
+    "carousel/many": "the pips clip under a mask instead of scrolling",
+    "heatmap/calendar": "month labels run past their column",
+    "heatmap/life": "month labels run past their column",
+    "logos/default":
+        "on purpose: the marquee's track is wider than the window onto it",
+    "sidebar/collapsed": "a link's label is wider than the collapsed group",
+    "terminal/default": "a long output line doesn't wrap",
+};
+
+/**
+ * No box in a story is narrower than its content at the narrow widths:
+ * nothing in its flow sticks out of it, or is cut off by it. Allowed: a box
+ * that scrolls, text that ends in an ellipsis, and what's placed on purpose
+ * past an edge (absolute boxes and pseudo-elements, like a ring or a hit
+ * area, and a negative margin). A group at a time.
+ */
+for (const group of groups) {
+    test(`${group.id} clips nothing`, async ({ page }) => {
+        await page.goto(group.path);
+        const found = new Map<string, string>();
+        for (const { id, px } of NARROW) {
+            await page.setViewportSize({ width: px, height: 800 });
+            const over = await page.evaluate(() => {
+                const scrolls = (style: CSSStyleDeclaration) =>
+                    style.overflowX === "auto" || style.overflowX === "scroll";
+                // How far the in-flow content of `box` reaches past its right padding edge.
+                const reach = (box: Element) => {
+                    const edge =
+                        box.getBoundingClientRect().left +
+                        box.clientLeft +
+                        box.clientWidth;
+                    let most = 0;
+                    // `bleed`: how far a negative margin above has let this content reach on purpose.
+                    const walk = (node: Node, bleed: number) => {
+                        for (const child of node.childNodes) {
+                            if (child instanceof Text) {
+                                const range = document.createRange();
+                                range.selectNodeContents(child);
+                                for (const rect of range.getClientRects()) {
+                                    most = Math.max(
+                                        most,
+                                        rect.right - edge - bleed,
+                                    );
+                                }
+                                continue;
+                            }
+                            if (!(child instanceof Element)) continue;
+                            const style = getComputedStyle(child);
+                            if (
+                                style.position === "absolute" ||
+                                style.position === "fixed"
+                            ) {
+                                continue;
+                            }
+                            const rect = child.getBoundingClientRect();
+                            const reaches =
+                                bleed +
+                                Math.max(
+                                    0,
+                                    -Number.parseFloat(style.marginRight),
+                                );
+                            if (rect.width > 0) {
+                                most = Math.max(
+                                    most,
+                                    rect.right - edge - reaches,
+                                );
+                            }
+                            // A box that scrolls or clips answers for its own content, and so does a drawing.
+                            if (
+                                child instanceof SVGElement ||
+                                style.overflowX !== "visible"
+                            ) {
+                                continue;
+                            }
+                            walk(child, reaches);
+                        }
+                    };
+                    walk(box, 0);
+                    return most;
+                };
+                return [
+                    ...document.querySelectorAll(
+                        "[data-story] .story-preview *",
+                    ),
+                ]
+                    .filter((el) => {
+                        const style = getComputedStyle(el);
+                        // scrollWidth counts everything that sticks out, so it rules boxes out cheaply.
+                        return (
+                            el.scrollWidth - el.clientWidth > 1 &&
+                            el.clientWidth > 1 &&
+                            !scrolls(style) &&
+                            style.textOverflow !== "ellipsis"
+                        );
+                    })
+                    .map((el) => ({ el, by: reach(el) }))
+                    .filter(({ by }) => by > 1)
+                    .map(({ el, by }) => ({
+                        story:
+                            el.closest<HTMLElement>("[data-story]")?.dataset
+                                .story ?? "",
+                        box: `${el.tagName.toLowerCase()}.${[...el.classList].join(".")} by ${by.toFixed(1)}px`,
+                    }));
+            });
+            for (const { story, box } of over) {
+                if (!found.has(story)) found.set(story, `${box} at ${id}`);
+            }
+        }
+        const unexpected = [...found].filter(([story]) => !(story in CLIPS));
+        const fixed = group.stories
+            .map((s) => s.id)
+            .filter((story) => story in CLIPS && !found.has(story));
+        expect(unexpected.map(([s, box]) => `${s}: ${box}`)).toEqual([]);
+        // A fixed story leaves the baseline, so it can't regress unseen.
+        expect(fixed, "fixed: take them out of CLIPS").toEqual([]);
+    });
+}
 
 /**
  * No story is wider than the page at any of the gallery's preview widths:
