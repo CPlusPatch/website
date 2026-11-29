@@ -239,3 +239,20 @@ export const controlRows = (controls: Control[]): Control[][] => {
 
     return rows;
 };
+
+/**
+ * The control values that differ from the story's own, in control order,
+ * as the footer's chips. Empty without a story or controls.
+ */
+export const changedValues = (
+    story: BenchStory | undefined,
+    query: string,
+): { key: string; value: string }[] => {
+    if (!story) return [];
+
+    const values = valuesOf(story, query);
+
+    return story.controls
+        .filter((control) => values[control.key] !== control.value)
+        .map(({ key }) => ({ key, value: String(values[key]) }));
+};

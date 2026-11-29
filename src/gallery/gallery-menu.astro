@@ -12,19 +12,36 @@ type Props = {
     current?: string;
     /** Passed on to the dropdown, for the page to show and hide it. */
     class?: string;
+    /** A small chevron button, for beside a title. Without it the button says "Components". */
+    iconOnly?: boolean;
 };
 
-const { current, class: className } = Astro.props;
+const { current, class: className, iconOnly } = Astro.props;
+const trigger = iconOnly
+    ? ({
+          hideLabel: true,
+          icon: "lucide:chevron-down",
+          variant: "ghost",
+          size: "sm",
+          triggerTitle: "All components",
+          class: "gallery-menu--icon",
+      } as const)
+    : ({
+          icon: "lucide:menu",
+          collapseBelow: "30rem",
+          class: className,
+      } as const);
 ---
 
-<Dropdown
-    class={className}
-    id="gallery-menu"
-    label="Components"
-    icon="lucide:menu"
-    collapseBelow="30rem"
->
+<Dropdown id="gallery-menu" label="Components" {...trigger}>
     <SidebarNav label="Components">
         <GalleryNav {current} />
     </SidebarNav>
 </Dropdown>
+
+<style is:global>
+/* The icon is the chevron, so the dropdown's own is dropped. */
+.gallery-menu--icon .dropdown__chevron {
+    display: none;
+}
+</style>

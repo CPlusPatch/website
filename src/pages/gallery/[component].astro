@@ -36,6 +36,11 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { component, previous, next } = Astro.props;
 const category = categories.find((c) => c.id === component.category);
 const siblings = category?.components ?? [];
+// The jump field's options: every component, in gallery order. No icons, as
+// the Svelte icon only draws the built-in ones, which the categories' aren't.
+const jump = categories.flatMap((c) =>
+    c.components.map((item) => ({ value: item.id, label: item.title })),
+);
 const sources = [...new Set(component.groups.map(sourceOf))];
 // A component of several groups shows each group's tags with the group.
 const [firstGroup] = component.groups;
@@ -82,7 +87,10 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
     <Bench
         client:load
         title={component.title}
-        position={`${category?.title} · ${siblings.indexOf(component) + 1} of ${siblings.length}`}
+        category={{ id: component.category, title: category?.title ?? "" }}
+        position={`${siblings.indexOf(component) + 1} of ${siblings.length}`}
+        {jump}
+        componentId={component.id}
         previous={stepTo(previous)}
         next={stepTo(next)}
         description={component.description}
@@ -91,8 +99,10 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
         {tags}
         {groups}
     >
+        <Fragment slot="menu">
+            <GalleryMenu current={component.id} iconOnly />
+        </Fragment>
         <Fragment slot="actions">
-            <GalleryMenu current={component.id} />
             <SchemeSwitch />
         </Fragment>
     </Bench>

@@ -1,8 +1,10 @@
 <script lang="ts">
+import type { ComboboxOption } from "@cpluspatch/ui/components/combobox.ts";
 import { onMount, type Snippet } from "svelte";
 import {
     type Backdrop,
     type BenchGroup,
+    changedValues,
     firstPick,
     type Pick,
     parseHash,
@@ -11,6 +13,7 @@ import {
     pickPath,
 } from "./bench.ts";
 import BenchBar from "./bench-bar.svelte";
+import BenchFooter from "./bench-footer.svelte";
 import BenchInspector from "./bench-inspector.svelte";
 import BenchList from "./bench-list.svelte";
 import BenchPane from "./bench-pane.svelte";
@@ -39,12 +42,22 @@ import type { Tag } from "./story.ts";
 type Props = {
     /** The component's title, for the bar. */
     title: string;
-    /** Where the component sits in its category, for the bar. */
+    /** The component's category, for the bar. */
+    category: { id: string; title: string };
+    /** Where the component sits in its category, like "2 of 16", for the bar. */
     position: string;
     previous?: { href: string; title: string };
     next?: { href: string; title: string };
-    /** The bar's menus, which come from the page as an Astro slot. */
+    /** Every component, for the bar's jump field. */
+    jump: ComboboxOption[];
+    /** The id of the component whose page this is. */
+    componentId: string;
+    /** The bar's Components menu, which comes from the page as an Astro slot. */
+    menu?: Snippet;
+    /** The bar's colour switch, from the page too. */
     actions?: Snippet;
+    /** Only so the page's two named slots type-check: Astro types more than one child by this. */
+    children?: Snippet;
     description?: string;
     sources: string[];
     /** Whether the component lives in this site, not the library. */
@@ -55,9 +68,13 @@ type Props = {
 
 const {
     title,
+    category,
     position,
     previous,
     next,
+    jump,
+    componentId,
+    menu,
     actions,
     description,
     sources,
@@ -183,7 +200,17 @@ onMount(() => {
 
 <div class="bench">
     <div class="bench__panel">
-        <BenchBar {title} {position} {previous} {next} {actions} />
+        <BenchBar
+            {title}
+            {category}
+            {position}
+            {previous}
+            {next}
+            {jump}
+            current={componentId}
+            {menu}
+            {actions}
+        />
         <div class="bench__columns">
             <nav class="bench__list" aria-label="Stories">
                 <BenchList
@@ -246,6 +273,11 @@ onMount(() => {
                         {/each}
                     {/if}
                 </div>
+                <BenchFooter
+                    {id}
+                    changes={changedValues(story, current.query)}
+                    {mounted}
+                />
             </div>
             <aside class="bench__inspector" aria-label="Inspector">
                 <BenchInspector
@@ -277,6 +309,8 @@ onMount(() => {
 .bench {
     container: bench / inline-size;
     min-width: 0;
+    /* The wide columns, which the bar shares so its divider meets the stage's border. */
+    --bench-columns: minmax(12rem, 16rem) minmax(0, 1fr) minmax(14rem, 20rem);
 }
 
 /* The viewport: the bar, then the columns, each scrolling on its own. */
@@ -289,10 +323,7 @@ onMount(() => {
 
 .bench__columns {
     display: grid;
-    grid-template-columns:
-        minmax(12rem, 16rem)
-        minmax(0, 1fr)
-        minmax(14rem, 20rem);
+    grid-template-columns: var(--bench-columns);
     min-height: 0;
 }
 

@@ -4,7 +4,9 @@ import BenchBar from "../bench-bar.svelte";
 import BenchCode from "../bench-code.svelte";
 import BenchControl from "../bench-control.svelte";
 import BenchControls from "../bench-controls.svelte";
+import BenchFooter from "../bench-footer.svelte";
 import BenchInspector from "../bench-inspector.svelte";
+import BenchJump from "../bench-jump.svelte";
 import BenchList from "../bench-list.svelte";
 import BenchLook from "../bench-look.svelte";
 import BenchPane from "../bench-pane.svelte";
@@ -251,6 +253,16 @@ const toolbar = {
     onoutline: ignore,
 } as const;
 
+// Some of the gallery's components, as the jump field lists them.
+const jumpOptions = [
+    { value: "badges", label: "Badges" },
+    { value: "buttons", label: "Buttons" },
+    { value: "cards", label: "Cards" },
+    { value: "combobox", label: "Combobox" },
+    { value: "input", label: "Input" },
+    { value: "message", label: "Messages" },
+];
+
 export const bench: StoryGroup[] = [
     {
         id: "bench-bar",
@@ -261,28 +273,107 @@ export const bench: StoryGroup[] = [
         stories: [
             svelteStory("default", BenchBar, {
                 title: "Buttons",
-                position: "Primitives · 2 of 16",
+                category: { id: "primitives", title: "Primitives" },
+                position: "2 of 16",
                 previous: { href: "/gallery/badges/", title: "Badges" },
                 next: { href: "/gallery/cards/", title: "Cards" },
+                jump: jumpOptions,
+                current: "buttons",
             }),
             svelteStory("next-only", BenchBar, {
                 title: "Badges",
-                position: "Primitives · 1 of 16",
+                category: { id: "primitives", title: "Primitives" },
+                position: "1 of 16",
                 next: { href: "/gallery/buttons/", title: "Buttons" },
+                jump: jumpOptions,
+                current: "badges",
             }),
             svelteStory(
                 "no-neighbours",
                 BenchBar,
-                { title: "Footer", position: "Layout · 1 of 1" },
+                {
+                    title: "Footer",
+                    category: { id: "layout", title: "Layout" },
+                    position: "1 of 1",
+                    jump: jumpOptions,
+                    current: "cards",
+                },
                 { title: "No previous or next" },
             ),
             svelteStory("long-names", BenchBar, {
                 title: "Interactive messages",
-                position: "Chat · 12 of 12",
+                category: { id: "chat", title: "Chat" },
+                position: "12 of 12",
                 previous: {
                     href: "/gallery/message/",
                     title: "Messages with a very long name",
                 },
+                jump: jumpOptions,
+                current: "message",
+            }),
+        ],
+    },
+    {
+        id: "bench-footer",
+        title: "Bench footer",
+        category: "gallery",
+        source: "src/gallery/bench-footer.svelte",
+        min: "full",
+        stories: [
+            svelteStory("default", BenchFooter, {
+                id: "button-size/sm",
+                mounted: true,
+            }),
+            svelteStory(
+                "changed-values",
+                BenchFooter,
+                {
+                    id: "button-variant/default",
+                    changes: [
+                        { key: "variant", value: "outline" },
+                        { key: "tone", value: "primary" },
+                    ],
+                    mounted: true,
+                },
+                { title: "Values changed" },
+            ),
+            svelteStory("all-stories", BenchFooter, {
+                id: "button-variant",
+                mounted: true,
+            }),
+            svelteStory(
+                "long-id",
+                BenchFooter,
+                {
+                    id: "interactive-message-attachments/with-a-very-long-story-name",
+                    changes: [
+                        { key: "variant", value: "outline" },
+                        { key: "tone", value: "destructive" },
+                        { key: "size", value: "default" },
+                        { key: "disabled", value: "true" },
+                        { key: "slot", value: "A label with several words" },
+                    ],
+                    mounted: true,
+                },
+                { title: "Long id and many values" },
+            ),
+            svelteStory(
+                "no-script",
+                BenchFooter,
+                { id: "button-size/sm" },
+                { title: "Before the script runs" },
+            ),
+        ],
+    },
+    {
+        id: "bench-jump",
+        title: "Bench jump",
+        category: "gallery",
+        source: "src/gallery/bench-jump.svelte",
+        stories: [
+            svelteStory("default", BenchJump, {
+                options: jumpOptions,
+                current: "buttons",
             }),
         ],
     },

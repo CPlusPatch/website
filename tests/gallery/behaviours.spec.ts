@@ -293,6 +293,39 @@ test.describe("a component's bench", () => {
             .toBe("/gallery/story/button-size/sm/");
     });
 
+    test("Ctrl+K focuses Jump, and picking a component opens its page", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/");
+        const jump = page.getByRole("combobox", { name: "Jump to component" });
+
+        await page.locator("body").press("Control+k");
+        await expect(jump).toBeFocused();
+        await page.keyboard.type("badg");
+        await page.keyboard.press("Enter");
+
+        await expect(page).toHaveURL(/\/gallery\/badges\/$/);
+    });
+
+    test("the footer shows the pick and the values that aren't the story's own", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/#button-variant/default");
+        const footer = page.locator(".bench-footer");
+        await expect(footer).toContainText("button-variant/default");
+        await expect(footer.getByRole("listitem")).toHaveCount(0);
+
+        await inspector(page)
+            .getByRole("group", { name: "tone" })
+            .getByTitle("success", { exact: true })
+            .click();
+
+        await expect(footer.getByRole("listitem")).toHaveText(["tone=success"]);
+        await expect(
+            footer.getByRole("button", { name: "Copy link" }),
+        ).toBeVisible();
+    });
+
     test("a section's grid link puts all its stories on the stage", async ({
         page,
     }) => {

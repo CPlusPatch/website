@@ -4,6 +4,7 @@ import { assertEquals, assertThrows } from "@std/assert";
 import {
     type BenchGroup,
     type BenchStory,
+    changedValues,
     controlRows,
     filterGroups,
     firstPick,
@@ -311,4 +312,34 @@ Deno.test("a group whose title matches keeps all its stories, and a group with n
         filterGroups(list, "state sm").map((g) => [g.id, g.stories.length]),
         [["button-size", 1]],
     );
+});
+
+Deno.test("changed values lists the controls that aren't the story's own, in order", () => {
+    assertEquals(changedValues(variant, ""), []);
+    assertEquals(changedValues(variant, "tone=danger&variant=soft-edge"), [
+        { key: "variant", value: "soft-edge" },
+        { key: "tone", value: "danger" },
+    ]);
+    // A value that isn't one of the choices falls back to the default.
+    assertEquals(changedValues(variant, "variant=nope"), []);
+});
+
+Deno.test("changed values shows booleans as true or false", () => {
+    const story: BenchStory = {
+        ...variant,
+        controls: [
+            { key: "disabled", kind: "boolean", value: false },
+            { key: "loading", kind: "boolean", value: true },
+        ],
+    };
+
+    assertEquals(changedValues(story, "disabled=true&loading=false"), [
+        { key: "disabled", value: "true" },
+        { key: "loading", value: "false" },
+    ]);
+});
+
+Deno.test("changed values is empty without a story or controls", () => {
+    assertEquals(changedValues(undefined, "variant=soft-edge"), []);
+    assertEquals(changedValues(plain("sm"), "variant=soft-edge"), []);
 });
