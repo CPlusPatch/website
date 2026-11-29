@@ -1,4 +1,5 @@
 <script lang="ts">
+import { isFill } from "@cpluspatch/ui/lib/preview-width.ts";
 import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
 import { onMount } from "svelte";
 import type { Backdrop } from "./bench.ts";
@@ -24,10 +25,20 @@ type Props = {
     onhashlink?: (hash: string) => boolean;
     /** The frame's width in px, when it changes. */
     onwidth?: (px: number) => void;
+    /** The preview frame's width: "fill" at the container's, else its rem. Also its rem, for Fill, and its widest rem. */
+    onresize?: (width: number | "fill", rem: number, max: number) => void;
 };
 
-const { url, params = {}, title, onhashlink, onwidth }: Props = $props();
+const {
+    url,
+    params = {},
+    title,
+    onhashlink,
+    onwidth,
+    onresize,
+}: Props = $props();
 
+let root: HTMLDivElement | undefined = $state();
 let frame: HTMLIFrameElement | undefined = $state();
 // The src stays the first url: later ones go through location.replace() or a message.
 // svelte-ignore state_referenced_locally
@@ -39,20 +50,46 @@ let shownParams = JSON.stringify(params);
 export const setStage = (backdrop: Backdrop, outline: boolean) =>
     applyStage(frame, backdrop, outline);
 
+const range = () =>
+    root?.querySelector<HTMLInputElement>(".preview-frame__range");
+
+/** Sets the preview frame's width in rem, or "fill", as the reader would with its ruler. */
+export const setWidth = (width: number | "fill") => {
+    const input = range();
+    if (!input) return;
+
+    input.value = width === "fill" ? input.max : String(width);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+};
+
+const report = () => {
+    const input = range();
+    if (!input) return;
+
+    const rem = Number(input.value);
+    const max = Number(input.max);
+    onresize?.(isFill(rem, max) ? "fill" : rem, rem, max);
+};
+
 onMount(() => {
     if (!frame) return;
 
     fit(frame, { onHashLink: (hash) => onhashlink?.(hash) ?? false });
     const unfollow = followQuery(frame, () => shown.query);
 
-    // The compare strip's copies follow the frame's width.
-    const observer = new ResizeObserver(() =>
-        onwidth?.(Math.round(frame?.getBoundingClientRect().width ?? 0)),
-    );
+    // The compare strip's copies follow the frame's width, and the toolbar's text.
+    const observer = new ResizeObserver(() => {
+        onwidth?.(Math.round(frame?.getBoundingClientRect().width ?? 0));
+        report();
+    });
     observer.observe(frame);
+    // The ruler's and the edge's changes, and the keys', all fire input on the range.
+    root?.addEventListener("input", report);
+    report();
 
     return () => {
         observer.disconnect();
+        root?.removeEventListener("input", report);
         unfollow();
     };
 });
@@ -76,11 +113,12 @@ $effect(() => {
 });
 </script>
 
-<div class="bench-stage">
+<div class="bench-stage" bind:this={root}>
     <PreviewFrame
         class="bench-stage__frame"
         widths={PREVIEW_SNAPS}
         storageKey="gallery-preview-width"
+        readout={false}
     >
         <iframe
             bind:this={frame}
@@ -115,6 +153,20 @@ $effect(() => {
             transparent 1px
         );
         background-size: var(--space-md) var(--space-md);
+    }
+
+    /*
+     * The ruler stays at the top of the scrolling column, with the stage's
+     * background so the story scrolls under it. Its gap is padding, as a
+     * margin would show the story through.
+     */
+    :global(.preview-frame__ruler) {
+        position: var(--bench-ruler-position, sticky);
+        top: 0;
+        z-index: 1;
+        margin-block-end: 0;
+        padding-block-end: var(--space-xs);
+        background-color: var(--color-surface);
     }
 
     /* The frame's content is as tall as the stage, for the iframe to fill. */

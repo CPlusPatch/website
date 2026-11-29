@@ -15,9 +15,11 @@ import BenchCompare from "./bench-compare.svelte";
 import BenchInspector from "./bench-inspector.svelte";
 import BenchList from "./bench-list.svelte";
 import BenchStage from "./bench-stage.svelte";
+import BenchToolbar from "./bench-toolbar.svelte";
 import { COMPARE_MODES, type CompareMode } from "./compare.ts";
 import { controlQuery } from "./controls.ts";
 import { DEFAULT_LOOK, type Look, lookParams, parseLook } from "./look.ts";
+import { frameUrl, splitUrl } from "./play-frame.ts";
 import type { Tag } from "./story.ts";
 
 /**
@@ -66,7 +68,7 @@ const first = firstPick(groups);
 let current = $state<Pick>(first);
 let stage: BenchStage | undefined = $state();
 let compareStrip: BenchCompare | undefined = $state();
-// The inspector's controls and settings need JS, so they wait for this.
+// The inspector's controls and the toolbar need JS, so they wait for this.
 let mounted = $state(false);
 let backdrop = $state<Backdrop>("plain");
 let outline = $state(false);
@@ -74,6 +76,11 @@ let compare = $state<CompareMode>("schemes");
 let look = $state<Look>({ ...DEFAULT_LOOK });
 // The stage frame's width, which the compare strip's copies follow.
 let stageWidth = $state<number | null>(null);
+// The same, as the toolbar says it: the preview frame's width in rem, and "fill" at the container's.
+let width = $state<number | "fill" | null>(null);
+let rem = $state<number | null>(null);
+// The widest the frame goes, in rem: a named width past it can't be set.
+let maxRem = $state<number | null>(null);
 
 const group = $derived(
     groups.find((g) => g.id === current.group) ?? (groups[0] as BenchGroup),
@@ -83,6 +90,12 @@ const story = $derived(group.stories.find((s) => s.name === current.story));
 const path = $derived(pickPath(current, story));
 // The look reaches the frames as URL params, and not the bench page.
 const params = $derived(lookParams(look, compare));
+// The page opened alone has the look too, as the stage has.
+const alone = $derived.by(() => {
+    const { path: page, query } = splitUrl(path);
+
+    return frameUrl(page, params, query);
+});
 
 const fromHash = () => parseHash(groups, location.hash) ?? first;
 
@@ -176,34 +189,52 @@ onMount(() => {
                     }}
                 />
             </nav>
-            <div
-                class="bench__stage"
-                id="stage"
-                style:--bench-stage-height={mounted && compare !== "off"
-                    ? "70%"
-                    : null}
-            >
-                <BenchStage
-                    bind:this={stage}
-                    url={path}
-                    {params}
-                    title={id}
-                    onhashlink={followHash}
-                    onwidth={(px) => {
-                        stageWidth = px;
-                    }}
+            <div class="bench__stage" id="stage">
+                <BenchToolbar
+                    {mounted}
+                    {width}
+                    {rem}
+                    {maxRem}
+                    stage={backdrop}
+                    {outline}
+                    href={alone}
+                    onwidth={(next) => stage?.setWidth(next)}
+                    onstage={setStage}
+                    onoutline={setOutline}
                 />
-                {#if mounted}
-                    <BenchCompare
-                        bind:this={compareStrip}
+                <div
+                    class="bench__scroll"
+                    style:--bench-stage-height={mounted && compare !== "off"
+                        ? "70%"
+                        : null}
+                >
+                    <BenchStage
+                        bind:this={stage}
                         url={path}
                         {params}
                         title={id}
-                        width={stageWidth}
-                        mode={compare}
-                        onmode={setCompare}
+                        onhashlink={followHash}
+                        onwidth={(px) => {
+                            stageWidth = px;
+                        }}
+                        onresize={(next, nextRem, nextMax) => {
+                            width = next;
+                            rem = nextRem;
+                            maxRem = nextMax;
+                        }}
                     />
-                {/if}
+                    {#if mounted}
+                        <BenchCompare
+                            bind:this={compareStrip}
+                            url={path}
+                            {params}
+                            title={id}
+                            width={stageWidth}
+                            mode={compare}
+                            onmode={setCompare}
+                        />
+                    {/if}
+                </div>
             </div>
             <aside class="bench__inspector" aria-label="Inspector">
                 <BenchInspector
@@ -215,8 +246,6 @@ onMount(() => {
                     {group}
                     {current}
                     {mounted}
-                    {backdrop}
-                    {outline}
                     {look}
                     {compare}
                     oncontrols={(values) => {
@@ -226,8 +255,6 @@ onMount(() => {
                             query: controlQuery(story.controls, values),
                         });
                     }}
-                    onstage={setStage}
-                    onoutline={setOutline}
                     onlook={setLook}
                 />
             </aside>
@@ -259,15 +286,24 @@ onMount(() => {
 }
 
 .bench__list,
-.bench__stage,
+.bench__scroll,
 .bench__inspector {
     min-height: 0;
     overflow-y: auto;
 }
 
+/* The toolbar, then the stage and compare strip scrolling under it. */
 .bench__stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     min-width: 0;
     border-inline: var(--border-width) solid var(--border-color);
+}
+
+.bench__scroll {
+    flex: 1 1 auto;
+    min-width: 0;
 }
 
 .bench__list {
@@ -298,9 +334,14 @@ onMount(() => {
     }
 
     .bench__list,
-    .bench__stage,
+    .bench__scroll,
     .bench__inspector {
         overflow-y: visible;
+    }
+
+    .bench__stage {
+        /* The page scrolls here, so the ruler doesn't stick; still relative, as the range is placed in it. */
+        --bench-ruler-position: relative;
     }
 }
 </style>

@@ -10,10 +10,12 @@ import BenchList from "../bench-list.svelte";
 import BenchLook from "../bench-look.svelte";
 import BenchProps from "../bench-props.svelte";
 import BenchSection from "../bench-section.svelte";
-import BenchSettings from "../bench-settings.svelte";
 import BenchStage from "../bench-stage.svelte";
+import BenchStageButtons from "../bench-stage-buttons.svelte";
 import BenchTags from "../bench-tags.svelte";
 import BenchTiles from "../bench-tiles.svelte";
+import BenchToolbar from "../bench-toolbar.svelte";
+import BenchWidths from "../bench-widths.svelte";
 import type { Control } from "../controls.ts";
 import { DEFAULT_LOOK } from "../look.ts";
 import PortView from "../port-view.svelte";
@@ -229,14 +231,22 @@ const control = (key: string): Control => {
 
 const inspector = {
     mounted: true,
-    backdrop: "plain",
-    outline: false,
     look: DEFAULT_LOOK,
     compare: "off",
     oncontrols: ignore,
+    onlook: ignore,
+} as const;
+
+const toolbar = {
+    mounted: true,
+    width: null,
+    rem: null,
+    stage: "plain",
+    outline: false,
+    href: storyPath("button-size", "sm"),
+    onwidth: ignore,
     onstage: ignore,
     onoutline: ignore,
-    onlook: ignore,
 } as const;
 
 export const bench: StoryGroup[] = [
@@ -386,6 +396,110 @@ export const bench: StoryGroup[] = [
         ],
     },
     {
+        id: "bench-toolbar",
+        title: "Bench toolbar",
+        category: "gallery",
+        source: "src/gallery/bench-toolbar.svelte",
+        min: "full",
+        stories: [
+            svelteStory("default", BenchToolbar, {
+                ...toolbar,
+                width: 32,
+                rem: 32,
+                maxRem: 53.14,
+            }),
+            svelteStory(
+                "before-script",
+                BenchToolbar,
+                {
+                    ...toolbar,
+                    mounted: false,
+                    width: null,
+                    rem: null,
+                    maxRem: null,
+                },
+                { title: "Before the script runs" },
+            ),
+        ],
+    },
+    {
+        id: "bench-widths",
+        title: "Bench widths",
+        category: "gallery",
+        source: "src/gallery/bench-widths.svelte",
+        min: 20,
+        stories: [
+            svelteStory("preset", BenchWidths, {
+                name: "bench-widths-preset",
+                value: 32,
+                rem: 32,
+                maxRem: 53.14,
+                onpick: ignore,
+            }),
+            svelteStory("fill", BenchWidths, {
+                name: "bench-widths-fill",
+                value: "fill",
+                rem: 53.14,
+                maxRem: 53.14,
+                onpick: ignore,
+            }),
+            svelteStory(
+                "too-narrow",
+                BenchWidths,
+                {
+                    name: "bench-widths-narrow",
+                    value: "fill",
+                    rem: 40,
+                    maxRem: 40,
+                    onpick: ignore,
+                },
+                { title: "A width wider than the stage is disabled" },
+            ),
+            svelteStory(
+                "custom",
+                BenchWidths,
+                {
+                    name: "bench-widths-custom",
+                    value: 27.4,
+                    rem: 27.4,
+                    maxRem: 53.14,
+                    onpick: ignore,
+                },
+                { title: "Custom width" },
+            ),
+        ],
+    },
+    {
+        id: "bench-stage-buttons",
+        title: "Bench stage buttons",
+        category: "gallery",
+        source: "src/gallery/bench-stage-buttons.svelte",
+        min: 20,
+        stories: [
+            svelteStory("default", BenchStageButtons, {
+                name: "bench-buttons-default",
+                stage: "plain",
+                outline: false,
+                href: storyPath("button-size", "sm"),
+                onstage: ignore,
+                onoutline: ignore,
+            }),
+            svelteStory(
+                "dots-and-outlines",
+                BenchStageButtons,
+                {
+                    name: "bench-buttons-dots",
+                    stage: "dots",
+                    outline: true,
+                    href: storyPath("button-size", "sm"),
+                    onstage: ignore,
+                    onoutline: ignore,
+                },
+                { title: "Dots and outlines on" },
+            ),
+        ],
+    },
+    {
         id: "bench-compare",
         title: "Bench compare",
         category: "gallery",
@@ -478,8 +592,6 @@ export const bench: StoryGroup[] = [
                     query: "variant=outline&tone=destructive&size=sm",
                 },
                 ...inspector,
-                backdrop: "dots",
-                outline: true,
                 look: { ...DEFAULT_LOOK, theme: "nord", radius: "round" },
             }),
             svelteStory("fixed-props", BenchInspector, {
@@ -572,7 +684,6 @@ export const bench: StoryGroup[] = [
                 group: { ...sizes, tags: ["animated"] },
                 values: {},
                 mounted: true,
-                href: `/gallery/story/${sizes.id}/`,
                 onchange: ignore,
             }),
         ],
@@ -777,29 +888,6 @@ export const bench: StoryGroup[] = [
                 },
                 { title: "Compared light and dark" },
             ),
-        ],
-    },
-    {
-        id: "bench-settings",
-        title: "Bench settings",
-        category: "gallery",
-        source: "src/gallery/bench-settings.svelte",
-        min: 20,
-        stories: [
-            svelteStory("default", BenchSettings, {
-                name: "bench-default",
-                stage: "plain",
-                outline: false,
-                onstage: ignore,
-                onoutline: ignore,
-            }),
-            svelteStory("dots-and-outlines", BenchSettings, {
-                name: "bench-dots-and-outlines",
-                stage: "dots",
-                outline: true,
-                onstage: ignore,
-                onoutline: ignore,
-            }),
         ],
     },
     {

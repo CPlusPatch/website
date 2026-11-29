@@ -1,6 +1,4 @@
 <script lang="ts">
-import Icon from "@cpluspatch/ui/svelte/icon.svelte";
-import Button from "@cpluspatch/ui/svelte/ui/button.svelte";
 import {
     type BenchGroup,
     type BenchStory,
@@ -24,13 +22,11 @@ type Props = {
     values: ControlValues;
     /** Whether JS has run, which the controls need. */
     mounted: boolean;
-    /** Where the group's stories open alone, shown when no story is on stage. */
-    href?: string;
     /** The controls' values after a pick. */
     onchange: (values: ControlValues) => void;
 };
 
-const { group, story, values, mounted, href, onchange }: Props = $props();
+const { group, story, values, mounted, onchange }: Props = $props();
 
 const count = $derived(
     `${group.stories.length} ${group.stories.length === 1 ? "story" : "stories"}`,
@@ -57,14 +53,6 @@ const parts = $derived([
         <p class="bench-props__note">
             Controls appear when one story is on stage.
         </p>
-        {#if href}
-            <div>
-                <Button {href} variant="outline" tone="secondary" size="sm">
-                    Open alone
-                    <Icon name="lucide:maximize" aria-hidden="true" />
-                </Button>
-            </div>
-        {/if}
     {:else if story.controls.length === 0}
         <p class="bench-props__note">
             The {story.title} story has no controls.

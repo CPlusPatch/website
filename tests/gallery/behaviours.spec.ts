@@ -361,6 +361,8 @@ test.describe("a component's bench", () => {
 
     const inspector = (page: import("@playwright/test").Page) =>
         page.getByRole("complementary", { name: "Inspector" });
+    const toolbar = (page: import("@playwright/test").Page) =>
+        page.locator(".bench-toolbar");
     const frameAttr = (
         page: import("@playwright/test").Page,
         name: "galleryStage" | "galleryOutline",
@@ -564,13 +566,15 @@ test.describe("a component's bench", () => {
             .toBe("/gallery/story/button-size/sm/");
         expect(await frameAttr(page, "galleryStage")).toBeUndefined();
 
-        await inspector(page).getByRole("tab", { name: "Look" }).click();
-        await inspector(page).getByText("Dots", { exact: true }).click();
-        // The slider covers the input, so click the label as a reader would.
-        await inspector(page).locator("label.toggle").click();
+        await toolbar(page).getByRole("button", { name: "Backdrop" }).click();
+        await page.getByText("Dots", { exact: true }).click();
+        await page.keyboard.press("Escape");
+        await toolbar(page)
+            .getByRole("button", { name: "Outline boxes" })
+            .click();
         await expect(
-            inspector(page).getByRole("switch", { name: "Outline boxes" }),
-        ).toBeChecked();
+            toolbar(page).getByRole("button", { name: "Outline boxes" }),
+        ).toHaveAttribute("aria-pressed", "true");
         await expect.poll(() => frameAttr(page, "galleryStage")).toBe("dots");
         await expect.poll(() => frameAttr(page, "galleryOutline")).toBe("");
 
@@ -791,11 +795,11 @@ test.describe("a component's bench", () => {
         );
     });
 
-    test("opens all of a group's stories alone from Props, with no Code section", async ({
+    test("opens the pick alone from the toolbar, with the Code section only for a story", async ({
         page,
     }) => {
         await page.goto("/gallery/buttons/#button-size");
-        const open = inspector(page).getByRole("link", { name: "Open alone" });
+        const open = toolbar(page).getByRole("link", { name: "Open alone" });
         await expect(open).toHaveAttribute(
             "href",
             "/gallery/story/button-size/",
@@ -804,7 +808,108 @@ test.describe("a component's bench", () => {
 
         await page.goto("/gallery/buttons/#button-size/sm");
         await expect(inspector(page).locator(".bench-code")).toBeVisible();
-        await expect(open).toBeVisible();
+        await expect(open).toHaveAttribute(
+            "href",
+            "/gallery/story/button-size/sm/",
+        );
+    });
+
+    test("sets the stage's width from the toolbar, and shows a width set another way", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+        const widths = toolbar(page).getByRole("group", {
+            name: "Stage width",
+        });
+        const content = page.locator(".bench-stage .preview-frame__content");
+        const range = page.getByRole("slider", { name: "Preview width" });
+        await expect(widths.getByRole("radio", { name: "Fill" })).toBeChecked();
+
+        await widths.getByText("Phone", { exact: true }).click();
+        await expect(content).toHaveCSS("width", "512px");
+        await expect(
+            widths.getByRole("radio", { name: "Phone" }),
+        ).toBeChecked();
+        await expect(toolbar(page)).toContainText("32 rem");
+
+        // A key on the ruler goes to a width that is none of the presets.
+        await range.focus();
+        await page.keyboard.press("ArrowRight");
+        await expect(content).toHaveCSS("width", "528px");
+        await expect(widths.getByRole("radio", { checked: true })).toHaveCount(
+            0,
+        );
+        await expect(toolbar(page)).toContainText("33 rem");
+
+        await widths.getByText("Fill", { exact: true }).click();
+        await expect(widths.getByRole("radio", { name: "Fill" })).toBeChecked();
+        await expect(range).toHaveAttribute("aria-valuetext", /^Fill/);
+    });
+
+    test("disables the named widths wider than the stage", async ({ page }) => {
+        await page.setViewportSize({ width: 1024, height: 768 });
+        await page.goto("/gallery/buttons/#button-size/sm");
+        const widths = toolbar(page).getByRole("group", {
+            name: "Stage width",
+        });
+        const range = page.getByRole("slider", { name: "Preview width" });
+
+        // 27.1 rem at 1024px: Tiny (24) fits, Phone (32) and Tablet (48) don't.
+        await expect(range).toHaveAttribute("max", /^27\./);
+        for (const name of ["Tablet", "Phone"]) {
+            await expect(widths.getByRole("radio", { name })).toBeDisabled();
+        }
+        await expect(widths.getByRole("radio", { name: "Tiny" })).toBeEnabled();
+        await expect(widths.getByRole("radio", { name: "Fill" })).toBeEnabled();
+    });
+
+    test("names the toolbar's icon buttons on hover", async ({ page }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+
+        for (const name of ["Backdrop", "Outline boxes", "Open alone"]) {
+            await expect(
+                toolbar(page).locator(`[title="${name}"]`),
+            ).toHaveAccessibleName(name);
+        }
+    });
+
+    test("turns the stage's outlines on from the toolbar", async ({ page }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+        await expect
+            .poll(() => framePath(page))
+            .toBe("/gallery/story/button-size/sm/");
+        const outline = toolbar(page).getByRole("button", {
+            name: "Outline boxes",
+        });
+        await expect(outline).toHaveAttribute("aria-pressed", "false");
+
+        await outline.click();
+        await expect(outline).toHaveAttribute("aria-pressed", "true");
+        await expect.poll(() => frameAttr(page, "galleryOutline")).toBe("");
+
+        await outline.click();
+        await expect(outline).toHaveAttribute("aria-pressed", "false");
+        await expect
+            .poll(() => frameAttr(page, "galleryOutline"))
+            .toBeUndefined();
+    });
+
+    test("picks the stage's backdrop from the toolbar's menu", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/#button-size/sm");
+        await expect
+            .poll(() => framePath(page))
+            .toBe("/gallery/story/button-size/sm/");
+        await toolbar(page).getByRole("button", { name: "Backdrop" }).click();
+        const picker = page.getByRole("group", { name: "Backdrop" });
+        await expect(
+            picker.getByRole("radio", { name: "Plain" }),
+        ).toBeChecked();
+
+        await picker.getByText("Dots", { exact: true }).click();
+        await expect(picker.getByRole("radio", { name: "Dots" })).toBeChecked();
+        await expect.poll(() => frameAttr(page, "galleryStage")).toBe("dots");
     });
 
     test("lists the props a story sets and doesn't control", async ({
