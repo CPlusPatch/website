@@ -36,6 +36,7 @@ export type PortName =
     | "button"
     | "combobox"
     | "control-row"
+    | "dropdown"
     | "input"
     | "kbd"
     | "preview-frame"

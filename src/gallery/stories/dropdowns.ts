@@ -40,6 +40,18 @@ export const dropdowns: StoryGroup[] = [
                 { slot: CONTENT, title: "Aligned to the end" },
             ),
             story(
+                "hide-label",
+                Dropdown,
+                {
+                    id: "story-dropdown-hide-label",
+                    label: "Display",
+                    icon: "lucide:sliders-horizontal",
+                    hideLabel: true,
+                    triggerTitle: "Display",
+                },
+                { slot: CONTENT, title: "Icon and chevron only" },
+            ),
+            story(
                 "solid",
                 Dropdown,
                 {

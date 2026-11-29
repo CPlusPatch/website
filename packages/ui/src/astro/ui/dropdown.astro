@@ -4,6 +4,7 @@ import {
     type DropdownAlign,
     type DropdownCollapse,
     dropdownClasses,
+    dropdownLabelClasses,
     dropdownPanelClasses,
 } from "../../components/dropdown.ts";
 import Icon from "../icon.astro";
@@ -23,7 +24,7 @@ import Button, {
  * Following an in-page link inside it closes it (a line of script), so a
  * menu of anchors doesn't sit over the section it jumped to.
  */
-interface Props extends HTMLAttributes<"div"> {
+interface BaseProps extends HTMLAttributes<"div"> {
     /** Unique on the page: ties the button to its panel (which gets this id). */
     id: string;
     /** The button's text. */
@@ -34,6 +35,8 @@ interface Props extends HTMLAttributes<"div"> {
     title?: string;
     /** Which edge of the button the panel lines up with. */
     align?: DropdownAlign;
+    /** The button's hover text, as `title` on the root would also show over the panel. */
+    triggerTitle?: string;
     variant?: ButtonVariant;
     tone?: ButtonTone;
     /** The button's size: one of the text sizes, as it always has a label. */
@@ -45,23 +48,32 @@ interface Props extends HTMLAttributes<"div"> {
     collapseBelow?: DropdownCollapse;
 }
 
+type Props = BaseProps &
+    (
+        | { hideLabel?: false }
+        /** The button shows the icon and chevron, and the label is for screen readers only. */
+        | { hideLabel: true; icon: string }
+    );
+
 const {
     id,
     label,
     icon,
     title,
     align = "start",
+    triggerTitle,
     variant = "outline",
     tone = "neutral",
     size,
     collapseBelow,
+    hideLabel,
     class: className,
     ...rest
 } = Astro.props;
 ---
 
 <div
-    class:list={dropdownClasses({ collapseBelow, class: className })}
+    class:list={dropdownClasses({ collapseBelow, hideLabel, class: className })}
     {...rest}
 >
     <Button
@@ -70,9 +82,10 @@ const {
         {tone}
         {size}
         popovertarget={id}
+        title={triggerTitle}
     >
         {icon && <Icon name={icon} aria-hidden="true" />}
-        <span class="dropdown__label">{label}</span>
+        <span class:list={dropdownLabelClasses(hideLabel)}>{label}</span>
         <Icon
             name="lucide:chevron-down"
             class="dropdown__chevron"

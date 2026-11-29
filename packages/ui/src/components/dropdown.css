@@ -18,6 +18,19 @@
             transition: rotate var(--transition);
         }
 
+        /* Icon and chevron only: close together, as the label's gap is gone. */
+        &.dropdown--hide-label {
+            .dropdown__trigger {
+                gap: var(--space-xs);
+                padding-inline: var(--space-sm);
+            }
+
+            .dropdown__chevron {
+                width: 0.9em;
+                height: 0.9em;
+            }
+        }
+
         &:has(.dropdown__panel:popover-open) .dropdown__chevron {
             rotate: 180deg;
         }

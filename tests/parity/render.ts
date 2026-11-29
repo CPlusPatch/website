@@ -3,6 +3,7 @@ import AstroBadge from "@cpluspatch/ui/astro/ui/badge.astro";
 import AstroButton from "@cpluspatch/ui/astro/ui/button.astro";
 import AstroCombobox from "@cpluspatch/ui/astro/ui/combobox.astro";
 import AstroControlRow from "@cpluspatch/ui/astro/ui/control-row.astro";
+import AstroDropdown from "@cpluspatch/ui/astro/ui/dropdown.astro";
 import AstroInput from "@cpluspatch/ui/astro/ui/input.astro";
 import AstroKbd from "@cpluspatch/ui/astro/ui/kbd.astro";
 import AstroPreviewFrame from "@cpluspatch/ui/astro/ui/preview-frame.astro";
@@ -37,6 +38,7 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroButton, PORTS.button],
     [AstroCombobox, PORTS.combobox],
     [AstroControlRow, PORTS["control-row"]],
+    [AstroDropdown, PORTS.dropdown],
     [AstroInput, PORTS.input],
     [AstroKbd, PORTS.kbd],
     [AstroPreviewFrame, PORTS["preview-frame"]],

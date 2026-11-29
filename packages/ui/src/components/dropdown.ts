@@ -7,19 +7,26 @@ export type DropdownCollapse = "30rem" | "52rem";
 
 export interface DropdownOptions {
     collapseBelow?: DropdownCollapse;
+    hideLabel?: boolean;
     class?: ClassValue;
 }
 
 /** The classes of a <Dropdown>. */
 export const dropdownClasses = ({
     collapseBelow,
+    hideLabel,
     class: className,
 }: DropdownOptions = {}): string[] =>
     cx(
         "dropdown",
         collapseBelow && `dropdown--collapse-${collapseBelow}`,
+        hideLabel && "dropdown--hide-label",
         className,
     );
+
+/** The classes of a <Dropdown>'s label: screen readers only with `hideLabel`. */
+export const dropdownLabelClasses = (hideLabel?: boolean): string[] =>
+    cx("dropdown__label", hideLabel && "visually-hidden");
 
 /** The classes of a <Dropdown>'s panel. */
 export const dropdownPanelClasses = (
