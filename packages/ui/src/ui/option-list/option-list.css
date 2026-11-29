@@ -73,11 +73,5 @@
         &:not(:has(:checked)) .option-item__check {
             visibility: hidden;
         }
-
-        @media (forced-colors: active) {
-            &:has(:focus-visible) {
-                outline-color: Highlight;
-            }
-        }
     }
 }

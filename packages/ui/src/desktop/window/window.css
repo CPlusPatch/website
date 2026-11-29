@@ -73,12 +73,6 @@
             &:focus:not(:focus-visible) {
                 outline: none;
             }
-
-            &:focus-visible {
-                @media (forced-colors: active) {
-                    outline-color: Highlight;
-                }
-            }
         }
 
         .window__path {
@@ -128,7 +122,6 @@
                 outline-offset: 2px;
 
                 @media (forced-colors: active) {
-                    outline-color: Highlight;
                     /* Wider than the active window's 1px outline, so the two differ. */
                     outline-width: 3px;
                 }
@@ -152,10 +145,6 @@
                     outline: var(--focus-ring-width) solid
                         var(--focus-ring-color);
                     outline-offset: -4px;
-
-                    @media (forced-colors: active) {
-                        outline-color: Highlight;
-                    }
                 }
             }
 

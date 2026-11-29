@@ -90,10 +90,6 @@
                 border-color: Highlight;
                 border-width: 2px;
             }
-
-            &:has(:focus-visible) {
-                outline-color: Highlight;
-            }
         }
     }
 }

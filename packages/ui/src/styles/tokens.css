@@ -137,6 +137,12 @@
         --pick-fill: color-mix(in oklab, var(--color-primary) 15%, transparent);
     }
 
+    @media (forced-colors: active) {
+        :root {
+            --focus-ring-color: Highlight;
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
         :root {
             --transition: 0s;

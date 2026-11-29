@@ -82,10 +82,6 @@
                     border-color: Highlight;
                     border-width: 3px;
                 }
-
-                &:has(:focus-visible) {
-                    outline-color: Highlight;
-                }
             }
         }
     }

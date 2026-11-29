@@ -174,10 +174,6 @@
             &:focus-visible {
                 outline: var(--focus-ring-width) solid var(--focus-ring-color);
                 outline-offset: var(--taskbar-focus-inset);
-
-                @media (forced-colors: active) {
-                    outline-color: Highlight;
-                }
             }
         }
 
