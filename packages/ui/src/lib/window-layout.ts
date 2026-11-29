@@ -192,6 +192,205 @@ const barShows = (
     return Math.max(left, right) >= grip;
 };
 
+/** What `place` works from, shared by its phases. */
+type Placing = {
+    size: Size;
+    desktop: Size;
+    open: readonly Rect[];
+    cascade: Cascade;
+    opener: number | undefined;
+    /** The window's size at the margin corner, before it shrinks for a spot. */
+    natural: Size;
+};
+
+/** What a window of `size` gets of the desktop at least: `SHARE` of it, or its own size if less. */
+const least = (size: Size, desktop: Size): Size => ({
+    width: Math.min(size.width, Math.ceil(desktop.width * SHARE)),
+    height: Math.min(size.height, Math.ceil(desktop.height * SHARE)),
+});
+
+/** The smallest a window shrinks to, from `of`, to line up or to fit. */
+const narrowed = (of: Size, { min }: Cascade): Size => ({
+    width: Math.max(min.width, Math.ceil(NARROWEST * of.width)),
+    height: Math.max(min.height, Math.ceil(NARROWEST * of.height)),
+});
+
+/** Whether the room left at a spot is at least `enough`. */
+const roomy = (
+    spot: Spot,
+    enough: Size,
+    desktop: Size,
+    cascade: Cascade,
+): boolean => {
+    const room = roomAt(spot, desktop, cascade);
+
+    return room.width >= enough.width && room.height >= enough.height;
+};
+
+/** The first spot with free room, as a rect that overlaps no open window. */
+const freeRoom = ({
+    size,
+    desktop,
+    open,
+    cascade,
+    natural,
+}: Placing): Rect | undefined => {
+    const { origin } = cascade;
+    const free = [
+        origin,
+        ...open.flatMap((o) => [
+            { x: o.x + o.width + origin.x, y: o.y },
+            { x: o.x, y: o.y + o.height + origin.y },
+        ]),
+    ].sort((a, b) => a.y - b.y || a.x - b.x);
+    const wanted = least(size, desktop);
+    const narrow = narrowed(natural, cascade);
+    // A quarter off its natural size, but never asked for more than `wanted`.
+    const shrinkable: Size = {
+        width: Math.min(wanted.width, narrow.width),
+        height: Math.min(wanted.height, narrow.height),
+    };
+
+    for (const spot of free) {
+        if (!roomy(spot, shrinkable, desktop, cascade)) continue;
+
+        const rect = fittedAt(spot, size, desktop, cascade);
+        if (!open.some((o) => overlaps(rect, o) || slivered(rect, o))) {
+            return rect;
+        }
+    }
+
+    return undefined;
+};
+
+/** The spots stepping down and right from `from`, while they're on the desktop. */
+const cascadeOff = (from: Rect, desktop: Size, step: number): Spot[] => {
+    const spots: Spot[] = [];
+
+    for (let n = 1; from.x + n * step < desktop.width; n++) {
+        spots.push(spotAlong(from, n, step));
+    }
+
+    return spots;
+};
+
+/** The cascade spots: off the opener, then off each other window from the top down. */
+const cascaded = ({ desktop, open, cascade, opener }: Placing): Spot[] => {
+    const from = opener === undefined ? undefined : open[opener];
+    const spots = from ? cascadeOff(from, desktop, cascade.step) : [];
+
+    for (let i = open.length - 1; i >= 0; i--) {
+        const rect = open[i];
+        if (rect && i !== opener)
+            spots.push(...cascadeOff(rect, desktop, cascade.step));
+    }
+
+    return spots;
+};
+
+/** The grid spots: steps from the origin, plus the left edges of open windows and the gaps right of them. */
+const gridded = ({ desktop, open, cascade }: Placing): Spot[] => {
+    const { origin, step } = cascade;
+    const xs = [
+        ...new Set([
+            ...Array.from(
+                { length: Math.ceil((desktop.width - origin.x) / step) },
+                (_, n) => origin.x + n * step,
+            ),
+            ...open.flatMap((o) => [o.x, o.x + o.width + origin.x]),
+        ]),
+    ].sort((a, b) => a - b);
+    const spots: Spot[] = [];
+
+    for (const x of xs) {
+        for (let m = 0; origin.y + m * step < desktop.height; m++) {
+            spots.push({ x, y: origin.y + m * step });
+        }
+    }
+
+    return spots;
+};
+
+/** Copies of `rect` shrunk to stop a gap short of each window it overlaps from the left or from above. */
+const clearCopies = (
+    rect: Rect,
+    { open, cascade, natural }: Placing,
+): Rect[] => {
+    const { origin } = cascade;
+    const shrunkTo = narrowed(natural, cascade);
+
+    return open.flatMap((o) => {
+        if (!overlaps(rect, o)) return [];
+
+        const copies: Rect[] = [];
+        const width = o.x - origin.x - rect.x;
+        const height = o.y - origin.y - rect.y;
+        if (rect.x < o.x && width >= shrunkTo.width) {
+            copies.push({ ...rect, width });
+        }
+        if (rect.y < o.y && height >= shrunkTo.height) {
+            copies.push({ ...rect, height });
+        }
+
+        return copies;
+    });
+};
+
+/** The rects at the spots with room, each followed by its shrunk copies. */
+const candidates = (spots: Spot[], p: Placing): Rect[] => {
+    const { size, desktop, open, cascade } = p;
+    const wanted = least(size, desktop);
+
+    return spots
+        .filter((spot) => roomy(spot, wanted, desktop, cascade))
+        .map((spot) => fittedAt(spot, size, desktop, cascade))
+        .filter((rect) => !open.some((o) => slivered(rect, o)))
+        .flatMap((rect) => [rect, ...clearCopies(rect, p)]);
+};
+
+/** The share of a rect that's over open windows, plus the share of its natural area lost to shrinking. */
+const cost = (rect: Rect, { open, opener, natural }: Placing): number => {
+    const naturalArea = Math.max(1, natural.width * natural.height);
+
+    return (
+        open.reduce(
+            (sum, o, i) =>
+                sum + overlapArea(rect, o) * (i === opener ? OPENER_WEIGHT : 1),
+            0,
+        ) /
+            Math.max(1, rect.width * rect.height) +
+        Math.max(0, 1 - (rect.width * rect.height) / naturalArea)
+    );
+};
+
+/**
+ * The first rect within `TOLERANCE` of the cheapest, so the cascade order
+ * breaks near ties. Undefined for no rects.
+ */
+const cheapest = (rects: Rect[], p: Placing): Rect | undefined => {
+    const costs = rects.map((rect) => cost(rect, p));
+    const limit = Math.min(...costs) + TOLERANCE;
+
+    return rects[costs.findIndex((c) => c <= limit)];
+};
+
+/** Rects by tier, best first: every bar shows and nothing is grazed, every bar shows, anything. */
+type Tiers = { clean: Rect[]; shown: Rect[]; all: Rect[] };
+
+/** The rects sorted into their tiers. */
+const tiers = (rects: Rect[], { open, cascade, opener }: Placing): Tiers => {
+    const shown = rects.filter((rect) =>
+        open.every((o, i) => barShows(rect, o, cascade, i === opener)),
+    );
+    const clean = shown.filter((rect) => !open.some((o) => grazes(rect, o)));
+
+    return { clean, shown, all: rects };
+};
+
+/** The cheapest rect of the first tier that has one. */
+const choose = ({ clean, shown, all }: Tiers, p: Placing): Rect | undefined =>
+    cheapest(clean.length > 0 ? clean : shown.length > 0 ? shown : all, p);
+
 /**
  * Where a new window opens. `size` is its natural size and `open` the windows
  * already on the desktop, from bottom to top. It gets at least `SHARE` of
@@ -234,144 +433,188 @@ export const place = (
     cascade: Cascade = DEFAULT_CASCADE,
     opener?: number,
 ): Rect => {
-    const { origin, step, min } = cascade;
-    const corner = origin;
-    const least: Size = {
-        width: Math.min(size.width, Math.ceil(desktop.width * SHARE)),
-        height: Math.min(size.height, Math.ceil(desktop.height * SHARE)),
-    };
-    const natural = fit(size, roomAt(corner, desktop, cascade));
-    // The smallest a window shrinks to, from `of`, to line up or to fit.
-    const narrowed = (of: Size): Size => ({
-        width: Math.max(min.width, Math.ceil(NARROWEST * of.width)),
-        height: Math.max(min.height, Math.ceil(NARROWEST * of.height)),
-    });
-    const roomy = (spot: Spot, enough: Size) => {
-        const room = roomAt(spot, desktop, cascade);
-
-        return room.width >= enough.width && room.height >= enough.height;
+    const { origin, min } = cascade;
+    const p: Placing = {
+        size,
+        desktop,
+        open,
+        cascade,
+        opener,
+        natural: fit(size, roomAt(origin, desktop, cascade)),
     };
 
-    const free = [
-        corner,
-        ...open.flatMap((o) => [
-            { x: o.x + o.width + origin.x, y: o.y },
-            { x: o.x, y: o.y + o.height + origin.y },
-        ]),
-    ].sort((a, b) => a.y - b.y || a.x - b.x);
-    // A quarter off its natural size, but never asked for more than `least`.
-    const shrinkable: Size = {
-        width: Math.min(least.width, narrowed(natural).width),
-        height: Math.min(least.height, narrowed(natural).height),
-    };
-    for (const spot of free) {
-        if (!roomy(spot, shrinkable)) continue;
+    const free = freeRoom(p);
+    if (free) return free;
 
-        const rect = fittedAt(spot, size, desktop, cascade);
-        if (!open.some((o) => overlaps(rect, o) || slivered(rect, o))) {
-            return rect;
-        }
-    }
-
-    const cascaded: Spot[] = [];
-    const cascadeOff = (from: Rect) => {
-        for (let n = 1; from.x + n * step < desktop.width; n++) {
-            cascaded.push(spotAlong(from, n, step));
-        }
-    };
-    const from = opener === undefined ? undefined : open[opener];
-    if (from) cascadeOff(from);
-    for (let i = open.length - 1; i >= 0; i--) {
-        const rect = open[i];
-        if (rect && i !== opener) cascadeOff(rect);
-    }
-    const xs = [
-        ...new Set([
-            ...Array.from(
-                { length: Math.ceil((desktop.width - corner.x) / step) },
-                (_, n) => corner.x + n * step,
-            ),
-            ...open.flatMap((o) => [o.x, o.x + o.width + origin.x]),
-        ]),
-    ].sort((a, b) => a - b);
-    const gridded: Spot[] = [];
-    for (const x of xs) {
-        for (let m = 0; corner.y + m * step < desktop.height; m++) {
-            gridded.push({ x, y: corner.y + m * step });
-        }
-    }
-
-    const shrunkTo = narrowed(natural);
-    const candidates = (spots: Spot[]) =>
-        spots
-            .filter((spot) => roomy(spot, least))
-            .map((spot) => fittedAt(spot, size, desktop, cascade))
-            .filter((rect) => !open.some((o) => slivered(rect, o)))
-            .flatMap((rect) => {
-                // Shrunk to stop a gap short of a window it overlaps, right
-                // after the rect it comes from.
-                const clear = open.flatMap((o) => {
-                    if (!overlaps(rect, o)) return [];
-
-                    const copies: Rect[] = [];
-                    const width = o.x - origin.x - rect.x;
-                    const height = o.y - origin.y - rect.y;
-                    if (rect.x < o.x && width >= shrunkTo.width) {
-                        copies.push({ ...rect, width });
-                    }
-                    if (rect.y < o.y && height >= shrunkTo.height) {
-                        copies.push({ ...rect, height });
-                    }
-
-                    return copies;
-                });
-
-                return [rect, ...clear];
-            });
-    const naturalArea = Math.max(1, natural.width * natural.height);
-    const cost = (rect: Rect) =>
-        open.reduce(
-            (sum, o, i) =>
-                sum + overlapArea(rect, o) * (i === opener ? OPENER_WEIGHT : 1),
-            0,
-        ) /
-            Math.max(1, rect.width * rect.height) +
-        Math.max(0, 1 - (rect.width * rect.height) / naturalArea);
-    // The first within the tolerance of the cheapest, so the cascade order
-    // breaks near ties.
-    // Undefined for no rects.
-    const cheapest = (rects: Rect[]): Rect | undefined => {
-        const costs = rects.map(cost);
-        const limit = Math.min(...costs) + TOLERANCE;
-
-        return rects[costs.findIndex((c) => c <= limit)];
-    };
-    // Tiers, best first: every bar shows and nothing is grazed, every bar
-    // shows, anything. The first tier with a candidate in it is used.
-    const tiers = (rects: Rect[]) => {
-        const shown = rects.filter((rect) =>
-            open.every((o, i) => barShows(rect, o, cascade, i === opener)),
-        );
-        const clean = shown.filter(
-            (rect) => !open.some((o) => grazes(rect, o)),
-        );
-
-        return { clean, shown, all: rects };
-    };
-    const choose = ({ clean, shown, all }: ReturnType<typeof tiers>) =>
-        cheapest(clean.length > 0 ? clean : shown.length > 0 ? shown : all);
-
-    const along = candidates(cascaded);
-    const cascades = tiers(along);
-    const lined = cascades.clean.length > 0 ? choose(cascades) : undefined;
+    const cascadeSpots = cascaded(p);
+    const gridSpots = gridded(p);
+    const along = candidates(cascadeSpots, p);
+    const cascades = tiers(along, p);
+    const lined = cascades.clean.length > 0 ? choose(cascades, p) : undefined;
     if (lined) return lined;
 
-    const found = choose(tiers([...along, ...candidates(gridded)]));
+    const found = choose(tiers([...along, ...candidates(gridSpots, p)], p), p);
     if (found) return found;
 
-    const usable = [...cascaded, ...gridded].find((spot) => roomy(spot, min));
+    const usable = [...cascadeSpots, ...gridSpots].find((spot) =>
+        roomy(spot, min, desktop, cascade),
+    );
 
-    return fittedAt(usable ?? corner, size, desktop, cascade);
+    return fittedAt(usable ?? origin, size, desktop, cascade);
+};
+
+/** What `arrange` works from, shared by its outcomes. */
+type Arranging = {
+    sizes: readonly Floored[];
+    desktop: Size;
+    cascade: Cascade;
+    /** The desktop less the margin at every edge. */
+    room: Size;
+    /** Each window's width: not narrower than the minimum, never wider than the desktop. */
+    natural: number[];
+    /** The gaps between windows side by side. */
+    gaps: number;
+};
+
+/** The size at index `i`. */
+const sizeOf = ({ sizes }: Arranging, i: number): Floored => {
+    const size = sizes[i];
+    if (!size) throw new Error(`No size for window ${i}`);
+
+    return size;
+};
+
+/** The window at `y`, as tall as the room below it allows. */
+const rectAt = (
+    a: Arranging,
+    i: number,
+    x: number,
+    y: number,
+    width: number,
+): Rect => {
+    const { desktop, cascade } = a;
+
+    return {
+        x,
+        y,
+        width,
+        height: Math.min(
+            Math.max(
+                Math.min(
+                    sizeOf(a, i).height,
+                    desktop.height - y - cascade.origin.y,
+                ),
+                cascade.min.height,
+            ),
+            desktop.height,
+        ),
+    };
+};
+
+/** The windows in a row along the top from `left`: the top window, the last, on the left. */
+const row = (a: Arranging, widths: number[], left: number): Rect[] => {
+    const { origin } = a.cascade;
+    const rects: Rect[] = [];
+    let x = left;
+
+    for (const [i, width] of [...widths.entries()].reverse()) {
+        rects[i] = rectAt(a, i, x, origin.y, width);
+        x += width + origin.x;
+    }
+
+    return rects;
+};
+
+/** The sum of the widths. */
+const total = (widths: number[]): number =>
+    widths.reduce((sum, width) => sum + width, 0);
+
+/** The windows side by side at their natural widths, if they fit. */
+const sideBySide = (a: Arranging): Rect[] | undefined =>
+    total(a.natural) + a.gaps <= a.room.width
+        ? row(a, a.natural, a.cascade.origin.x)
+        : undefined;
+
+/** Each window's natural width and the narrowest it's narrowed to. */
+const limitsOf = (a: Arranging): { width: number; floor: number }[] =>
+    a.natural.map((width, i) => {
+        const size = sizeOf(a, i);
+
+        return {
+            width,
+            floor: Math.min(
+                width,
+                Math.max(
+                    a.cascade.min.width,
+                    Math.ceil(NARROWEST * size.width),
+                    size.floor ?? 0,
+                ),
+            ),
+        };
+    });
+
+/**
+ * The widths with every window cut to `level`, but not below its floor and
+ * never past its own width.
+ */
+const cutTo = (
+    limits: { width: number; floor: number }[],
+    level: number,
+): number[] =>
+    limits.map(({ width, floor }) => Math.min(width, Math.max(floor, level)));
+
+/** The windows side by side with the widest narrowed evenly, if their floors fit. */
+const narrowedRow = (a: Arranging): Rect[] | undefined => {
+    const available = a.room.width - a.gaps;
+    const limits = limitsOf(a);
+    if (limits.reduce((sum, { floor }) => sum + floor, 0) > available) {
+        return undefined;
+    }
+
+    // The widest level every window is cut to. Windows of one width and
+    // floor get one width.
+    let level = Math.max(...a.natural);
+    while (total(cutTo(limits, level)) > available) level--;
+
+    return row(a, cutTo(limits, level), a.cascade.origin.x);
+};
+
+/**
+ * The windows overlapping: spread from the first at the origin to the last
+ * ending at the far margin, or a cascade from the origin if the left edges
+ * can't each show `GRIP` pixels.
+ */
+const overlapped = (a: Arranging): Rect[] => {
+    const { sizes, desktop, cascade, natural } = a;
+    const { origin, step } = cascade;
+    // Never past the far margin on the way.
+    const farEdge = desktop.width - origin.x;
+    const last = natural.length - 1;
+    const span = farEdge - (natural.at(-1) ?? 0) - origin.x;
+    const spread = natural.map((width, i) => ({
+        width,
+        x: Math.max(
+            origin.x,
+            Math.min(
+                Math.round(origin.x + (i * span) / Math.max(1, last)),
+                farEdge - width,
+            ),
+        ),
+    }));
+    const grips = spread.every(({ width, x }, i) => {
+        const next = spread[i + 1];
+
+        return !next || next.x - x >= Math.min(GRIP, width);
+    });
+    if (grips) {
+        return spread.map(({ width, x }, i) =>
+            rectAt(a, i, x, origin.y + i * step, width),
+        );
+    }
+
+    return sizes.map((size, i) =>
+        fittedAt(spotAlong(origin, i, step), size, desktop, cascade),
+    );
 };
 
 /**
@@ -400,115 +643,27 @@ export const arrange = (
     desktop: Size,
     cascade: Cascade = DEFAULT_CASCADE,
 ): Rect[] => {
-    const { origin, min, step } = cascade;
+    const { origin, min } = cascade;
     const room = {
         width: Math.max(0, desktop.width - 2 * origin.x),
         height: Math.max(0, desktop.height - 2 * origin.y),
     };
-    // Not narrower than the minimum, but never wider than the desktop.
     const natural = sizes.map(({ width }) =>
         Math.min(
             Math.max(Math.min(width, room.width), min.width),
             desktop.width,
         ),
     );
-    const sizeOf = (i: number): Floored => {
-        const size = sizes[i];
-        if (!size) throw new Error(`No size for window ${i}`);
-
-        return size;
-    };
-    // The window at `y`, as tall as the room below it allows.
-    const rectAt = (i: number, x: number, y: number, width: number): Rect => ({
-        x,
-        y,
-        width,
-        height: Math.min(
-            Math.max(
-                Math.min(sizeOf(i).height, desktop.height - y - origin.y),
-                min.height,
-            ),
-            desktop.height,
-        ),
-    });
-    // From the top window, on the left, to the bottom one.
-    const row = (widths: number[], left: number) => {
-        const rects: Rect[] = [];
-        let x = left;
-
-        for (const [i, width] of [...widths.entries()].reverse()) {
-            rects[i] = rectAt(i, x, origin.y, width);
-            x += width + origin.x;
-        }
-
-        return rects;
+    const a: Arranging = {
+        sizes,
+        desktop,
+        cascade,
+        room,
+        natural,
+        gaps: origin.x * Math.max(0, natural.length - 1),
     };
 
-    const gaps = origin.x * Math.max(0, natural.length - 1);
-    const used = natural.reduce((sum, width) => sum + width, 0) + gaps;
-    if (used <= room.width) return row(natural, origin.x);
-
-    const available = room.width - gaps;
-    const limits = natural.map((width, i) => {
-        const size = sizeOf(i);
-
-        return {
-            width,
-            floor: Math.min(
-                width,
-                Math.max(
-                    min.width,
-                    Math.ceil(NARROWEST * size.width),
-                    size.floor ?? 0,
-                ),
-            ),
-        };
-    });
-    if (limits.reduce((sum, { floor }) => sum + floor, 0) <= available) {
-        // The widest level every window is cut to, but not below its floor.
-        // Windows of one width and floor get one width.
-        const at = (level: number) =>
-            limits.map(({ width, floor }) =>
-                Math.min(width, Math.max(floor, level)),
-            );
-        const total = (widths: number[]) =>
-            widths.reduce((sum, width) => sum + width, 0);
-        let level = Math.max(...natural);
-        while (total(at(level)) > available) level--;
-        const widths = at(level);
-
-        return row(widths, origin.x);
-    }
-
-    // Spread from the first at the origin to the last at the far margin, and
-    // never past the far margin on the way.
-    const farEdge = desktop.width - origin.x;
-    const last = natural.length - 1;
-    const span = farEdge - (natural.at(-1) ?? 0) - origin.x;
-    const spread = natural.map((width, i) => ({
-        width,
-        x: Math.max(
-            origin.x,
-            Math.min(
-                Math.round(origin.x + (i * span) / Math.max(1, last)),
-                farEdge - width,
-            ),
-        ),
-    }));
-    const grips = spread.every(({ width, x }, i) => {
-        const next = spread[i + 1];
-
-        return !next || next.x - x >= Math.min(GRIP, width);
-    });
-    if (grips) {
-        return spread.map(({ width, x }, i) =>
-            rectAt(i, x, origin.y + i * step, width),
-        );
-    }
-
-    return sizes.map((size, i) =>
-        fittedAt(spotAlong(origin, i, step), size, desktop, cascade),
-    );
+    return sideBySide(a) ?? narrowedRow(a) ?? overlapped(a);
 };
 
 /**
