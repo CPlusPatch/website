@@ -12,14 +12,21 @@ interface Props extends HTMLAttributes<"div"> {
      * focusable, so keyboard users can scroll a row with no links or actions.
      */
     label?: string;
+    /** Stacks the attachments full width instead of scrolling a strip; use it inside a post's media. */
+    stacked?: boolean;
 }
 
-const { label, class: className, ...rest } = Astro.props;
+const { label, stacked, class: className, ...rest } = Astro.props;
 ---
 
 {/* biome-ignore lint/a11y/useSemanticElements: a <fieldset> is for form controls, and these are files */}
 <div
-    class:list={["attachment-group", "reel", className]}
+    class:list={[
+        "attachment-group",
+        "reel",
+        { "attachment-group--stacked": stacked },
+        className,
+    ]}
     role="group"
     aria-label={label}
     tabindex={label ? 0 : undefined}

@@ -13,7 +13,8 @@ export type { PostVariant };
  *
  * The default slot is the text. The other slots, all optional:
  * - `context`: <PostContext> lines above the author ("Alice boosted").
- * - `media`: pictures or <Attachment>s, after the text.
+ * - `media`: pictures or <Attachment>s, after the text. Pass
+ *   `<AttachmentGroup stacked>` for a group.
  * - `quote`: a <PostQuote>, after the media.
  * - `meta`: a small icon with a hidden label beside the time, such as the
  *   post's visibility.

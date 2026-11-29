@@ -25,5 +25,23 @@
         &:focus-visible {
             outline-offset: -2px;
         }
+
+        /*
+         * Stacked, not a strip: a card sliced by the edge looks broken in a
+         * timeline. The padding is room for a focus ring; the cards still
+         * start at the text.
+         */
+        &.attachment-group--stacked {
+            flex-direction: column;
+            margin-inline: calc(-1 * var(--space-xs));
+            overflow: visible;
+            mask-image: none;
+            animation: none;
+            scroll-snap-type: none;
+
+            > .attachment {
+                --attachment-width: 100%;
+            }
+        }
     }
 }

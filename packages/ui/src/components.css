@@ -49,9 +49,10 @@
 @import "./desktop/window-manager/window-manager.css";
 @import "./blocks/accordion/accordion-item.css";
 @import "./blocks/accordion/accordion.css";
-@import "./blocks/attachment/attachment-group.css";
 @import "./blocks/attachment/attachment-media.css";
 @import "./blocks/attachment/attachment.css";
+/* After attachment.css: a stacked group's width beats the size widths it ties with. */
+@import "./blocks/attachment/attachment-group.css";
 @import "./blocks/carousel/carousel-item.css";
 @import "./blocks/carousel/carousel-pips.css";
 @import "./blocks/carousel/carousel.css";

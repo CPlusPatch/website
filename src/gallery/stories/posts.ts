@@ -130,7 +130,7 @@ const file = story(
 const files = story(
     "files",
     AttachmentGroup,
-    { label: "Attachments" },
+    { label: "Attachments", stacked: true },
     {
         children: [
             file,
