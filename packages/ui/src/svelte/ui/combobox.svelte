@@ -4,9 +4,13 @@ import type { HTMLAttributes } from "svelte/elements";
 import {
     filterOptions,
     floatList,
+    keyShortcuts,
     nextActiveIndex,
+    onShortcut,
+    shortcutLabel,
     startIndex,
 } from "../../behaviours/combobox.ts";
+import { isApple } from "../../behaviours/kbd.ts";
 import {
     type ComboboxOption,
     comboboxClasses,
@@ -17,6 +21,7 @@ import {
     showsValue,
 } from "../../components/combobox.ts";
 import Icon from "../icon.svelte";
+import Kbd from "./kbd.svelte";
 
 export type { ComboboxOption };
 
@@ -25,9 +30,11 @@ export type { ComboboxOption };
  * type. Only an option can be the value: leaving the field puts the last
  * pick back. The input holds the option's value, so it submits with a form.
  * Bind `value`; `onchange` is called with the new value when an option is
- * picked.
+ * picked. Pressing Ctrl+K or Meta+K (for `shortcut="k"`) anywhere in the page
+ * focuses the input and opens the list. A hint shows the keys while the field
+ * is idle.
  *
- * Without JS it's a plain text field.
+ * Without JS it's a plain text field, with no hint.
  */
 interface Props
     extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "onchange"> {
@@ -40,6 +47,8 @@ interface Props
     placeholder?: string;
     /** Prefix of the listbox and option ids. Unique in the page; made from `name` if left out. */
     id?: string;
+    /** The key that takes the focus with Ctrl or Meta, such as `k`. The first visible combobox on a key gets it. */
+    shortcut?: string;
     onchange?: (value: string) => void;
 }
 
@@ -50,6 +59,7 @@ let {
     value = $bindable(),
     placeholder,
     id,
+    shortcut,
     onchange,
     class: className,
     ...rest
@@ -60,6 +70,7 @@ type IconName = ComponentProps<typeof Icon>["name"];
 let input: HTMLInputElement | undefined = $state();
 let list: HTMLUListElement | undefined = $state();
 let ready = $state(false);
+let apple = $state(false);
 let open = $state(false);
 let query = $state("");
 let active = $state(-1);
@@ -68,6 +79,7 @@ let draft: string | undefined = $state();
 
 $effect(() => {
     ready = true;
+    apple = isApple();
 });
 
 const prefix = $derived(comboboxPrefix(id, name));
@@ -172,6 +184,21 @@ const onpointerdown = (event: PointerEvent) => {
     }
 };
 
+const openAll = () => {
+    open = true;
+    query = "";
+    active = startIndex(options, value, undefined);
+};
+
+$effect(() => {
+    if (!input || !shortcut) return;
+
+    const controller = new AbortController();
+    onShortcut(input, shortcut, openAll, controller.signal);
+
+    return () => controller.abort();
+});
+
 const toggle = () => {
     input?.focus();
     if (open) {
@@ -219,9 +246,11 @@ const onfocusout = (event: FocusEvent) => {
         {name}
         value={draft ?? picked?.value ?? ""}
         {placeholder}
+        aria-keyshortcuts={shortcut && keyShortcuts(shortcut)}
+        data-shortcut={shortcut}
         {oninput}
         {onkeydown}
-    ><span class="combobox__chevron" aria-hidden="true" onclick={toggle}
+    >{#if shortcut}<Kbd class="combobox__hint" aria-hidden="true">{shortcutLabel(shortcut, apple)}</Kbd>{/if}<span class="combobox__chevron" aria-hidden="true" onclick={toggle}
         ><Icon name="lucide:chevron-down" aria-hidden="true" /></span
     ><ul
         bind:this={list}

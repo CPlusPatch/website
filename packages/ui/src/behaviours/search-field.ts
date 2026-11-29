@@ -11,6 +11,7 @@
  * `data-ready`, which the CSS waits for before it shows the shortcut hint.
  */
 import { behaviour } from "./behaviour.ts";
+import { isFirstVisible } from "./shortcut.ts";
 
 const FIELDS =
     'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
@@ -53,16 +54,7 @@ const searchField = behaviour(".search-field", (root, signal) => {
                 event.target.closest(FIELDS) !== null;
             if (!opensField(event, shortcut, inField)) return;
 
-            const first = [
-                ...document.querySelectorAll<HTMLInputElement>(
-                    ".search-field input",
-                ),
-            ].find(
-                (field) =>
-                    field.getAttribute("aria-keyshortcuts") === shortcut &&
-                    field.checkVisibility(),
-            );
-            if (first !== input) return;
+            if (!isFirstVisible(input, ".search-field input")) return;
 
             event.preventDefault();
             input.focus();

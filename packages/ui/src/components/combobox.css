@@ -17,6 +17,11 @@
             padding-inline-start: calc(var(--space-sm) * 2 + 1em);
         }
 
+        /* Room for the hint, so the text never runs under it. */
+        &:has(> .combobox__hint) .combobox__input {
+            padding-inline-end: calc(var(--space-md) + 1.25rem + 4.5rem);
+        }
+
         .combobox__icon,
         .combobox__chevron {
             position: absolute;
@@ -49,6 +54,28 @@
             .combobox__chevron:hover {
                 color: var(--color-text);
             }
+        }
+
+        /* Sits left of the chevron. `.kbd` so it outranks kbd.css, which loads after this file. */
+        .combobox__hint.kbd {
+            position: absolute;
+            inset-block: 0;
+            inset-inline-end: calc(var(--space-md) + 1.25rem);
+            block-size: fit-content;
+            margin-block: auto;
+            pointer-events: none;
+
+            /* A hint, so quieter than the text typed in the field. */
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+            background-color: transparent;
+            border-color: var(--color-border);
+        }
+
+        /* The key only works with the script, and the hint is only for an idle field. */
+        &:not([data-ready]) .combobox__hint,
+        &:focus-within .combobox__hint {
+            display: none;
         }
 
         .combobox__listbox,

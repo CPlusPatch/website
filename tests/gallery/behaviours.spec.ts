@@ -1257,6 +1257,25 @@ test.describe("a combobox", () => {
     });
 });
 
+test("a combobox opens on Ctrl+K from anywhere in the page", async ({
+    page,
+}) => {
+    await open(page, "combobox/shortcut");
+    const input = page.getByRole("combobox", { name: "Icon" });
+    const hint = page.locator(".combobox__hint");
+    await expect(input).toHaveAttribute(
+        "aria-keyshortcuts",
+        "Control+K Meta+K",
+    );
+    await expect(hint).toHaveText("Ctrl K");
+
+    await page.locator("body").press("Control+k");
+
+    await expect(input).toBeFocused();
+    await expect(page.getByRole("listbox", { name: "Icon" })).toBeVisible();
+    await expect(hint).toBeHidden();
+});
+
 test.describe("a search field", () => {
     const setup = async (page: import("@playwright/test").Page) => {
         await open(page, "search-field/shortcut");

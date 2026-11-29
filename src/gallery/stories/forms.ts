@@ -586,6 +586,14 @@ export const forms: StoryGroup[] = [
                 options: ICON_OPTIONS,
                 placeholder: "heart",
             }),
+            comboboxStory("shortcut", "With a shortcut", {
+                id: "story-combobox-shortcut",
+                name: "story-combobox-shortcut",
+                label: "Icon",
+                options: ICON_OPTIONS,
+                placeholder: "Jump to icon…",
+                shortcut: "k",
+            }),
             story(
                 "right-edge",
                 Stack,

@@ -1,6 +1,13 @@
 /// <reference types="deno" />
 import { assertEquals } from "@std/assert";
-import { filterOptions, nextActiveIndex, startIndex } from "./combobox.ts";
+import {
+    filterOptions,
+    keyShortcuts,
+    matchesShortcut,
+    nextActiveIndex,
+    shortcutLabel,
+    startIndex,
+} from "./combobox.ts";
 
 const options = [
     { value: "heart", label: "Heart" },
@@ -67,4 +74,40 @@ Deno.test("a typed filter starts on its first match, not the pick", () => {
 
 Deno.test("an empty list has no start", () => {
     assertEquals(startIndex([], "heart", "zzz"), -1);
+});
+
+const press = (key: string, modifiers = {}) => ({
+    key,
+    ctrlKey: false,
+    metaKey: false,
+    altKey: false,
+    shiftKey: false,
+    ...modifiers,
+});
+
+Deno.test("Ctrl or Meta with the key is the shortcut, in any case", () => {
+    assertEquals(matchesShortcut(press("k", { ctrlKey: true }), "k"), true);
+    assertEquals(matchesShortcut(press("k", { metaKey: true }), "k"), true);
+    assertEquals(matchesShortcut(press("K", { ctrlKey: true }), "k"), true);
+    assertEquals(matchesShortcut(press("k", { ctrlKey: true }), "K"), true);
+});
+
+Deno.test("the key alone, another key or extra modifiers are not the shortcut", () => {
+    assertEquals(matchesShortcut(press("k"), "k"), false);
+    assertEquals(matchesShortcut(press("j", { ctrlKey: true }), "k"), false);
+    assertEquals(
+        matchesShortcut(press("k", { ctrlKey: true, altKey: true }), "k"),
+        false,
+    );
+    assertEquals(
+        matchesShortcut(press("k", { metaKey: true, shiftKey: true }), "k"),
+        false,
+    );
+    assertEquals(matchesShortcut(press("k", { ctrlKey: true }), ""), false);
+});
+
+Deno.test("the shortcut's hint and aria-keyshortcuts use the upper-case key", () => {
+    assertEquals(shortcutLabel("k", false), "Ctrl K");
+    assertEquals(shortcutLabel("k", true), "⌘K");
+    assertEquals(keyShortcuts("k"), "Control+K Meta+K");
 });

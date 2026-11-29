@@ -15,7 +15,8 @@ const APPLE: Record<string, [symbol: string, name: string]> = {
     Meta: ["⌘", "Command"],
 };
 
-const isApple = () => {
+/** Whether this is an Apple device, which shows ⌘ where others show Ctrl. */
+export const isApple = (): boolean => {
     const platform =
         (navigator as { userAgentData?: { platform: string } }).userAgentData
             ?.platform ?? navigator.platform;

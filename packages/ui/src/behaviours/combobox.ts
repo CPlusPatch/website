@@ -9,12 +9,19 @@
  * Typing filters the options. Only an option can be the value: leaving the
  * field puts the last pick back. A pick fires a bubbling `comboboxchange`
  * event on the root, with the value in `detail.value`. The root gets
- * `data-ready`, which the CSS waits for before it shows the chevron. Where
- * CSS anchor positioning exists, the listbox is a manual popover that floats
- * by the field, shown and hidden here. Elsewhere it's an ordinary list under
- * the field.
+ * `data-ready`, which the CSS waits for before it shows the chevron and the
+ * shortcut hint. Where CSS anchor positioning exists, the listbox is a manual
+ * popover that floats by the field, shown and hidden here. Elsewhere it's an
+ * ordinary list under the field.
+ *
+ * With `data-shortcut="k"` on the input, Ctrl+K or Meta+K anywhere in the page,
+ * fields too, focuses it and opens the list. With several comboboxes on that
+ * key, the first one that's visible takes it. An optional `.combobox__hint`
+ * shows the keys, and says `⌘K` instead of `Ctrl K` on Apple devices.
  */
 import { behaviour } from "./behaviour.ts";
+import { isApple } from "./kbd.ts";
+import { isFirstVisible } from "./shortcut.ts";
 
 /** Whether the listbox can be a popover anchored to the field: the CSS only floats it then. */
 export const canFloat = (): boolean =>
@@ -83,6 +90,58 @@ export const startIndex = (
     if (pick >= 0) return pick;
 
     return typed === undefined ? -1 : 0;
+};
+
+/** Whether a keydown is Ctrl or Meta with `key`, and nothing else. */
+export const matchesShortcut = (
+    event: Pick<
+        KeyboardEvent,
+        "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"
+    >,
+    key: string,
+): boolean =>
+    key !== "" &&
+    event.key.toLowerCase() === key.toLowerCase() &&
+    (event.ctrlKey || event.metaKey) &&
+    !event.altKey &&
+    !event.shiftKey;
+
+/** The value of `aria-keyshortcuts` for a shortcut key. */
+export const keyShortcuts = (key: string): string => {
+    const upper = key.toUpperCase();
+
+    return `Control+${upper} Meta+${upper}`;
+};
+
+/** The hint's text: `Ctrl K`, or `⌘K` on Apple devices. */
+export const shortcutLabel = (key: string, apple: boolean): string =>
+    apple ? `⌘${key.toUpperCase()}` : `Ctrl ${key.toUpperCase()}`;
+
+/**
+ * Calls `open` on the shortcut, after focusing `input`, if `input` is the first
+ * visible one on that key. Fields don't stop it, since Ctrl+K isn't typing.
+ */
+export const onShortcut = (
+    input: HTMLInputElement,
+    key: string,
+    open: () => void,
+    signal: AbortSignal,
+): void => {
+    document.addEventListener(
+        "keydown",
+        (event) => {
+            if (!matchesShortcut(event, key)) return;
+            if (!isFirstVisible(input, ".combobox input[aria-keyshortcuts]")) {
+                return;
+            }
+
+            // The browser's own Ctrl+K would take the focus to its address bar.
+            event.preventDefault();
+            input.focus();
+            open();
+        },
+        { signal },
+    );
 };
 
 const combobox = behaviour(".combobox", (root, signal) => {
@@ -290,11 +349,20 @@ const combobox = behaviour(".combobox", (root, signal) => {
         { signal },
     );
 
+    const key = input.dataset.shortcut;
+    const hint = root.querySelector<HTMLElement>(".combobox__hint");
+    const server = hint?.textContent ?? "";
+    if (key) {
+        onShortcut(input, key, () => show("", false), signal);
+        if (hint && isApple()) hint.textContent = shortcutLabel(key, true);
+    }
+
     root.toggleAttribute("data-ready", true);
 
     return () => {
         root.removeAttribute("data-ready");
         floatList(listbox, false);
+        if (hint) hint.textContent = server;
     };
 });
 

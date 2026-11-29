@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { keyShortcuts, shortcutLabel } from "../../behaviours/combobox.ts";
 import {
     type ComboboxOption,
     comboboxClasses,
@@ -10,6 +11,7 @@ import {
     showsValue,
 } from "../../components/combobox.ts";
 import Icon from "../icon.astro";
+import Kbd from "./kbd.astro";
 
 export type { ComboboxOption };
 
@@ -18,9 +20,11 @@ export type { ComboboxOption };
  * type. Only an option can be the value: leaving the field puts the last
  * pick back. The input holds the option's value, so it submits with a form.
  * A pick fires a bubbling `comboboxchange` event on the root, with the value
- * in `detail.value`.
+ * in `detail.value`. Pressing Ctrl+K or Meta+K (for `shortcut="k"`) anywhere
+ * in the page focuses the input and opens the list. A hint shows the keys while
+ * the field is idle.
  *
- * Without JS it's a plain text field.
+ * Without JS it's a plain text field, with no hint.
  */
 interface Props extends Omit<HTMLAttributes<"div">, "id"> {
     name: string;
@@ -32,6 +36,8 @@ interface Props extends Omit<HTMLAttributes<"div">, "id"> {
     placeholder?: string;
     /** Prefix of the listbox and option ids. Unique in the page; made from `name` if left out. */
     id?: string;
+    /** The key that takes the focus with Ctrl or Meta, such as `k`. The first visible combobox on a key gets it. */
+    shortcut?: string;
 }
 
 const {
@@ -41,6 +47,7 @@ const {
     value,
     placeholder,
     id,
+    shortcut,
     class: className,
     ...rest
 } = Astro.props;
@@ -68,7 +75,14 @@ const picked = options.find((option) => option.value === value);
         name={name}
         value={picked?.value ?? ""}
         placeholder={placeholder}
+        aria-keyshortcuts={shortcut && keyShortcuts(shortcut)}
+        data-shortcut={shortcut}
     >
+    {shortcut && (
+        <Kbd class="combobox__hint" aria-hidden="true">
+            {shortcutLabel(shortcut, false)}
+        </Kbd>
+    )}
     <span class="combobox__chevron" aria-hidden="true">
         <Icon name="lucide:chevron-down" aria-hidden="true" />
     </span>
