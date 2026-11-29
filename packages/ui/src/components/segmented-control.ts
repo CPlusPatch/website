@@ -10,6 +10,8 @@ export interface SegmentedOption {
     icon?: string;
     /** Shows the label beside the icon. Without it an icon stands alone, and the label is its title. */
     showLabel?: boolean;
+    /** Can't be picked. The others still can. */
+    disabled?: boolean;
 }
 
 export interface SegmentedControlOptions {

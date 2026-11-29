@@ -61,6 +61,7 @@ const {
                     name={name}
                     value={option.value}
                     checked={option.value === value}
+                    disabled={option.disabled}
                 >
                 {option.icon && <Icon name={option.icon} aria-hidden="true" />}
                 {option.icon && !option.showLabel ? (

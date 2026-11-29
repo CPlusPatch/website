@@ -407,6 +407,20 @@ export const forms: StoryGroup[] = [
                 disabled: true,
             }),
             story(
+                "option-disabled",
+                SegmentedControl,
+                {
+                    name: "story-segmented-option-disabled",
+                    label: "View",
+                    options: VIEW_OPTIONS.map((option) => ({
+                        ...option,
+                        disabled: option.value === "grid",
+                    })),
+                    value: "list",
+                },
+                { title: "One option disabled" },
+            ),
+            story(
                 "subtle",
                 SegmentedControl,
                 {
