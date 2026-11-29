@@ -3,7 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import {
     type PreviewWidth,
     previewFrameClasses,
+    previewFrameTicks,
 } from "../../components/preview-frame.ts";
+import Ruler from "./ruler.astro";
 
 /**
  * A box whose width the reader sets, for trying content at other widths.
@@ -24,6 +26,8 @@ interface Props extends HTMLAttributes<"div"> {
     label?: string;
     /** Keeps the width for the tab's session under this sessionStorage key. */
     storageKey?: string;
+    /** Shows the width as text beside the ruler. */
+    readout?: boolean;
 }
 
 const {
@@ -32,6 +36,7 @@ const {
     value = "fill",
     label = "Preview width",
     storageKey,
+    readout = true,
     class: className,
     ...rest
 } = Astro.props;
@@ -41,6 +46,7 @@ const {
     class:list={previewFrameClasses({ class: className })}
     data-min={min}
     data-value={value}
+    data-widths={JSON.stringify(widths)}
     data-storage-key={storageKey}
     {...rest}
 >
@@ -52,18 +58,10 @@ const {
             min={min}
             aria-label={label}
         >
-        <span class="preview-frame__readout" aria-hidden="true"></span>
-        {widths.map((width) => (
-            <span
-                class="preview-frame__tick"
-                data-name={width.name}
-                data-rem={width.rem}
-                aria-hidden="true"
-            >
-                <span class="preview-frame__tick-name">{width.name}</span>
-                <span>{width.rem} rem</span>
-            </span>
-        ))}
+        {readout && (
+            <span class="preview-frame__readout" aria-hidden="true"></span>
+        )}
+        <Ruler class="preview-frame__scale" ticks={previewFrameTicks(widths)} />
     </div>
     <div class="preview-frame__body">
         <div class="preview-frame__content"><slot /></div>

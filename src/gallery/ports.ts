@@ -10,6 +10,7 @@ import ControlRow from "@cpluspatch/ui/svelte/ui/control-row.svelte";
 import Input from "@cpluspatch/ui/svelte/ui/input.svelte";
 import Kbd from "@cpluspatch/ui/svelte/ui/kbd.svelte";
 import PreviewFrame from "@cpluspatch/ui/svelte/ui/preview-frame.svelte";
+import Ruler from "@cpluspatch/ui/svelte/ui/ruler.svelte";
 import SearchField from "@cpluspatch/ui/svelte/ui/search-field.svelte";
 import SegmentedControl from "@cpluspatch/ui/svelte/ui/segmented-control.svelte";
 import Select from "@cpluspatch/ui/svelte/ui/select.svelte";
@@ -34,6 +35,7 @@ export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     input: port(Input),
     kbd: port(Kbd),
     "preview-frame": port(PreviewFrame),
+    ruler: port(Ruler),
     "search-field": port(SearchField),
     "segmented-control": port(SegmentedControl),
     select: port(Select),

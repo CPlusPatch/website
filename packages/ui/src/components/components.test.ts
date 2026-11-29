@@ -20,6 +20,7 @@ import { dropdownClasses, dropdownPanelClasses } from "./dropdown.ts";
 import { formatCount, postActionClasses, postClasses } from "./post.ts";
 import { previewFrameClasses } from "./preview-frame.ts";
 import { progressClasses } from "./progress.ts";
+import { rulerClasses, rulerTickStyle } from "./ruler.ts";
 import { searchFieldClasses } from "./search-field.ts";
 import { segmentedClasses } from "./segmented-control.ts";
 import { statusClasses, statusLightClasses } from "./status.ts";
@@ -298,6 +299,12 @@ Deno.test("combobox classes and ids", () => {
     assertEquals(comboboxOptionId("icons", 3), "icons-option-3");
     assertEquals(showsValue({ value: "heart", label: "Heart" }), false);
     assertEquals(showsValue({ value: "eu-west", label: "Europe" }), true);
+});
+
+Deno.test("ruler classes, and a tick's inline position", () => {
+    assertEquals(rulerClasses(), ["ruler"]);
+    assertEquals(rulerClasses("wide"), ["ruler", "wide"]);
+    assertEquals(rulerTickStyle({ at: 32.5, label: "32.5" }), "--at:32.5");
 });
 
 Deno.test("search field classes", () => {

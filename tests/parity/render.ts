@@ -6,6 +6,7 @@ import AstroControlRow from "@cpluspatch/ui/astro/ui/control-row.astro";
 import AstroInput from "@cpluspatch/ui/astro/ui/input.astro";
 import AstroKbd from "@cpluspatch/ui/astro/ui/kbd.astro";
 import AstroPreviewFrame from "@cpluspatch/ui/astro/ui/preview-frame.astro";
+import AstroRuler from "@cpluspatch/ui/astro/ui/ruler.astro";
 import AstroSearchField from "@cpluspatch/ui/astro/ui/search-field.astro";
 import AstroSegmentedControl from "@cpluspatch/ui/astro/ui/segmented-control.astro";
 import AstroSelect from "@cpluspatch/ui/astro/ui/select.astro";
@@ -39,6 +40,7 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroInput, PORTS.input],
     [AstroKbd, PORTS.kbd],
     [AstroPreviewFrame, PORTS["preview-frame"]],
+    [AstroRuler, PORTS.ruler],
     [AstroSearchField, PORTS["search-field"]],
     [AstroSegmentedControl, PORTS["segmented-control"]],
     [AstroSelect, PORTS.select],

@@ -31,6 +31,7 @@ import { previewFrame } from "./preview-frame.ts";
 import { progress } from "./progress.ts";
 import { quotes } from "./quotes.ts";
 import { radio } from "./radio.ts";
+import { ruler } from "./ruler.ts";
 import { scrollCue } from "./scroll-cue.ts";
 import { sections } from "./sections.ts";
 import { shorts } from "./shorts.ts";
@@ -59,6 +60,7 @@ export const groups: StoryGroup[] = [
     ...progress,
     ...tabsGroup,
     ...previewFrame,
+    ...ruler,
     ...scrollCue,
     ...forms,
     ...attachments,

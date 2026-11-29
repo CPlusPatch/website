@@ -3,11 +3,13 @@
  * edge or with the range input above it, in rem.
  *
  * Root: `.preview-frame`, with `data-min` (rem), `data-value` (rem or
- * "fill") and optionally `data-storage-key`. Inside it:
+ * "fill"), `data-widths` (the snap widths as JSON, `{ name, rem }[]`) and
+ * optionally `data-storage-key`. Inside it:
  *
  * - `.preview-frame__range`, the `<input type="range">` for the width
  * - `.preview-frame__readout`, which gets the width as text
- * - `.preview-frame__tick[data-rem][data-name]`, one per snap width
+ * - `.ruler__tick[data-at]`, one per snap width: hidden while its width is
+ *   out of range
  * - `.preview-frame__body`, holding `.preview-frame__content` and
  *   `.preview-frame__edge`, the drag target
  *
@@ -57,13 +59,8 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
     if (!range || !body || !content || !edge) return;
 
     const readout = root.querySelector<HTMLElement>(".preview-frame__readout");
-    const ticks = [
-        ...root.querySelectorAll<HTMLElement>(".preview-frame__tick"),
-    ];
-    const widths: PreviewWidth[] = ticks.map((tick) => ({
-        name: tick.dataset.name ?? "",
-        rem: Number(tick.dataset.rem),
-    }));
+    const ticks = [...root.querySelectorAll<HTMLElement>(".ruler__tick")];
+    const widths: PreviewWidth[] = JSON.parse(root.dataset.widths ?? "[]");
     const min = Number(root.dataset.min) || DEFAULT_MIN;
     const storageKey = root.dataset.storageKey;
     const saved = storageKey ? parseWidth(read(storageKey)) : undefined;
@@ -77,9 +74,6 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
 
     root.style.setProperty("--preview-frame-min", String(min));
     range.min = String(min);
-    for (const tick of ticks) {
-        tick.style.setProperty("--at", tick.dataset.rem ?? "");
-    }
 
     const render = () => {
         const value = chosen === "fill" ? max : clamp(chosen, min, max);
@@ -96,8 +90,8 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
         range.setAttribute("aria-valuetext", text);
         if (readout) readout.textContent = text;
         for (const tick of ticks) {
-            const rem = Number(tick.dataset.rem);
-            tick.hidden = rem < min || rem > max;
+            const at = Number(tick.dataset.at);
+            tick.hidden = at < min || at > max;
         }
     };
 
@@ -224,10 +218,7 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
         root.style.removeProperty("--preview-frame-width");
         range.removeAttribute("aria-valuetext");
         if (readout) readout.textContent = "";
-        for (const tick of ticks) {
-            tick.style.removeProperty("--at");
-            tick.hidden = false;
-        }
+        for (const tick of ticks) tick.hidden = false;
     };
 });
 

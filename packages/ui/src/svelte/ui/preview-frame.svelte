@@ -5,7 +5,9 @@ import { initPreviewFrame } from "../../behaviours/preview-frame.ts";
 import {
     type PreviewWidth,
     previewFrameClasses,
+    previewFrameTicks,
 } from "../../components/preview-frame.ts";
+import Ruler from "./ruler.svelte";
 
 /**
  * A box whose width the reader sets, for trying content at other widths.
@@ -27,6 +29,8 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
     label?: string;
     /** Keeps the width for the tab's session under this sessionStorage key. */
     storageKey?: string;
+    /** Shows the width as text beside the ruler. */
+    readout?: boolean;
     children?: Snippet;
 }
 
@@ -36,6 +40,7 @@ const {
     value = "fill",
     label = "Preview width",
     storageKey,
+    readout = true,
     class: className,
     children,
     ...rest
@@ -54,6 +59,7 @@ $effect(() => {
     class={previewFrameClasses({ class: className as string })}
     data-min={min}
     data-value={value}
+    data-widths={JSON.stringify(widths)}
     data-storage-key={storageKey}
     {...rest}
     ><div class="preview-frame__ruler"
@@ -63,15 +69,8 @@ $effect(() => {
             step="any"
             {min}
             aria-label={label}
-        ><span class="preview-frame__readout" aria-hidden="true"></span
-        >{#each widths as width (width.rem)}<span
-                class="preview-frame__tick"
-                data-name={width.name}
-                data-rem={width.rem}
-                aria-hidden="true"
-                ><span class="preview-frame__tick-name">{width.name}</span
-                ><span>{width.rem} rem</span></span
-            >{/each}</div
+        >{#if readout}<span class="preview-frame__readout" aria-hidden="true"></span
+        >{/if}<Ruler class="preview-frame__scale" ticks={previewFrameTicks(widths)} /></div
     ><div class="preview-frame__body"
         ><div class="preview-frame__content">{@render children?.()}</div
         ><div class="preview-frame__edge" aria-hidden="true"></div></div

@@ -19,6 +19,7 @@ export * from "./components/dropdown.ts";
 export * from "./components/launcher.ts";
 export * from "./components/preview-frame.ts";
 export * from "./components/progress.ts";
+export * from "./components/ruler.ts";
 export * from "./components/segmented-control.ts";
 export * from "./components/status.ts";
 export * from "./components/swatch-picker.ts";

@@ -3,6 +3,10 @@
 @layer ui.components {
     /*
      * The controls need script, so they stay hidden until it sets data-ready.
+     * The ruler's line is the range's track: the range is invisible except
+     * for its thumb, which shows only on keyboard focus. The range covers the
+     * line and its marks, and the numbers sit below it, so the focus ring
+     * never crosses them.
      * The range's thumb centre sits on the frame's right edge at every value:
      * the input runs from min minus half a thumb to the body's right edge plus
      * half a thumb, as a thumb's travel is the input's width less one thumb.
@@ -11,8 +15,9 @@
     .preview-frame {
         --preview-frame-min: 20;
         --preview-frame-thumb: 0.75rem;
-        --preview-frame-thumb-height: 1.25rem;
+        --preview-frame-thumb-height: 0.75rem;
         --preview-frame-track: 0.25rem;
+        --preview-frame-mark: 0.375rem;
         --preview-frame-edge: 0.75rem;
         --preview-frame-grip: 0.5rem;
 
@@ -32,12 +37,56 @@
             display: none;
             position: relative;
             flex: none;
-            height: 4.75rem;
-            margin-block-end: var(--space-sm);
+            min-height: var(--preview-frame-thumb-height);
+            /* Puts the ruler's line level with the middle of the range. */
+            padding-block-start: calc(
+                (
+                    var(--preview-frame-thumb-height) -
+                    var(--preview-frame-mark)
+                ) /
+                2
+            );
+            margin-block-end: var(--space-xs);
 
-            /* Every tick out of reach: room for the range only. */
-            &:not(:has(.preview-frame__tick:not([hidden]))) {
+            /*
+             * The range's ring, drawn here since the range reaches half a
+             * thumb past the ruler's end, and a ring on it would too.
+             */
+            &:has(.preview-frame__range:focus-visible)::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                right: 0;
+                left: calc(
+                    var(--preview-frame-min) *
+                    1rem -
+                    var(--preview-frame-thumb) /
+                    2
+                );
                 height: var(--preview-frame-thumb-height);
+                outline: 2px solid var(--color-primary);
+                outline-offset: -2px;
+                pointer-events: none;
+            }
+        }
+
+        /* The line runs the frame's full width. The numbers start under the range. */
+        .preview-frame__scale {
+            --ruler-mark: var(--preview-frame-mark);
+            --ruler-gap: calc(
+                (
+                    var(--preview-frame-thumb-height) -
+                    var(--preview-frame-mark)
+                ) /
+                2
+            );
+
+            /* Over the range, which stays the pointer's. */
+            pointer-events: none;
+
+            /* Every tick out of reach: just the line. */
+            &:not(:has(.ruler__tick:not([hidden]))) {
+                block-size: var(--ruler-mark);
             }
         }
 
@@ -45,7 +94,7 @@
             --left: calc(var(--preview-frame-min) * 1rem);
 
             position: absolute;
-            bottom: 0;
+            top: 0;
             left: calc(var(--left) - var(--preview-frame-thumb) / 2);
             width: calc(100% - var(--left) + var(--preview-frame-thumb));
             height: var(--preview-frame-thumb-height);
@@ -57,12 +106,12 @@
             /* Own rules for each engine: an unknown pseudo-element drops a selector list. */
             &::-webkit-slider-runnable-track {
                 height: var(--preview-frame-track);
-                background: var(--color-border-strong);
+                background: transparent;
             }
 
             &::-moz-range-track {
                 height: var(--preview-frame-track);
-                background: var(--color-border-strong);
+                background: transparent;
             }
 
             &::-webkit-slider-thumb {
@@ -79,7 +128,7 @@
                 );
                 border: 0;
                 border-radius: var(--radius);
-                background: var(--color-primary);
+                background: transparent;
             }
 
             &::-moz-range-thumb {
@@ -87,59 +136,37 @@
                 height: var(--preview-frame-thumb-height);
                 border: 0;
                 border-radius: var(--radius);
+                background: transparent;
+            }
+
+            /* The ring is the ruler's (above). */
+            &:focus-visible {
+                outline: none;
+            }
+
+            &:focus-visible::-webkit-slider-thumb {
                 background: var(--color-primary);
             }
 
-            /* One outline on the input, so focus looks the same in every engine. */
-            &:focus-visible {
-                outline: 2px solid var(--color-primary);
-                outline-offset: 2px;
+            &:focus-visible::-moz-range-thumb {
+                background: var(--color-primary);
             }
         }
 
-        /* In the room left of the range's start. */
+        /* On the line, which it breaks, left of the range's start. */
         .preview-frame__readout {
             position: absolute;
-            bottom: 0;
+            z-index: 1;
+            top: 0;
             left: var(--space-sm);
             display: flex;
             align-items: center;
             height: var(--preview-frame-thumb-height);
+            padding-inline: var(--space-xs);
             font: var(--type-meta);
             color: var(--color-text-muted);
             white-space: nowrap;
-        }
-
-        .preview-frame__tick {
-            position: absolute;
-            /* Clear of the range's focus outline. */
-            bottom: calc(var(--preview-frame-thumb-height) + 0.25rem);
-            left: calc(var(--at) * 1rem);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            font: var(--type-meta);
-            color: var(--color-text-muted);
-            white-space: nowrap;
-            transform: translateX(-50%);
-            pointer-events: none;
-
-            &[hidden] {
-                display: none;
-            }
-
-            .preview-frame__tick-name {
-                color: var(--color-text);
-            }
-
-            /* The mark, down to the track. */
-            &::after {
-                content: "";
-                width: var(--border-width);
-                height: 0.375rem;
-                margin-top: 0.125rem;
-                background: var(--color-border-strong);
-            }
+            background-color: var(--color-bg);
         }
 
         .preview-frame__body {

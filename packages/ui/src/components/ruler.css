@@ -1,0 +1,55 @@
+@layer ui.preflight, ui.tokens, ui.themes, ui.base, ui.components, ui.utilities;
+
+@layer ui.components {
+    /*
+     * A scale: a line with a numbered mark at each tick. The marks sit at
+     * their `--at` in rem from the left edge, a physical measure that doesn't
+     * mirror. A parent can start the line later with --ruler-start.
+     */
+    .ruler {
+        --ruler-mark: 0.5rem;
+        --ruler-gap: 0.125rem;
+
+        position: relative;
+        font: var(--type-meta);
+        block-size: calc(var(--ruler-mark) + var(--ruler-gap) + 1lh);
+        color: var(--color-text-muted);
+        /* A tick past the end is cut off, so it can't widen the page. */
+        overflow-x: clip;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: calc(var(--ruler-mark) / 2);
+            right: 0;
+            left: var(--ruler-start, 0);
+            height: var(--border-width);
+            background: var(--color-border-strong);
+            translate: 0 -50%;
+        }
+
+        .ruler__tick {
+            position: absolute;
+            top: 0;
+            left: calc(var(--at) * 1rem);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--ruler-gap);
+            white-space: nowrap;
+            translate: -50% 0;
+
+            &[hidden] {
+                display: none;
+            }
+
+            /* The mark, across the line. */
+            &::before {
+                content: "";
+                width: var(--border-width);
+                height: var(--ruler-mark);
+                background: var(--color-border-strong);
+            }
+        }
+    }
+}
