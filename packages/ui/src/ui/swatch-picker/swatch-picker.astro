@@ -13,6 +13,11 @@ export type { SwatchOption };
  * A row of colour swatches, as plain radios in a fieldset, so it submits
  * with a form and can drive CSS through :has() without JS. Give each picker
  * its own `name`. An option with an `accent` is drawn as a two-colour swatch.
+ * With `labelled`, the swatches are a grid of rows, each showing its option's
+ * name beside the swatch.
+ *
+ * Slots:
+ * - `legend`: a visible legend. Without it, `label` is a visually hidden one.
  */
 interface Props extends Omit<HTMLAttributes<"fieldset">, "name"> {
     name: string;
@@ -21,28 +26,64 @@ interface Props extends Omit<HTMLAttributes<"fieldset">, "name"> {
     options: SwatchOption[];
     /** The initially checked option, if any. */
     value?: string;
+    /** Show each option's name beside its swatch, in a grid. */
+    labelled?: boolean;
 }
 
-const { name, label, options, value, class: className, ...rest } = Astro.props;
+const {
+    name,
+    label,
+    options,
+    value,
+    labelled,
+    class: className,
+    ...rest
+} = Astro.props;
+const hasLegend = Astro.slots.has("legend");
 ---
 
-<fieldset class:list={swatchPickerClasses(className)} {...rest}>
-    <legend class="visually-hidden">{label}</legend>
-    {options.map((option) => (
-        <label
-            class:list={swatchClasses(option)}
-            style={swatchStyle(option)}
-            title={option.label}
-            {...option.attributes}
-        >
-            <input
-                class="visually-hidden"
-                type="radio"
-                name={name}
-                value={option.value}
-                checked={option.value === value}
+<fieldset class:list={swatchPickerClasses(className, labelled)} {...rest}>
+    {hasLegend ? (
+        <legend class="swatch-picker__legend">
+            <slot name="legend" />
+        </legend>
+    ) : (
+        <legend class="visually-hidden">{label}</legend>
+    )}
+    {options.map((option) =>
+        labelled ? (
+            <label class="swatch-picker__row text-ui">
+                <input
+                    class="visually-hidden"
+                    type="radio"
+                    name={name}
+                    value={option.value}
+                    checked={option.value === value}
+                >
+                <span
+                    class:list={swatchClasses(option)}
+                    style={swatchStyle(option)}
+                    aria-hidden="true"
+                    {...option.attributes}
+                ></span>
+                <span class="swatch-picker__name">{option.label}</span>
+            </label>
+        ) : (
+            <label
+                class:list={swatchClasses(option)}
+                style={swatchStyle(option)}
+                title={option.label}
+                {...option.attributes}
             >
-            <span class="visually-hidden">{option.label}</span>
-        </label>
-    ))}
+                <input
+                    class="visually-hidden"
+                    type="radio"
+                    name={name}
+                    value={option.value}
+                    checked={option.value === value}
+                >
+                <span class="visually-hidden">{option.label}</span>
+            </label>
+        ),
+    )}
 </fieldset>

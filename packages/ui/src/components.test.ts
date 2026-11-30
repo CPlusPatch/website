@@ -219,6 +219,11 @@ Deno.test("swatches", () => {
     const theme = { ...tone, accent: "blue" };
 
     assertEquals(swatchPickerClasses("x"), ["swatch-picker", "x"]);
+    assertEquals(swatchPickerClasses("x", true), [
+        "swatch-picker",
+        "swatch-picker--labelled",
+        "x",
+    ]);
     assertEquals(swatchClasses(tone), ["swatch-picker__option"]);
     assertEquals(swatchClasses(theme), [
         "swatch-picker__option",
