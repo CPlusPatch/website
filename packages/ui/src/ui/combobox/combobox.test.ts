@@ -1,10 +1,12 @@
 /// <reference types="deno" />
 import { assertEquals } from "@std/assert";
 import {
+    comboboxAnchor,
     filterOptions,
     keyShortcuts,
     matchesShortcut,
     nextActiveIndex,
+    placeList,
     shortcutLabel,
     startIndex,
 } from "./combobox.ts";
@@ -110,4 +112,56 @@ Deno.test("the shortcut's hint and aria-keyshortcuts use the upper-case key", ()
     assertEquals(shortcutLabel("k", false), "Ctrl K");
     assertEquals(shortcutLabel("k", true), "⌘K");
     assertEquals(keyShortcuts("k"), "Control+K Meta+K");
+});
+
+Deno.test("the anchor name is a dashed ident made from the prefix", () => {
+    assertEquals(
+        comboboxAnchor("combobox-icon_2"),
+        "--combobox-combobox-icon_2",
+    );
+    assertEquals(comboboxAnchor("a b.c:d"), "--combobox-a\\ b\\.c\\:d");
+});
+
+const viewport = { width: 800, height: 600 };
+const list = { width: 200, height: 150 };
+
+Deno.test("the list goes under the field when it fits", () => {
+    const field = { top: 100, left: 50, width: 300, height: 40 };
+
+    assertEquals(placeList(field, list, viewport, false, 4, 16), {
+        top: 144,
+        left: 50,
+    });
+});
+
+Deno.test("the list flips above the field near the bottom", () => {
+    const field = { top: 500, left: 50, width: 300, height: 40 };
+
+    assertEquals(placeList(field, list, viewport, false, 4, 16), {
+        top: 346,
+        left: 50,
+    });
+});
+
+Deno.test("the list stays under the field when neither side fits but under is roomier", () => {
+    const field = { top: 250, left: 50, width: 300, height: 40 };
+    const tall = { width: 200, height: 300 };
+
+    // Under would be 294, but the margin pulls the list up to 284.
+    assertEquals(placeList(field, tall, viewport, false, 4, 16), {
+        top: 284,
+        left: 50,
+    });
+});
+
+Deno.test("the list is kept inside the right edge", () => {
+    const field = { top: 100, left: 700, width: 90, height: 40 };
+
+    assertEquals(placeList(field, list, viewport, false, 4, 16).left, 584);
+});
+
+Deno.test("in RTL the right edges line up", () => {
+    const field = { top: 100, left: 50, width: 300, height: 40 };
+
+    assertEquals(placeList(field, list, viewport, true, 4, 16).left, 150);
 });

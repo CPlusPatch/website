@@ -10,9 +10,9 @@
  * field puts the last pick back. A pick fires a bubbling `comboboxchange`
  * event on the root, with the value in `detail.value`. The root gets
  * `data-ready`, which the CSS waits for before it shows the chevron and the
- * shortcut hint. Where CSS anchor positioning exists, the listbox is a manual
- * popover that floats by the field, shown and hidden here. Elsewhere it's an
- * ordinary list under the field.
+ * shortcut hint. The listbox is a manual popover that floats by the field,
+ * shown and hidden here. CSS anchor positioning places it; where the browser
+ * lacks that, the script does.
  *
  * With `data-shortcut="k"` on the input, Ctrl+K or Meta+K anywhere in the page,
  * fields too, focuses it and opens the list. With several comboboxes on that
@@ -28,18 +28,42 @@ import {
     filterOptions,
     matchesShortcut,
     nextActiveIndex,
+    placeList,
     shortcutLabel,
     startIndex,
 } from "./combobox.ts";
 
-/** Whether the listbox can be a popover anchored to the field: the CSS only floats it then. */
-const canFloat = (): boolean =>
-    typeof CSS !== "undefined" &&
-    CSS.supports("(position-area: bottom) and (anchor-scope: all)");
+/** Whether the browser can place the list by the field in CSS. */
+const hasAnchorPositioning = (): boolean =>
+    typeof CSS !== "undefined" && CSS.supports("position-area: bottom");
 
-/** Opens or closes the listbox as a popover, where the browser floats it. */
-const floatList = (list: HTMLElement, expanded: boolean): void => {
-    if (canFloat()) list.togglePopover(expanded);
+// --space-xs and --space-md in px: only used where the CSS can't place the list.
+const GAP = 4;
+const MARGIN = 16;
+
+/** Places the open list by the field, for a browser without `position-area`. */
+const placeByField = (field: HTMLElement, list: HTMLElement): void => {
+    // Fixed at the corner first, so the list measures at its natural size.
+    list.style.margin = "0";
+    list.style.inset = "auto";
+    list.style.top = "0";
+    list.style.left = "0";
+    const fieldBox = field.getBoundingClientRect();
+    list.style.minInlineSize = `${fieldBox.width}px`;
+
+    const { top, left } = placeList(
+        fieldBox,
+        list.getBoundingClientRect(),
+        {
+            width: document.documentElement.clientWidth,
+            height: document.documentElement.clientHeight,
+        },
+        getComputedStyle(field).direction === "rtl",
+        GAP,
+        MARGIN,
+    );
+    list.style.top = `${top}px`;
+    list.style.left = `${left}px`;
 };
 
 /**
@@ -100,6 +124,7 @@ const combobox = behaviour<HTMLElement, ComboboxOptions>(
                 (element) => element.getAttribute("aria-selected") === "true",
             )?.dataset.value ?? "";
 
+        const anchored = hasAnchorPositioning();
         let open = false;
         let shown: typeof choices = [];
         let active = -1;
@@ -107,8 +132,8 @@ const combobox = behaviour<HTMLElement, ComboboxOptions>(
         const render = (scroll = true) => {
             const expanded = open && shown.length > 0;
 
-            listbox.hidden = !expanded;
-            floatList(listbox, expanded);
+            listbox.togglePopover(expanded);
+            if (expanded && !anchored) placeByField(input, listbox);
             input.setAttribute("aria-expanded", String(expanded));
             empty.textContent = open && shown.length === 0 ? "No matches" : "";
             for (const choice of choices) {
@@ -296,6 +321,20 @@ const combobox = behaviour<HTMLElement, ComboboxOptions>(
             { signal },
         );
 
+        if (!anchored) {
+            // The list is fixed, so it follows the field when the page moves under it.
+            const replace = (event: Event) => {
+                if (open && shown.length > 0 && event.target !== listbox) {
+                    placeByField(input, listbox);
+                }
+            };
+            window.addEventListener("resize", replace, { signal });
+            document.addEventListener("scroll", replace, {
+                capture: true,
+                signal,
+            });
+        }
+
         const key = input.dataset.shortcut;
         const hint = root.querySelector<HTMLElement>(".combobox__hint");
         const server = hint?.textContent ?? "";
@@ -312,6 +351,15 @@ const combobox = behaviour<HTMLElement, ComboboxOptions>(
             active = -1;
             shown = choices;
             render(false);
+            for (const property of [
+                "margin",
+                "inset",
+                "top",
+                "left",
+                "min-inline-size",
+            ]) {
+                listbox.style.removeProperty(property);
+            }
             root.removeAttribute("data-ready");
             if (hint) hint.textContent = server;
         };

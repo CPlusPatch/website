@@ -84,7 +84,7 @@
             display: none;
         }
 
-        .combobox__listbox,
+        /* The list gets its surface from .floating; the status isn't floating, so it draws its own. */
         .combobox__empty {
             color: var(--color-text);
             background-color: var(--color-surface-raised);
@@ -102,43 +102,16 @@
             list-style: none;
 
             /*
-             * Floating (styles/floating.css) by the field, which each
-             * combobox names its own anchor. At least as wide as the field, and
-             * wider to fit its rows, up to a cap.
+             * Floating (styles/floating.css) by its own field: the markup names
+             * the anchor, one per combobox. At least as wide as the field, and
+             * wider to fit its rows, up to a cap. Without anchor positioning,
+             * the script places it and sets the field's width as the minimum.
              */
-            @supports (position-area: bottom) and (anchor-scope: all) {
-                position-anchor: --combobox-field;
-                inline-size: max-content;
+            inline-size: max-content;
+            max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
+
+            @supports (position-area: bottom) {
                 min-inline-size: anchor-size(inline);
-                max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
-            }
-
-            /* Without it, a list under the field in the page. The script leaves the popover shut, so it's shown here. */
-            @supports not ((position-area: bottom) and (anchor-scope: all)) {
-                position: absolute;
-                inset-block: 100% auto;
-                inset-inline: 0 auto;
-                z-index: 1;
-                margin: var(--space-xs) 0 0;
-                block-size: auto;
-
-                /* A narrow field mustn't squash its rows: the list grows to fit them, up to a cap. */
-                inline-size: max-content;
-                min-inline-size: 100%;
-                max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
-
-                &:not([hidden]) {
-                    display: block;
-                }
-            }
-        }
-
-        /* Each combobox is its own anchor scope, so lists never anchor to another's field. */
-        @supports (position-area: bottom) and (anchor-scope: all) {
-            anchor-scope: --combobox-field;
-
-            .combobox__input {
-                anchor-name: --combobox-field;
             }
         }
 

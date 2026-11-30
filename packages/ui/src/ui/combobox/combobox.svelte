@@ -6,6 +6,7 @@ import Kbd from "../kbd/kbd.svelte";
 import { initCombobox } from "./combobox.behaviour.ts";
 import {
     type ComboboxOption,
+    comboboxAnchor,
     comboboxClasses,
     comboboxListClasses,
     comboboxListId,
@@ -63,6 +64,7 @@ type IconName = ComponentProps<typeof Icon>["name"];
 let root: HTMLDivElement | undefined = $state();
 
 const prefix = $derived(comboboxPrefix(id, name));
+const anchor = $derived(comboboxAnchor(prefix));
 const picked = $derived(options.find((option) => option.value === value));
 
 // Reads `options` too, since the behaviour takes its options from the DOM when it binds.
@@ -108,6 +110,7 @@ $effect(() => {
         {placeholder}
         aria-keyshortcuts={shortcut && keyShortcuts(shortcut)}
         data-shortcut={shortcut}
+        style="anchor-name: {anchor}"
     >{#if shortcut}<Kbd class="combobox__hint" aria-hidden="true">{shortcutLabel(shortcut, false)}</Kbd>{/if}<span class="combobox__chevron" aria-hidden="true"
         ><Icon name="lucide:chevron-down" aria-hidden="true" /></span
     ><ul
@@ -116,7 +119,7 @@ $effect(() => {
         role="listbox"
         id={comboboxListId(prefix)}
         aria-label={label}
-        hidden
+        style="position-anchor: {anchor}"
         >{#each options as option, index (option.value)}<li
                 class="bar combobox__option"
                 role="option"

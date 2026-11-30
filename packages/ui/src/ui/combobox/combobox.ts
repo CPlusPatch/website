@@ -22,6 +22,11 @@ export const comboboxPrefix = (id: string | undefined, name: string): string =>
 /** The id of the listbox: the input's `aria-controls` points at it. */
 export const comboboxListId = (prefix: string): string => `${prefix}-listbox`;
 
+/** The CSS anchor name of a combobox's field, one per combobox so a list floats by its own. */
+export const comboboxAnchor = (prefix: string): string =>
+    // Escaped, not replaced, so ids like `a.b` and `a-b` don't share a name.
+    `--combobox-${prefix.replace(/[^A-Za-z0-9_-]/g, "\\$&")}`;
+
 /** The id of an option, by its place in all the options: `aria-activedescendant` points at it. */
 export const comboboxOptionId = (prefix: string, index: number): string =>
     `${prefix}-option-${index}`;
@@ -113,3 +118,39 @@ export const keyShortcuts = (key: string): string => {
 /** The hint's text: `Ctrl K`, or `⌘K` on Apple devices. */
 export const shortcutLabel = (key: string, apple: boolean): string =>
     apple ? `⌘${key.toUpperCase()}` : `Ctrl ${key.toUpperCase()}`;
+
+export interface Box {
+    top: number;
+    left: number;
+    width: number;
+    height: number;
+}
+
+const clamp = (value: number, min: number, max: number): number =>
+    Math.max(min, Math.min(value, max));
+
+/**
+ * Where a floating list goes, in viewport px, where CSS anchor positioning is missing.
+ * Under the field, or above it when there's no room under and more above.
+ * Its inline-start edge lines up with the field's, and it stays `margin` inside the viewport.
+ */
+export const placeList = (
+    field: Box,
+    list: Pick<Box, "width" | "height">,
+    viewport: Pick<Box, "width" | "height">,
+    rtl: boolean,
+    gap: number,
+    margin: number,
+): { top: number; left: number } => {
+    const below = field.top + field.height + gap;
+    const roomBelow = viewport.height - margin - below;
+    const roomAbove = field.top - gap - margin;
+    const above = list.height > roomBelow && roomAbove > roomBelow;
+    const top = above ? field.top - gap - list.height : below;
+    const left = rtl ? field.left + field.width - list.width : field.left;
+
+    return {
+        top: clamp(top, margin, viewport.height - margin - list.height),
+        left: clamp(left, margin, viewport.width - margin - list.width),
+    };
+};

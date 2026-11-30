@@ -4,6 +4,7 @@ import Icon from "../icon/icon.astro";
 import Kbd from "../kbd/kbd.astro";
 import {
     type ComboboxOption,
+    comboboxAnchor,
     comboboxClasses,
     comboboxListClasses,
     comboboxListId,
@@ -54,6 +55,7 @@ const {
 } = Astro.props;
 
 const prefix = comboboxPrefix(id, name);
+const anchor = comboboxAnchor(prefix);
 const picked = options.find((option) => option.value === value);
 ---
 
@@ -78,6 +80,7 @@ const picked = options.find((option) => option.value === value);
         placeholder={placeholder}
         aria-keyshortcuts={shortcut && keyShortcuts(shortcut)}
         data-shortcut={shortcut}
+        style={`anchor-name: ${anchor}`}
     >
     {shortcut && (
         <Kbd class="combobox__hint" aria-hidden="true">
@@ -95,7 +98,7 @@ const picked = options.find((option) => option.value === value);
         role="listbox"
         id={comboboxListId(prefix)}
         aria-label={label}
-        hidden
+        style={`position-anchor: ${anchor}`}
     >
         {options.map((option, index) => (
             <li
