@@ -41,7 +41,10 @@ const {
 </script>
 
 <!-- biome-ignore-start lint/a11y/noLabelWithoutControl: the radio is inside the label -->
-<fieldset class={swatchPickerClasses(className as string, labelled)} {...rest}>
+<fieldset
+    class={[swatchPickerClasses(undefined, labelled), className]}
+    {...rest}
+>
     {#if legend}
         <legend class="swatch-picker__legend">
             {@render legend()}

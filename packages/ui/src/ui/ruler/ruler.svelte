@@ -16,6 +16,6 @@ const { ticks, class: className, ...rest }: Props = $props();
 </script>
 
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
-<div class={rulerClasses(className as string)} aria-hidden="true" {...rest}
+<div class={[rulerClasses(), className]} aria-hidden="true" {...rest}
     >{#each ticks as tick (tick.at)}<span class="ruler__tick" style={rulerTickStyle(tick)} data-at={tick.at}>{tick.label}</span>{/each}</div
 >

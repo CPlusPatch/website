@@ -90,7 +90,7 @@ $effect(() => {
 <!-- biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: it's a <ul> so the list keeps its semantics -->
 <!-- biome-ignore-start lint/a11y/useFocusableInteractive: the options are never focused; the input points at them with aria-activedescendant -->
 <!-- biome-ignore format: Svelte renders whitespace between sibling elements as text, which Astro doesn't -->
-<div bind:this={root} class={comboboxClasses(className as string)} {...rest}
+<div bind:this={root} class={[comboboxClasses(), className]} {...rest}
     >{#if picked?.icon}<span class="combobox__icon" aria-hidden="true"
             ><Icon name={picked.icon as IconName} aria-hidden="true" /></span
         >{/if}<input

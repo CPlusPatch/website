@@ -56,7 +56,7 @@ $effect(() => {
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
 <div
     bind:this={root}
-    class={previewFrameClasses({ class: className as string })}
+    class={[previewFrameClasses(), className]}
     data-min={min}
     data-value={value}
     data-widths={JSON.stringify(widths)}

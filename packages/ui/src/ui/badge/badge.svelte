@@ -22,7 +22,7 @@ const {
 </script>
 
 <span
-    class={badgeClasses({ variant, tone, size, class: className as string })}
+    class={[badgeClasses({ variant, tone, size }), className]}
     data-snap=""
     {...rest}
 >

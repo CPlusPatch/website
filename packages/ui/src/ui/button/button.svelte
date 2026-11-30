@@ -49,9 +49,7 @@ const busyAttributes = $derived(
     busy ? ({ "aria-busy": "true", "aria-disabled": "true" } as const) : {},
 );
 const isAnchor = $derived(linkRequested(as, rest.href));
-const classes = $derived(
-    buttonClasses({ variant, tone, size, class: className as string }),
-);
+const classes = $derived([buttonClasses({ variant, tone, size }), className]);
 </script>
 
 {#if isAnchor}

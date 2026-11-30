@@ -35,9 +35,7 @@ const hasText = $derived(children != null);
 </script>
 
 <!-- biome-ignore-start lint/a11y/useAriaPropsForRole: A native checkbox exposes its own checked state, so the switch role needs no aria-checked -->
-<label
-    class={toggleClasses({ text: hasText, class: className as string })}
-    {...rest}
+<label class={[toggleClasses({ text: hasText }), className]} {...rest}
     ><input
         type="checkbox"
         role="switch"

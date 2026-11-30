@@ -47,7 +47,7 @@ const labelClass = $derived(controlRowLabelClasses(mono));
 
 <!-- biome-ignore format: whitespace between the elements is output, and Astro emits none -->
 <div
-    class={controlRowClasses({ disabled, class: className as string })}
+    class={[controlRowClasses({ disabled}), className]}
     {...rest}
 >
     <div class="control-row__header">

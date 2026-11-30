@@ -30,7 +30,7 @@ const {
 <!-- biome-ignore-start lint/a11y/noNoninteractiveTabindex: a panel with no focusable content must be reachable by keyboard -->
 <!-- biome-ignore format: Svelte renders whitespace around the children as text, which Astro doesn't -->
 <div
-    class={tabPanelClasses(className as string)}
+    class={[tabPanelClasses(), className]}
     role="tabpanel"
     id={tabPanelId(tabs, value)}
     aria-labelledby={tabId(tabs, value)}

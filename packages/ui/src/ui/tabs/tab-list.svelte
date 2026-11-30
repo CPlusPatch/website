@@ -63,7 +63,7 @@ $effect(() => {
 </script>
 
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
-<div bind:this={root} class={tabListClasses(className as string)} {...rest}
+<div bind:this={root} class={[tabListClasses(), className]} {...rest}
     ><div class="tab-list__tabs" role="tablist" aria-label={label}
         >{#each items as item (item.value)}<button
                 type="button"

@@ -48,7 +48,7 @@ $effect(() => (root ? initSegmentedControl(root) : undefined));
 
 <!-- biome-ignore-start lint/a11y/noLabelWithoutControl: the radio is inside the label -->
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
-<fieldset bind:this={root} class={segmentedClasses({ size, variant, fill, class: className as string })} {...rest}
+<fieldset bind:this={root} class={[segmentedClasses({ size, variant, fill}), className]} {...rest}
     ><legend class="visually-hidden">{label}</legend
     ><div class="segmented-control__options scroll-fade">
         {#each options as option (option.value)}

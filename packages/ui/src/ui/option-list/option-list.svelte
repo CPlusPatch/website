@@ -26,6 +26,6 @@ const {
 </script>
 
 <!-- biome-ignore format: whitespace between the elements is output, and Astro emits none -->
-<fieldset class={optionListClasses(className as string)} {disabled} {...rest}>
+<fieldset class={[optionListClasses(), className]} {disabled} {...rest}>
     <legend class="option-list__label">{label}</legend>{@render children?.()}
 </fieldset>

@@ -31,7 +31,7 @@ const {
 
 <!-- biome-ignore-start lint/a11y/noLabelWithoutControl: the radio is inside the label -->
 <!-- biome-ignore format: whitespace between the elements is output, and Astro emits none -->
-<label class={optionItemClasses(className as string)} {...rest}
+<label class={[optionItemClasses(), className]} {...rest}
     ><input class="visually-hidden" type="radio" {name} {value} {checked}
     ><span class="option-item__preview" aria-hidden="true">{@render children?.()}</span
     ><span class="option-item__label">{label}</span

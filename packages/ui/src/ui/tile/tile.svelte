@@ -38,7 +38,7 @@ const {
 <!-- biome-ignore-start lint/a11y/noLabelWithoutControl: the radio is inside the label -->
 <!-- biome-ignore format: whitespace between the elements is output, and Astro emits none -->
 <label
-    class={tileClasses(className as string)}
+    class={[tileClasses(), className]}
     title={tileTitle(label, caption)}
     {...rest}
     ><input class="visually-hidden" type="radio" {name} {value} {checked} {disabled}

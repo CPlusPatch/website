@@ -36,7 +36,7 @@ const {
 
 <!-- biome-ignore format: whitespace between the elements is output, and Astro emits none -->
 <fieldset
-    class={tilePickerClasses({ size, variant, class: className as string })}
+    class={[tilePickerClasses({ size, variant}), className]}
     {disabled}
     {...rest}
 >

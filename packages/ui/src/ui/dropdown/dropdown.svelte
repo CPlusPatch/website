@@ -85,7 +85,7 @@ $effect(() => (root ? initDropdown(root) : undefined));
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
 <div
     bind:this={root}
-    class={dropdownClasses({ collapseBelow, hideLabel, class: className as string })}
+    class={[dropdownClasses({ collapseBelow, hideLabel}), className]}
     {...rest}
     ><Button
         class="dropdown__trigger"

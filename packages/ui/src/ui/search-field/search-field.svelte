@@ -35,7 +35,7 @@ $effect(() => (root ? initSearchField(root) : undefined));
 </script>
 
 <!-- biome-ignore format: Svelte renders whitespace between sibling elements as text, which Astro doesn't -->
-<div bind:this={root} class={searchFieldClasses(className as string)}
+<div bind:this={root} class={[searchFieldClasses(), className]}
     ><input
         class="field input search-field__input"
         type="search"
