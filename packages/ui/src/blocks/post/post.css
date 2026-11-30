@@ -252,91 +252,6 @@
         }
 
         /*
-         * Content behind a warning: one plain line, an icon, the warning
-         * and a small control. It stays when it is open, so the reader can
-         * close it again; the text and media follow below.
-         */
-        .post__cw {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-
-            /* The body is slotted inside the details, so it takes the gap too. */
-            &::details-content {
-                display: flex;
-                flex-direction: column;
-                gap: var(--space-sm);
-            }
-
-            > summary {
-                display: flex;
-                align-items: center;
-                gap: var(--space-sm);
-                cursor: pointer;
-                list-style: none;
-                font: var(--type-body-strong);
-                line-height: var(--leading-snug);
-
-                &::-webkit-details-marker {
-                    display: none;
-                }
-
-                > svg {
-                    flex: none;
-                    inline-size: 1rem;
-                    block-size: 1rem;
-                    color: var(--color-text-muted);
-                }
-            }
-
-            .post__cw-text {
-                flex: 1 1 auto;
-                min-inline-size: 0;
-                overflow-wrap: anywhere;
-            }
-
-            /* Reads as a control, so it is the one thing on the line that is boxed. */
-            .post__cw-toggle {
-                display: inline-flex;
-                align-items: center;
-                flex: none;
-                gap: var(--space-xs);
-                padding: calc(var(--space-xs) / 2) var(--space-sm);
-                font: var(--type-label);
-                color: var(--color-text-muted);
-                border: var(--border-width) solid var(--border-color);
-                border-radius: var(--radius);
-                transition:
-                    color var(--transition),
-                    background-color var(--transition),
-                    border-color var(--transition);
-
-                [data-icon] {
-                    transition: rotate var(--transition);
-                }
-            }
-
-            > summary:hover .post__cw-toggle {
-                color: var(--color-text);
-                background-color: var(--color-bg-alt);
-                border-color: var(--color-border-strong);
-            }
-
-            .post__cw-hide,
-            &[open] .post__cw-show {
-                display: none;
-            }
-
-            &[open] .post__cw-hide {
-                display: inline;
-            }
-
-            &[open] .post__cw-toggle [data-icon] {
-                rotate: 180deg;
-            }
-        }
-
-        /*
          * On a phone the avatar column is the first thing to give: a
          * smaller picture and a tighter gap return room to the text, and
          * the actions with it.
@@ -347,11 +262,6 @@
 
             .post__aside > .avatar {
                 --avatar-size: var(--post-avatar);
-            }
-
-            /* The chevron is enough, and the warning gets the room. */
-            .post__cw-label {
-                display: none;
             }
 
             /* The handle gets its own line rather than a stump of one. */

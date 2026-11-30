@@ -2,8 +2,8 @@
 import type { HTMLAttributes } from "astro/types";
 import type { ImageSource } from "../../lib/image.ts";
 import Avatar from "../../ui/avatar/avatar.astro";
-import Icon from "../../ui/icon/icon.astro";
 import { type PostVariant, postClasses } from "./post.ts";
+import PostCw from "./post-cw.astro";
 
 export type { PostVariant };
 
@@ -124,22 +124,11 @@ const When = href ? "a" : "span";
 
     <div class="post__main">
         {cw ? (
-            <details class="post__cw" open={open}>
-                <summary>
-                    <Icon name="lucide:eye-off" aria-hidden="true" />
-                    <span class="post__cw-text">{cw}</span>
-                    <span class="post__cw-toggle">
-                        <span class="post__cw-label">
-                            <span class="post__cw-show">{showLabel}</span>
-                            <span class="post__cw-hide">{hideLabel}</span>
-                        </span>
-                        <Icon name="lucide:chevron-down" aria-hidden="true" />
-                    </span>
-                </summary>
+            <PostCw {cw} {open} {showLabel} {hideLabel}>
                 <div class="post__content" set:html={body} />
                 {media && <div class="post__media" set:html={media} />}
                 {quote && <Fragment set:html={quote} />}
-            </details>
+            </PostCw>
         ) : (
             <>
                 <div class="post__content" set:html={body} />

@@ -1,0 +1,42 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "../../ui/icon/icon.astro";
+
+/**
+ * Content behind a warning, in a native <details> so it opens without JS.
+ * The summary is one line: an icon, the warning and a small control. The
+ * default slot is what opens below it.
+ */
+interface Props extends HTMLAttributes<"details"> {
+    /** The warning, shown while the content is hidden. */
+    cw: string;
+    /** Start open. */
+    open?: boolean;
+    showLabel?: string;
+    hideLabel?: string;
+}
+
+const {
+    cw,
+    open = false,
+    showLabel = "Show more",
+    hideLabel = "Show less",
+    class: className,
+    ...rest
+} = Astro.props;
+---
+
+<details class:list={["post-cw", className]} open={open} {...rest}>
+    <summary>
+        <Icon name="lucide:eye-off" aria-hidden="true" />
+        <span class="post-cw__text">{cw}</span>
+        <span class="post-cw__toggle">
+            <span class="post-cw__label">
+                <span class="post-cw__show">{showLabel}</span>
+                <span class="post-cw__hide">{hideLabel}</span>
+            </span>
+            <Icon name="lucide:chevron-down" aria-hidden="true" />
+        </span>
+    </summary>
+    <slot />
+</details>
