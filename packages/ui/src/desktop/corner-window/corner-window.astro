@@ -5,6 +5,7 @@ import Button, {
     type ButtonVariant,
 } from "../../ui/button/button.astro";
 import Icon from "../../ui/icon/icon.astro";
+import PopoverHeader from "../../ui/popover-header/popover-header.astro";
 import {
     type CornerWindowCorner,
     cornerWindowClasses,
@@ -76,20 +77,13 @@ const titleId = `${id}-title`;
         role="dialog"
         aria-labelledby={titleId}
     >
-        <div class="corner-window__header">
-            <p class="text-label" id={titleId}>{title}</p>
-            <Button
-                size="icon"
-                variant="ghost"
-                tone="neutral"
-                popovertarget={id}
-                popovertargetaction="hide"
-                aria-label={`Close ${title}`}
-                autofocus
-            >
-                <Icon name="lucide:x" aria-hidden="true" />
-            </Button>
-        </div>
+        <PopoverHeader
+            class="corner-window__header"
+            target={id}
+            {title}
+            {titleId}
+            autofocus
+        />
         <div class="corner-window__body">
             <slot />
         </div>

@@ -29,6 +29,7 @@ import { mediaGrids } from "./media-grid.ts";
 import { mediaPlayer } from "./media-player.ts";
 import { messages } from "./messages.ts";
 import { optionList } from "./option-list.ts";
+import { popoverHeader } from "./popover-header.ts";
 import { postStories } from "./posts.ts";
 import { previewFrame } from "./preview-frame.ts";
 import { progress } from "./progress.ts";
@@ -57,6 +58,7 @@ export const groups: StoryGroup[] = [
     ...alerts,
     ...cards,
     ...dropdowns,
+    ...popoverHeader,
     ...cornerWindows,
     ...dialogs,
     ...windows,

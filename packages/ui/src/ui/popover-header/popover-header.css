@@ -1,0 +1,14 @@
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
+
+@layer ui.components {
+    /* The row itself is `.bar`; this only clears the paragraph's margin. */
+    .popover-header__title {
+        margin: 0;
+    }
+}

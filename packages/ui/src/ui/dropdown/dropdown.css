@@ -105,14 +105,7 @@
         }
 
         .dropdown__header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
             margin-block: calc(var(--space-xs) * -1);
-        }
-
-        .dropdown__title {
-            margin: 0;
         }
     }
 }

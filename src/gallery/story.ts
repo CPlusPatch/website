@@ -41,6 +41,7 @@ export type PortName =
     | "kbd"
     | "option-item"
     | "option-list"
+    | "popover-header"
     | "preview-frame"
     | "ruler"
     | "search-field"

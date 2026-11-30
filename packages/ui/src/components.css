@@ -20,6 +20,8 @@
 @import "./ui/card/card.css";
 @import "./ui/combobox/combobox.css";
 @import "./ui/control-row/control-row.css";
+/* Before corner-window and dropdown, which add to their headers. */
+@import "./ui/popover-header/popover-header.css";
 @import "./desktop/corner-window/corner-window.css";
 @import "./ui/dialog/dialog.css";
 @import "./styles/floating.css";

@@ -9,6 +9,7 @@ import type {
     ButtonVariant,
 } from "../button/button.ts";
 import Icon from "../icon/icon.svelte";
+import PopoverHeader from "../popover-header/popover-header.svelte";
 import { initDropdown } from "./dropdown.behaviour.ts";
 import {
     type DropdownAlign,
@@ -85,7 +86,7 @@ $effect(() => (root ? initDropdown(root) : undefined));
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
 <div
     bind:this={root}
-    class={[dropdownClasses({ collapseBelow, hideLabel}), className]}
+    class={[dropdownClasses({ collapseBelow, hideLabel }), className]}
     {...rest}
     ><Button
         class="dropdown__trigger"
@@ -101,17 +102,6 @@ $effect(() => (root ? initDropdown(root) : undefined));
             aria-hidden="true"
         /></Button
     ><div class={dropdownPanelClasses(align)} {id} popover
-        >{#if title}<div class="dropdown__header"
-            ><p class="dropdown__title text-label">{title}</p
-            ><Button
-                size="icon"
-                variant="ghost"
-                tone="neutral"
-                popovertarget={id}
-                popovertargetaction="hide"
-                aria-label={`Close ${title}`}
-                ><Icon name="lucide:x" aria-hidden="true" /></Button
-            ></div
-        >{/if}{@render children?.()}</div
+        >{#if title}<PopoverHeader class="dropdown__header" target={id} {title} />{/if}{@render children?.()}</div
     ></div
 >

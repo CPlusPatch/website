@@ -12,6 +12,7 @@ import Input from "@cpluspatch/ui/ui/input/input.svelte";
 import Kbd from "@cpluspatch/ui/ui/kbd/kbd.svelte";
 import OptionItem from "@cpluspatch/ui/ui/option-item/option-item.svelte";
 import OptionList from "@cpluspatch/ui/ui/option-list/option-list.svelte";
+import PopoverHeader from "@cpluspatch/ui/ui/popover-header/popover-header.svelte";
 import PreviewFrame from "@cpluspatch/ui/ui/preview-frame/preview-frame.svelte";
 import Ruler from "@cpluspatch/ui/ui/ruler/ruler.svelte";
 import SearchField from "@cpluspatch/ui/ui/search-field/search-field.svelte";
@@ -40,6 +41,7 @@ export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     kbd: port(Kbd),
     "option-item": port(OptionItem),
     "option-list": port(OptionList),
+    "popover-header": port(PopoverHeader),
     "preview-frame": port(PreviewFrame),
     ruler: port(Ruler),
     "search-field": port(SearchField),
