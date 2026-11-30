@@ -512,7 +512,7 @@ export const forms: StoryGroup[] = [
         title: "Swatch pickers",
         category: "forms",
         description:
-            "Colour swatches as plain radios. An option with an accent is a two-colour theme swatch. An option's attributes go on its label.",
+            "Colour swatches as plain radios. An option with an accent is a two-colour theme swatch. An option's attributes go on its label, or on its swatch when labelled.",
         min: 16,
         stories: [
             story(
@@ -547,6 +547,32 @@ export const forms: StoryGroup[] = [
                     value: "default",
                 },
                 { title: "Previews in each theme" },
+            ),
+            story(
+                "labelled",
+                SwatchPicker,
+                {
+                    name: "story-swatch-labelled",
+                    label: "Theme",
+                    options: THEME_PREVIEW_SWATCHES,
+                    value: "default",
+                    labelled: true,
+                    style: "width: 21rem",
+                },
+                { title: "Named, in a grid" },
+            ),
+            story(
+                "labelled-narrow",
+                SwatchPicker,
+                {
+                    name: "story-swatch-labelled-narrow",
+                    label: "Theme",
+                    options: THEME_PREVIEW_SWATCHES,
+                    value: "default",
+                    labelled: true,
+                    style: "width: 14rem",
+                },
+                { title: "Named, in one column" },
             ),
             story("disabled", SwatchPicker, {
                 name: "story-swatch-disabled",
