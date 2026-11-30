@@ -43,10 +43,10 @@
          * A segmented control fills the row, its options sharing the width,
          * so the longest still fit a small phone in a wide face.
          */
-        > .segmented {
+        > .segmented-control {
             justify-self: stretch;
 
-            .segmented__option {
+            .segmented-control__option {
                 padding-inline: var(--space-xs);
             }
         }

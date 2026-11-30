@@ -50,12 +50,12 @@ $effect(() => (root ? initSegmentedControl(root) : undefined));
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
 <fieldset bind:this={root} class={segmentedClasses({ size, variant, fill, class: className as string })} {...rest}
     ><legend class="visually-hidden">{label}</legend
-    ><div class="segmented__options scroll-fade">
+    ><div class="segmented-control__options scroll-fade">
         {#each options as option (option.value)}
-            <label class="segmented__option" title={option.icon && !option.showLabel ? option.label : undefined}
+            <label class="segmented-control__option" title={option.icon && !option.showLabel ? option.label : undefined}
                 ><input class="visually-hidden" type="radio" {name} value={option.value} checked={option.value === value} disabled={option.disabled}>
                 {#if option.icon}<Icon name={option.icon as ComponentProps<typeof Icon>["name"]} aria-hidden="true" />{/if}
-                {#if option.icon && !option.showLabel}<span class="visually-hidden">{option.label}</span>{:else}<span class="segmented__text">{option.label}</span>{/if}</label
+                {#if option.icon && !option.showLabel}<span class="visually-hidden">{option.label}</span>{:else}<span class="segmented-control__text">{option.label}</span>{/if}</label
             >
         {/each}
     </div></fieldset

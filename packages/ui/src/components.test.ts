@@ -200,16 +200,16 @@ Deno.test("dropdown collapse and panel alignment", () => {
 
 Deno.test("segmented control classes", () => {
     assertEquals(segmentedClasses({ variant: "subtle", size: "sm" }), [
-        "segmented",
-        "segmented--size-sm",
-        "segmented--subtle",
+        "segmented-control",
+        "segmented-control--size-sm",
+        "segmented-control--subtle",
     ]);
     assertEquals(
-        segmentedClasses({ fill: true }).includes("segmented--fill"),
+        segmentedClasses({ fill: true }).includes("segmented-control--fill"),
         true,
     );
     assertEquals(
-        segmentedClasses({ fill: false }).includes("segmented--fill"),
+        segmentedClasses({ fill: false }).includes("segmented-control--fill"),
         false,
     );
 });

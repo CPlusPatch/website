@@ -47,10 +47,10 @@ const {
     {...rest}
 >
     <legend class="visually-hidden">{label}</legend>
-    <div class="segmented__options scroll-fade">
+    <div class="segmented-control__options scroll-fade">
         {options.map((option) => (
             <label
-                class="segmented__option"
+                class="segmented-control__option"
                 title={
                     option.icon && !option.showLabel ? option.label : undefined
                 }
@@ -67,7 +67,7 @@ const {
                 {option.icon && !option.showLabel ? (
                     <span class="visually-hidden">{option.label}</span>
                 ) : (
-                    <span class="segmented__text">{option.label}</span>
+                    <span class="segmented-control__text">{option.label}</span>
                 )}
             </label>
         ))}

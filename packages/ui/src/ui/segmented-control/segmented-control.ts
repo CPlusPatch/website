@@ -30,10 +30,10 @@ export const segmentedClasses = ({
     class: className,
 }: SegmentedControlOptions = {}): string[] =>
     cx(
-        "segmented",
-        `segmented--size-${size}`,
-        `segmented--${variant}`,
-        fill && "segmented--fill",
+        "segmented-control",
+        `segmented-control--size-${size}`,
+        `segmented-control--${variant}`,
+        fill && "segmented-control--fill",
         className,
     );
 

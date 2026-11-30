@@ -37,7 +37,7 @@ let step = DEFAULT_STEP;
         <fieldset class={segmentedClasses({ variant: "subtle" }).join(" ")}>
             <legend class="visually-hidden">Step</legend>
             {#each STEPS as value (value)}
-                <label class="segmented__option"
+                <label class="segmented-control__option"
                     ><input
                         class="visually-hidden"
                         type="radio"
@@ -47,7 +47,7 @@ let step = DEFAULT_STEP;
                         onchange={() => {
                             step = value;
                         }}
-                    ><span class="segmented__text"
+                    ><span class="segmented-control__text"
                         >{String(value)}<span class="visually-hidden"
                             >{" m/s"}</span
                         ></span
@@ -100,18 +100,18 @@ let step = DEFAULT_STEP;
     font: var(--type-ui);
 }
 
-.orrery__burn-step :global(.segmented__text) {
+.orrery__burn-step :global(.segmented-control__text) {
     font-family: var(--orrery-font-data);
 }
 
 /* The chosen step needs more than a text colour to be seen. */
-.orrery__burn-step :global(.segmented__option:has(:checked)) {
+.orrery__burn-step :global(.segmented-control__option:has(:checked)) {
     background-color: var(--orrery-panel-raised);
     box-shadow: inset 0 0 0 1px var(--orrery-text);
 }
 
 @media (forced-colors: active) {
-    .orrery__burn-step :global(.segmented__option:has(:checked)) {
+    .orrery__burn-step :global(.segmented-control__option:has(:checked)) {
         box-shadow: none;
         background-color: Highlight;
         color: HighlightText;
