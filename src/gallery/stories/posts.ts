@@ -12,6 +12,7 @@ import Image from "@cpluspatch/ui/ui/image/image.astro";
 import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { type Story, type StoryGroup, story } from "../story.ts";
+import { mediaGrid } from "./media-grid.ts";
 
 const GREG = {
     author: "Greg Heffley",
@@ -107,17 +108,6 @@ const picture = story("picture", Image, {
     width: 800,
     height: 450,
 });
-
-/** Several pictures in one post: they share a frame. */
-const pictures = (n: number) =>
-    Array.from({ length: n }, (_, i) =>
-        story(`picture-${i + 1}`, Image, {
-            src: i % 2 ? greg : testPattern,
-            alt: `Picture ${i + 1} of ${n}`,
-            width: 800,
-            height: 450,
-        }),
-    );
 
 /** Files and pictures as attachments, which frame themselves. */
 const file = story(
@@ -247,7 +237,7 @@ const posts = (variant: Variant): Story[] => [
                 title: `${n} pictures`,
                 slot: text(`${n} pictures in one post.`),
                 slots: {
-                    media: pictures(n),
+                    media: [mediaGrid("grid", n)],
                     actions: [actions({ replies: n })],
                 },
             },

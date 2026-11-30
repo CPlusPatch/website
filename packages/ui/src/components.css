@@ -59,6 +59,7 @@
 @import "./blocks/card-grid/card-grid.css";
 @import "./blocks/masonry/masonry.css";
 @import "./blocks/marquee/marquee.css";
+@import "./blocks/media-grid/media-grid.css";
 @import "./blocks/quote/quote.css";
 @import "./blocks/stat/stat.css";
 @import "./blocks/code/code.css";

@@ -25,6 +25,7 @@ import { kbd } from "./kbd.ts";
 import { layout } from "./layout.ts";
 import { logos } from "./logos.ts";
 import { masonry } from "./masonry.ts";
+import { mediaGrids } from "./media-grid.ts";
 import { mediaPlayer } from "./media-player.ts";
 import { messages } from "./messages.ts";
 import { optionList } from "./option-list.ts";
@@ -84,6 +85,7 @@ export const groups: StoryGroup[] = [
     ...cardGrid,
     ...contactMethod,
     ...figures,
+    ...mediaGrids,
     ...audioPlayer,
     ...mediaPlayer,
     ...radio,

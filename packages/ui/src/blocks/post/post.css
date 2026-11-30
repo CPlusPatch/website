@@ -210,36 +210,6 @@
                 border: var(--border-width) solid var(--border-color);
                 border-radius: var(--radius);
             }
-
-            /*
-             * Two to four pictures share one frame, as on any timeline: side
-             * by side, or one tall beside two, or four in a square. More
-             * than four are left out.
-             */
-            &:has(> img:nth-child(2)) {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-template-rows: 1fr 1fr;
-                gap: var(--space-xs);
-                aspect-ratio: 16 / 9;
-                overflow: hidden;
-                border-radius: var(--radius);
-
-                > img {
-                    block-size: 100%;
-                    max-block-size: none;
-                    min-block-size: 0;
-                }
-
-                > img:nth-child(n + 5) {
-                    display: none;
-                }
-            }
-
-            &:has(> img:nth-child(2):last-child) > img,
-            &:has(> img:nth-child(3):last-child) > img:first-child {
-                grid-row: span 2;
-            }
         }
 
         .post__timestamp {

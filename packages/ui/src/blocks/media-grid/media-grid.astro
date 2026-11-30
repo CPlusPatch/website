@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * Two to four pictures in one frame, as on any timeline. The default slot
+ * is the <img>s. Two sit side by side, three put one tall beside two, four
+ * make a square. A single picture fills the frame. More than four are left
+ * out.
+ */
+interface Props extends HTMLAttributes<"div"> {}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["media-grid", className]} {...rest}>
+    <slot />
+</div>
