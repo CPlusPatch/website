@@ -5,7 +5,7 @@ import video from "../../../video/jumpscare.mp4";
 ---
 
 <div class="john" data-john>
-    <section class="john__card panel" aria-labelledby="john-title">
+    <section class="john__card panel stack" aria-labelledby="john-title">
         <header class="john__head">
             <span class="john__icon" aria-hidden="true">
                 <Icon name="lucide:cookie" />
@@ -83,9 +83,6 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-john]")) {
     }
 
     .john__card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
         width: min(100%, 32rem);
         padding: var(--space-lg);
 

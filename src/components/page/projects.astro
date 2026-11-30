@@ -29,10 +29,10 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
                 widths={[640, 1280]}
                 sizes="(min-width: 64rem) 36rem, 100vw"
             />
-            <div class="versia__intro">
+            <div class="versia__intro stack">
                 <h3 id="versia-title" class="versia__title">{versia.title}</h3>
                 <p class="lead">{versia.body}</p>
-                <ul class="links">
+                <ul class="links cluster">
                     {versia.links.map((link) => (
                         <li>
                             <Button
@@ -49,10 +49,10 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
             </div>
             <ul class="versia__parts">
                 {versiaParts.map(({ title, body, links }) => (
-                    <li class="part">
+                    <li class="part stack">
                         <h4 class="part__title">{title}</h4>
                         <p class="part__body">{body}</p>
-                        <ul class="links links--quiet">
+                        <ul class="links links--quiet cluster">
                             {ownLinks(links).map((link) => (
                                 <li>
                                     <Button
@@ -95,11 +95,11 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
                             />
                         )
                     )}
-                    <div class="other__text">
+                    <div class="other__text stack">
                         <h3 class="other__title">{title}</h3>
                         <p class="other__body">{body}</p>
                     </div>
-                    <ul class="links links--quiet other__links">
+                    <ul class="links links--quiet other__links cluster">
                         {links.map((link) => (
                             <li>
                                 <Button
@@ -128,9 +128,8 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
     container-type: inline-size;
 
     .links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-xs);
+        --cluster-gap: var(--space-xs);
+
         margin: 0;
         padding: 0;
         list-style: none;
@@ -156,10 +155,7 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
         }
 
         .versia__intro {
-            display: flex;
             align-self: center;
-            flex-direction: column;
-            gap: var(--space-md);
 
             /* A step under the section title, in its face */
             .versia__title {
@@ -194,9 +190,8 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
 
         /* Ruled like the stack and the reviews: a line above, no box */
         .part {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-xs);
+            --stack-gap: var(--space-xs);
+
             padding-top: var(--space-md);
             border-top: var(--border-width) solid var(--border-color);
 
@@ -239,9 +234,7 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
             }
 
             .other__text {
-                display: flex;
-                flex-direction: column;
-                gap: var(--space-xs);
+                --stack-gap: var(--space-xs);
 
                 .other__title {
                     margin: 0;

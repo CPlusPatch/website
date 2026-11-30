@@ -22,7 +22,7 @@ import Layout from "../layouts/base.astro";
                     I'd like to know about it. Otherwise, the front page is a
                     good place to start.
                 </p>
-                <div class="not-found__actions">
+                <div class="not-found__actions cluster">
                     <Button href="/" size="lg">
                         <Icon name="lucide:house" aria-hidden="true" />
                         Front page
@@ -76,12 +76,6 @@ import Layout from "../layouts/base.astro";
     /* Its own line, so the break falls between the sentences. */
     .not-found__headline {
         display: block;
-    }
-
-    .not-found__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-sm);
     }
 }
 </style>

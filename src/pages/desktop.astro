@@ -144,7 +144,7 @@ const items = apps.map(({ id, title, icon }) => ({
         </Window>
 
         <Window id="w-toys" title="Toys" path="~/toys" icon="lucide:joystick">
-            <div class="desk__toy">
+            <div class="desk__toy stack">
                 <p>Pick up the gravity gun, then click anything on the page.</p>
                 <Destructor />
             </div>
@@ -315,10 +315,7 @@ wide.addEventListener("change", sync);
     padding-bottom: var(--space-xl);
 
     .desk__toy {
-        display: flex;
-        flex-direction: column;
         align-items: start;
-        gap: var(--space-md);
     }
 
     :global(.desk__uptime) {

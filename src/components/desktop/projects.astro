@@ -48,7 +48,7 @@ const tiles = [
     <ul class="folder">
         {tiles.map(({ title, src, light }) => (
             <li>
-                <a class="folder__tile" href={`#w-${projectId(title)}`}>
+                <a class="folder__tile stack" href={`#w-${projectId(title)}`}>
                     {art[title] ? (
                         <Shot>
                             <FlaviArt />
@@ -79,7 +79,7 @@ const tiles = [
         />
         <div class="viewer__text">
             <p class="lead">{versia.body}</p>
-            <div class="viewer__links">
+            <div class="viewer__links cluster">
                 {versia.links.map(({ href, icon, label }) => (
                     <Button {href} variant="outline" size="sm">
                         <Icon name={icon} aria-hidden="true" />
@@ -91,10 +91,10 @@ const tiles = [
     </div>
     <ul class="parts">
         {versiaParts.map(({ title, body, links }) => (
-            <li class="part">
+            <li class="part stack">
                 <h3 class="part__title">{title}</h3>
                 <p class="part__body">{body}</p>
-                <div class="part__links">
+                <div class="part__links cluster">
                     {ownLinks(links).map(({ href, icon, label }) => (
                         <Button {href} size="sm" variant="ghost" tone="neutral">
                             <Icon name={icon} aria-hidden="true" />
@@ -134,7 +134,7 @@ const tiles = [
             <div class="viewer__text">
                 <p>{body}</p>
                 {links.length > 0 && (
-                    <div class="viewer__links">
+                    <div class="viewer__links cluster">
                         {links.map(({ href, icon, label }) => (
                             <Button {href} variant="outline" size="sm">
                                 <Icon name={icon} aria-hidden="true" />
@@ -172,9 +172,8 @@ const tiles = [
     }
 
     .folder__tile {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-sm);
+        --stack-gap: var(--space-sm);
+
         color: var(--color-text);
         text-decoration: none;
         outline-offset: var(--space-xs);
@@ -219,9 +218,6 @@ const tiles = [
     }
 
     .viewer__links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-sm);
         margin-top: var(--space-md);
     }
 }
@@ -239,9 +235,8 @@ const tiles = [
     }
 
     .part {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-xs);
+        --stack-gap: var(--space-xs);
+
         padding-top: var(--space-md);
         border-top: var(--border-width) solid var(--border-color);
     }
@@ -258,9 +253,8 @@ const tiles = [
 
     /* Ghost buttons have no edge: line the first label up with the text */
     .part__links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-xs);
+        --cluster-gap: var(--space-xs);
+
         margin-top: auto;
         padding-top: var(--space-sm);
 

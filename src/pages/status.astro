@@ -10,7 +10,7 @@ import Layout from "../layouts/base.astro";
     title="Status"
     description="Whether the services I self-host are up, live from Prometheus."
 >
-    <main id="main" class="status-page">
+    <main id="main" class="status-page stack">
         <header class="status-page__bar">
             <h1 class="status-page__title text-heading">Status</h1>
             <a class="status-page__back text-ui" href="/">
@@ -27,10 +27,9 @@ import Layout from "../layouts/base.astro";
 <style>
 /* At least the screen's height, the board filling what the bar leaves. */
 .status-page {
-    display: flex;
+    --stack-gap: var(--space-sm);
+
     flex: 1;
-    flex-direction: column;
-    gap: var(--space-sm);
     padding: var(--space-md);
 
     .status-page__bar {

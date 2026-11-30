@@ -13,11 +13,11 @@ const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
 ---
 
 <div class="inbox" data-inbox>
-    <section class="inbox__panel panel" aria-labelledby="inbox-compose">
+    <section class="inbox__panel panel stack" aria-labelledby="inbox-compose">
         <h3 id="inbox-compose" class="text-subheading">Leave a note</h3>
         {/* Hidden until the script runs, as sending needs it. */}
         <form
-            class="inbox__form"
+            class="inbox__form stack"
             data-topic={inbox.topic}
             data-inbox-form
             hidden
@@ -38,7 +38,7 @@ const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
                 maxlength={1000}
                 required
             />
-            <div class="inbox__actions">
+            <div class="inbox__actions cluster">
                 <Button type="submit">
                     <Icon name="lucide:send" aria-hidden="true" />
                     Send
@@ -72,7 +72,7 @@ const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
     </section>
 
     <section
-        class="inbox__panel panel"
+        class="inbox__panel panel stack"
         aria-labelledby="inbox-feed-title"
         data-inbox-feed
         data-topic={inbox.topic}
@@ -93,7 +93,7 @@ const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
             </span>
         </header>
         <div class="inbox__body">
-            <div class="inbox__empty" data-inbox-empty>
+            <div class="inbox__empty stack" data-inbox-empty>
                 <p class="text-ui" data-inbox-waiting>
                     Listening for new messages...
                 </p>
@@ -106,7 +106,7 @@ const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
                 </p>
             </div>
             <div
-                class="inbox__list"
+                class="inbox__list stack"
                 role="log"
                 aria-label="Incoming"
                 hidden
@@ -150,9 +150,6 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
     }
 
     .inbox__panel {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
         min-inline-size: 0;
         padding: var(--space-md);
     }
@@ -160,10 +157,9 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
     /* The form fills its panel and the message field fills the form, so a
        taller feed alongside leaves no empty space under the composer. */
     .inbox__form {
-        display: flex;
+        --stack-gap: var(--space-sm);
+
         flex: 1;
-        flex-direction: column;
-        gap: var(--space-sm);
 
         :global(.textarea) {
             flex: 1;
@@ -171,10 +167,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
     }
 
     .inbox__actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-sm) var(--space-md);
+        --cluster-gap: var(--space-sm) var(--space-md);
     }
 
     /* Full text colour: muted is under 4.5:1 on a raised panel in several
@@ -201,13 +194,12 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
     }
 
     .inbox__empty {
+        --stack-gap: var(--space-xs);
+
         position: absolute;
         inset: 0;
-        display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: var(--space-xs);
         padding: var(--space-md);
         color: var(--color-text);
         text-align: center;
@@ -216,9 +208,6 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
     .inbox__list {
         position: absolute;
         inset: 0;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: var(--color-border-strong) transparent;
