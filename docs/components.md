@@ -46,6 +46,8 @@ Add the CSS to `packages/ui/src/components.css`, after any component it styles t
 
 A behaviour binds one root element, is safe to call twice, registers its listeners on the `signal` it's given and returns a cleanup. Its JSDoc names the root selector and the `data-*` hooks the markup renders. Add it to `initAll()` in `behaviours.ts`. Anything the site supplies, like the terminal's commands, is an option and never an import.
 
+A Svelte port of a component with a behaviour renders the same markup and calls the behaviour's `init` in an `$effect` (see `dropdown.svelte`). It doesn't re-implement the behaviour.
+
 Rules every component follows:
 
 - Use the variables from `packages/ui/src/styles/` for sizes, fonts and colors, so it works in every theme.

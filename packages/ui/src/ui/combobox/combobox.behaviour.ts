@@ -18,6 +18,9 @@
  * fields too, focuses it and opens the list. With several comboboxes on that
  * key, the first one that's visible takes it. An optional `.combobox__hint`
  * shows the keys, and says `⌘K` instead of `Ctrl K` on Apple devices.
+ *
+ * Option `icon: false` leaves `.combobox__icon` to the caller. The pick is
+ * read from `aria-selected`, so a caller can change it from outside.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { isApple, isFirstVisible } from "../../lib/shortcuts.ts";
@@ -30,12 +33,12 @@ import {
 } from "./combobox.ts";
 
 /** Whether the listbox can be a popover anchored to the field: the CSS only floats it then. */
-export const canFloat = (): boolean =>
+const canFloat = (): boolean =>
     typeof CSS !== "undefined" &&
     CSS.supports("(position-area: bottom) and (anchor-scope: all)");
 
 /** Opens or closes the listbox as a popover, where the browser floats it. */
-export const floatList = (list: HTMLElement, expanded: boolean): void => {
+const floatList = (list: HTMLElement, expanded: boolean): void => {
     if (canFloat()) list.togglePopover(expanded);
 };
 
@@ -43,7 +46,7 @@ export const floatList = (list: HTMLElement, expanded: boolean): void => {
  * Calls `open` on the shortcut, after focusing `input`, if `input` is the first
  * visible one on that key. Fields don't stop it, since Ctrl+K isn't typing.
  */
-export const onShortcut = (
+const onShortcut = (
     input: HTMLInputElement,
     key: string,
     open: () => void,
@@ -66,227 +69,254 @@ export const onShortcut = (
     );
 };
 
-const combobox = behaviour(".combobox", (root, signal) => {
-    const input = root.querySelector<HTMLInputElement>("input[role=combobox]");
-    const listbox = root.querySelector<HTMLElement>("[role=listbox]");
-    const empty = root.querySelector<HTMLElement>(".combobox__empty");
-    const chevron = root.querySelector<HTMLElement>(".combobox__chevron");
-    if (!input || !listbox || !empty) return;
+export interface ComboboxOptions {
+    /** Keep `.combobox__icon` in step with the pick. Default true. */
+    icon?: boolean;
+}
 
-    const all = [...listbox.querySelectorAll<HTMLElement>("[role=option]")];
-    const choices = all.map((element) => ({
-        element,
-        value: element.dataset.value ?? "",
-        label:
-            element.querySelector(".combobox__label")?.textContent?.trim() ??
-            "",
-    }));
+const combobox = behaviour<HTMLElement, ComboboxOptions>(
+    ".combobox",
+    (root, signal, options) => {
+        const input = root.querySelector<HTMLInputElement>(
+            "input[role=combobox]",
+        );
+        const listbox = root.querySelector<HTMLElement>("[role=listbox]");
+        const empty = root.querySelector<HTMLElement>(".combobox__empty");
+        const chevron = root.querySelector<HTMLElement>(".combobox__chevron");
+        if (!input || !listbox || !empty) return;
 
-    let picked = input.value;
-    let open = false;
-    let shown: typeof choices = [];
-    let active = -1;
+        const all = [...listbox.querySelectorAll<HTMLElement>("[role=option]")];
+        const choices = all.map((element) => ({
+            element,
+            value: element.dataset.value ?? "",
+            label:
+                element
+                    .querySelector(".combobox__label")
+                    ?.textContent?.trim() ?? "",
+        }));
 
-    const render = (scroll = true) => {
-        const expanded = open && shown.length > 0;
+        const pickedValue = () =>
+            all.find(
+                (element) => element.getAttribute("aria-selected") === "true",
+            )?.dataset.value ?? "";
 
-        listbox.hidden = !expanded;
-        floatList(listbox, expanded);
-        input.setAttribute("aria-expanded", String(expanded));
-        empty.textContent = open && shown.length === 0 ? "No matches" : "";
-        for (const choice of choices) {
-            choice.element.hidden = !shown.includes(choice);
-            choice.element.toggleAttribute(
-                "data-active",
-                shown[active] === choice,
-            );
-        }
+        let open = false;
+        let shown: typeof choices = [];
+        let active = -1;
 
-        const current = shown[active];
-        if (expanded && current) {
-            input.setAttribute("aria-activedescendant", current.element.id);
-            if (scroll) current.element.scrollIntoView({ block: "nearest" });
-        } else {
-            input.removeAttribute("aria-activedescendant");
-        }
-    };
+        const render = (scroll = true) => {
+            const expanded = open && shown.length > 0;
 
-    const show = (query: string, typed: boolean) => {
-        open = true;
-        shown = filterOptions(choices, query);
-        active = startIndex(shown, picked, typed ? query : undefined);
-        render();
-    };
-
-    const close = () => {
-        open = false;
-        active = -1;
-        render();
-    };
-
-    /** The field's icon is a copy of the picked option's, so it needs no icon lookup. */
-    const showIcon = (choice: (typeof choices)[number] | undefined) => {
-        root.querySelector(".combobox__icon")?.remove();
-
-        const svg = choice?.element.querySelector("svg");
-        if (!svg) return;
-
-        const icon = document.createElement("span");
-        icon.className = "combobox__icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.append(svg.cloneNode(true));
-        root.prepend(icon);
-    };
-
-    const restore = () => {
-        input.value = picked;
-    };
-
-    const pick = (choice: (typeof choices)[number]) => {
-        const changed = choice.value !== picked;
-
-        picked = choice.value;
-        restore();
-        for (const other of choices) {
-            other.element.setAttribute(
-                "aria-selected",
-                String(other === choice),
-            );
-        }
-        showIcon(choice);
-        close();
-
-        if (changed) {
-            root.dispatchEvent(
-                new CustomEvent("comboboxchange", {
-                    bubbles: true,
-                    detail: { value: picked },
-                }),
-            );
-        }
-    };
-
-    input.addEventListener("input", () => show(input.value, true), { signal });
-
-    input.addEventListener(
-        "keydown",
-        (event) => {
-            if (event.key === "Enter") {
-                const choice = shown[active];
-                if (!open || !choice) return;
-
-                event.preventDefault();
-                pick(choice);
-                return;
+            listbox.hidden = !expanded;
+            floatList(listbox, expanded);
+            input.setAttribute("aria-expanded", String(expanded));
+            empty.textContent = open && shown.length === 0 ? "No matches" : "";
+            for (const choice of choices) {
+                choice.element.hidden = !shown.includes(choice);
+                choice.element.toggleAttribute(
+                    "data-active",
+                    shown[active] === choice,
+                );
             }
 
-            if (event.key === "Escape") {
-                event.preventDefault();
-                if (open) close();
-                else restore();
-                return;
+            const current = shown[active];
+            if (expanded && current) {
+                input.setAttribute("aria-activedescendant", current.element.id);
+                if (scroll)
+                    current.element.scrollIntoView({ block: "nearest" });
+            } else {
+                input.removeAttribute("aria-activedescendant");
             }
+        };
 
-            const next = nextActiveIndex(
-                event.key,
-                active,
-                open ? shown.length : choices.length,
-                open,
+        const show = (query: string, typed: boolean) => {
+            open = true;
+            shown = filterOptions(choices, query);
+            active = startIndex(
+                shown,
+                pickedValue(),
+                typed ? query : undefined,
             );
-            if (next === undefined) return;
-
-            event.preventDefault();
-            if (!open) {
-                show("", false);
-                // The arrow that opens the list only lands on the pick.
-                if (active >= 0) return;
-            }
-            active = next;
             render();
-        },
-        { signal },
-    );
+        };
 
-    // Keeps the focus in the input, so picking an option isn't a blur.
-    root.addEventListener(
-        "pointerdown",
-        (event) => {
-            const target = event.target as Element;
-            if (
-                target.closest("[role=listbox]") ||
-                target.closest(".combobox__chevron")
-            ) {
-                event.preventDefault();
+        const close = () => {
+            open = false;
+            active = -1;
+            render();
+        };
+
+        /** The field's icon is a copy of the picked option's, so it needs no icon lookup. */
+        const showIcon = (choice: (typeof choices)[number] | undefined) => {
+            root.querySelector(".combobox__icon")?.remove();
+
+            const svg = choice?.element.querySelector("svg");
+            if (!svg) return;
+
+            const icon = document.createElement("span");
+            icon.className = "combobox__icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.append(svg.cloneNode(true));
+            root.prepend(icon);
+        };
+
+        const restore = () => {
+            input.value = pickedValue();
+        };
+
+        const pick = (choice: (typeof choices)[number]) => {
+            const changed = choice.value !== pickedValue();
+
+            for (const other of choices) {
+                other.element.setAttribute(
+                    "aria-selected",
+                    String(other === choice),
+                );
             }
-        },
-        { signal },
-    );
-
-    // A pointermove, not a hover: the list scrolling under a still pointer mustn't steal the active option.
-    listbox.addEventListener(
-        "pointermove",
-        (event) => {
-            const element = (event.target as Element).closest<HTMLElement>(
-                "[role=option]",
-            );
-            const index = shown.findIndex((item) => item.element === element);
-            if (index < 0 || index === active) return;
-
-            active = index;
-            render(false);
-        },
-        { signal },
-    );
-
-    listbox.addEventListener(
-        "click",
-        (event) => {
-            const element = (event.target as Element).closest<HTMLElement>(
-                "[role=option]",
-            );
-            const choice = choices.find((item) => item.element === element);
-            if (choice) pick(choice);
-        },
-        { signal },
-    );
-
-    chevron?.addEventListener(
-        "click",
-        () => {
-            input.focus();
-            if (open) close();
-            else show("", false);
-        },
-        { signal },
-    );
-
-    root.addEventListener(
-        "focusout",
-        (event) => {
-            if (root.contains(event.relatedTarget as Node | null)) return;
-
             restore();
+            if (options?.icon !== false) showIcon(choice);
             close();
-        },
-        { signal },
-    );
 
-    const key = input.dataset.shortcut;
-    const hint = root.querySelector<HTMLElement>(".combobox__hint");
-    const server = hint?.textContent ?? "";
-    if (key) {
-        onShortcut(input, key, () => show("", false), signal);
-        if (hint && isApple()) hint.textContent = shortcutLabel(key, true);
-    }
+            if (changed) {
+                root.dispatchEvent(
+                    new CustomEvent("comboboxchange", {
+                        bubbles: true,
+                        detail: { value: choice.value },
+                    }),
+                );
+            }
+        };
 
-    root.toggleAttribute("data-ready", true);
+        input.addEventListener("input", () => show(input.value, true), {
+            signal,
+        });
 
-    return () => {
-        root.removeAttribute("data-ready");
-        floatList(listbox, false);
-        if (hint) hint.textContent = server;
-    };
-});
+        input.addEventListener(
+            "keydown",
+            (event) => {
+                if (event.key === "Enter") {
+                    const choice = shown[active];
+                    if (!open || !choice) return;
+
+                    event.preventDefault();
+                    pick(choice);
+                    return;
+                }
+
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    if (open) close();
+                    else restore();
+                    return;
+                }
+
+                const next = nextActiveIndex(
+                    event.key,
+                    active,
+                    open ? shown.length : choices.length,
+                    open,
+                );
+                if (next === undefined) return;
+
+                event.preventDefault();
+                if (!open) {
+                    show("", false);
+                    // The arrow that opens the list only lands on the pick.
+                    if (active >= 0) return;
+                }
+                active = next;
+                render();
+            },
+            { signal },
+        );
+
+        // Keeps the focus in the input, so picking an option isn't a blur.
+        root.addEventListener(
+            "pointerdown",
+            (event) => {
+                const target = event.target as Element;
+                if (
+                    target.closest("[role=listbox]") ||
+                    target.closest(".combobox__chevron")
+                ) {
+                    event.preventDefault();
+                }
+            },
+            { signal },
+        );
+
+        // A pointermove, not a hover: the list scrolling under a still pointer mustn't steal the active option.
+        listbox.addEventListener(
+            "pointermove",
+            (event) => {
+                const element = (event.target as Element).closest<HTMLElement>(
+                    "[role=option]",
+                );
+                const index = shown.findIndex(
+                    (item) => item.element === element,
+                );
+                if (index < 0 || index === active) return;
+
+                active = index;
+                render(false);
+            },
+            { signal },
+        );
+
+        listbox.addEventListener(
+            "click",
+            (event) => {
+                const element = (event.target as Element).closest<HTMLElement>(
+                    "[role=option]",
+                );
+                const choice = choices.find((item) => item.element === element);
+                if (choice) pick(choice);
+            },
+            { signal },
+        );
+
+        chevron?.addEventListener(
+            "click",
+            () => {
+                input.focus();
+                if (open) close();
+                else show("", false);
+            },
+            { signal },
+        );
+
+        root.addEventListener(
+            "focusout",
+            (event) => {
+                if (root.contains(event.relatedTarget as Node | null)) return;
+
+                restore();
+                close();
+            },
+            { signal },
+        );
+
+        const key = input.dataset.shortcut;
+        const hint = root.querySelector<HTMLElement>(".combobox__hint");
+        const server = hint?.textContent ?? "";
+        if (key) {
+            onShortcut(input, key, () => show("", false), signal);
+            if (hint && isApple()) hint.textContent = shortcutLabel(key, true);
+        }
+
+        root.toggleAttribute("data-ready", true);
+
+        return () => {
+            // Back to the server markup, so a re-bind (Svelte, on new options) starts closed.
+            open = false;
+            active = -1;
+            shown = choices;
+            render(false);
+            root.removeAttribute("data-ready");
+            if (hint) hint.textContent = server;
+        };
+    },
+);
 
 export const initCombobox = combobox.init;
 export const initComboboxes = combobox.initAll;
