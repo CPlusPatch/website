@@ -84,7 +84,7 @@ const corner = (radius: number) =>
         : `M2 14V${2 + radius}A${radius} ${radius} 0 0 1 ${2 + radius} 2H14`;
 </script>
 
-<div class="bench-look">
+<div class="bench-look stack">
     <ControlRow label="Theme" value={labelOf("theme")} onchange={pick("theme")}>
         <SwatchPicker
             name={`${name}-theme`}
@@ -229,9 +229,6 @@ const corner = (radius: number) =>
 
 <style>
 .bench-look {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     min-width: 0;
     /* Keeps the tile pickers from stretching when the inspector is full width. */
     max-inline-size: 24rem;

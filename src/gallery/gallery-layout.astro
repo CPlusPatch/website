@@ -67,7 +67,7 @@ const main = title ?? "Component gallery";
     </script>
     <div class:list={["gallery", { "gallery--bare": bare }]} id="top">
         {bare ? (
-            <main id="main" class="gallery__main" aria-label={main}>
+            <main id="main" class="gallery__main stack" aria-label={main}>
                 <slot />
             </main>
         ) : (
@@ -100,12 +100,20 @@ const main = title ?? "Component gallery";
                         >
                             <GalleryNav {current} />
                         </Sidebar>
-                        <main id="main" class="gallery__main" aria-label={main}>
+                        <main
+                            id="main"
+                            class="gallery__main stack"
+                            aria-label={main}
+                        >
                             <slot />
                         </main>
                     </SidebarLayout>
                 ) : (
-                    <main id="main" class="gallery__main" aria-label={main}>
+                    <main
+                        id="main"
+                        class="gallery__main stack"
+                        aria-label={main}
+                    >
                         <slot />
                     </main>
                 )}
@@ -178,9 +186,8 @@ import "./dialogue-actions.ts";
     }
 
     .gallery__main {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-lg);
+        --stack-gap: var(--space-lg);
+
         min-width: 0;
         /*
          * The page's bottom padding lives here, inside the sidebar's column:
@@ -195,7 +202,7 @@ import "./dialogue-actions.ts";
         margin-inline: 0;
 
         .gallery__main {
-            gap: 0;
+            --stack-gap: 0;
             padding-bottom: 0;
         }
     }

@@ -61,7 +61,7 @@ const pick = (next: Pick) => {
     {/if}
 {/snippet}
 
-<div class="bench-list bench-list--wide">
+<div class="bench-list bench-list--wide stack">
     {@render list()}
 </div>
 
@@ -77,16 +77,13 @@ const pick = (next: Pick) => {
         </span>
         <span class="bench-list__current">{label}</span>
     </summary>
-    <div class="bench-list__folded">
+    <div class="bench-list__folded stack">
         {@render list()}
     </div>
 </details>
 
 <style>
 .bench-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     min-width: 0;
     font-size: var(--font-size-sm);
 }
@@ -163,9 +160,6 @@ const pick = (next: Pick) => {
     }
 
     .bench-list__folded {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
         max-height: 50vh;
         padding: var(--space-sm);
         overflow-y: auto;

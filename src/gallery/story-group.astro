@@ -27,7 +27,7 @@ const count = group.stories.length;
 ---
 
 <section
-    class="story-group"
+    class="story-group stack"
     id={group.id}
     aria-labelledby={titled ? `${group.id}-title` : undefined}
     aria-label={titled ? undefined : group.title}
@@ -71,9 +71,6 @@ const count = group.stories.length;
 
 .story-group {
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
 
     .story-group__header {
         display: grid;

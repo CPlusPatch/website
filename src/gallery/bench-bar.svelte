@@ -70,7 +70,7 @@ const {
     </div>
     <div class="bench-bar__stage">
         <!-- A missing link leaves a gap, so the other one stays put. -->
-        <div class="bench-bar__pager">
+        <div class="bench-bar__pager bar">
             {#if previous}
                 <Button
                     href={previous.href}
@@ -198,9 +198,7 @@ const {
 }
 
 .bench-bar__pager {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
+    --bar-gap: var(--space-xs);
 }
 
 .bench-bar__position {

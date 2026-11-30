@@ -44,9 +44,9 @@ const parts = $derived([
 ]);
 </script>
 
-<div class="bench-props">
+<div class="bench-props stack">
     {#if !story}
-        <p class="bench-props__meta text-meta">
+        <p class="bench-props__meta text-meta cluster">
             {count}
             <BenchTags tags={group.tags} />
         </p>
@@ -83,9 +83,8 @@ const parts = $derived([
 
 <style>
 .bench-props {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+    --stack-gap: var(--space-sm);
+
     min-width: 0;
 
     p {
@@ -94,10 +93,7 @@ const parts = $derived([
 }
 
 .bench-props__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-sm);
+    --cluster-gap: var(--space-xs) var(--space-sm);
 }
 
 .bench-props__note {

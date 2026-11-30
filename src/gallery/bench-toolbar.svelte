@@ -48,7 +48,7 @@ const {
 }: Props = $props();
 </script>
 
-<div class="bench-toolbar">
+<div class="bench-toolbar cluster">
     {#if mounted}
         <BenchWidths
             name={`${name}-width`}
@@ -57,7 +57,7 @@ const {
             {maxRem}
             onpick={onwidth}
         />
-        <div class="bench-toolbar__end">
+        <div class="bench-toolbar__end cluster">
             <div
                 onchange={(event) =>
                     oncompare(
@@ -88,14 +88,12 @@ const {
 <style>
 /* Room for the controls, so the stage doesn't move when they appear. */
 .bench-toolbar {
+    --cluster-gap: var(--space-xs) var(--space-md);
+
     /* Never shrunk by the stage column, or a wrapped row hides under the stage. */
     flex: none;
     /* In a row (the story page), flex: none would keep it at its one-row width. */
     max-width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-md);
     min-height: calc(
         var(--control-height-sm) +
         2 *
@@ -108,10 +106,8 @@ const {
 }
 
 .bench-toolbar__end {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-md);
+    --cluster-gap: var(--space-xs) var(--space-md);
+
     margin-inline-start: auto;
 }
 </style>

@@ -31,7 +31,7 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
 ];
 </script>
 
-<div class="bench-stage-buttons">
+<div class="bench-stage-buttons bar">
     <Dropdown
         id={`${name}-backdrop-menu`}
         label="Backdrop"
@@ -87,9 +87,7 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
 
 <style>
 .bench-stage-buttons {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
+    --bar-gap: var(--space-xs);
 }
 
 /* A narrow menu, with the rows nearly to its edge. */

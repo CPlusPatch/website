@@ -46,7 +46,7 @@ const copy = async () => {
 onDestroy(() => clearTimeout(timer));
 </script>
 
-<div class="bench-code">
+<div class="bench-code stack">
     <div class="bench-code__header">
         <span class="bench-code__label text-meta">Code</span>
         <div class="bench-code__actions">
@@ -75,9 +75,8 @@ onDestroy(() => clearTimeout(timer));
 
 <style>
 .bench-code {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    --stack-gap: var(--space-xs);
+
     width: 100%;
     min-width: 0;
 }

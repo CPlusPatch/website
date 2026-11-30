@@ -41,11 +41,11 @@ const allTags = $derived([...tags, ...storyTags]);
             <code class="bench-about__file text-meta">{file}</code>
         {/if}
     </summary>
-    <div class="bench-about__body">
+    <div class="bench-about__body stack">
         {#if description}
             <p class="bench-about__description">{description}</p>
         {/if}
-        <p class="bench-about__meta text-meta">
+        <p class="bench-about__meta text-meta cluster">
             {#each sources as source (source)}
                 <!-- biome-ignore format: whitespace in the path is significant -->
                 <code>{#each source.split("/") as part, i}{#if i > 0}/<wbr />{/if}{part}{/each}</code>
@@ -57,9 +57,9 @@ const allTags = $derived([...tags, ...storyTags]);
             {/if}
         </p>
         {#if allTags.length > 0}
-            <ul class="bench-about__tags">
+            <ul class="bench-about__tags stack">
                 {#each allTags as tag (tag)}
-                    <li>
+                    <li class="cluster">
                         <Badge variant="outline" tone="secondary" size="sm"
                             >{tag}</Badge
                         >
@@ -110,9 +110,8 @@ const allTags = $derived([...tags, ...storyTags]);
 }
 
 .bench-about__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+    --stack-gap: var(--space-sm);
+
     padding-top: var(--space-sm);
 
     p {
@@ -125,18 +124,14 @@ const allTags = $derived([...tags, ...storyTags]);
 }
 
 .bench-about__tags {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    --stack-gap: var(--space-xs);
+
     margin: 0;
     padding: 0;
     list-style: none;
 
     li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-xs) var(--space-sm);
+        --cluster-gap: var(--space-xs) var(--space-sm);
     }
 }
 
@@ -146,10 +141,7 @@ const allTags = $derived([...tags, ...storyTags]);
 }
 
 .bench-about__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-sm);
+    --cluster-gap: var(--space-xs) var(--space-sm);
 
     code {
         overflow-wrap: break-word;

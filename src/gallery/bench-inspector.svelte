@@ -77,10 +77,10 @@ const source = $derived(story && liveSource(story, values));
 const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
 </script>
 
-<div class="bench-inspector">
+<div class="bench-inspector stack">
     <BenchAbout {title} {description} {sources} {site} {tags} {storyTags} />
 
-    <div class="bench-inspector__tabs">
+    <div class="bench-inspector__tabs stack">
         <TabList
             id="bench-inspector"
             label="Inspector"
@@ -115,7 +115,7 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
         </TabPanel>
         <TabPanel tabs="bench-inspector" value="look" selected={tab === "look"}>
             {#if mounted}
-                <div class="bench-inspector__look" bind:this={lookPanel}>
+                <div class="bench-inspector__look stack" bind:this={lookPanel}>
                     <BenchLook
                         name={`bench-look-${uid}`}
                         {look}
@@ -128,7 +128,7 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
     </div>
 
     {#if source}
-        <section class="bench-inspector__section">
+        <section class="bench-inspector__section stack">
             <BenchCode {source} />
         </section>
     {/if}
@@ -136,17 +136,13 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
 
 <style>
 .bench-inspector {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     min-width: 0;
     font-size: var(--font-size-sm);
 }
 
 .bench-inspector__tabs {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+    --stack-gap: var(--space-sm);
+
     min-width: 0;
 }
 
@@ -156,17 +152,13 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
 }
 
 .bench-inspector__look {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     min-width: 0;
 }
 
 .bench-inspector__section {
-    display: flex;
-    flex-direction: column;
+    --stack-gap: var(--space-sm);
+
     align-items: flex-start;
-    gap: var(--space-sm);
     min-width: 0;
     max-width: 100%;
     padding-top: var(--space-md);

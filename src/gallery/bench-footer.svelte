@@ -75,7 +75,7 @@ onDestroy(() => clearTimeout(timer));
         {/if}
     </div>
     {#if mounted}
-        <div class="bench-footer__actions">
+        <div class="bench-footer__actions bar">
             <span
                 class="bench-footer__status"
                 class:bench-footer__status--failed={failed}
@@ -155,10 +155,7 @@ onDestroy(() => clearTimeout(timer));
 }
 
 .bench-footer__actions {
-    display: flex;
     flex: none;
-    align-items: center;
-    gap: var(--space-sm);
     font-family: var(--font-base);
 }
 

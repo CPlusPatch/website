@@ -24,7 +24,7 @@ const rows = $derived(controlRows(controls));
 </script>
 
 {#if controls.length > 0}
-    <div class="bench-controls">
+    <div class="bench-controls stack">
         {#each rows as row (row[0]?.key)}
             <div
                 class={[
@@ -48,9 +48,6 @@ const rows = $derived(controlRows(controls));
 
 <style>
 .bench-controls {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     width: 100%;
     min-width: 0;
 }

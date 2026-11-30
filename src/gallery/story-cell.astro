@@ -24,7 +24,7 @@ const path = storyPath(group, name);
 
 <figure class="story" id={id} data-story={id}>
     <figcaption class="story__caption">
-        <span class="story__title">
+        <span class="story__title cluster">
             {/* A link to itself: where to point someone at this story. */}
             <a class="story__name" href={`#${id}`}>{title}</a>
             <StoryTags tags={story.tags ?? []} />
@@ -91,10 +91,8 @@ const path = storyPath(group, name);
  * line when they don't fit.
  */
 .story__title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 var(--space-xs);
+    --cluster-gap: 0 var(--space-xs);
+
     min-width: 0;
     padding-block: var(--space-xs);
 }
