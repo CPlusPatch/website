@@ -97,7 +97,7 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
         />
     </div>
 
-    <div class="short__rail" hidden data-short-script>
+    <div class="short__rail stack" hidden data-short-script>
         <ShortButton
             icon="lucide:thumbs-up"
             label={formatLikes(likes)}
@@ -130,7 +130,7 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
         />
     </div>
 
-    <div class="short__info">
+    <div class="short__info stack">
         <div class="short__channel">
             <Avatar src={avatar} alt={channel} size="sm" />
             <span class="short__name text-label">@{channel}</span>
@@ -252,9 +252,6 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
         --short-button-size: 2.75rem;
         align-self: end;
         justify-self: end;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
         padding: var(--space-sm);
         /* The avatar at its foot lines up with the title's last line */
         margin-block-end: var(--space-sm);
@@ -269,10 +266,9 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
     }
 
     .short__info {
+        --stack-gap: var(--space-sm);
+
         align-self: end;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-sm);
         /* The rail's width, so a long title wraps before it */
         padding: var(--space-xl) calc(2.75rem + var(--space-md) * 1.5)
             var(--space-md) var(--space-md);

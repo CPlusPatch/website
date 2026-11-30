@@ -26,6 +26,7 @@ const { icon, pressedIcon, label, class: className, ...rest } = Astro.props;
 <button
     class:list={[
         "short-button",
+        "stack",
         pressedIcon && "short-button--swap",
         className,
     ]}
@@ -45,10 +46,9 @@ const { icon, pressedIcon, label, class: className, ...rest } = Astro.props;
 
 <style>
 .short-button {
-    display: flex;
-    flex-direction: column;
+    --stack-gap: var(--space-xs);
+
     align-items: center;
-    gap: var(--space-xs);
     padding: 0;
     color: inherit;
     background: none;

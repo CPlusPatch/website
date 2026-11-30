@@ -11,7 +11,7 @@ import { reviews } from "../../data/home.ts";
 const [featured, ...rest] = reviews;
 ---
 
-<div class="reviews">
+<div class="reviews stack">
     {featured && (
         <Quote author={featured.author} featured>
             <p>{featured.body}</p>
@@ -27,11 +27,9 @@ const [featured, ...rest] = reviews;
 </div>
 
 <style>
-/* A gap, not a margin, which Quote's own margin reset would outrank. */
+/* The stack's gap, not a margin, which Quote's own margin reset would outrank. */
 .reviews {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
+    --stack-gap: var(--space-lg);
 
     /*
      * Quotes on the page rather than in boxes: a rule above each one, like

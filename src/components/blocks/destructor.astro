@@ -20,7 +20,7 @@ const { ground, class: className, ...rest } = Astro.props;
  * The block itself is never grabbable, so the gun can't be thrown away.
  */}
 <div
-    class:list={["destructor", className]}
+    class:list={["destructor", "stack", className]}
     data-destructor="none"
     data-ground={ground}
     {...rest}
@@ -46,10 +46,9 @@ const { ground, class: className, ...rest } = Astro.props;
 
 <style>
 .destructor {
-    display: flex;
-    flex-direction: column;
+    --stack-gap: var(--space-xs);
+
     align-items: center;
-    gap: var(--space-xs);
 
     /* aria-pressed, data-hint and data-wiggle are written by the package */
     .destructor__trigger {

@@ -44,7 +44,7 @@ const external = /^https?:/.test(href);
         <span class="contact-method__tile">
             <Icon name={icon} class="contact-method__icon" aria-hidden="true" />
         </span>
-        <span class="contact-method__text">
+        <span class="contact-method__text stack">
             <h3 class="contact-method__name">{name}</h3>
             {handle && (
                 <span class="contact-method__handle">
@@ -167,9 +167,8 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
     }
 
     .contact-method__text {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-xs);
+        --stack-gap: var(--space-xs);
+
         min-inline-size: 0;
     }
 

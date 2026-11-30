@@ -84,7 +84,7 @@ const {
         ))}
     </div>
     {arrows && (
-        <div class="shorts__nav" hidden data-shorts-nav>
+        <div class="shorts__nav stack" hidden data-shorts-nav>
             <Button
                 size="icon-lg"
                 variant="outline"
@@ -167,10 +167,9 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-shorts]")) {
     }
 
     .shorts__nav {
-        display: flex;
+        --stack-gap: var(--space-sm);
+
         flex: none;
-        flex-direction: column;
-        gap: var(--space-sm);
     }
 
     /*

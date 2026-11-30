@@ -27,12 +27,12 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
 );
 ---
 
-<div class="logos">
+<div class="logos stack">
     <div class="logos__controls">
         {/* One control for every lane */}
         <PauseButton target=".logos" />
     </div>
-    <div class="logo-marquee">
+    <div class="logo-marquee stack">
         {lanes.map((lane, r) => (
             <Marquee
                 class="logo-marquee__lane"
@@ -55,9 +55,8 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
 
 <style>
 .logos {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+    --stack-gap: var(--space-xs);
+
     width: 100%;
     min-width: 0;
 
@@ -67,10 +66,9 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
     }
 
     .logo-marquee {
-        display: flex;
-        flex-direction: column;
+        --stack-gap: var(--space-sm);
+
         justify-content: center;
-        gap: var(--space-sm);
         width: 100%;
         max-width: 100%;
         min-width: 0;

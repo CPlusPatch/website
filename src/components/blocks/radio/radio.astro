@@ -58,7 +58,13 @@ const [first] = optimised;
 ---
 
 <figure
-    class:list={["radio", framed && "panel", `tone-${tone}`, className]}
+    class:list={[
+        "radio",
+        "stack",
+        framed && "panel",
+        `tone-${tone}`,
+        className,
+    ]}
     aria-label={name}
     data-radio
     {...rest}
@@ -76,9 +82,9 @@ const [first] = optimised;
         </header>
     )}
 
-    <div class="radio__now">
+    <div class="radio__now bar">
         <RadioCover src={first?.coverUrl} />
-        <div class="radio__meta">
+        <div class="radio__meta bar__fill">
             <span class="text-body-strong" data-radio-title
                 >{first?.title}</span
             >
@@ -90,7 +96,7 @@ const [first] = optimised;
 
     {/* biome-ignore lint/a11y/useMediaCaption: captions are for video; audio needs a transcript, which is page content */}
     <audio src={first?.src} preload="none" controls aria-label={name}></audio>
-    <div class="radio__controls" hidden data-radio-controls>
+    <div class="radio__controls bar" hidden data-radio-controls>
         <Button
             size="icon-sm"
             variant="ghost"
@@ -132,7 +138,7 @@ const [first] = optimised;
             <Icon name="lucide:shuffle" aria-hidden="true" />
         </Button>
         <Slider
-            class="radio__seek"
+            class="radio__seek bar__fill"
             min="0"
             max="0"
             step="any"
@@ -150,9 +156,6 @@ const [first] = optimised;
 <style>
 .radio {
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
     width: 100%;
     min-height: 0;
 
@@ -184,16 +187,14 @@ const [first] = optimised;
     }
 
     .radio__now {
-        display: flex;
-        align-items: center;
-        gap: var(--space-md);
+        --bar-gap: var(--space-md);
+
         min-width: 0;
     }
 
     .radio__meta {
         display: flex;
         flex-direction: column;
-        min-width: 0;
 
         > * {
             overflow: hidden;
@@ -203,13 +204,10 @@ const [first] = optimised;
     }
 
     .radio__controls {
-        display: flex;
-        align-items: center;
-        gap: var(--space-xs);
+        --bar-gap: var(--space-xs);
     }
 
     .radio__seek {
-        flex: 1;
         margin-inline: var(--space-sm);
     }
 
