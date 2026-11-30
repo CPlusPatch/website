@@ -1,11 +1,12 @@
 ---
 import { OVERRIDES, overrideOptions } from "../../styles/overrides.ts";
+import { THEMES } from "../../styles/themes/index.ts";
 import Dropdown from "../../ui/dropdown/dropdown.astro";
 import Kbd from "../../ui/kbd/kbd.astro";
 import SegmentedControl from "../../ui/segmented-control/segmented-control.astro";
+import SwatchPicker from "../../ui/swatch-picker/swatch-picker.astro";
 import Toggle from "../../ui/toggle/toggle.astro";
 import DisplayRow from "./display-row.astro";
-import ThemePicker from "./theme-picker.astro";
 
 /**
  * The page-wide display settings, in a dropdown: theme, the overrides in
@@ -52,6 +53,15 @@ const overrides = OVERRIDES.map((override) => {
 
     return { ...override, initial: first.value };
 });
+
+// data-theme-preview gives each swatch the theme's own tokens.
+const themes = THEMES.map(({ value, label }) => ({
+    value,
+    label,
+    color: "var(--color-bg)",
+    accent: "var(--color-primary)",
+    attributes: { "data-theme-preview": value },
+}));
 ---
 
 <Dropdown
@@ -64,13 +74,21 @@ const overrides = OVERRIDES.map((override) => {
     {size}
     {collapseBelow}
 >
-    <fieldset class="display-menu__group" data-persist data-shortcut="T">
-        <legend class="display-menu__heading text-ui">
-            Theme
+    <SwatchPicker
+        name="theme"
+        label="Theme"
+        labelled
+        options={themes}
+        value="default"
+        data-persist
+        data-shortcut="T"
+        data-theme-select
+    >
+        <Fragment slot="legend">
+            <span class="text-ui">Theme</span>
             <Kbd class="display-key">T</Kbd>
-        </legend>
-        <ThemePicker />
-    </fieldset>
+        </Fragment>
+    </SwatchPicker>
 
     {overrides.map((override) => (
         <DisplayRow label={override.label} key={override.key} data-persist>
