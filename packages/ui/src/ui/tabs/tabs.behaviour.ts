@@ -9,28 +9,7 @@
  * `data-value` in `detail.value`.
  */
 import { behaviour } from "../../lib/behaviour.ts";
-
-/** Where a key moves the selection to: the arrows wrap, Home and End jump. */
-export const nextTabIndex = (
-    key: string,
-    index: number,
-    count: number,
-): number | undefined => {
-    if (count <= 0) return undefined;
-
-    switch (key) {
-        case "ArrowLeft":
-            return (index - 1 + count) % count;
-        case "ArrowRight":
-            return (index + 1) % count;
-        case "Home":
-            return 0;
-        case "End":
-            return count - 1;
-        default:
-            return undefined;
-    }
-};
+import { nextTabIndex } from "./tab-list.ts";
 
 const tabs = behaviour(".tab-list", (root, signal) => {
     const tabList = root.querySelector<HTMLElement>("[role=tablist]");

@@ -7,20 +7,13 @@
  * `data-apple` when any were swapped, for the CSS.
  */
 import { behaviour } from "../../lib/behaviour.ts";
+import { isApple } from "../../lib/shortcuts.ts";
 
 const APPLE: Record<string, [symbol: string, name: string]> = {
     Alt: ["⌥", "Option"],
     Shift: ["⇧", "Shift"],
     Ctrl: ["⌃", "Control"],
     Meta: ["⌘", "Command"],
-};
-
-/** Whether this is an Apple device, which shows ⌘ where others show Ctrl. */
-export const isApple = (): boolean => {
-    const platform =
-        (navigator as { userAgentData?: { platform: string } }).userAgentData
-            ?.platform ?? navigator.platform;
-    return /mac|iphone|ipad/i.test(platform);
 };
 
 const kbd = behaviour(".kbd", (root) => {

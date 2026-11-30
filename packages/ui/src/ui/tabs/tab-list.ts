@@ -18,3 +18,25 @@ export const tabId = (id: string, value: string): string =>
 /** The id of a tab's panel: the tab's `aria-controls` points at it. */
 export const tabPanelId = (id: string, value: string): string =>
     `${id}-panel-${value}`;
+
+/** Where a key moves the selection to: the arrows wrap, Home and End jump. */
+export const nextTabIndex = (
+    key: string,
+    index: number,
+    count: number,
+): number | undefined => {
+    if (count <= 0) return undefined;
+
+    switch (key) {
+        case "ArrowLeft":
+            return (index - 1 + count) % count;
+        case "ArrowRight":
+            return (index + 1) % count;
+        case "Home":
+            return 0;
+        case "End":
+            return count - 1;
+        default:
+            return undefined;
+    }
+};

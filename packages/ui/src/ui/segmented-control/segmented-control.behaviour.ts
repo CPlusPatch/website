@@ -7,16 +7,7 @@
  * bind, an overflowing control scrolls its checked option into view.
  */
 import { behaviour } from "../../lib/behaviour.ts";
-
-/** Which way the pick moved, or nothing when there was no earlier pick or it didn't move. */
-export const pickDirection = (
-    from: number,
-    to: number,
-): "forward" | "back" | undefined => {
-    if (from < 0 || to < 0 || from === to) return undefined;
-
-    return to > from ? "forward" : "back";
-};
+import { pickDirection } from "./segmented-control.ts";
 
 const segmentedControl = behaviour<HTMLElement>(
     ".segmented",

@@ -7,8 +7,9 @@
  * the one document listener is added by the first bindShortcuts() and
  * removed with the last cleanup.
  *
- * Also isFirstVisible(), for components with their own shortcut: it picks
- * the one input that takes a shortcut that several share.
+ * Also helpers for components with their own shortcut: isApple() says which
+ * modifier names to show, and isFirstVisible() picks the one input that
+ * takes a shortcut that several share.
  */
 
 // By physical key: on a Mac, Option+Shift+S types a symbol, not "S"
@@ -71,6 +72,14 @@ export const bindShortcuts = (scope: HTMLElement): (() => void) => {
         scope.removeAttribute("data-shortcuts");
         if (!shortcuts.size) document.removeEventListener("keydown", onKeydown);
     };
+};
+
+/** Whether this is an Apple device, which shows ⌘ where others show Ctrl. */
+export const isApple = (): boolean => {
+    const platform =
+        (navigator as { userAgentData?: { platform: string } }).userAgentData
+            ?.platform ?? navigator.platform;
+    return /mac|iphone|ipad/i.test(platform);
 };
 
 /**

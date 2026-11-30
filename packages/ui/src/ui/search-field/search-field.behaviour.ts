@@ -12,22 +12,10 @@
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { isFirstVisible } from "../../lib/shortcuts.ts";
+import { opensField } from "./search-field.ts";
 
 const FIELDS =
     'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
-
-/** Whether a keydown is the shortcut, pressed outside a field and with no command modifier. */
-export const opensField = (
-    event: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "altKey">,
-    shortcut: string | null,
-    inField: boolean,
-): boolean =>
-    Boolean(shortcut) &&
-    event.key === shortcut &&
-    !inField &&
-    !event.ctrlKey &&
-    !event.metaKey &&
-    !event.altKey;
 
 const searchField = behaviour(".search-field", (root, signal) => {
     const input = root.querySelector<HTMLInputElement>("input");

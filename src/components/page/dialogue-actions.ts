@@ -3,10 +3,8 @@
  * data/home.ts). The text ones last until the reader starts over.
  */
 
-import {
-    type DialogueAction,
-    defineDialogueActions,
-} from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import { defineDialogueActions } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import type { DialogueAction } from "@cpluspatch/ui/blocks/message/interactive-message.ts";
 import { shake, swear, uwuify } from "../../lib/page-effects.ts";
 
 /**

@@ -5,7 +5,7 @@
 
 import type Heatmap from "@cpluspatch/ui/blocks/heatmap/heatmap.astro";
 import type MediaCard from "@cpluspatch/ui/blocks/media-card/media-card.astro";
-import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.ts";
 import type Quote from "@cpluspatch/ui/blocks/quote/quote.astro";
 import type Stat from "@cpluspatch/ui/blocks/stat/stat.astro";
 import type { DisplayEffect } from "@cpluspatch/ui/sections/display/display-menu.astro";

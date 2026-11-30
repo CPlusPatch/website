@@ -2,7 +2,7 @@ import { playVideo } from "@cpluspatch/ui/desktop/terminal/programs/video.ts";
 import {
     CLEAR,
     type TerminalResult,
-} from "@cpluspatch/ui/desktop/terminal/terminal.behaviour.ts";
+} from "@cpluspatch/ui/desktop/terminal/terminal.ts";
 import {
     currentTheme,
     setTheme,

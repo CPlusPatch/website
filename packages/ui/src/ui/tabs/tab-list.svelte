@@ -1,8 +1,13 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
-import { type TabItem, tabId, tabListClasses, tabPanelId } from "./tab-list.ts";
-import { nextTabIndex } from "./tabs.behaviour.ts";
+import {
+    nextTabIndex,
+    type TabItem,
+    tabId,
+    tabListClasses,
+    tabPanelId,
+} from "./tab-list.ts";
 
 export type { TabItem };
 

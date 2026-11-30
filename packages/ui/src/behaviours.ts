@@ -51,28 +51,28 @@ export {
     initMediaPlayer,
     initMediaPlayers,
 } from "./blocks/media-player/media-player.behaviour.ts";
-export type {
-    DialogueAction,
-    DialogueNode,
-    DialogueOption,
-    InteractiveMessageOptions,
-} from "./blocks/message/interactive-message.behaviour.ts";
+export type { InteractiveMessageOptions } from "./blocks/message/interactive-message.behaviour.ts";
 export {
     defineDialogueActions,
     initInteractiveMessage,
     initInteractiveMessages,
 } from "./blocks/message/interactive-message.behaviour.ts";
+export type {
+    DialogueAction,
+    DialogueNode,
+    DialogueOption,
+} from "./blocks/message/interactive-message.ts";
 export { initStat, initStats } from "./blocks/stat/stat.behaviour.ts";
+export {
+    initTerminal,
+    initTerminals,
+} from "./desktop/terminal/terminal.behaviour.ts";
 export type {
     Program,
     TerminalOptions,
     TerminalResult,
-} from "./desktop/terminal/terminal.behaviour.ts";
-export {
-    CLEAR,
-    initTerminal,
-    initTerminals,
-} from "./desktop/terminal/terminal.behaviour.ts";
+} from "./desktop/terminal/terminal.ts";
+export { CLEAR } from "./desktop/terminal/terminal.ts";
 export {
     initWindowManager,
     initWindowManagers,
@@ -89,10 +89,8 @@ export {
     initSidebarNavs,
 } from "./sections/sidebar/sidebar-nav.behaviour.ts";
 export {
-    filterOptions,
     initCombobox,
     initComboboxes,
-    nextActiveIndex,
 } from "./ui/combobox/combobox.behaviour.ts";
 export {
     initDropdown,
@@ -116,7 +114,6 @@ export {
 export {
     initSearchField,
     initSearchFields,
-    opensField,
 } from "./ui/search-field/search-field.behaviour.ts";
 export {
     initSegmentedControl,
@@ -125,7 +122,6 @@ export {
 export {
     initTabList,
     initTabLists,
-    nextTabIndex,
 } from "./ui/tabs/tabs.behaviour.ts";
 
 /**

@@ -1,6 +1,6 @@
 import Attachment from "@cpluspatch/ui/blocks/attachment/attachment.astro";
 import InteractiveMessage from "@cpluspatch/ui/blocks/message/interactive-message.astro";
-import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.ts";
 import Message from "@cpluspatch/ui/blocks/message/message.astro";
 import MessageBubble from "@cpluspatch/ui/blocks/message/message-bubble.astro";
 import MessageGroup from "@cpluspatch/ui/blocks/message/message-group.astro";

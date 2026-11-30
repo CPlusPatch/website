@@ -1,5 +1,5 @@
 import InteractiveMessage from "@cpluspatch/ui/blocks/message/interactive-message.astro";
-import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
+import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-message.ts";
 import CornerWindow from "@cpluspatch/ui/desktop/corner-window/corner-window.astro";
 import greg from "../../images/greg.jpg";
 import { type StoryGroup, story } from "../story.ts";

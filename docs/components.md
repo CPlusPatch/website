@@ -24,6 +24,7 @@ blocks/message/
 ├── message-group.astro
 ├── message-typing.astro
 ├── interactive-message.astro          a bigger component built on it
+├── interactive-message.ts
 └── interactive-message.behaviour.ts
 ```
 
@@ -34,10 +35,12 @@ Copy a similar component and start from there. Each part has its own file:
 | File                                                | Contents                                                              |
 | --------------------------------------------------- | --------------------------------------------------------------------- |
 | `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, every selector under the component's BEM class |
-| `packages/ui/src/<tier>/<name>/<name>.ts`           | Pure functions the markup calls: class lists (`buttonClasses`), variant types, small decisions like `isAnchor` |
-| `packages/ui/src/<tier>/<name>/<name>.behaviour.ts` | The script, written with `behaviour(selector, setup)`                 |
+| `packages/ui/src/<tier>/<name>/<name>.ts`           | Everything pure: class lists (`buttonClasses`), ids, types, constants, state maths like `nextTabIndex` |
+| `packages/ui/src/<tier>/<name>/<name>.behaviour.ts` | Only binds the DOM, written with `behaviour(selector, setup)`. It imports what it needs from `<name>.ts` |
 | `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                            |
 | `packages/ui/src/<tier>/<name>/<name>.svelte`       | The Svelte port, if there is one                                      |
+
+`packages/ui/src/lib/` only holds helpers shared across components: `behaviour.ts`, `classes.ts`, `image.ts`, `media.ts`, `motion.ts`, `shortcuts.ts`, `tone.ts` and `top-layer.ts`.
 
 Add the CSS to `packages/ui/src/components.css`, after any component it styles the parts of. The site imports that stylesheet once (`src/styles/index.css`), so components don't import it.
 

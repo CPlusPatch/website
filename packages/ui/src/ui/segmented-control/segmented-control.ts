@@ -36,3 +36,13 @@ export const segmentedClasses = ({
         fill && "segmented--fill",
         className,
     );
+
+/** Which way the pick moved, or nothing when there was no earlier pick or it didn't move. */
+export const pickDirection = (
+    from: number,
+    to: number,
+): "forward" | "back" | undefined => {
+    if (from < 0 || to < 0 || from === to) return undefined;
+
+    return to > from ? "forward" : "back";
+};

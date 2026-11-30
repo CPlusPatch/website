@@ -1,18 +1,10 @@
 <script lang="ts">
 import type { ComponentProps } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
+import { isApple } from "../../lib/shortcuts.ts";
 import Icon from "../icon/icon.svelte";
-import { isApple } from "../kbd/kbd.behaviour.ts";
 import Kbd from "../kbd/kbd.svelte";
-import {
-    filterOptions,
-    floatList,
-    keyShortcuts,
-    nextActiveIndex,
-    onShortcut,
-    shortcutLabel,
-    startIndex,
-} from "./combobox.behaviour.ts";
+import { floatList, onShortcut } from "./combobox.behaviour.ts";
 import {
     type ComboboxOption,
     comboboxClasses,
@@ -20,7 +12,12 @@ import {
     comboboxListId,
     comboboxOptionId,
     comboboxPrefix,
+    filterOptions,
+    keyShortcuts,
+    nextActiveIndex,
+    shortcutLabel,
     showsValue,
+    startIndex,
 } from "./combobox.ts";
 
 export type { ComboboxOption };
