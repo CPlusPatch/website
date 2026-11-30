@@ -22,7 +22,7 @@ const APPS = [
     "w-toys",
 ];
 
-/** How much of a window must stay on the desk (`GRIP` in lib/window-layout.ts). */
+/** How much of a window must stay on the desk (`GRIP` in desktop/window-manager/window-layout.ts). */
 const GRIP = 96;
 
 /** The margin kept at the desk's far edges (the desk bar's padding). */
@@ -49,7 +49,7 @@ const box = async (locator: Locator) => {
 
 /**
  * Whether `GRIP` px of a title bar stay visible with `over` on top of it, or
- * its top `step` px, the library's idea of a bar (`barShows` in lib/window-layout.ts).
+ * its top `step` px, the library's idea of a bar (`barShows` in desktop/window-manager/window-layout.ts).
  */
 const barShows = (bar: Rect, over: Rect) => {
     const overlaps =
@@ -1196,7 +1196,7 @@ test("a window can't be dragged past the desk's left or top edge, but can go off
     await drag(page, "w-terminal", -4000, -4000);
     const topLeft = await box(page.locator("#w-terminal"));
 
-    // Room for the focus ring: FOCUS_RING in lib/window-layout.ts
+    // Room for the focus ring: FOCUS_RING in desktop/window-manager/window-layout.ts
     expect(topLeft.x - desk.x).toBeCloseTo(4, 0);
     expect(topLeft.y - desk.y).toBeCloseTo(4, 0);
 
@@ -1349,7 +1349,7 @@ test("the arrow keys can't move a window past the desk's left or top edge", asyn
     await press(page, "Shift+ArrowUp", 30);
 
     const win = await box(page.locator("#w-terminal"));
-    // Room for the focus ring: FOCUS_RING in lib/window-layout.ts
+    // Room for the focus ring: FOCUS_RING in desktop/window-manager/window-layout.ts
     expect(win.x - desk.x).toBeCloseTo(4, 0);
     expect(win.y - desk.y).toBeCloseTo(4, 0);
 });
@@ -1478,7 +1478,7 @@ test("at 761px wide the pair open at load isn't narrowed to crop its content", a
 }) => {
     await open(page, 761, 800);
 
-    // Three quarters of the 576px they open at: NARROWEST in lib/window-layout.ts
+    // Three quarters of the 576px they open at: NARROWEST in desktop/window-manager/window-layout.ts
     for (const id of ["w-readme", "w-terminal"]) {
         expect(
             (await box(page.locator(`#${id}`))).width,

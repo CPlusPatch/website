@@ -1,7 +1,7 @@
 /**
  * A window manager for a desktop of <Window>s. It turns the plain sections
  * into draggable, resizable windows that stack, open and close, and undoes
- * all of it on cleanup. Placing and clamping are in lib/window-layout.ts.
+ * all of it on cleanup. Placing and clamping are in window-layout.ts.
  * This file holds the state and the core. The window list, the arrow keys
  * and dragging are in window-list.ts, window-keys.ts and window-drag.ts, and
  * the maths without a DOM is in window-manager.ts.
@@ -34,6 +34,9 @@
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
+import { FRAMED_BODY_CLASSES } from "../window/window.ts";
+import { bindWindowDrag } from "./window-drag.ts";
+import { bindWindowKeys } from "./window-keys.ts";
 import {
     arrange,
     DEFAULT_CASCADE,
@@ -41,10 +44,7 @@ import {
     type Rect,
     reveal,
     type Size,
-} from "../../lib/window-layout.ts";
-import { FRAMED_BODY_CLASSES } from "../window/window.ts";
-import { bindWindowDrag } from "./window-drag.ts";
-import { bindWindowKeys } from "./window-keys.ts";
+} from "./window-layout.ts";
 import { bindWindowList } from "./window-list.ts";
 import {
     EDITABLE,

@@ -15,7 +15,7 @@
      * stay in the flow of the page.
      */
     .window-manager--on {
-        /* Keep in step with `min` in DEFAULT_CASCADE (lib/window-layout.ts). */
+        /* Keep in step with `min` in DEFAULT_CASCADE (window-layout.ts). */
         --window-min-width: 16rem;
         /* The gap to the desk's edges. Keep in step with `origin` in DEFAULT_CASCADE. */
         --window-margin: 1.5rem;

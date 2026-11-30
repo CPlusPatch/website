@@ -1,6 +1,6 @@
 /// <reference types="deno" />
 import { assertEquals } from "@std/assert";
-import { DEFAULT_CASCADE, type Rect } from "../../lib/window-layout.ts";
+import { DEFAULT_CASCADE, type Rect } from "./window-layout.ts";
 import {
     changed,
     idOf,

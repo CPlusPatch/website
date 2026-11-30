@@ -27,13 +27,13 @@ const options = $derived([
     ...presets.map((preset) => ({
         value: String(preset.rem),
         label: preset.name,
-        // Within a hundredth of the max is the max (SAME in preview-width.ts).
+        // Within a hundredth of the max is the max (SAME in preview-frame.ts).
         disabled: maxRem !== null && preset.rem > maxRem + 0.01,
     })),
     { value: "fill", label: "Fill" },
 ]);
 
-// Closer than the preview frame tells two widths apart (SAME in preview-width.ts).
+// Closer than the preview frame tells two widths apart (SAME in preview-frame.ts).
 const checked = $derived.by(() => {
     if (value === "fill") return "fill";
     if (value === null) return undefined;

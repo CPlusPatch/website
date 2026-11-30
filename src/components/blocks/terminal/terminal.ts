@@ -3,7 +3,10 @@ import {
     CLEAR,
     type TerminalResult,
 } from "@cpluspatch/ui/desktop/terminal/terminal.behaviour.ts";
-import { currentTheme, setTheme } from "@cpluspatch/ui/lib/display.ts";
+import {
+    currentTheme,
+    setTheme,
+} from "@cpluspatch/ui/sections/display/display-menu.behaviour.ts";
 import { THEMES } from "@cpluspatch/ui/styles/themes/index.ts";
 import badApple from "../../../data/bad-apple/video.webm?url";
 import { lego, shake, uwuify } from "../../../lib/page-effects.ts";

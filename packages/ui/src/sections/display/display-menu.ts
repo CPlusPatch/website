@@ -1,5 +1,7 @@
-import { OVERRIDES } from "../styles/overrides.ts";
-import { STORAGE_KEY } from "./display.ts";
+import { OVERRIDES } from "../../styles/overrides.ts";
+
+/** The localStorage key the Display menu's choices are saved under. */
+export const STORAGE_KEY = "display";
 
 /**
  * The Display menu's choices that change the whole page's look: the theme
@@ -14,7 +16,7 @@ export const PAINTED = ["theme", ...OVERRIDES.map(({ name }) => name)];
  * {@html}). It sets the theme and overrides picked in the Display menu on
  * another page on <html>, as data-<name>, before first paint, so the page
  * doesn't flash the defaults. The menu takes over from these once it loads
- * (see bindDisplayMenu in display.ts).
+ * (see bindDisplayMenu in display-menu.behaviour.ts).
  *
  * Self-contained, so it can be inlined anywhere. Blocked storage, or nothing
  * saved yet, leaves the page as it is.

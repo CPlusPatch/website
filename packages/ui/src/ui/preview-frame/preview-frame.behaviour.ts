@@ -21,15 +21,15 @@
 
 import { behaviour } from "../../lib/behaviour.ts";
 import {
-    clamp,
-    DEFAULT_MIN,
-    isFill,
+    clampWidth,
+    DEFAULT_MIN_WIDTH,
+    isFillWidth,
     keyWidth,
     type PreviewWidth,
     parseWidth,
-    snap,
+    snapWidth,
     widthText,
-} from "../../lib/preview-width.ts";
+} from "./preview-frame.ts";
 
 const remPixels = () =>
     Number.parseFloat(getComputedStyle(document.documentElement).fontSize) ||
@@ -62,7 +62,7 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
     const readout = root.querySelector<HTMLElement>(".preview-frame__readout");
     const ticks = [...root.querySelectorAll<HTMLElement>(".ruler__tick")];
     const widths: PreviewWidth[] = JSON.parse(root.dataset.widths ?? "[]");
-    const min = Number(root.dataset.min) || DEFAULT_MIN;
+    const min = Number(root.dataset.min) || DEFAULT_MIN_WIDTH;
     const storageKey = root.dataset.storageKey;
     const saved = storageKey ? parseWidth(read(storageKey)) : undefined;
 
@@ -77,11 +77,11 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
     range.min = String(min);
 
     const render = () => {
-        const value = chosen === "fill" ? max : clamp(chosen, min, max);
+        const value = chosen === "fill" ? max : clampWidth(chosen, min, max);
 
         range.max = String(max);
         range.value = String(value);
-        if (isFill(value, max)) {
+        if (isFillWidth(value, max)) {
             root.style.removeProperty("--preview-frame-width");
         } else {
             root.style.setProperty("--preview-frame-width", `${value}rem`);
@@ -108,8 +108,8 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
         "input",
         () => {
             let value = Number(range.value);
-            if (dragging) value = snap(value, widths, min, max);
-            chosen = isFill(value, max) ? "fill" : value;
+            if (dragging) value = snapWidth(value, widths, min, max);
+            chosen = isFillWidth(value, max) ? "fill" : value;
             render();
             if (storageKey) write(storageKey, String(chosen));
         },
@@ -183,7 +183,7 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
 
             const x = event.clientX - grab - body.getBoundingClientRect().left;
             moved = true;
-            set(clamp(x / remPixels(), min, max));
+            set(clampWidth(x / remPixels(), min, max));
         },
         { signal },
     );

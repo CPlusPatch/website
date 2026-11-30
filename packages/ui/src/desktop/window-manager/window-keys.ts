@@ -5,7 +5,7 @@
  * @module
  */
 
-import type { Cascade, Rect, Size } from "../../lib/window-layout.ts";
+import type { Cascade, Rect, Size } from "./window-layout.ts";
 import {
     ARROWS,
     changed,

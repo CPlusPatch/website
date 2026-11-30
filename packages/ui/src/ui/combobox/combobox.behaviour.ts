@@ -20,7 +20,7 @@
  * shows the keys, and says `⌘K` instead of `Ctrl K` on Apple devices.
  */
 import { behaviour } from "../../lib/behaviour.ts";
-import { isFirstVisible } from "../../lib/shortcut.ts";
+import { isFirstVisible } from "../../lib/shortcuts.ts";
 import { isApple } from "../kbd/kbd.behaviour.ts";
 
 /** Whether the listbox can be a popover anchored to the field: the CSS only floats it then. */

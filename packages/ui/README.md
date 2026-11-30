@@ -16,7 +16,7 @@ Licensed under the [LGPL-3.0-only](COPYING.LESSER), with the [GPL](COPYING) it b
 | `@cpluspatch/ui/components.css` | The CSS of every component (or `<tier>/<name>/<name>.css` for one) |
 | `@cpluspatch/ui` | Class builders, types and helpers. Safe on the server |
 | `@cpluspatch/ui/<tier>/<name>/<name>.behaviour.ts` | The scripts, as `initX(root)` functions |
-| `@cpluspatch/ui/lib/<name>.ts` | Smaller helpers (`theme-init.ts`, `image.ts`, ...) |
+| `@cpluspatch/ui/lib/<name>.ts` | Smaller helpers (`image.ts`, `shortcuts.ts`, ...) |
 | `@cpluspatch/ui/<tier>/<name>/<name>.astro` | Astro components, in `ui/`, `blocks/`, `sections/` and `desktop/` |
 | `@cpluspatch/ui/<tier>/<name>/<name>.svelte` | Svelte components: a subset of the Astro ones, in the same folders |
 
@@ -47,7 +47,7 @@ The theme picker is a group of radio buttons, and the CSS reads the checked one 
 
 ```astro
 ---
-import { themeInitScript } from "@cpluspatch/ui/lib/theme-init.ts";
+import { themeInitScript } from "@cpluspatch/ui/sections/display/display-menu.ts";
 ---
 <script is:inline set:html={themeInitScript}></script>
 ```

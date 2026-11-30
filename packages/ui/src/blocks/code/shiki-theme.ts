@@ -1,10 +1,7 @@
 import { createCssVariablesTheme } from "shiki/core";
-import {
-    CODE_VARIABLE_DEFAULTS,
-    CODE_VARIABLE_PREFIX,
-} from "../../lib/code-theme.ts";
+import { CODE_VARIABLE_DEFAULTS, CODE_VARIABLE_PREFIX } from "./code-theme.ts";
 
-/** The Shiki theme for <Code>; see lib/code-theme.ts for the colours. */
+/** The Shiki theme for <Code>; see code-theme.ts for the colours. */
 export const codeTheme = createCssVariablesTheme({
     name: "website",
     variablePrefix: CODE_VARIABLE_PREFIX,

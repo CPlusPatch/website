@@ -7,22 +7,20 @@
  */
 
 export * from "./blocks/carousel/carousel.ts";
+export * from "./blocks/code/code-theme.ts";
 export * from "./blocks/post/post.ts";
 export * from "./desktop/corner-window/corner-window.ts";
 export * from "./desktop/launcher/launcher.ts";
 export * from "./desktop/window/window.ts";
 export * from "./icons.ts";
 export * from "./lib/classes.ts";
-export * from "./lib/code-theme.ts";
-export * from "./lib/display.ts";
 export * from "./lib/image.ts";
 export * from "./lib/media.ts";
 export * from "./lib/motion.ts";
-export * from "./lib/progress.ts";
 export * from "./lib/shortcuts.ts";
-export * from "./lib/theme-init.ts";
 export * from "./lib/tone.ts";
 export * from "./lib/top-layer.ts";
+export * from "./sections/display/display-menu.ts";
 export * from "./ui/alert/alert.ts";
 export * from "./ui/avatar/avatar.ts";
 export * from "./ui/badge/badge.ts";

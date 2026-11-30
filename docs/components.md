@@ -75,7 +75,7 @@ Only the `.astro` files import `astro` or `astro-icon`. These three have plain c
 | --------------- | -------------------------------------------------------------------------------------- |
 | Icon            | `<Icon>` from `ui/icon/icon.astro`. `lucide:` names come from `ICONS` in `packages/ui/src/icons.ts`, other names fall through to `astro-icon`. A test fails on a `lucide:` name that isn't in `ICONS`. |
 | Image           | Props take `ImageMetadata` or an `ImageSource` (a URL or `{ src, width, height, srcset? }`). `ui/image/image.astro` picks between them; `lib/image.ts` has the same logic for other frameworks. |
-| Highlighted code | `blocks/code/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `lib/code-theme.ts`. |
+| Highlighted code | `blocks/code/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `blocks/code/code-theme.ts`. |
 
 ## Slots
 

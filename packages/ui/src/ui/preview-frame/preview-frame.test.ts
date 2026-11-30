@@ -1,13 +1,13 @@
 /// <reference types="deno" />
 import { assertEquals } from "@std/assert";
 import {
-    isFill,
+    isFillWidth,
     keyWidth,
-    page,
+    pageWidth,
     parseWidth,
-    snap,
+    snapWidth,
     widthText,
-} from "./preview-width.ts";
+} from "./preview-frame.ts";
 
 const WIDTHS = [
     { name: "Tablet", rem: 48 },
@@ -16,15 +16,15 @@ const WIDTHS = [
 ];
 
 Deno.test("a width within half a rem of a snap width lands on it", () => {
-    assertEquals(snap(32.4, WIDTHS, 20, 61), 32);
-    assertEquals(snap(31.5, WIDTHS, 20, 61), 32);
-    assertEquals(snap(47.6, WIDTHS, 20, 61), 48);
+    assertEquals(snapWidth(32.4, WIDTHS, 20, 61), 32);
+    assertEquals(snapWidth(31.5, WIDTHS, 20, 61), 32);
+    assertEquals(snapWidth(47.6, WIDTHS, 20, 61), 48);
 });
 
 Deno.test("a width further than half a rem from every snap width stays", () => {
-    assertEquals(snap(32.6, WIDTHS, 20, 61), 32.6);
-    assertEquals(snap(40, WIDTHS, 20, 61), 40);
-    assertEquals(snap(40, [], 20, 61), 40);
+    assertEquals(snapWidth(32.6, WIDTHS, 20, 61), 32.6);
+    assertEquals(snapWidth(40, WIDTHS, 20, 61), 40);
+    assertEquals(snapWidth(40, [], 20, 61), 40);
 });
 
 Deno.test("snapping takes the nearer of two snap widths", () => {
@@ -32,37 +32,37 @@ Deno.test("snapping takes the nearer of two snap widths", () => {
         { name: "A", rem: 30 },
         { name: "B", rem: 30.6 },
     ];
-    assertEquals(snap(30.4, close, 20, 61), 30.6);
-    assertEquals(snap(30.1, close, 20, 61), 30);
+    assertEquals(snapWidth(30.4, close, 20, 61), 30.6);
+    assertEquals(snapWidth(30.1, close, 20, 61), 30);
 });
 
 Deno.test("a snap width outside the range isn't a target", () => {
-    assertEquals(snap(24.2, WIDTHS, 25, 61), 24.2);
-    assertEquals(snap(47.9, WIDTHS, 20, 40), 47.9);
+    assertEquals(snapWidth(24.2, WIDTHS, 25, 61), 24.2);
+    assertEquals(snapWidth(47.9, WIDTHS, 20, 40), 47.9);
 });
 
 Deno.test("PageUp goes to the next snap width, then fill", () => {
-    assertEquals(page(20, 1, WIDTHS, 20, 61), 24);
-    assertEquals(page(24, 1, WIDTHS, 20, 61), 32);
-    assertEquals(page(30, 1, WIDTHS, 20, 61), 32);
-    assertEquals(page(48, 1, WIDTHS, 20, 61), 61);
-    assertEquals(page(61, 1, WIDTHS, 20, 61), 61);
+    assertEquals(pageWidth(20, 1, WIDTHS, 20, 61), 24);
+    assertEquals(pageWidth(24, 1, WIDTHS, 20, 61), 32);
+    assertEquals(pageWidth(30, 1, WIDTHS, 20, 61), 32);
+    assertEquals(pageWidth(48, 1, WIDTHS, 20, 61), 61);
+    assertEquals(pageWidth(61, 1, WIDTHS, 20, 61), 61);
 });
 
 Deno.test("PageDown goes to the previous snap width, then min", () => {
-    assertEquals(page(61, -1, WIDTHS, 20, 61), 48);
-    assertEquals(page(48, -1, WIDTHS, 20, 61), 32);
-    assertEquals(page(40, -1, WIDTHS, 20, 61), 32);
-    assertEquals(page(24, -1, WIDTHS, 20, 61), 20);
-    assertEquals(page(20, -1, WIDTHS, 20, 61), 20);
+    assertEquals(pageWidth(61, -1, WIDTHS, 20, 61), 48);
+    assertEquals(pageWidth(48, -1, WIDTHS, 20, 61), 32);
+    assertEquals(pageWidth(40, -1, WIDTHS, 20, 61), 32);
+    assertEquals(pageWidth(24, -1, WIDTHS, 20, 61), 20);
+    assertEquals(pageWidth(20, -1, WIDTHS, 20, 61), 20);
 });
 
 Deno.test("paging skips snap widths outside the range, and works without any", () => {
-    assertEquals(page(30, 1, WIDTHS, 20, 40), 32);
-    assertEquals(page(32, 1, WIDTHS, 20, 40), 40);
-    assertEquals(page(30, -1, WIDTHS, 28, 61), 28);
-    assertEquals(page(30, 1, [], 20, 61), 61);
-    assertEquals(page(30, -1, [], 20, 61), 20);
+    assertEquals(pageWidth(30, 1, WIDTHS, 20, 40), 32);
+    assertEquals(pageWidth(32, 1, WIDTHS, 20, 40), 40);
+    assertEquals(pageWidth(30, -1, WIDTHS, 28, 61), 28);
+    assertEquals(pageWidth(30, 1, [], 20, 61), 61);
+    assertEquals(pageWidth(30, -1, [], 20, 61), 20);
 });
 
 Deno.test("arrow keys move a rem and clamp to min and max", () => {
@@ -83,9 +83,9 @@ Deno.test("PageUp and PageDown page, and other keys are left alone", () => {
 });
 
 Deno.test("a width within a quarter rem of the container's is fill", () => {
-    assertEquals(isFill(61, 61), true);
-    assertEquals(isFill(60.75, 61), true);
-    assertEquals(isFill(60.7, 61), false);
+    assertEquals(isFillWidth(61, 61), true);
+    assertEquals(isFillWidth(60.75, 61), true);
+    assertEquals(isFillWidth(60.7, 61), false);
 });
 
 Deno.test("the width's text, to one decimal, names a snap width or fill", () => {

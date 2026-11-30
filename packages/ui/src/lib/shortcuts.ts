@@ -6,6 +6,9 @@
  * control is hidden otherwise. Browser only, but importing it does nothing:
  * the one document listener is added by the first bindShortcuts() and
  * removed with the last cleanup.
+ *
+ * Also isFirstVisible(), for components with their own shortcut: it picks
+ * the one input that takes a shortcut that several share.
  */
 
 // By physical key: on a Mac, Option+Shift+S types a symbol, not "S"
@@ -68,4 +71,25 @@ export const bindShortcuts = (scope: HTMLElement): (() => void) => {
         scope.removeAttribute("data-shortcuts");
         if (!shortcuts.size) document.removeEventListener("keydown", onKeydown);
     };
+};
+
+/**
+ * Whether `input` is the one that takes its shortcut: the first of the inputs
+ * matching `selector` with the same `aria-keyshortcuts` that's visible (a page
+ * can render one list twice and hide one).
+ */
+export const isFirstVisible = (
+    input: HTMLInputElement,
+    selector: string,
+): boolean => {
+    const shortcuts = input.getAttribute("aria-keyshortcuts");
+    const first = [
+        ...document.querySelectorAll<HTMLInputElement>(selector),
+    ].find(
+        (field) =>
+            field.getAttribute("aria-keyshortcuts") === shortcuts &&
+            field.checkVisibility(),
+    );
+
+    return first === input;
 };

@@ -13,7 +13,8 @@ import ThemePicker from "./theme-picker.astro";
  * effects. None of it needs JS -- each control is read through :has()
  * wherever it lives, so it works while the panel is closed, and the browser
  * restores it on reload. With JS, the choices carry over to other pages (see
- * @cpluspatch/ui lib/display.ts), and controls with a key get an Alt+Shift shortcut.
+ * display-menu.behaviour.ts), and controls with a key get an Alt+Shift
+ * shortcut.
  *
  * Anything in the default slot goes between the look and the effects, for
  * settings of the page's own: use DisplayRow, so they line up.

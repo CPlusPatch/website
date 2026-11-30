@@ -9,7 +9,7 @@
 @layer ui.components {
     /*
      * Colours come from the theme's variables and their palette defaults (see
-     * lib/code-theme.ts). Shiki's markup is inserted as raw HTML, so it has no
+     * code-theme.ts). Shiki's markup is inserted as raw HTML, so it has no
      * component classes beyond .code__pre: styles reach it by selector.
      */
     .code {

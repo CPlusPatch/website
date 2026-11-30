@@ -12,7 +12,7 @@ import {
     type Rect,
     resize,
     type Size,
-} from "../../lib/window-layout.ts";
+} from "./window-layout.ts";
 
 /** A window the manager runs, with its parts and what it changed on them. */
 export type Managed = {

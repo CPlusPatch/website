@@ -1,6 +1,6 @@
 <script lang="ts">
-import { isFill } from "@cpluspatch/ui/lib/preview-width.ts";
 import PreviewFrame from "@cpluspatch/ui/ui/preview-frame/preview-frame.svelte";
+import { isFillWidth } from "@cpluspatch/ui/ui/preview-frame/preview-frame.ts";
 import { onMount } from "svelte";
 import type { Backdrop } from "./bench.ts";
 import BenchChip from "./bench-chip.svelte";
@@ -72,7 +72,7 @@ const report = () => {
 
     const rem = Number(input.value);
     const max = Number(input.max);
-    onresize?.(isFill(rem, max) ? "fill" : rem, rem, max);
+    onresize?.(isFillWidth(rem, max) ? "fill" : rem, rem, max);
 };
 
 onMount(() => {

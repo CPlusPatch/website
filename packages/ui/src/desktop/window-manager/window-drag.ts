@@ -4,7 +4,7 @@
  * @module
  */
 
-import { clamp, type Rect, type Size } from "../../lib/window-layout.ts";
+import { clamp, type Rect, type Size } from "./window-layout.ts";
 import type { Managed } from "./window-manager.ts";
 
 /** What dragging reads from and calls on the manager. */

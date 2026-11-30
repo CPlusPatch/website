@@ -11,7 +11,7 @@
  * `data-ready`, which the CSS waits for before it shows the shortcut hint.
  */
 import { behaviour } from "../../lib/behaviour.ts";
-import { isFirstVisible } from "../../lib/shortcut.ts";
+import { isFirstVisible } from "../../lib/shortcuts.ts";
 
 const FIELDS =
     'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
