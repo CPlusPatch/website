@@ -4,6 +4,8 @@ import Launcher from "@cpluspatch/ui/desktop/launcher/launcher.astro";
 import Taskbar from "@cpluspatch/ui/desktop/taskbar/taskbar.astro";
 import Button from "@cpluspatch/ui/ui/button/button.astro";
 import { type StoryGroup, story } from "../story.ts";
+import Stack from "../story-stack.astro";
+import { atEdge } from "./edges.ts";
 
 const items = [
     { href: "#story-readme", label: "README", icon: "lucide:file-text" },
@@ -81,6 +83,34 @@ export const taskbar: StoryGroup[] = [
             "A button that opens a menu of links above it. A native popover: Esc and an outside click close it, and so does choosing a link.",
         stories: [
             story("closed", Launcher, { id: "story-launcher-closed", items }),
+            story(
+                "top-edge",
+                Stack,
+                { style: atEdge("start", "start") },
+                {
+                    title: "At the top edge of the page",
+                    children: [
+                        story("button", Launcher, {
+                            id: "story-launcher-top-edge",
+                            items,
+                        }),
+                    ],
+                },
+            ),
+            story(
+                "right-edge",
+                Stack,
+                { style: atEdge("center", "end") },
+                {
+                    title: "At the right edge of the page",
+                    children: [
+                        story("button", Launcher, {
+                            id: "story-launcher-right-edge",
+                            items,
+                        }),
+                    ],
+                },
+            ),
         ],
     },
     {

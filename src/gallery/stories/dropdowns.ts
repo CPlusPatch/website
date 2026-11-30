@@ -1,6 +1,7 @@
 import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.astro";
 import { type StoryGroup, story } from "../story.ts";
 import Stack from "../story-stack.astro";
+import { atEdge } from "./edges.ts";
 
 const CONTENT =
     "<p>Any content goes here: settings, links or a short form.</p>";
@@ -54,6 +55,44 @@ export const dropdowns: StoryGroup[] = [
                             Dropdown,
                             {
                                 id: "story-dropdown-right-edge",
+                                label: "Options",
+                            },
+                            { slot: CONTENT },
+                        ),
+                    ],
+                },
+            ),
+            story(
+                "bottom-left",
+                Stack,
+                { style: atEdge("end", "start") },
+                {
+                    title: "At the bottom-left corner of the page",
+                    children: [
+                        story(
+                            "panel",
+                            Dropdown,
+                            {
+                                id: "story-dropdown-bottom-left",
+                                label: "Options",
+                            },
+                            { slot: CONTENT },
+                        ),
+                    ],
+                },
+            ),
+            story(
+                "bottom-right",
+                Stack,
+                { style: atEdge("end", "end") },
+                {
+                    title: "At the bottom-right corner of the page",
+                    children: [
+                        story(
+                            "panel",
+                            Dropdown,
+                            {
+                                id: "story-dropdown-bottom-right",
                                 label: "Options",
                             },
                             { slot: CONTENT },

@@ -12,13 +12,13 @@ const OTHER_ENGINES = [
         name: "firefox",
         testDir: "tests/gallery",
         use: devices["Desktop Firefox"],
-        testMatch: /(no-js|a11y|console)\.spec\.ts/,
+        testMatch: /(no-js|a11y|console|overlays)\.spec\.ts/,
     },
     {
         name: "webkit",
         testDir: "tests/gallery",
         use: devices["Desktop Safari"],
-        testMatch: /(no-js|a11y|console)\.spec\.ts/,
+        testMatch: /(no-js|a11y|console|overlays)\.spec\.ts/,
     },
 ];
 

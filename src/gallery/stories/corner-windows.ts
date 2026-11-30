@@ -3,6 +3,8 @@ import type { DialogueNode } from "@cpluspatch/ui/blocks/message/interactive-mes
 import CornerWindow from "@cpluspatch/ui/desktop/corner-window/corner-window.astro";
 import greg from "../../images/greg.jpg";
 import { type StoryGroup, story } from "../story.ts";
+import Stack from "../story-stack.astro";
+import { atEdge } from "./edges.ts";
 
 const SUPPORT: DialogueNode = {
     messages: ["Hi! I'm Greg.", "Need a hand with anything?"],
@@ -25,6 +27,9 @@ const SUPPORT: DialogueNode = {
         },
     ],
 };
+
+const NOTE =
+    "<p>Any content goes here: a note, some links or a short form.</p>";
 
 const chat = story("chat", InteractiveMessage, {
     tree: SUPPORT,
@@ -80,6 +85,49 @@ export const cornerWindows: StoryGroup[] = [
                 {
                     title: "Start corner",
                     slot: "<p>Lines up with the button's start edge, for the bottom-left corner.</p>",
+                },
+            ),
+            story(
+                "bottom-right",
+                Stack,
+                { style: atEdge("end", "end") },
+                {
+                    title: "At the bottom-right corner of the page",
+                    children: [
+                        story(
+                            "window",
+                            CornerWindow,
+                            {
+                                id: "story-corner-window-bottom-right",
+                                label: "Help",
+                                icon: "lucide:circle-help",
+                                inline: true,
+                            },
+                            { slot: NOTE },
+                        ),
+                    ],
+                },
+            ),
+            story(
+                "top-left",
+                Stack,
+                { style: atEdge("start", "start") },
+                {
+                    title: "At the top-left corner of the page",
+                    children: [
+                        story(
+                            "window",
+                            CornerWindow,
+                            {
+                                id: "story-corner-window-top-left",
+                                label: "Help",
+                                icon: "lucide:circle-help",
+                                corner: "start",
+                                inline: true,
+                            },
+                            { slot: NOTE },
+                        ),
+                    ],
                 },
             ),
         ],

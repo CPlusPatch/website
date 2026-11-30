@@ -13,6 +13,7 @@ import Toggle from "@cpluspatch/ui/ui/toggle/toggle.astro";
 import type { ComponentProps } from "astro/types";
 import { type Story, type StoryGroup, story } from "../story.ts";
 import Stack from "../story-stack.astro";
+import { atEdge } from "./edges.ts";
 
 const SELECT_OPTIONS = [
     { value: "one", label: "Option one" },
@@ -630,6 +631,23 @@ export const forms: StoryGroup[] = [
                         story("field", Combobox, {
                             id: "story-combobox-right-edge",
                             name: "story-combobox-right-edge",
+                            label: "Icon",
+                            options: ICON_OPTIONS,
+                            style: "width: 12rem",
+                        }),
+                    ],
+                },
+            ),
+            story(
+                "bottom-edge",
+                Stack,
+                { style: atEdge("end", "start") },
+                {
+                    title: "At the bottom edge of the page",
+                    children: [
+                        story("field", Combobox, {
+                            id: "story-combobox-bottom-edge",
+                            name: "story-combobox-bottom-edge",
                             label: "Icon",
                             options: ICON_OPTIONS,
                             style: "width: 12rem",
