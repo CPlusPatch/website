@@ -10,13 +10,16 @@
     .corner-window {
         --corner-window-gap: var(--space-md);
 
+        /* Over the button, from its corner (styles/floating.css). */
+        --floating-block: block-start;
+
         &.corner-window--end {
-            --corner-window-area: top span-left;
+            --floating-inline: span-inline-start;
             --corner-window-origin: bottom right;
         }
 
         &.corner-window--start {
-            --corner-window-area: top span-right;
+            --floating-inline: span-inline-end;
             --corner-window-origin: bottom left;
         }
 
@@ -78,11 +81,6 @@
                     var(--corner-window-gap) -
                     var(--control-height-lg)
                 );
-                color: var(--color-text);
-                background-color: var(--color-surface-raised);
-                border: var(--border-width) solid var(--color-border-strong);
-                border-radius: var(--radius);
-                box-shadow: var(--shadow-overlay);
                 transform-origin: var(--corner-window-origin);
                 transition:
                     opacity var(--transition),
@@ -102,22 +100,10 @@
                     scale: 0.96;
                 }
 
-                /*
-                 * Over the button, from its corner, where anchor positioning
-                 * exists: flipped to whichever side has room when it sits in
-                 * the flow. Centred elsewhere.
-                 */
+                /* Above the button unless it doesn't fit, not on the roomier side. */
                 @supports (position-area: top) {
-                    margin-block-end: var(--space-sm);
-                    position-area: var(--corner-window-area);
-                    position-try-fallbacks:
-                        flip-block,
-                        flip-inline,
-                        flip-block flip-inline;
-                }
-
-                @supports not (position-area: top) {
-                    margin: auto;
+                    margin: 0 0 var(--space-sm);
+                    position-try-order: normal;
                 }
             }
         }

@@ -13,9 +13,16 @@
      * --floating-block (block-end or block-start) and --floating-inline
      * (span-inline-end or span-inline-start) for the side it prefers; it flips
      * to the other sides when that one doesn't fit. Its own width, and its
-     * anchor if it isn't the popover's invoker, are the owner's.
+     * anchor if it isn't the popover's invoker, are the owner's. It also draws
+     * the raised panel surface.
      */
     .floating {
+        color: var(--color-text);
+        background-color: var(--color-surface-raised);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-overlay);
+
         /* The panel can't be taller or wider than the viewport less a margin. */
         max-inline-size: calc(100vw - 2 * var(--space-md));
         max-block-size: calc(100dvh - 2 * var(--space-md));
@@ -38,6 +45,21 @@
 
         @supports not (position-area: bottom) {
             margin: auto;
+        }
+    }
+
+    /* .sheet is in ui.base, under this layer: a sheet keeps its own box on a small screen. */
+    @media (width < 40rem), (height < 32rem) {
+        .floating.sheet {
+            position-area: revert-layer;
+            margin: revert-layer;
+            max-inline-size: revert-layer;
+            max-block-size: revert-layer;
+            border: revert-layer;
+            border-radius: revert-layer;
+            box-shadow: revert-layer;
+            position-try-fallbacks: revert-layer;
+            position-try-order: revert-layer;
         }
     }
 }
