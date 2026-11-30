@@ -1,13 +1,8 @@
 <script lang="ts">
 import type { Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
-import {
-    nextTabIndex,
-    type TabItem,
-    tabId,
-    tabListClasses,
-    tabPanelId,
-} from "./tab-list.ts";
+import { type TabItem, tabId, tabListClasses, tabPanelId } from "./tab-list.ts";
+import { initTabList } from "./tabs.behaviour.ts";
 
 export type { TabItem };
 
@@ -43,35 +38,34 @@ let {
     ...rest
 }: Props = $props();
 
-let tabList: HTMLDivElement | undefined = $state();
-let ready = $state(false);
+let root: HTMLDivElement | undefined = $state();
 
+// Reads `items` too, since the behaviour takes its tabs from the DOM when it binds.
 $effect(() => {
-    ready = true;
+    if (!root || !items) return;
+
+    const controller = new AbortController();
+    root.addEventListener(
+        "tabchange",
+        (event) => {
+            value = (event as CustomEvent<{ value: string }>).detail.value;
+            onchange?.(value);
+        },
+        { signal: controller.signal },
+    );
+    const cleanup = initTabList(root);
+
+    return () => {
+        controller.abort();
+        cleanup();
+    };
 });
-
-const select = (index: number) => {
-    const picked = items[index];
-    if (!picked || picked.value === value) return;
-
-    value = picked.value;
-    onchange?.(picked.value);
-};
-
-const onkeydown = (event: KeyboardEvent, index: number) => {
-    const next = nextTabIndex(event.key, index, items.length);
-    if (next === undefined) return;
-
-    event.preventDefault();
-    tabList?.querySelectorAll<HTMLElement>("[role=tab]")[next]?.focus();
-    select(next);
-};
 </script>
 
 <!-- biome-ignore format: Svelte renders whitespace between siblings as text, which Astro doesn't -->
-<div class={tabListClasses(className as string)} data-ready={ready ? "" : undefined} {...rest}
-    ><div bind:this={tabList} class="tab-list__tabs" role="tablist" aria-label={label}
-        >{#each items as item, index (item.value)}<button
+<div bind:this={root} class={tabListClasses(className as string)} {...rest}
+    ><div class="tab-list__tabs" role="tablist" aria-label={label}
+        >{#each items as item (item.value)}<button
                 type="button"
                 role="tab"
                 class="tab-list__tab"
@@ -80,8 +74,6 @@ const onkeydown = (event: KeyboardEvent, index: number) => {
                 aria-controls={tabPanelId(id, item.value)}
                 aria-selected={item.value === value ? "true" : "false"}
                 tabindex={item.value === value ? 0 : -1}
-                onclick={() => select(index)}
-                onkeydown={(event) => onkeydown(event, index)}
                 >{item.label}{#if item.changed}<span class="tab-list__dot" aria-hidden="true"></span
                     ><span class="visually-hidden">{" (changed)"}</span>{/if}</button
             >{/each}</div
