@@ -11,13 +11,4 @@
         width: min(100% - 2 * var(--space-md), var(--container-width));
         margin-inline: auto;
     }
-
-    .section {
-        padding-block: var(--space-section);
-    }
-
-    .section--alt {
-        background-color: var(--color-bg-alt);
-        border-block: var(--border-width) solid var(--border-color);
-    }
 }

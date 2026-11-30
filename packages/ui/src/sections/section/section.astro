@@ -27,8 +27,7 @@ const headingId = title && id ? `${id}-title` : undefined;
 <section
     class:list={[
         "section",
-        "page-section",
-        align === "center" && "page-section--center",
+        align === "center" && "section--center",
         alt && "section--alt",
         className,
     ]}
@@ -36,9 +35,9 @@ const headingId = title && id ? `${id}-title` : undefined;
     aria-labelledby={headingId}
     {...rest}
 >
-    <div class="container page-section__inner">
+    <div class="container section__inner">
         {title && (
-            <h2 id={headingId} class="page-section__title">
+            <h2 id={headingId} class="section__title">
                 {title}
             </h2>
         )}

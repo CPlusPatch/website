@@ -7,19 +7,25 @@
     ui.utilities;
 
 @layer ui.components {
-    .page-section {
+    .section {
         width: 100%;
+        padding-block: var(--space-section);
+    }
+
+    .section--alt {
+        background-color: var(--color-bg-alt);
+        border-block: var(--border-width) solid var(--border-color);
     }
 
     /* In the display face, big: the titles carry the page's voice */
-    .page-section__title {
+    .section__title {
         max-width: var(--title-measure);
         margin-bottom: var(--space-lg);
         font: var(--type-section);
         letter-spacing: normal;
     }
 
-    .page-section--center .page-section__inner {
+    .section--center .section__inner {
         display: flex;
         flex-direction: column;
         align-items: center;

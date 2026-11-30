@@ -7,7 +7,7 @@ import { commits, figures } from "../../data/home.ts";
 
 {/* The figures are the title: a sentence, read in order, not cards compared */}
 <Section id="stats" aria-labelledby="stats-title" alt>
-    <h2 id="stats-title" class="page-section__title stats__title">
+    <h2 id="stats-title" class="section__title stats__title">
         {/* Spaced explicitly: the build drops whitespace beside components */}
         I've been writing software for <Stat inline {...figures.years} />{" "}
         years: <Stat inline {...figures.commits} />{" "}commits so far.
