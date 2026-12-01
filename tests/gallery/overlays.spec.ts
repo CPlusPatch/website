@@ -104,6 +104,10 @@ for (const { id, trigger, panel, key } of CASES) {
             if (key) await page.keyboard.press("ArrowDown");
             const box = panel(page);
             await expect(box).toBeVisible();
+            // A sheet slides in, and its box is only where it ends up once that's done.
+            await box.evaluate((el) =>
+                Promise.all(el.getAnimations().map((each) => each.finished)),
+            );
             const rect = await box.boundingBox();
             expect(rect).not.toBeNull();
             const {

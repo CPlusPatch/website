@@ -1374,36 +1374,36 @@ test.describe("a search field", () => {
     });
 });
 
+/**
+ * Presses on `target` once it has stopped moving, moves up by `dy`
+ * (down if negative) and lets go. Unless it's a `flick`, it pauses
+ * before letting go, so the sheet lands on the nearest snap.
+ */
+const drag = async (
+    page: import("@playwright/test").Page,
+    target: import("@playwright/test").Locator,
+    dy: number,
+    { flick = false } = {},
+) => {
+    const steps = flick ? 2 : 8;
+
+    await target.hover();
+    const box = await target.boundingBox();
+    if (!box) throw new Error("Not on the page");
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+
+    await page.mouse.down();
+    for (let step = 1; step <= steps; step++) {
+        await page.mouse.move(x, y - (dy * step) / steps);
+    }
+    if (!flick) await page.waitForTimeout(150);
+    await page.mouse.up();
+};
+
 test.describe("bottom sheet", () => {
     const sheet = (page: import("@playwright/test").Page) =>
         page.locator(".bottom-sheet");
-
-    /**
-     * Presses on `target` once it has stopped moving, moves up by `dy`
-     * (down if negative) and lets go. Unless it's a `flick`, it pauses
-     * before letting go, so the sheet lands on the nearest snap.
-     */
-    const drag = async (
-        page: import("@playwright/test").Page,
-        target: import("@playwright/test").Locator,
-        dy: number,
-        { flick = false } = {},
-    ) => {
-        const steps = flick ? 2 : 8;
-
-        await target.hover();
-        const box = await target.boundingBox();
-        if (!box) throw new Error("Not on the page");
-        const x = box.x + box.width / 2;
-        const y = box.y + box.height / 2;
-
-        await page.mouse.down();
-        for (let step = 1; step <= steps; step++) {
-            await page.mouse.move(x, y - (dy * step) / steps);
-        }
-        if (!flick) await page.waitForTimeout(150);
-        await page.mouse.up();
-    };
 
     test("the handle's keys step, jump and toggle, and aria-expanded follows", async ({
         page,
@@ -1548,5 +1548,94 @@ test.describe("bottom sheet", () => {
         await page.keyboard.press("End");
 
         expect(await seen.evaluate((log) => log)).toEqual(["half", "full"]);
+    });
+});
+
+test.describe("sheet", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    const openModal = async (page: import("@playwright/test").Page) => {
+        await open(page, "dialog/modal");
+        await page.getByRole("button", { name: "Open confirm (sm)" }).click();
+        const dialog = page.locator("#story-dialog-modal");
+        await expect(dialog).toBeVisible();
+
+        return dialog;
+    };
+
+    /** Where the bottom edge of `locator` is, in px, once it has settled. */
+    const bottomOf = async (locator: import("@playwright/test").Locator) => {
+        const box = await locator.boundingBox();
+
+        return box ? Math.round(box.y + box.height) : Number.NaN;
+    };
+
+    test("a short drag on the grip springs back, and the dialog stays open", async ({
+        page,
+    }) => {
+        const dialog = await openModal(page);
+
+        await drag(page, dialog.locator(".sheet__grip"), -60);
+
+        await expect(dialog).toHaveAttribute("open");
+        await expect(dialog).not.toHaveAttribute("data-dragging");
+        await expect.poll(() => bottomOf(dialog)).toBe(844);
+    });
+
+    test("a drag past half the height closes it", async ({ page }) => {
+        const dialog = await openModal(page);
+        const box = await dialog.boundingBox();
+        if (!box) throw new Error("Not on the page");
+
+        await drag(
+            page,
+            dialog.locator(".dialog__header"),
+            -(box.height * 0.6),
+        );
+
+        await expect(dialog).not.toHaveAttribute("open");
+        await expect(dialog).toBeHidden();
+    });
+
+    test("a fast, short flick down closes it", async ({ page }) => {
+        const dialog = await openModal(page);
+
+        await drag(page, dialog.locator(".sheet__grip"), -60, { flick: true });
+
+        await expect(dialog).not.toHaveAttribute("open");
+    });
+
+    test("a tap on the close button still closes it", async ({ page }) => {
+        const dialog = await openModal(page);
+
+        await dialog.getByRole("button", { name: "Close" }).click();
+
+        await expect(dialog).not.toHaveAttribute("open");
+    });
+
+    test("a drag on a corner window's grip closes its popover", async ({
+        page,
+    }) => {
+        await open(page, "corner-window/content");
+        await page.getByRole("button", { name: "Help" }).click();
+        const panel = page.locator("#story-corner-window-content");
+        await expect(panel).toBeVisible();
+
+        await drag(page, panel.locator(".sheet__grip"), -80, { flick: true });
+
+        await expect(panel).toBeHidden();
+    });
+
+    test.describe("on a phone on its side", () => {
+        test.use({ viewport: { width: 844, height: 390 } });
+
+        test("is at most 640px wide and centred", async ({ page }) => {
+            const dialog = await openModal(page);
+
+            const box = await dialog.boundingBox();
+            if (!box) throw new Error("Not on the page");
+            expect(box.width).toBeLessThanOrEqual(640);
+            expect(box.x + box.width / 2).toBeCloseTo(422, 0);
+        });
     });
 });
