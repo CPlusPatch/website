@@ -80,7 +80,9 @@ $effect(() => {
         },
         { signal: controller.signal },
     );
-    const cleanup = initCombobox(root, { icon: false });
+    // Set here, not in the markup, so the server HTML matches Astro's
+    root.dataset.icon = "manual";
+    const cleanup = initCombobox(root);
 
     return () => {
         controller.abort();
