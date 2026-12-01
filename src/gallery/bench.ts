@@ -89,6 +89,9 @@ export const TAG_HINTS: Record<Tag, string> = {
     live: "Shows data fetched when it loads",
 };
 
+/** What the Code tab says when a whole group is on stage. */
+export const CODE_NOTE = "Pick a single story to see its code.";
+
 /**
  * The page a pick shows: a controlled story's live page with its query, any
  * other story's own page, or its group's.
@@ -255,4 +258,33 @@ export const changedValues = (
     return story.controls
         .filter((control) => values[control.key] !== control.value)
         .map(({ key }) => ({ key, value: String(values[key]) }));
+};
+
+/** What the inspector and the sheet show about a pick. */
+export type Inspected = {
+    story: BenchStory | undefined;
+    values: ControlValues;
+    /** The story's markup with the control values on it. */
+    source: string | undefined;
+    /** The story's tags that the component doesn't already have. */
+    storyTags: Tag[];
+};
+
+/** The story a pick names, with the values, source and tags the inspector shows for it. */
+export const inspect = (
+    group: BenchGroup,
+    pick: Pick,
+    componentTags: Tag[],
+): Inspected => {
+    const story = group.stories.find((s) => s.name === pick.story);
+    if (!story) return { story, values: {}, source: undefined, storyTags: [] };
+
+    const values = valuesOf(story, pick.query);
+
+    return {
+        story,
+        values,
+        source: liveSource(story, values),
+        storyTags: story.tags.filter((t) => !componentTags.includes(t)),
+    };
 };

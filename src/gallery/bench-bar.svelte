@@ -17,8 +17,8 @@ type Props = {
     title: string;
     /** The component's category, which the title's link goes back to. */
     category: { id: string; title: string };
-    /** Where the component sits in its category, like "2 of 16". */
-    position: string;
+    /** Where the component sits in its category: the 1-based number and the count. */
+    position: { index: number; total: number };
     /** The component before this one in gallery order, if any. It can be in another category. */
     previous?: { href: string; title: string };
     /** The component after this one in gallery order, if any. It can be in another category. */
@@ -85,7 +85,16 @@ const {
             {:else}
                 <span class="bench-bar__gap"></span>
             {/if}
-            <p class="bench-bar__position text-meta">{position}</p>
+            <!-- The short form is for a narrow bar, so the full one is what is read out. -->
+            <p class="bench-bar__position text-meta">
+                <span class="bench-bar__position-full"
+                    >{position.index}
+                    of {position.total}</span
+                >
+                <span class="bench-bar__position-short" aria-hidden="true"
+                    >{position.index}/{position.total}</span
+                >
+            </p>
             {#if next}
                 <Button
                     href={next.href}
@@ -207,25 +216,58 @@ const {
     white-space: nowrap;
 }
 
+/* Shown from the narrow bar on, where "2 of 16" is too long. */
+.bench-bar__position-short {
+    display: none;
+}
+
 /* The width of an icon button, so a missing link keeps the row steady. */
 .bench-bar__gap {
     width: var(--control-height-md);
 }
 
-/* Narrow: the columns stack, so the bar is a wrapping row of its parts. */
+/* Narrow: one row of the home link, the title, the menu and the pager. */
 @container bench (width < 52rem) {
     .bench-bar {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
-        gap: var(--space-xs) var(--space-md);
-        padding: var(--space-xs) var(--space-md);
+        gap: var(--space-xs);
+        padding: var(--space-xs) var(--space-sm);
     }
 
     .bench-bar__rail,
-    .bench-bar__stage,
-    .bench-bar__side {
+    .bench-bar__stage {
         display: contents;
+    }
+
+    .bench-bar__crumb {
+        flex: 0 1 auto;
+    }
+
+    /* Hidden, not removed: the page's colour radios keep working through :has(). */
+    .bench-bar__category,
+    .bench-bar__separator,
+    .bench-bar__spacer,
+    .bench-bar__side {
+        display: none;
+    }
+
+    .bench-bar__pager {
+        margin-inline-start: auto;
+    }
+
+    /* Visually hidden, not display: none, so a screen reader still reads "1 of 22". */
+    .bench-bar__position-full {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .bench-bar__position-short {
+        display: inline;
     }
 }
 </style>

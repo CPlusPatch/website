@@ -88,7 +88,10 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
         client:load
         title={component.title}
         category={{ id: component.category, title: category?.title ?? "" }}
-        position={`${siblings.indexOf(component) + 1} of ${siblings.length}`}
+        position={{
+            index: siblings.indexOf(component) + 1,
+            total: siblings.length,
+        }}
         {jump}
         componentId={component.id}
         previous={stepTo(previous)}

@@ -8,20 +8,30 @@ import BenchSection from "./bench-section.svelte";
  * The bench's story list: a filter, then a section per group. It's drawn
  * twice, a plain list and a <details> for narrow benches. Which shows
  * depends on the width of an ancestor container named `bench`
- * (bench.svelte); without one, it's the plain list.
+ * (bench.svelte); without one, it's the plain list. `sheet` draws only a
+ * plain list, for the bench's bottom sheet.
  */
 type Props = {
     groups: BenchGroup[];
     /** The current item's id (pickId). */
     current: string;
     /** What the narrow list's summary says is picked. */
-    label: string;
+    label?: string;
     /** What the filter starts with. Filtering never changes the pick. */
     filter?: string;
+    /** Only the plain list, with no shortcut on the filter. */
+    sheet?: boolean;
     onpick: (pick: Pick) => void;
 };
 
-const { groups, current, label, filter = "", onpick }: Props = $props();
+const {
+    groups,
+    current,
+    label = "",
+    filter = "",
+    sheet = false,
+    onpick,
+}: Props = $props();
 
 // svelte-ignore state_referenced_locally
 let query = $state(filter);
@@ -40,7 +50,11 @@ const pick = (next: Pick) => {
 
 {#snippet list()}
     <div class="bench-list__search">
-        <SearchField label="Filter stories" shortcut="/" bind:value={query} />
+        <SearchField
+            label="Filter stories"
+            shortcut={sheet ? undefined : "/"}
+            bind:value={query}
+        />
         <!-- Always there, so a screen reader hears the text arrive. -->
         <p class="bench-list__none" role="status">
             {shown.length === 0 ? "No stories match." : ""}
@@ -61,26 +75,32 @@ const pick = (next: Pick) => {
     {/if}
 {/snippet}
 
-<div class="bench-list bench-list--wide stack">
-    {@render list()}
-</div>
-
-<details class="bench-list bench-list--narrow" bind:open>
-    <summary>
-        <span class="bench-list__heading">
-            <Icon
-                name="lucide:chevron-down"
-                class="bench-list__chevron"
-                aria-hidden="true"
-            />
-            Stories
-        </span>
-        <span class="bench-list__current">{label}</span>
-    </summary>
-    <div class="bench-list__folded stack">
+{#if sheet}
+    <div class="bench-list stack">
         {@render list()}
     </div>
-</details>
+{:else}
+    <div class="bench-list bench-list--wide stack">
+        {@render list()}
+    </div>
+
+    <details class="bench-list bench-list--narrow" bind:open>
+        <summary>
+            <span class="bench-list__heading">
+                <Icon
+                    name="lucide:chevron-down"
+                    class="bench-list__chevron"
+                    aria-hidden="true"
+                />
+                Stories
+            </span>
+            <span class="bench-list__current">{label}</span>
+        </summary>
+        <div class="bench-list__folded stack">
+            {@render list()}
+        </div>
+    </details>
+{/if}
 
 <style>
 .bench-list {

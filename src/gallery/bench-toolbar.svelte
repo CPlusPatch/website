@@ -1,13 +1,15 @@
 <script lang="ts">
 import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
 import type { Backdrop } from "./bench.ts";
+import BenchCompact from "./bench-compact.svelte";
 import BenchStageButtons from "./bench-stage-buttons.svelte";
 import BenchWidths from "./bench-widths.svelte";
 import { COMPARE_MODES, type CompareMode } from "./compare.ts";
 
 /**
  * The bench's toolbar over the stage: its width on the left, then the compare
- * mode and the stage's settings on the right. The controls need JS, so they wait for `mounted`, and the row
+ * mode and the stage's settings on the right. A compact toolbar has them as
+ * menus (see BenchCompact). The controls need JS, so they wait for `mounted`, and the row
  * keeps its height until then.
  */
 type Props = {
@@ -29,6 +31,8 @@ type Props = {
     onoutline: (outline: boolean) => void;
     /** Prefix of the control names. Unique in a page. */
     name?: string;
+    /** Menus in place of the segmented controls, for a narrow bench. */
+    compact?: boolean;
 };
 
 const {
@@ -45,11 +49,27 @@ const {
     onstage,
     onoutline,
     name = "bench",
+    compact = false,
 }: Props = $props();
 </script>
 
-<div class="bench-toolbar cluster">
-    {#if mounted}
+<div class="bench-toolbar cluster" class:bench-toolbar--compact={compact}>
+    {#if mounted && compact}
+        <BenchCompact
+            {name}
+            {width}
+            {rem}
+            {maxRem}
+            {compare}
+            {stage}
+            {outline}
+            {href}
+            {onwidth}
+            {oncompare}
+            {onstage}
+            {onoutline}
+        />
+    {:else if mounted}
         <BenchWidths
             name={`${name}-width`}
             value={width}
@@ -103,6 +123,12 @@ const {
     padding: var(--space-sm);
     background-color: var(--color-bg);
     border-block-end: var(--border-width) solid var(--border-color);
+}
+
+/* The More menu goes to the end of a row, so the row is as wide as its place. */
+.bench-toolbar--compact {
+    box-sizing: border-box;
+    width: 100%;
 }
 
 .bench-toolbar__end {

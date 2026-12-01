@@ -697,6 +697,34 @@ test.describe("a component's bench", () => {
         await expect.poll(() => frameButton(page)).not.toContain("<svg");
     });
 
+    test("moves the inspector into the sheet and back without errors", async ({
+        page,
+    }) => {
+        const errors: string[] = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        await page.goto("/gallery/buttons/#button-variant/default");
+        await expect(
+            inspector(page).getByRole("combobox", { name: "icon" }),
+        ).toBeVisible();
+
+        // The bench goes compact below 52rem, which is 832px at the 16px root.
+        expect(
+            await page.evaluate(
+                () => getComputedStyle(document.documentElement).fontSize,
+            ),
+        ).toBe("16px");
+
+        await page.setViewportSize({ width: 820, height: 844 });
+        await expect(page.locator(".bottom-sheet")).toBeVisible();
+
+        await page.setViewportSize({ width: 840, height: 900 });
+        await expect(page.locator(".bottom-sheet")).toHaveCount(0);
+        await expect(
+            inspector(page).getByRole("combobox", { name: "icon" }),
+        ).toBeVisible();
+        expect(errors).toEqual([]);
+    });
+
     test("the tiles' previews aren't focusable, and a click on one picks it", async ({
         page,
     }) => {
@@ -709,7 +737,7 @@ test.describe("a component's bench", () => {
         await expect(page).toHaveURL(/\?variant=outline$/);
     });
 
-    test("copies the story's source from the Code section", async ({
+    test("copies the story's source from the Code tab", async ({
         page,
         context,
     }) => {
@@ -717,6 +745,7 @@ test.describe("a component's bench", () => {
         await page.goto(
             "/gallery/buttons/#button-variant/default?tone=success",
         );
+        await inspector(page).getByRole("tab", { name: "Code" }).click();
         const code = inspector(page).locator(".bench-code");
         await expect(code.locator("pre")).toContainText('tone="success"');
 
@@ -737,6 +766,7 @@ test.describe("a component's bench", () => {
                 Promise.reject(new Error("denied"));
         });
         await page.goto("/gallery/buttons/#button-variant/default");
+        await inspector(page).getByRole("tab", { name: "Code" }).click();
         const code = inspector(page).locator(".bench-code");
         await expect(code.locator("pre")).toContainText("<Button");
 
@@ -812,6 +842,13 @@ test.describe("a component's bench", () => {
         await props.press("ArrowRight");
         await expect(look).toBeFocused();
         await expect(panel("Look")).toBeVisible();
+
+        await look.press("ArrowRight");
+        await expect(
+            inspector(page).getByRole("tab", { name: "Code" }),
+        ).toBeFocused();
+        await expect(panel("Code")).toBeVisible();
+        await expect(panel("Look")).toBeHidden();
     });
 
     test("says there are no controls for a story without them, and when no story is on stage", async ({
@@ -828,7 +865,7 @@ test.describe("a component's bench", () => {
         );
     });
 
-    test("opens the pick alone from the toolbar, with the Code section only for a story", async ({
+    test("opens the pick alone from the toolbar, with the Code tab showing code only for a story", async ({
         page,
     }) => {
         await page.goto("/gallery/buttons/#button-size");
@@ -837,9 +874,15 @@ test.describe("a component's bench", () => {
             "href",
             "/gallery/story/button-size/",
         );
+        const codeTab = inspector(page).getByRole("tab", { name: "Code" });
+        await codeTab.click();
         await expect(inspector(page).locator(".bench-code")).toHaveCount(0);
+        await expect(inspector(page)).toContainText(
+            "Pick a single story to see its code.",
+        );
 
         await page.goto("/gallery/buttons/#button-size/sm");
+        await codeTab.click();
         await expect(inspector(page).locator(".bench-code")).toBeVisible();
         await expect(open).toHaveAttribute(
             "href",
@@ -1117,6 +1160,320 @@ test.describe("a component's bench", () => {
             .poll(() => frameRoot(page, "overrideSpacing"))
             .toBeUndefined();
         await expect(dot).toHaveCount(0);
+    });
+
+    test.describe("on a phone", () => {
+        test.use({ viewport: { width: 390, height: 844 } });
+
+        const sheet = (page: import("@playwright/test").Page) =>
+            page.locator(".bottom-sheet");
+        const sheetTab = (
+            page: import("@playwright/test").Page,
+            name: string,
+        ) => sheet(page).getByRole("tab", { name });
+        const moreMenu = async (page: import("@playwright/test").Page) => {
+            await toolbar(page).getByRole("button", { name: "More" }).click();
+
+            return page.locator("[popover]:popover-open");
+        };
+
+        test("has a one-row bar without Jump, and a sheet that peeks with four tabs", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
+            await expect(sheet(page).getByRole("tab")).toHaveText([
+                "Stories",
+                "Props",
+                "Look",
+                "Code",
+            ]);
+            await expect(
+                page.getByRole("combobox", { name: "Jump to component" }),
+            ).toBeHidden();
+            await expect(inspector(page)).toHaveCount(0);
+
+            const bar = await page.locator(".bench-bar").boundingBox();
+            // One row of the bar's 28px buttons and its padding.
+            expect(bar?.height).toBeLessThan(64);
+        });
+
+        test("opens the sheet from Props, even when Props is the tab already, and sets props", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-variant/default");
+            await expect
+                .poll(() => framePath(page))
+                .toBe("/gallery/play/button-variant/default/");
+            await expect(sheetTab(page, "Props")).toHaveAttribute(
+                "aria-selected",
+                "true",
+            );
+            await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
+
+            await sheetTab(page, "Props").click();
+            await expect(sheet(page)).toHaveAttribute("data-snap", "half");
+            const variant = sheet(page).getByRole("group", { name: "variant" });
+            await expect(variant.getByLabel("solid")).toBeChecked();
+
+            await variant.getByTitle("outline", { exact: true }).click();
+            await expect(page).toHaveURL(
+                /#button-variant\/default\?variant=outline$/,
+            );
+            await expect
+                .poll(() =>
+                    stage(page).evaluate(
+                        (frame: HTMLIFrameElement) =>
+                            frame.contentWindow?.location.search,
+                    ),
+                )
+                .toBe("?variant=outline");
+        });
+
+        test("picks a story in the sheet, which drops back to peek", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await sheetTab(page, "Stories").click();
+            await expect(sheet(page)).toHaveAttribute("data-snap", "half");
+
+            await item(page, "button-size/lg").click();
+            await expect(page).toHaveURL(/#button-size\/lg$/);
+            await expect
+                .poll(() => framePath(page))
+                .toBe("/gallery/story/button-size/lg/");
+            await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
+
+            await sheetTab(page, "Stories").click();
+            await gridLink(page, "Size and state").click();
+            await expect(page).toHaveURL(/#button-size$/);
+            await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
+        });
+
+        test("shows the story's code in the Code tab only for a single story", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await sheetTab(page, "Code").click();
+            await expect(
+                sheet(page).getByRole("button", { name: "Copy" }),
+            ).toBeVisible();
+
+            await page.goto("/gallery/buttons/#button-size");
+            await expect(
+                sheet(page).getByText("Pick a single story to see its code."),
+            ).toBeVisible();
+        });
+
+        test("sets the stage's width from the width menu", async ({ page }) => {
+            // Past 24.4 rem wide, so that the named widths fit.
+            await page.setViewportSize({ width: 600, height: 844 });
+            await page.goto("/gallery/buttons/#button-size/sm");
+            const content = page.locator(
+                ".bench-stage .preview-frame__content",
+            );
+
+            await toolbar(page)
+                .getByRole("button", { name: /^Width: Fill/ })
+                .click();
+            await page
+                .getByRole("group", { name: "Stage width" })
+                .getByText("Phone", { exact: true })
+                .click();
+
+            await expect(content).toHaveCSS("width", "512px");
+            await expect(
+                toolbar(page).getByRole("button", { name: /^Width: Phone/ }),
+            ).toBeVisible();
+        });
+
+        test("turns compare on from the compare menu", async ({ page }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await expect(panes(page)).toHaveCount(0);
+
+            await toolbar(page)
+                .getByRole("button", { name: "Compare: Off" })
+                .click();
+            await page
+                .getByRole("group", { name: "Compare" })
+                .getByText("Light · Dark", { exact: true })
+                .click();
+
+            await expect(panes(page)).toHaveCount(1);
+            await expect.poll(() => frameRoot(page, "scheme")).toBe("dark");
+            await expect(
+                toolbar(page).getByRole("button", { name: "Light · Dark" }),
+            ).toBeVisible();
+        });
+
+        test("turns the outlines on from the More menu", async ({ page }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await expect
+                .poll(() => framePath(page))
+                .toBe("/gallery/story/button-size/sm/");
+
+            const menu = await moreMenu(page);
+            const outline = menu.getByRole("switch", {
+                name: "Outline boxes",
+            });
+            await expect(outline).not.toBeChecked();
+
+            await outline.click({ force: true });
+            await expect(outline).toBeChecked();
+            await expect.poll(() => frameAttr(page, "galleryOutline")).toBe("");
+
+            await outline.click({ force: true });
+            await expect
+                .poll(() => frameAttr(page, "galleryOutline"))
+                .toBeUndefined();
+        });
+
+        test("sets the page's colours from the More menu, and shows the page's own", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            const html = page.locator("html");
+
+            // The page's own scheme is dark before the menu is ever opened.
+            await page.evaluate(() => {
+                document
+                    .querySelector<HTMLInputElement>(
+                        'input[name="scheme"][value="dark"]',
+                    )
+                    ?.click();
+            });
+            await expect(html).toHaveAttribute("data-scheme", "dark");
+
+            const menu = await moreMenu(page);
+            await expect(
+                menu.getByRole("radio", { name: "Dark" }),
+            ).toBeChecked();
+
+            await menu.getByText("Light", { exact: true }).click();
+            await expect(html).toHaveAttribute("data-scheme", "light");
+            await expect(
+                menu.getByRole("radio", { name: "Light" }),
+            ).toBeChecked();
+        });
+
+        test("the Look tab opens the sheet, shows a change and Reset puts focus on the theme", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
+
+            await sheetTab(page, "Look").click();
+            await expect(sheet(page)).toHaveAttribute("data-snap", "half");
+            const reset = sheet(page).getByRole("button", {
+                name: "Reset look",
+            });
+            await expect(reset).toHaveCount(0);
+
+            await sheet(page)
+                .locator('label:has(input[name$="-theme"][value="nord"])')
+                .click();
+            await expect(reset).toBeVisible();
+
+            await reset.click();
+            await expect(reset).toHaveCount(0);
+            await expect.poll(() => frameRoot(page, "theme")).toBeUndefined();
+            await expect(
+                sheet(page).locator('input[name$="-theme"]:checked'),
+            ).toBeFocused();
+        });
+
+        test("the Stories tab has the About disclosure and the story list", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+
+            await sheetTab(page, "Stories").click();
+
+            await expect(
+                sheet(page).locator("details.bench-about"),
+            ).toBeVisible();
+            await expect(
+                sheet(page).getByRole("navigation", { name: "Stories" }),
+            ).toBeVisible();
+        });
+
+        test("the stage frame shrinks to a story picked from a group", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size");
+            await expect
+                .poll(() => framePath(page))
+                .toBe("/gallery/story/button-size/");
+            const scroll = page.locator(".bench__scroll");
+            const overflow = () =>
+                scroll.evaluate((el) => el.scrollHeight - el.clientHeight);
+            // The group is taller than the stage, or the pick has nothing to shrink from.
+            await expect.poll(overflow).toBeGreaterThan(50);
+
+            await sheetTab(page, "Stories").click();
+            await sheet(page)
+                .getByRole("navigation", { name: "Stories" })
+                .locator('[href$="/button-size/sm/"]')
+                .click();
+            await expect
+                .poll(() => framePath(page))
+                .toBe("/gallery/story/button-size/sm/");
+
+            // The small story fits the stage, so nothing scrolls.
+            await expect.poll(overflow).toBeLessThanOrEqual(1);
+        });
+
+        test("the tabs share the row and are touch targets", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            const boxes = await sheet(page)
+                .getByRole("tab")
+                .evaluateAll((tabs) =>
+                    tabs.map((tab) => tab.getBoundingClientRect()),
+                );
+
+            expect(boxes).toHaveLength(4);
+            for (const box of boxes) {
+                expect(box.height).toBeGreaterThanOrEqual(44);
+                expect(
+                    Math.abs(box.width - (boxes[0]?.width ?? 0)),
+                ).toBeLessThan(1);
+            }
+        });
+
+        test("hides the preview frame's ruler and drag edge", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await expect(page.locator(".bottom-sheet")).toBeVisible();
+
+            await expect(page.locator(".preview-frame__ruler")).toBeHidden();
+            await expect(page.locator(".preview-frame__edge")).toBeHidden();
+        });
+
+        test("the stage ends where the sheet starts at half", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/#button-size/sm");
+            await sheetTab(page, "Props").click();
+            await expect(sheet(page)).toHaveAttribute("data-snap", "half");
+
+            const gap = () =>
+                page.evaluate(() => {
+                    const sheetTop =
+                        document
+                            .querySelector(".bottom-sheet")
+                            ?.getBoundingClientRect().top ?? 0;
+                    const stageBottom =
+                        document
+                            .querySelector(".bench__columns")
+                            ?.getBoundingClientRect().bottom ?? 0;
+
+                    return Math.abs(sheetTop - stageBottom);
+                });
+            await expect.poll(gap).toBeLessThanOrEqual(1);
+        });
     });
 });
 

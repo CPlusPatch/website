@@ -9,6 +9,7 @@ import {
     filterGroups,
     firstPick,
     fixedProps,
+    inspect,
     liveSource,
     parseHash,
     pickHash,
@@ -342,4 +343,35 @@ Deno.test("changed values shows booleans as true or false", () => {
 Deno.test("changed values is empty without a story or controls", () => {
     assertEquals(changedValues(undefined, "variant=soft-edge"), []);
     assertEquals(changedValues(plain("sm"), "variant=soft-edge"), []);
+});
+
+Deno.test("inspecting a pick gives its story, values, live source and the tags the component lacks", () => {
+    const tagged: BenchStory = { ...variant, tags: ["live", "animated"] };
+    const group: BenchGroup = {
+        id: "button-variant",
+        title: "Variant",
+        tags: [],
+        stories: [tagged],
+    };
+    const shown = inspect(
+        group,
+        { group: group.id, story: "default", query: "variant=soft-edge" },
+        ["live"],
+    );
+
+    assertEquals(shown.story, tagged);
+    assertEquals(shown.values, { variant: "soft-edge", tone: "primary" });
+    assertEquals(shown.source, liveSource(tagged, shown.values));
+    assertEquals(shown.storyTags, ["animated"]);
+});
+
+Deno.test("inspecting a pick with no story gives nothing to show", () => {
+    assertEquals(
+        inspect(
+            groups[0] as BenchGroup,
+            { group: "button-size", story: null, query: "" },
+            [],
+        ),
+        { story: undefined, values: {}, source: undefined, storyTags: [] },
+    );
 });

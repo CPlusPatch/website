@@ -274,7 +274,7 @@ export const bench: StoryGroup[] = [
             svelteStory("default", BenchBar, {
                 title: "Buttons",
                 category: { id: "primitives", title: "Primitives" },
-                position: "2 of 16",
+                position: { index: 2, total: 16 },
                 previous: { href: "/gallery/badges/", title: "Badges" },
                 next: { href: "/gallery/cards/", title: "Cards" },
                 jump: jumpOptions,
@@ -283,7 +283,7 @@ export const bench: StoryGroup[] = [
             svelteStory("next-only", BenchBar, {
                 title: "Badges",
                 category: { id: "primitives", title: "Primitives" },
-                position: "1 of 16",
+                position: { index: 1, total: 16 },
                 next: { href: "/gallery/buttons/", title: "Buttons" },
                 jump: jumpOptions,
                 current: "badges",
@@ -294,7 +294,7 @@ export const bench: StoryGroup[] = [
                 {
                     title: "Footer",
                     category: { id: "layout", title: "Layout" },
-                    position: "1 of 1",
+                    position: { index: 1, total: 1 },
                     jump: jumpOptions,
                     current: "cards",
                 },
@@ -303,7 +303,7 @@ export const bench: StoryGroup[] = [
             svelteStory("long-names", BenchBar, {
                 title: "Interactive messages",
                 category: { id: "chat", title: "Chat" },
-                position: "12 of 12",
+                position: { index: 12, total: 12 },
                 previous: {
                     href: "/gallery/message/",
                     title: "Messages with a very long name",
@@ -524,6 +524,31 @@ export const bench: StoryGroup[] = [
                     maxRem: 53.14,
                 },
                 { title: "Comparing light and dark" },
+            ),
+            svelteStory(
+                "compact",
+                BenchToolbar,
+                {
+                    ...toolbar,
+                    compact: true,
+                    width: "fill",
+                    rem: 22.4,
+                    maxRem: 22.4,
+                },
+                { title: "Compact, for a narrow bench" },
+            ),
+            svelteStory(
+                "compact-compare",
+                BenchToolbar,
+                {
+                    ...toolbar,
+                    compact: true,
+                    compare: "schemes",
+                    width: 31.5,
+                    rem: 31.5,
+                    maxRem: 53.14,
+                },
+                { title: "Compact, comparing with a custom width" },
             ),
         ],
     },

@@ -1,4 +1,5 @@
 <script lang="ts">
+import type { Snap } from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.ts";
 import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 import { onMount, type Snippet } from "svelte";
 import {
@@ -17,6 +18,7 @@ import BenchFooter from "./bench-footer.svelte";
 import BenchInspector from "./bench-inspector.svelte";
 import BenchList from "./bench-list.svelte";
 import BenchPane from "./bench-pane.svelte";
+import BenchSheet from "./bench-sheet.svelte";
 import BenchStage from "./bench-stage.svelte";
 import BenchToolbar from "./bench-toolbar.svelte";
 import {
@@ -25,7 +27,7 @@ import {
     copies,
     stageCopy,
 } from "./compare.ts";
-import { controlQuery } from "./controls.ts";
+import { type ControlValues, controlQuery } from "./controls.ts";
 import { DEFAULT_LOOK, type Look, lookParams, parseLook } from "./look.ts";
 import { frameUrl, splitUrl } from "./play-frame.ts";
 import type { Tag } from "./story.ts";
@@ -38,14 +40,18 @@ import type { Tag } from "./story.ts";
  * `#<group>` for all of a group's stories), and each pick is one history
  * entry. This owns the page-wide wiring (hash, history, the look the
  * frames show); the parts only take props.
+ *
+ * Below 52rem, with JS, the list and the inspector move into a bottom sheet
+ * (BenchSheet) and the toolbar's controls into menus. The stacked layout
+ * the CSS has for that width is what shows without JS.
  */
 type Props = {
     /** The component's title, for the bar. */
     title: string;
     /** The component's category, for the bar. */
     category: { id: string; title: string };
-    /** Where the component sits in its category, like "2 of 16", for the bar. */
-    position: string;
+    /** Where the component sits in its category, for the bar. */
+    position: { index: number; total: number };
     previous?: { href: string; title: string };
     next?: { href: string; title: string };
     /** Every component, for the bar's jump field. */
@@ -65,6 +71,8 @@ type Props = {
     tags: Tag[];
     groups: BenchGroup[];
 };
+
+const NARROW_REM = 52;
 
 const {
     title,
@@ -87,6 +95,16 @@ const {
 // svelte-ignore state_referenced_locally
 const first = firstPick(groups);
 
+const isNarrow = (width: number) =>
+    width <
+    NARROW_REM *
+        Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+
+let root: HTMLElement | undefined = $state();
+// Whether the bench is narrower than NARROW_REM, which JS sets; see the stacked CSS below for no-JS.
+let narrow = $state(false);
+// The sheet's height, so the stage can end where the sheet starts.
+let sheetSnap = $state<Snap>("peek");
 let current = $state<Pick>(first);
 let stage: BenchStage | undefined = $state();
 let panes: (BenchPane | undefined)[] = $state([]);
@@ -174,6 +192,18 @@ const followHash = (hash: string) => {
     return true;
 };
 
+const pick = (next: Pick) => {
+    location.hash = pickHash(next);
+};
+
+const oncontrols = (values: ControlValues) => {
+    if (!story) return;
+    location.hash = pickHash({
+        ...current,
+        query: controlQuery(story.controls, values),
+    });
+};
+
 onMount(() => {
     current = fromHash();
     const saved = readSetting("gallery-stage");
@@ -192,14 +222,29 @@ onMount(() => {
     };
     window.addEventListener("hashchange", onHashChange);
 
+    // The same width the CSS container query uses, in rem of the root font size.
+    const observer = new ResizeObserver(([entry]) => {
+        if (!entry) return;
+        const next = isNarrow(entry.contentRect.width);
+        // The sheet remounts at its peek.
+        if (next !== narrow) sheetSnap = "peek";
+        narrow = next;
+    });
+    if (root) observer.observe(root);
+
     return () => {
         window.removeEventListener("hashchange", onHashChange);
+        observer.disconnect();
     };
 });
 </script>
 
-<div class="bench">
-    <div class="bench__panel">
+<div class="bench" bind:this={root}>
+    <div
+        class="bench__panel"
+        class:bench__panel--sheet={narrow}
+        class:bench__panel--half={narrow && sheetSnap === "half"}
+    >
         <BenchBar
             {title}
             {category}
@@ -212,19 +257,20 @@ onMount(() => {
             {actions}
         />
         <div class="bench__columns">
-            <nav class="bench__list" aria-label="Stories">
-                <BenchList
-                    {groups}
-                    current={id}
-                    label={story?.title ?? `All ${group.title} stories`}
-                    onpick={(pick) => {
-                        location.hash = pickHash(pick);
-                    }}
-                />
-            </nav>
+            {#if !narrow}
+                <nav class="bench__list" aria-label="Stories">
+                    <BenchList
+                        {groups}
+                        current={id}
+                        label={story?.title ?? `All ${group.title} stories`}
+                        onpick={pick}
+                    />
+                </nav>
+            {/if}
             <div class="bench__stage" id="stage">
                 <BenchToolbar
                     {mounted}
+                    compact={narrow}
                     {width}
                     {rem}
                     {maxRem}
@@ -273,35 +319,52 @@ onMount(() => {
                         {/each}
                     {/if}
                 </div>
-                <BenchFooter
-                    {id}
-                    changes={changedValues(story, current.query)}
-                    {mounted}
-                />
+                {#if !narrow}
+                    <BenchFooter
+                        {id}
+                        changes={changedValues(story, current.query)}
+                        {mounted}
+                    />
+                {/if}
             </div>
-            <aside class="bench__inspector" aria-label="Inspector">
-                <BenchInspector
-                    {title}
-                    {description}
-                    {sources}
-                    {site}
-                    {tags}
-                    {group}
-                    {current}
-                    {mounted}
-                    {look}
-                    {compare}
-                    oncontrols={(values) => {
-                        if (!story) return;
-                        location.hash = pickHash({
-                            ...current,
-                            query: controlQuery(story.controls, values),
-                        });
-                    }}
-                    onlook={setLook}
-                />
-            </aside>
+            {#if !narrow}
+                <aside class="bench__inspector" aria-label="Inspector">
+                    <BenchInspector
+                        {title}
+                        {description}
+                        {sources}
+                        {site}
+                        {tags}
+                        {group}
+                        {current}
+                        {mounted}
+                        {look}
+                        {compare}
+                        {oncontrols}
+                        onlook={setLook}
+                    />
+                </aside>
+            {/if}
         </div>
+        {#if narrow}
+            <BenchSheet
+                {title}
+                {description}
+                {sources}
+                {site}
+                {tags}
+                {groups}
+                {group}
+                {current}
+                {mounted}
+                {look}
+                {compare}
+                bind:snap={sheetSnap}
+                onpick={pick}
+                {oncontrols}
+                onlook={setLook}
+            />
+        {/if}
     </div>
 </div>
 
@@ -316,6 +379,8 @@ onMount(() => {
 /* The viewport: the bar, then the columns, each scrolling on its own. */
 .bench__panel {
     display: grid;
+    /* minmax(0, 1fr), so the bar's min-content can't widen the page on small phones. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     height: 100dvh;
     background-color: var(--color-bg);
@@ -358,39 +423,74 @@ onMount(() => {
     padding: var(--space-md);
 }
 
-/* Narrow: the page scrolls, with the list, the stage, then the inspector. */
+/* The sheet is fixed over the bottom and its parent (this) holds its peek height, so the stage ends above it. */
+.bench__panel--sheet {
+    box-sizing: border-box;
+    padding-block-end: var(--bottom-sheet-peek, 0px);
+    /* The sheet's own timing, closing first. */
+    transition: padding-block-end 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* At half the sheet covers half the page, so the stage ends where it starts. At full it covers the page on purpose. */
+.bench__panel--half {
+    padding-block-end: calc(var(--bottom-sheet-viewport, 100dvh) / 2);
+    transition-duration: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bench__panel--sheet {
+        transition: none;
+    }
+}
+
+.bench__panel--sheet .bench__columns {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.bench__panel--sheet .bench__stage {
+    border-inline: 0;
+}
+
+/* The toolbar's width menu sets the width here, so the ruler and the drag edge (and the room kept for it) go. */
+.bench__panel--sheet :global(.preview-frame) {
+    padding-inline-end: 0;
+}
+
+.bench__panel--sheet :global(.preview-frame__ruler),
+.bench__panel--sheet :global(.preview-frame__edge) {
+    display: none;
+}
+
+/* Narrow without JS: the page scrolls, with the list, the stage, then the inspector. */
 @container bench (width < 52rem) {
-    .bench__panel {
+    .bench__panel:not(.bench__panel--sheet) {
         display: block;
         height: auto;
     }
 
-    .bench__columns {
+    .bench__panel:not(.bench__panel--sheet) .bench__columns {
         display: block;
     }
 
-    .bench__stage {
+    .bench__panel:not(.bench__panel--sheet) .bench__stage {
         /* A frame this tall at least, as the column has no height to fill. */
         --bench-stage-min: 24rem;
 
         border-inline: 0;
         border-block: var(--border-width) solid var(--border-color);
+        /* The page scrolls here, so the ruler doesn't stick; still relative, as the range is placed in it. */
+        --bench-ruler-position: relative;
     }
 
-    .bench__list,
-    .bench__scroll,
-    .bench__inspector {
+    .bench__panel:not(.bench__panel--sheet) .bench__list,
+    .bench__panel:not(.bench__panel--sheet) .bench__scroll,
+    .bench__panel:not(.bench__panel--sheet) .bench__inspector {
         overflow-y: visible;
     }
 
     /* Its height is its content's here. */
-    .bench__scroll {
+    .bench__panel:not(.bench__panel--sheet) .bench__scroll {
         container-type: normal;
-    }
-
-    .bench__stage {
-        /* The page scrolls here, so the ruler doesn't stick; still relative, as the range is placed in it. */
-        --bench-ruler-position: relative;
     }
 }
 </style>

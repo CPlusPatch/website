@@ -48,7 +48,6 @@ onDestroy(() => clearTimeout(timer));
 
 <div class="bench-code stack">
     <div class="bench-code__header">
-        <span class="bench-code__label text-meta">Code</span>
         <div class="bench-code__actions">
             <span
                 class="bench-code__status"
@@ -84,7 +83,7 @@ onDestroy(() => clearTimeout(timer));
 .bench-code__header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
 }
 
 .bench-code__actions {
@@ -102,11 +101,6 @@ onDestroy(() => clearTimeout(timer));
 
 .bench-code__status--failed {
     color: var(--color-destructive);
-}
-
-.bench-code__label {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
 }
 
 .bench-code__source {

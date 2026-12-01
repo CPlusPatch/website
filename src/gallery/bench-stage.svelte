@@ -123,6 +123,8 @@ $effect(() => {
 
     if (samePage) sendQuery(frame, next.query);
     else {
+        // A centred story is 100dvh tall, so it keeps the last page's fitted height unless this is cleared.
+        frame.style.height = "";
         frame.contentWindow?.location.replace(
             frameUrl(next.path, params, next.query),
         );

@@ -44,4 +44,17 @@ const trigger = iconOnly
 .gallery-menu--icon .dropdown__chevron {
     display: none;
 }
+
+/* Rows are touch targets once the bench is compact, or on a touch screen. */
+@container bench (width < 52rem) {
+    #gallery-menu .sidebar-link__anchor {
+        min-height: 2.75rem;
+    }
+}
+
+@media (pointer: coarse) {
+    #gallery-menu .sidebar-link__anchor {
+        min-height: 2.75rem;
+    }
+}
 </style>

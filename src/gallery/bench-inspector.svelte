@@ -2,15 +2,15 @@
 import Button from "@cpluspatch/ui/ui/button/button.svelte";
 import TabList from "@cpluspatch/ui/ui/tabs/tab-list.svelte";
 import TabPanel from "@cpluspatch/ui/ui/tabs/tab-panel.svelte";
-import { tick } from "svelte";
-import { type BenchGroup, liveSource, type Pick, valuesOf } from "./bench.ts";
+import { type BenchGroup, CODE_NOTE, inspect, type Pick } from "./bench.ts";
 import BenchAbout from "./bench-about.svelte";
 import BenchCode from "./bench-code.svelte";
 import BenchLook from "./bench-look.svelte";
 import BenchProps from "./bench-props.svelte";
 import type { CompareMode } from "./compare.ts";
 import type { ControlValues } from "./controls.ts";
-import { DEFAULT_LOOK, isDefaultLook, type Look } from "./look.ts";
+import { isDefaultLook, type Look } from "./look.ts";
+import { resetLook } from "./reset-look.ts";
 import type { Tag } from "./story.ts";
 
 /** The bench's inspector: the component, then tabs for what's on the stage, and its code. */
@@ -52,6 +52,7 @@ const {
 const tabs = $derived([
     { value: "props", label: "Props" },
     { value: "look", label: "Look", changed: !isDefaultLook(look) },
+    { value: "code", label: "Code" },
 ]);
 
 // Radio names are per instance, as a story page holds several inspectors.
@@ -61,20 +62,9 @@ const uid = $props.id();
 let tab = $state("props");
 let lookPanel: HTMLElement | undefined = $state();
 
-const resetLook = async () => {
-    onlook({ ...DEFAULT_LOOK });
-    await tick();
-    // The button goes with the change, so focus the Theme choice.
-    lookPanel
-        ?.querySelector<HTMLInputElement>("input[name$='-theme']:checked")
-        ?.focus();
-};
-
-const story = $derived(group.stories.find((s) => s.name === current.story));
-const values = $derived(story ? valuesOf(story, current.query) : {});
-const source = $derived(story && liveSource(story, values));
-// The component's own tags are already shown above.
-const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
+const { story, values, source, storyTags } = $derived(
+    inspect(group, current, tags),
+);
 </script>
 
 <div class="bench-inspector stack">
@@ -94,7 +84,7 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
                     tone="secondary"
                     size="sm"
                     class="bench-inspector__reset"
-                    onclick={resetLook}
+                    onclick={() => resetLook(onlook, lookPanel)}
                 >
                     Reset look
                 </Button>
@@ -125,13 +115,14 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
                 </div>
             {/if}
         </TabPanel>
+        <TabPanel tabs="bench-inspector" value="code" selected={tab === "code"}>
+            {#if source}
+                <BenchCode {source} />
+            {:else}
+                <p class="bench-inspector__note">{CODE_NOTE}</p>
+            {/if}
+        </TabPanel>
     </div>
-
-    {#if source}
-        <section class="bench-inspector__section stack">
-            <BenchCode {source} />
-        </section>
-    {/if}
 </div>
 
 <style>
@@ -155,13 +146,8 @@ const storyTags = $derived(story?.tags.filter((t) => !tags.includes(t)) ?? []);
     min-width: 0;
 }
 
-.bench-inspector__section {
-    --stack-gap: var(--space-sm);
-
-    align-items: flex-start;
-    min-width: 0;
-    max-width: 100%;
-    padding-top: var(--space-md);
-    border-top: var(--border-width) solid var(--border-color);
+.bench-inspector__note {
+    margin: 0;
+    color: var(--color-text-muted);
 }
 </style>
