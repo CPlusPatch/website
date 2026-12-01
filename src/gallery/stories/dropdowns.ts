@@ -113,6 +113,16 @@ export const dropdowns: StoryGroup[] = [
                 { slot: CONTENT, title: "Icon and chevron only" },
             ),
             story(
+                "trigger-label",
+                Dropdown,
+                {
+                    id: "story-dropdown-trigger-label",
+                    label: "Fill 23.6 rem",
+                    triggerLabel: "Width: Fill 23.6 rem",
+                },
+                { slot: CONTENT, title: "Accessible name with context" },
+            ),
+            story(
                 "solid",
                 Dropdown,
                 {

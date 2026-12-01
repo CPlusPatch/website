@@ -42,6 +42,11 @@ interface BaseProps extends HTMLAttributes<HTMLDivElement> {
     align?: DropdownAlign;
     /** The button's hover text, as `title` on the root would also show over the panel. */
     triggerTitle?: string;
+    /**
+     * The button's accessible name, for when the visible label needs context.
+     * It must contain the visible label (WCAG 2.5.3).
+     */
+    triggerLabel?: string;
     variant?: ButtonVariant;
     tone?: ButtonTone;
     /** The button's size: one of the text sizes, as it always has a label. */
@@ -68,6 +73,7 @@ const {
     title,
     align = "start",
     triggerTitle,
+    triggerLabel,
     variant = "outline",
     tone = "neutral",
     size,
@@ -95,6 +101,7 @@ $effect(() => (root ? initDropdown(root) : undefined));
         {size}
         popovertarget={id}
         title={triggerTitle}
+        aria-label={triggerLabel}
         >{#if icon}<Icon name={icon} aria-hidden="true" />{/if}<span class={dropdownLabelClasses(hideLabel)}>{label}</span
         ><Icon
             name="lucide:chevron-down"
