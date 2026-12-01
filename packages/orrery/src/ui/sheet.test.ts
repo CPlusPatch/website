@@ -5,8 +5,8 @@ import { sheetAfterDrag, sheetSpace } from "./sheet.ts";
 Deno.test("a tap toggles the sheet", () => {
     assertEquals(sheetAfterDrag(0, false), true);
     assertEquals(sheetAfterDrag(0, true), false);
-    assertEquals(sheetAfterDrag(7, false), true);
-    assertEquals(sheetAfterDrag(-7, true), false);
+    assertEquals(sheetAfterDrag(5, false), true);
+    assertEquals(sheetAfterDrag(-5, true), false);
 });
 
 Deno.test("a drag up opens the sheet, even when it's open", () => {

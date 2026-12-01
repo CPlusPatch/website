@@ -54,7 +54,9 @@ const dragEnd = (event: PointerEvent) => {
         // A pointer tap is handled on pointerup, so only a keyboard click gets here.
         if (event.detail === 0) setSheet(!open);
     }}
-></button>
+>
+    <span class="grip" aria-hidden="true"></span>
+</button>
 
 <style>
 /* The handle that opens and closes the card on a phone. */
@@ -68,7 +70,9 @@ const dragEnd = (event: PointerEvent) => {
         flex: none;
         align-content: center;
         block-size: var(--control-height-md);
+        justify-items: center;
         padding: 0;
+        color: var(--orrery-frame);
         border: 0;
         background: none;
         cursor: grab;
@@ -78,18 +82,9 @@ const dragEnd = (event: PointerEvent) => {
             display: none;
         }
 
-        &::before {
-            content: "";
-            display: block;
-            inline-size: 40px;
-            block-size: 4px;
-            margin: 0 auto;
-            background: var(--orrery-frame);
-        }
-
         @media (hover: hover) {
-            &:hover::before {
-                background: var(--orrery-muted);
+            &:hover {
+                color: var(--orrery-muted);
             }
         }
 
