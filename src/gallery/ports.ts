@@ -4,6 +4,7 @@
  */
 
 import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
+import BottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.svelte";
 import Button from "@cpluspatch/ui/ui/button/button.svelte";
 import Combobox from "@cpluspatch/ui/ui/combobox/combobox.svelte";
 import ControlRow from "@cpluspatch/ui/ui/control-row/control-row.svelte";
@@ -33,6 +34,7 @@ const port = (component: unknown) =>
 
 export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     badge: port(Badge),
+    "bottom-sheet": port(BottomSheet),
     button: port(Button),
     combobox: port(Combobox),
     "control-row": port(ControlRow),

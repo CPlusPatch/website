@@ -7,6 +7,7 @@ import { avatars } from "./avatars.ts";
 import { badges, badges88x31 } from "./badges.ts";
 import { bench } from "./bench.ts";
 import { blueprintFrame } from "./blueprint-frame.ts";
+import { bottomSheet } from "./bottom-sheet.ts";
 import { buttons } from "./buttons.ts";
 import { cardGrid } from "./card-grid.ts";
 import { cards } from "./cards.ts";
@@ -66,6 +67,7 @@ export const groups: StoryGroup[] = [
     ...progress,
     ...tabsGroup,
     ...previewFrame,
+    ...bottomSheet,
     ...optionList,
     ...ruler,
     ...scrollCue,

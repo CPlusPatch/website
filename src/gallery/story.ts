@@ -33,6 +33,7 @@ type Component = (args: any) => any;
  */
 export type PortName =
     | "badge"
+    | "bottom-sheet"
     | "button"
     | "combobox"
     | "control-row"

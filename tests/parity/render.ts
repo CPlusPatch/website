@@ -1,5 +1,6 @@
 // Loaded through Vite's ssrLoadModule (see parity.ts), which compiles the .astro and .svelte imports.
 import AstroBadge from "@cpluspatch/ui/ui/badge/badge.astro";
+import AstroBottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.astro";
 import AstroButton from "@cpluspatch/ui/ui/button/button.astro";
 import AstroCombobox from "@cpluspatch/ui/ui/combobox/combobox.astro";
 import AstroControlRow from "@cpluspatch/ui/ui/control-row/control-row.astro";
@@ -38,6 +39,7 @@ type Port = Component<Record<string, unknown>>;
 // Icon has no stories of its own: the segmented control draws it.
 const PAIRS = new Map<Story["component"], Port>([
     [AstroBadge, PORTS.badge],
+    [AstroBottomSheet, PORTS["bottom-sheet"]],
     [AstroButton, PORTS.button],
     [AstroCombobox, PORTS.combobox],
     [AstroControlRow, PORTS["control-row"]],
