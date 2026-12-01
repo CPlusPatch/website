@@ -1,4 +1,5 @@
 import { type ClassValue, cx } from "../../lib/classes.ts";
+import { FLICK_SPEED } from "../../lib/drag.ts";
 
 /** The three heights of a sheet, shortest first. */
 export const SNAPS = ["peek", "half", "full"] as const;
@@ -20,28 +21,10 @@ export const bottomSheetBodyClasses = (className?: ClassValue): string[] =>
 
 // The maths of a drag and of the keys: which snap a sheet ends on.
 
-/** How far the pointer moves, in px, before a press becomes a drag. */
-export const DRAG_START = 6;
-
-/** A release this fast, in px per ms, is a flick and goes one snap. */
-export const FLICK_SPEED = 0.5;
-
-/** A flick's speed is taken over this many ms before the release. */
-export const FLICK_WINDOW = 100;
-
-/** A pointer position and the time (ms) it was seen. */
-export interface Sample {
-    y: number;
-    time: number;
-}
-
 export const isSnap = (value: unknown): value is Snap =>
     SNAPS.includes(value as Snap);
 
 export const isOpen = (snap: Snap): boolean => snap !== "peek";
-
-/** A press has moved far enough up or down to be a drag, not a tap. */
-export const startsDrag = (dy: number): boolean => Math.abs(dy) >= DRAG_START;
 
 /** The sheet's height while dragged: the pointer moves up, it grows. */
 export const dragHeight = (
@@ -50,16 +33,6 @@ export const dragHeight = (
     min: number,
     max: number,
 ): number => Math.max(min, Math.min(start - dy, max));
-
-/** The speed, in px per ms, at which the sheet grows, from the last FLICK_WINDOW ms of samples. */
-export const growSpeed = (samples: Sample[], now: number): number => {
-    const recent = samples.filter(({ time }) => now - time <= FLICK_WINDOW);
-    const first = recent[0];
-    const last = recent[recent.length - 1];
-    if (!first || !last || last.time === first.time) return 0;
-
-    return (first.y - last.y) / (last.time - first.time);
-};
 
 /** The snap whose height is nearest `height`. */
 export const nearestSnap = (

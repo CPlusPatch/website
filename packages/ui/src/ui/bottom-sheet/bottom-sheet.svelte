@@ -64,6 +64,6 @@ $effect(() => {
         aria-label={label}
         aria-expanded={isOpen(snap) ? "true" : "false"}
         hidden
-        ><span class="bottom-sheet__grip" aria-hidden="true"></span></button
+        ><span class="grip" aria-hidden="true"></span></button
     >{@render children?.()}</div
 >

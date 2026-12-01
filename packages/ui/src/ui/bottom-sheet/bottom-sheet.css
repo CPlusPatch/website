@@ -117,13 +117,6 @@
             }
         }
 
-        .bottom-sheet__grip {
-            width: 2.25rem;
-            height: 0.25rem;
-            background-color: currentColor;
-            border-radius: 0.125rem;
-        }
-
         .bottom-sheet__body {
             flex: 1 1 0;
             min-height: 0;

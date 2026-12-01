@@ -19,17 +19,19 @@
 
 import { behaviour } from "../../lib/behaviour.ts";
 import {
-    dragHeight,
     FLICK_WINDOW,
-    growSpeed,
+    type Sample,
+    startsDrag,
+    upwardSpeed,
+} from "../../lib/drag.ts";
+import {
+    dragHeight,
     isOpen,
     isSnap,
     keySnap,
     releaseSnap,
-    type Sample,
     SNAPS,
     type Snap,
-    startsDrag,
     toggleSnap,
 } from "./bottom-sheet.ts";
 
@@ -201,7 +203,7 @@ const bottomSheet = behaviour(".bottom-sheet", (root, signal) => {
         if (!live) return;
 
         const height = root.getBoundingClientRect().height;
-        const speed = growSpeed(samples, event.timeStamp);
+        const speed = upwardSpeed(samples, event.timeStamp);
         lastDragEnd = event.timeStamp;
         setSnap(root, releaseSnap(from, height, speed, live.heights));
         // Same frame as the new snap, so the height transition starts from the drag's.

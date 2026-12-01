@@ -74,6 +74,7 @@ const wrapperProps = form ? { method: "dialog", class: "dialog__form" } : {};
     closedby={lightDismiss ? "any" : undefined}
     {...rest}
 >
+    <span class="grip sheet__grip" aria-hidden="true"></span>
     <div class="dialog__header">
         <h2 class="dialog__title" id={titleId}>{title}</h2>
         {closeButton && (
@@ -108,3 +109,9 @@ const wrapperProps = form ? { method: "dialog", class: "dialog__form" } : {};
         {footer && <div class="dialog__footer" set:html={footer} />}
     </Wrapper>
 </dialog>
+
+<script>
+import { initSheets } from "../../lib/sheet.behaviour.ts";
+
+initSheets();
+</script>

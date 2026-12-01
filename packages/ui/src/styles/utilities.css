@@ -187,41 +187,63 @@
 
     /*
      * A bottom sheet. On a narrow or short screen, a popover or modal dialog
-     * with this class slides up from the bottom edge at full width, over a
-     * dimmed page that holds still; outside it, the class does nothing. A
-     * component using it keeps its own box styles to the opposite query,
-     * (width >= 40rem) and (height >= 32rem), so the two never meet.
+     * with this class slides up from the bottom edge, over a dimmed page that
+     * holds still; outside it, the class does nothing. A component using it
+     * keeps its own box styles to the opposite query, (width >= 40rem) and
+     * (height >= 32rem), so the two never meet.
      *
      * It sizes to its content, up to a gap at the top that leaves the page in
-     * view; the content scrolls within.
+     * view; the content scrolls within. It fills a phone's width, and stops at
+     * 40rem on a short screen that is wide, like a phone on its side.
+     *
+     * A column flex box whose first child is the grip, `.sheet__grip`, which
+     * sheet.behaviour.ts lets a drag down close. It lasts only on a sheet.
      */
+    .sheet__grip {
+        display: none;
+    }
+
     @media (width < 40rem), (height < 32rem) {
         .sheet {
-            inset: auto 0 0;
-            width: 100%;
-            max-width: none;
-            height: auto;
-            max-height: calc(
+            --sheet-max-height: calc(
                 100dvh -
                 var(--space-xl) -
                 env(safe-area-inset-top)
             );
+            /* What the grip takes from the top, for a sheet that sizes its content to fit. */
+            --sheet-grip-height: calc(
+                var(--space-md) +
+                0.25rem +
+                var(--space-sm)
+            );
+
+            inset: auto 0 0;
+            width: 100%;
+            max-width: 40rem;
+            height: auto;
+            max-height: var(--sheet-max-height);
+            margin-inline: auto;
             padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom)
                 env(safe-area-inset-left);
             color: var(--color-text);
             background-color: var(--color-surface-raised);
+            border: 0;
             border-top: var(--border-width) solid var(--color-border-strong);
             border-radius: var(--radius) var(--radius) 0 0;
-            box-shadow: 0 calc(var(--space-sm) * -1) var(--space-lg)
-                rgb(0 0 0 / 0.2);
             overscroll-behavior: contain;
+            /* Closing: the transition takes the duration of the state it goes to. */
             transition:
-                translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                translate 250ms cubic-bezier(0.2, 0, 0, 1),
                 display 250ms allow-discrete,
                 overlay 250ms allow-discrete;
 
             &:popover-open,
             &[open] {
+                transition:
+                    translate 400ms cubic-bezier(0.2, 0, 0, 1),
+                    display 400ms allow-discrete,
+                    overlay 400ms allow-discrete;
+
                 @starting-style {
                     translate: 0 100%;
                 }
@@ -234,13 +256,20 @@
             &::backdrop {
                 background-color: var(--color-backdrop);
                 transition:
-                    opacity 250ms,
+                    opacity 250ms cubic-bezier(0.2, 0, 0, 1),
                     display 250ms allow-discrete,
                     overlay 250ms allow-discrete;
             }
 
             &:popover-open::backdrop,
             &[open]::backdrop {
+                /* A drag sets --sheet-drag, how far down the sheet is of its height. */
+                opacity: calc(1 - var(--sheet-drag, 0));
+                transition:
+                    opacity 400ms cubic-bezier(0.2, 0, 0, 1),
+                    display 400ms allow-discrete,
+                    overlay 400ms allow-discrete;
+
                 @starting-style {
                     opacity: 0;
                 }
@@ -250,17 +279,63 @@
                 opacity: 0;
             }
 
+            /* The drag sets the offset inline and must not lag behind the pointer. */
+            &[data-dragging] {
+                &,
+                &::backdrop {
+                    transition: none;
+                }
+            }
+
             @media (prefers-reduced-motion: reduce) {
                 &,
                 &::backdrop {
                     transition: none;
                 }
             }
+
+            /* Wide but short: it has side edges to draw. */
+            @media (width >= 40rem) {
+                border: var(--border-width) solid var(--color-border-strong);
+                border-bottom: 0;
+            }
+        }
+
+        /* Vertical pans on the grip and the header belong to the drag. */
+        .sheet > .sheet__grip {
+            display: block;
+            flex: none;
+            align-self: center;
+            margin-block: var(--space-md) var(--space-sm);
+            color: var(--color-text-muted);
+            touch-action: none;
+
+            &,
+            + * {
+                touch-action: none;
+                user-select: none;
+
+                @media (hover: hover) {
+                    cursor: grab;
+                }
+            }
+        }
+
+        .sheet[data-dragging] > :is(.sheet__grip, .sheet__grip + *) {
+            cursor: grabbing;
         }
 
         html:has(.sheet:popover-open, .sheet[open]) {
             overflow: hidden;
         }
+    }
+
+    /* The bar on a sheet's top edge, coloured by its parent. */
+    .grip {
+        width: 2.25rem;
+        height: 0.25rem;
+        background-color: currentColor;
+        border-radius: 0.125rem;
     }
 
     /*

@@ -26,6 +26,7 @@ import Shorts from "../blocks/shorts/shorts.astro";
     role="dialog"
     aria-labelledby="doomscroll-title"
 >
+    <span class="grip sheet__grip" aria-hidden="true"></span>
     <div class="doomscroll__header">
         <p class="text-label" id="doomscroll-title">Shorts</p>
         <Button
@@ -64,10 +65,9 @@ import Shorts from "../blocks/shorts/shorts.astro";
         3
     );
     --shorts-height: calc(
-        100dvh -
-        var(--space-xl) -
-        env(safe-area-inset-top) -
+        var(--sheet-max-height) -
         env(safe-area-inset-bottom) -
+        var(--sheet-grip-height) -
         var(--doomscroll-chrome)
     );
 
@@ -170,3 +170,9 @@ import Shorts from "../blocks/shorts/shorts.astro";
     }
 }
 </style>
+
+<script>
+import { initSheets } from "@cpluspatch/ui/lib/sheet.behaviour.ts";
+
+initSheets();
+</script>

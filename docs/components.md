@@ -40,7 +40,7 @@ Copy a similar component and start from there. Each part has its own file:
 | `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                            |
 | `packages/ui/src/<tier>/<name>/<name>.svelte`       | The Svelte port, if there is one                                      |
 
-`packages/ui/src/lib/` only holds helpers shared across components: `behaviour.ts`, `classes.ts`, `image.ts`, `media.ts`, `motion.ts`, `shortcuts.ts`, `tone.ts` and `top-layer.ts`.
+`packages/ui/src/lib/` only holds helpers shared across components: `behaviour.ts`, `classes.ts`, `drag.ts`, `image.ts`, `media.ts`, `motion.ts`, `sheet.ts`, `shortcuts.ts`, `tone.ts` and `top-layer.ts`.
 
 Add the CSS to `packages/ui/src/components.css`, after any component it styles the parts of. The site imports that stylesheet once (`src/styles/index.css`), so components don't import it.
 

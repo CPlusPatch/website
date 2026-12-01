@@ -2,42 +2,20 @@
 import { assertEquals } from "@std/assert";
 import {
     dragHeight,
-    growSpeed,
     keySnap,
     nearestSnap,
     releaseSnap,
-    startsDrag,
     stepSnap,
     toggleSnap,
 } from "./bottom-sheet.ts";
 
 const HEIGHTS = { peek: 100, half: 400, full: 800 };
 
-Deno.test("a press is a drag from 6px of vertical movement either way", () => {
-    assertEquals(startsDrag(5), false);
-    assertEquals(startsDrag(-5), false);
-    assertEquals(startsDrag(6), true);
-    assertEquals(startsDrag(-6), true);
-});
-
 Deno.test("a dragged height follows the pointer and stays between the ends", () => {
     assertEquals(dragHeight(400, -50, 100, 800), 450);
     assertEquals(dragHeight(400, 50, 100, 800), 350);
     assertEquals(dragHeight(400, -999, 100, 800), 800);
     assertEquals(dragHeight(400, 999, 100, 800), 100);
-});
-
-Deno.test("the speed is the growth over the last 100ms of samples", () => {
-    const samples = [
-        { y: 500, time: 0 },
-        { y: 480, time: 950 },
-        { y: 440, time: 1000 },
-    ];
-    assertEquals(growSpeed(samples, 1000), 0.8);
-    assertEquals(growSpeed(samples, 1040), 0.8);
-    assertEquals(growSpeed(samples, 1200), 0);
-    assertEquals(growSpeed([], 1000), 0);
-    assertEquals(growSpeed([{ y: 1, time: 1000 }], 1000), 0);
 });
 
 Deno.test("the nearest snap is by height, and a tie goes to the shorter", () => {

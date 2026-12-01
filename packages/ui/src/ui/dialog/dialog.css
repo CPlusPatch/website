@@ -150,5 +150,21 @@
                 display: none;
             }
         }
+
+        /* On the sheet the actions share the width, as thumb-sized targets. */
+        @media (width < 40rem), (height < 32rem) {
+            &:not(.dialog--inline) {
+                /* Wide but short: no wider than the dialog would be as a modal. */
+                @media (width >= 40rem) {
+                    max-width: var(--dialog-width);
+                }
+
+                /* A label too long for its share moves the buttons onto their own rows. */
+                .dialog__footer > * {
+                    flex: 1 1 0;
+                    min-inline-size: fit-content;
+                }
+            }
+        }
     }
 }

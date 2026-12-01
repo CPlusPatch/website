@@ -17,6 +17,7 @@ import { initMarquees } from "./blocks/marquee/marquee.behaviour.ts";
 import { initMediaPlayers } from "./blocks/media-player/media-player.behaviour.ts";
 import { initInteractiveMessages } from "./blocks/message/interactive-message.behaviour.ts";
 import { initStats } from "./blocks/stat/stat.behaviour.ts";
+import { initSheets } from "./lib/sheet.behaviour.ts";
 import { initDisplayMenus } from "./sections/display/display-menu.behaviour.ts";
 import { initNavbars } from "./sections/navbar/navbar.behaviour.ts";
 import { initSidebarNavs } from "./sections/sidebar/sidebar-nav.behaviour.ts";
@@ -80,6 +81,7 @@ export {
 } from "./desktop/window-manager/window-manager.behaviour.ts";
 export type { Behaviour } from "./lib/behaviour.ts";
 export { behaviour } from "./lib/behaviour.ts";
+export { initSheet, initSheets } from "./lib/sheet.behaviour.ts";
 export {
     initDisplayMenu,
     initDisplayMenus,
@@ -157,6 +159,7 @@ export const initAll = (scope: ParentNode = document): (() => void) => {
         initScrollCues,
         initSearchFields,
         initSegmentedControls,
+        initSheets,
         initSidebarNavs,
         initStats,
         initTabLists,
