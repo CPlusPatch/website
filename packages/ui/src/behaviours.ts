@@ -20,6 +20,7 @@ import { initStats } from "./blocks/stat/stat.behaviour.ts";
 import { initDisplayMenus } from "./sections/display/display-menu.behaviour.ts";
 import { initNavbars } from "./sections/navbar/navbar.behaviour.ts";
 import { initSidebarNavs } from "./sections/sidebar/sidebar-nav.behaviour.ts";
+import { initBottomSheets } from "./ui/bottom-sheet/bottom-sheet.behaviour.ts";
 import { initComboboxes } from "./ui/combobox/combobox.behaviour.ts";
 import { initDropdowns } from "./ui/dropdown/dropdown.behaviour.ts";
 import { initKbds } from "./ui/kbd/kbd.behaviour.ts";
@@ -89,6 +90,11 @@ export {
     initSidebarNavs,
 } from "./sections/sidebar/sidebar-nav.behaviour.ts";
 export {
+    initBottomSheet,
+    initBottomSheets,
+    setSnap,
+} from "./ui/bottom-sheet/bottom-sheet.behaviour.ts";
+export {
     initCombobox,
     initComboboxes,
 } from "./ui/combobox/combobox.behaviour.ts";
@@ -134,6 +140,7 @@ export {
 export const initAll = (scope: ParentNode = document): (() => void) => {
     const cleanups = [
         initAudioPlayers,
+        initBottomSheets,
         initCarousels,
         initCodes,
         initComboboxes,

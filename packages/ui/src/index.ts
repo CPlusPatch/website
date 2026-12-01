@@ -24,6 +24,7 @@ export * from "./sections/display/display-menu.ts";
 export * from "./ui/alert/alert.ts";
 export * from "./ui/avatar/avatar.ts";
 export * from "./ui/badge/badge.ts";
+export * from "./ui/bottom-sheet/bottom-sheet.ts";
 export * from "./ui/button/button.ts";
 export * from "./ui/card/card.ts";
 export * from "./ui/combobox/combobox.ts";
