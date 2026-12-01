@@ -2,6 +2,7 @@
 import Button from "@cpluspatch/ui/ui/button/button.svelte";
 import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { onDestroy } from "svelte";
+import { COPIED, CopyLink } from "./copy-link.svelte.ts";
 
 /**
  * The line under the stage: which pick it shows, the control values that
@@ -20,36 +21,9 @@ type Props = {
 
 const { id, changes = [], mounted = false }: Props = $props();
 
-const COPIED_MS = 1500;
-// A failure tells the reader what to do instead, so it stays long enough to read.
-const FAILED_MS = 5000;
-const COPIED = "Copied";
+const link = new CopyLink();
 
-let status = $state("");
-let failed = $state(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-const copy = async () => {
-    clearTimeout(timer);
-    try {
-        await navigator.clipboard.writeText(location.href);
-        status = COPIED;
-        failed = false;
-    } catch {
-        // Writing needs a secure page and, in some browsers, a permission.
-        status = "Couldn't copy. Copy the address bar instead.";
-        failed = true;
-    }
-    timer = setTimeout(
-        () => {
-            status = "";
-            failed = false;
-        },
-        failed ? FAILED_MS : COPIED_MS,
-    );
-};
-
-onDestroy(() => clearTimeout(timer));
+onDestroy(link.destroy);
 </script>
 
 <div class="bench-footer">
@@ -78,13 +52,20 @@ onDestroy(() => clearTimeout(timer));
         <div class="bench-footer__actions bar">
             <span
                 class="bench-footer__status"
-                class:bench-footer__status--failed={failed}
+                class:bench-footer__status--failed={link.failed}
                 role="status"
-                >{status}</span
+                >{link.status}</span
             >
-            <Button size="sm" variant="ghost" tone="neutral" onclick={copy}>
+            <Button
+                size="sm"
+                variant="ghost"
+                tone="neutral"
+                onclick={link.copy}
+            >
                 <Icon
-                    name={status === COPIED ? "lucide:check" : "lucide:link"}
+                    name={link.status === COPIED
+                        ? "lucide:check"
+                        : "lucide:link"}
                     aria-hidden="true"
                 />
                 Copy link

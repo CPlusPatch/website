@@ -1,6 +1,6 @@
 <script lang="ts">
 import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
-import { PREVIEW_SNAPS } from "./widths.ts";
+import { checkedWidth, pickedWidth, remText, widthOptions } from "./widths.ts";
 
 /**
  * The stage's width: the named widths and Fill as a segmented control, then
@@ -21,36 +21,15 @@ type Props = {
 
 const { value, rem, maxRem, onpick, name = "bench" }: Props = $props();
 
-// Narrowest first, as they read left to right.
-const presets = [...PREVIEW_SNAPS].sort((a, b) => a.rem - b.rem);
-const options = $derived([
-    ...presets.map((preset) => ({
-        value: String(preset.rem),
-        label: preset.name,
-        // Within a hundredth of the max is the max (SAME in preview-frame.ts).
-        disabled: maxRem !== null && preset.rem > maxRem + 0.01,
-    })),
-    { value: "fill", label: "Fill" },
-]);
-
-// Closer than the preview frame tells two widths apart (SAME in preview-frame.ts).
-const checked = $derived.by(() => {
-    if (value === "fill") return "fill";
-    if (value === null) return undefined;
-    const preset = presets.find((p) => Math.abs(p.rem - value) < 0.01);
-
-    return preset && String(preset.rem);
-});
-
-// One decimal, as the preview frame's own text.
-const text = $derived(rem === null ? "" : `${Math.round(rem * 10) / 10} rem`);
+const options = $derived(widthOptions(maxRem));
+const checked = $derived(checkedWidth(value));
+const text = $derived(remText(rem));
 </script>
 
 <div class="bench-widths">
     <div
         onchange={(event) => {
-            const picked = (event.target as HTMLInputElement).value;
-            onpick(picked === "fill" ? "fill" : Number(picked));
+            onpick(pickedWidth((event.target as HTMLInputElement).value));
         }}
     >
         <SegmentedControl
