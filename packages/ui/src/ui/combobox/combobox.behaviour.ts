@@ -123,7 +123,8 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     const render = (scroll = true) => {
         const expanded = open && shown.length > 0;
 
-        listbox.togglePopover(expanded);
+        // Svelte can remove the list before the teardown runs, and a removed popover throws.
+        if (listbox.isConnected) listbox.togglePopover(expanded);
         if (expanded && !anchored) placeByField(input, listbox);
         input.setAttribute("aria-expanded", String(expanded));
         empty.textContent = open && shown.length === 0 ? "No matches" : "";
