@@ -2,7 +2,7 @@
 
 The components from my website, as a library. They're plain CSS, native HTML (`<details>`, `popover`, radio buttons) and a bit of DOM script. They still work with JavaScript turned off. You can see them all in the [gallery](https://cpluspatch.com/gallery/).
 
-It isn't published anywhere yet. For now it's a workspace package of this repo, and I haven't tried it from a packed tarball in another project, so setup elsewhere is untested.
+It isn't published yet, and setup outside this repo is untested.
 
 Astro and Svelte have components so far. For anything else you can use the CSS, the class builders and the behaviours with your own markup.
 
@@ -35,7 +35,7 @@ Everything is in a cascade layer, in this order:
 ui.preflight, ui.tokens, ui.themes, ui.base, ui.layout, ui.components, ui.utilities
 ```
 
-Your own unlayered CSS always wins over the library's, so overriding something is just writing a rule.
+Your own unlayered CSS always wins over the library's.
 
 `styles.css` includes a global reset. To skip it, import the other files in `styles/` (`tokens.css`, `themes.css`, `typography.css`, ...) yourself.
 
@@ -52,8 +52,6 @@ import { themeInitScript } from "@cpluspatch/ui/sections/display/display-menu.ts
 <script is:inline set:html={themeInitScript}></script>
 ```
 
-In other frameworks, inline the same string however you normally would.
-
 ### Fonts
 
 The library doesn't load any fonts. It uses `--font-inter` and `--font-jetbrains-mono` if you define them (the Soft style uses `--font-nunito` and `--font-fira-code`, and Print `--font-source-serif`), and falls back to system fonts if not. You can also set `--font-base` and `--font-mono` directly.
@@ -69,7 +67,7 @@ const stop = initDropdown(element); // one element, returns a cleanup
 const stopAll = initDropdowns(document); // everything inside a scope
 ```
 
-Binding the same element twice does nothing, and the cleanup removes all listeners and timers, so it's safe to call on every render and on unmount. The top of each file says which selector and `data-*` attributes it expects. Nothing runs on import, so call them once the DOM exists.
+Binding the same element twice does nothing, and the cleanup removes all listeners and timers. The top of each file names the selector and `data-*` attributes it expects. Nothing runs on import.
 
 `initAll()` from `@cpluspatch/ui/behaviours` binds everything, but it pulls every behaviour into the page, so import the ones you use instead. The terminal isn't part of it: its commands are up to the page, so you bind it yourself with `initTerminals(document, { run })`.
 

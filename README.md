@@ -21,9 +21,7 @@ Source code for my website, and the components it's built from.
 
 ## About
 
-This is my website, and the components it's built from. Every component is in the [gallery](https://cpluspatch.com/gallery/), where you can try it in each theme and style, at different screen sizes, in light and dark.
-
-Some things it has:
+Every component is in the [gallery](https://cpluspatch.com/gallery/), where you can try it in each theme, style, scheme and screen size.
 
 - Plain HTML and CSS: every page works with JavaScript turned off, and scripts only add to it
 - 10 color themes, each with a light and dark mode, and 4 styles that change the fonts, corners and borders
