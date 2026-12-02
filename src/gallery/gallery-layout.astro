@@ -68,6 +68,59 @@ const main = title ?? "Component gallery";
         }
     } catch {}
     </script>
+    {/*
+     * Between the index and a component's bench, the picked tile and the
+     * stage are one element in the view transition. Names are set only on
+     * that pair, as thumbnails can hold a stage story of their own and a
+     * repeated name cancels the transition. Other navigations skip it.
+     */}
+    <script slot="head" is:inline>
+    const shared = (here, there) => {
+        if (here === "/gallery/") {
+            const link = [
+                ...document.querySelectorAll(".gallery-tile__title a"),
+            ].find(
+                (a) =>
+                    a.getAttribute("href") === there &&
+                    !a.closest(".gallery-tile__thumb"),
+            );
+            return link
+                ?.closest(".gallery-tile")
+                ?.querySelector(".gallery-tile__thumb");
+        }
+        return there === "/gallery/"
+            ? document.querySelector(".bench-stage")
+            : undefined;
+    };
+    const pair = (transition, there) => {
+        if (!transition) return;
+        const element = there && shared(location.pathname, there);
+        if (!element) {
+            transition.skipTransition();
+            return;
+        }
+        // Reduced motion keeps the page's plain cross-fade.
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // A skipped preview (content-visibility) isn't captured on the way back.
+        const preview = element.querySelector(".gallery-tile__preview");
+        if (preview) preview.style.contentVisibility = "visible";
+        element.style.viewTransitionName = "gallery-stage";
+        transition.finished.finally(() => {
+            element.style.viewTransitionName = "";
+            if (preview) preview.style.contentVisibility = "";
+        });
+    };
+    const pathOf = (url) => (url ? new URL(url).pathname : undefined);
+    addEventListener("pageswap", (event) => {
+        pair(event.viewTransition, pathOf(event.activation?.entry?.url));
+    });
+    addEventListener("pagereveal", (event) => {
+        pair(
+            event.viewTransition,
+            pathOf(window.navigation?.activation?.from?.url),
+        );
+    });
+    </script>
     <div class:list={["gallery", { "gallery--bare": bare }]} id="top">
         {bare ? (
             <main id="main" class="gallery__main stack" aria-label={main}>
@@ -129,6 +182,29 @@ const main = title ?? "Component gallery";
 // The page-wide easter eggs the dialogue stories run.
 import "./dialogue-actions.ts";
 </script>
+
+<style is:global>
+@view-transition {
+    navigation: auto;
+}
+
+/* A panel-sized move, so slower than the 250ms page cross-fade. */
+::view-transition-group(gallery-stage) {
+    animation-duration: 400ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The thumbnail is 4:3 and the stage isn't: both pictures fill the box, centred, so the story shows once. */
+::view-transition-old(gallery-stage),
+::view-transition-new(gallery-stage) {
+    block-size: 100%;
+    object-fit: cover;
+}
+
+::view-transition-old(gallery-stage) {
+    animation-duration: 150ms;
+}
+</style>
 
 <style>
 :global(html):has(.gallery) {
