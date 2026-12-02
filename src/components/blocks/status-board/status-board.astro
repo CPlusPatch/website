@@ -3,17 +3,16 @@ import PauseButton from "@cpluspatch/ui/ui/pause-button/pause-button.astro";
 import Status from "@cpluspatch/ui/ui/status/status.astro";
 import type { HTMLAttributes } from "astro/types";
 import {
-    hostState,
     type ProbeHost,
     type StatusFeed,
     statusTone,
     summarise,
 } from "./feed.ts";
-import StatusProbe from "./status-probe.astro";
+import StatusBoardHost from "./status-board-host.astro";
 
 /**
  * A status board: a headline, counts and each host's probes (see
- * <StatusProbe>). The default slot goes in the footer, like the source.
+ * <StatusBoardHost>). The default slot goes in the footer, like the source.
  *
  * With JS, it reloads the feed at `src` every `interval` ms while in view, and
  * keeps its last results if the feed fails. Without JS it shows `feed`.
@@ -91,24 +90,8 @@ const overview = [
     </div>
 
     <div class="status-board__hosts stack">
-        {hosts.map(({ name, about, probes }) => (
-            <section
-                class="status-board__host stack"
-                data-host={name}
-                data-state={hostState(feed, name)}
-            >
-                <h3 class="status-board__host-name text-meta">
-                    <span class="status-board__host-label">{name}</span>
-
-                    <span class="status-board__host-down">down</span>
-                    {about && <span class="status-board__about">{about}</span>}
-                </h3>
-                <ul class="status-board__probes">
-                    {probes.map((probe) => (
-                        <StatusProbe {...probe} feed={feed} beats={beats} />
-                    ))}
-                </ul>
-            </section>
+        {hosts.map((host) => (
+            <StatusBoardHost {...host} feed={feed} beats={beats} />
         ))}
     </div>
 
@@ -135,24 +118,6 @@ for (const root of document.querySelectorAll<HTMLElement>(
 
 <style>
 .status-board {
-    /*
-     * Up beats are muted so a failure stands out. Down is full height, up
-     * shorter, and no data shortest, so they read without colour too.
-     */
-    --beat-up: color-mix(
-        in oklab,
-        var(--color-success-accent) 65%,
-        transparent
-    );
-    --beat-down: var(--color-destructive);
-    --beat-unknown: color-mix(
-        in oklab,
-        var(--color-text-muted) 25%,
-        transparent
-    );
-    --beat-gap: 1px;
-    --beat-height: 0.75rem;
-
     display: flex;
     flex-direction: column;
     width: 100%;
@@ -162,30 +127,6 @@ for (const root of document.querySelectorAll<HTMLElement>(
     border-top: var(--border-width) solid var(--border-color);
     /* Laid out from the board's width, not the page's. */
     container-type: inline-size;
-
-    /* Global: the script moves beats in cells, which are their own component. */
-    :global(.status-board__beat) {
-        align-self: end;
-        height: 40%;
-        background: var(--beat-unknown);
-        border-radius: min(var(--radius), 1px);
-        transform-origin: bottom;
-
-        &[data-state="up"] {
-            height: 70%;
-            background: var(--beat-up);
-        }
-
-        &[data-state="down"] {
-            height: 100%;
-            background: var(--beat-down);
-        }
-
-        /* The beats are the content, so keep their colours. */
-        @media (forced-colors: active) {
-            forced-color-adjust: none;
-        }
-    }
 
     /* The headline, centred on the counts beside it, or above them. */
     .status-board__head {
@@ -256,42 +197,6 @@ for (const root of document.querySelectorAll<HTMLElement>(
         padding: var(--space-md);
     }
 
-    .status-board__host {
-        --stack-gap: var(--space-xs);
-    }
-
-    /* The host's name, then its description at the end of the line. */
-    .status-board__host-name {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 var(--space-sm);
-        margin: 0;
-
-        .status-board__host-label {
-            color: var(--color-text);
-        }
-
-        .status-board__about {
-            margin-inline-start: auto;
-        }
-
-        .status-board__host-down {
-            display: none;
-            color: var(--color-destructive);
-        }
-    }
-
-    .status-board__host[data-state="down"] .status-board__host-down {
-        display: inline;
-    }
-
-    /* Probes as cells, in the same columns for every host. */
-    .status-board__probes {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-        gap: var(--space-sm);
-    }
-
     .status-board__footer {
         --cluster-justify: space-between;
         --cluster-gap: var(--space-sm) var(--space-md);
@@ -313,7 +218,10 @@ for (const root of document.querySelectorAll<HTMLElement>(
      * from further away.
      */
     &.status-board--fill {
-        --beat-height: 1.5rem;
+        /* Global: the host owns the beats' size, and this is the board's say. */
+        :global(.status-board__host) {
+            --beat-height: 1.5rem;
+        }
 
         .status-board__headline {
             font: var(--type-headline);

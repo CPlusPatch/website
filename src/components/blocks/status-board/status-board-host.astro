@@ -1,0 +1,111 @@
+---
+import { hostState, type ProbeHost, type StatusFeed } from "./feed.ts";
+import StatusProbe from "./status-probe.astro";
+
+/** One host of a <StatusBoard>: its name, a "down" mark and its probes. */
+interface Props extends ProbeHost {
+    feed?: StatusFeed;
+    /** Results kept on each timeline. */
+    beats: number;
+}
+
+const { name, about, probes, feed, beats } = Astro.props;
+---
+
+<section
+    class="status-board__host stack"
+    data-host={name}
+    data-state={hostState(feed, name)}
+>
+    <h3 class="status-board__host-name text-meta">
+        <span class="status-board__host-label">{name}</span>
+
+        <span class="status-board__host-down">down</span>
+        {about && <span class="status-board__about">{about}</span>}
+    </h3>
+    <ul class="status-board__probes">
+        {probes.map((probe) => (
+            <StatusProbe {...probe} feed={feed} beats={beats} />
+        ))}
+    </ul>
+</section>
+
+<style>
+.status-board__host {
+    --stack-gap: var(--space-xs);
+
+    /*
+     * Up beats are muted so a failure stands out. Down is full height, up
+     * shorter, and no data shortest, so they read without colour too.
+     */
+    --beat-up: color-mix(
+        in oklab,
+        var(--color-success-accent) 65%,
+        transparent
+    );
+    --beat-down: var(--color-destructive);
+    --beat-unknown: color-mix(
+        in oklab,
+        var(--color-text-muted) 25%,
+        transparent
+    );
+    --beat-gap: 1px;
+    --beat-height: 0.75rem;
+}
+
+/* Global: the script moves beats in cells, which are their own component. */
+.status-board__host :global(.status-board__beat) {
+    align-self: end;
+    height: 40%;
+    background: var(--beat-unknown);
+    border-radius: min(var(--radius), 1px);
+    transform-origin: bottom;
+
+    &[data-state="up"] {
+        height: 70%;
+        background: var(--beat-up);
+    }
+
+    &[data-state="down"] {
+        height: 100%;
+        background: var(--beat-down);
+    }
+
+    /* The beats are the content, so keep their colours. */
+    @media (forced-colors: active) {
+        forced-color-adjust: none;
+    }
+}
+
+/* The host's name, then its description at the end of the line. */
+.status-board__host-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    margin: 0;
+
+    .status-board__host-label {
+        color: var(--color-text);
+    }
+
+    .status-board__about {
+        margin-inline-start: auto;
+    }
+
+    .status-board__host-down {
+        display: none;
+        color: var(--color-destructive);
+    }
+}
+
+.status-board__host[data-state="down"] .status-board__host-down {
+    display: inline;
+}
+
+/* Probes as cells, in the same columns for every host. */
+.status-board__probes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-sm);
+}
+</style>
