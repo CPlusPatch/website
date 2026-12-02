@@ -84,6 +84,9 @@ const press = (key: string, modifiers = {}) => ({
     metaKey: false,
     altKey: false,
     shiftKey: false,
+    repeat: false,
+    isComposing: false,
+    defaultPrevented: false,
     ...modifiers,
 });
 
@@ -106,6 +109,15 @@ Deno.test("the key alone, another key or extra modifiers are not the shortcut", 
         false,
     );
     assertEquals(matchesShortcut(press("k", { ctrlKey: true }), ""), false);
+});
+
+Deno.test("a held, composing or already handled key is not the shortcut", () => {
+    for (const flag of ["repeat", "isComposing", "defaultPrevented"]) {
+        assertEquals(
+            matchesShortcut(press("k", { ctrlKey: true, [flag]: true }), "k"),
+            false,
+        );
+    }
 });
 
 Deno.test("the shortcut's hint and aria-keyshortcuts use the upper-case key", () => {

@@ -94,15 +94,28 @@ export const startIndex = (
     return typed === undefined ? -1 : 0;
 };
 
-/** Whether a keydown is Ctrl or Meta with `key`, and nothing else. */
+/**
+ * Whether a keydown is Ctrl or Meta with `key`, and nothing else. Not a held
+ * key, a key mid-composition or one another handler already took.
+ */
 export const matchesShortcut = (
     event: Pick<
         KeyboardEvent,
-        "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"
+        | "key"
+        | "ctrlKey"
+        | "metaKey"
+        | "altKey"
+        | "shiftKey"
+        | "repeat"
+        | "isComposing"
+        | "defaultPrevented"
     >,
     key: string,
 ): boolean =>
     key !== "" &&
+    !event.repeat &&
+    !event.isComposing &&
+    !event.defaultPrevented &&
     event.key.toLowerCase() === key.toLowerCase() &&
     (event.ctrlKey || event.metaKey) &&
     !event.altKey &&

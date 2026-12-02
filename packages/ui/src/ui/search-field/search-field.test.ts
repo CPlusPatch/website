@@ -7,6 +7,9 @@ const press = (key: string, modifiers = {}) => ({
     ctrlKey: false,
     metaKey: false,
     altKey: false,
+    repeat: false,
+    isComposing: false,
+    defaultPrevented: false,
     ...modifiers,
 });
 
@@ -28,4 +31,13 @@ Deno.test("a command modifier leaves the key to the browser", () => {
     assertEquals(opensField(press("/", { ctrlKey: true }), "/", false), false);
     assertEquals(opensField(press("/", { metaKey: true }), "/", false), false);
     assertEquals(opensField(press("/", { altKey: true }), "/", false), false);
+});
+
+Deno.test("a held, composing or already handled key does nothing", () => {
+    for (const flag of ["repeat", "isComposing", "defaultPrevented"]) {
+        assertEquals(
+            opensField(press("/", { [flag]: true }), "/", false),
+            false,
+        );
+    }
 });
