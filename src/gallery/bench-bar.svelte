@@ -1,4 +1,5 @@
 <script lang="ts">
+import Breadcrumbs from "@cpluspatch/ui/ui/breadcrumbs/breadcrumbs.svelte";
 import Button from "@cpluspatch/ui/ui/button/button.svelte";
 import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
@@ -22,8 +23,8 @@ type Props = {
     /** Every component, for the jump field (see BenchJump). */
     jump: ComboboxOption[];
     current: string;
-    /** The Components menu, from the page, shown after the title. */
-    menu?: Snippet;
+    /** Whether the bar is narrow: Jump becomes a button before the pager. */
+    compact?: boolean;
     /** The page's colour switch, from the page. */
     actions?: Snippet;
 };
@@ -36,7 +37,7 @@ const {
     next,
     jump,
     current,
-    menu,
+    compact = false,
     actions,
 }: Props = $props();
 </script>
@@ -53,17 +54,22 @@ const {
         >
             <Icon name="lucide:layout-grid" aria-hidden="true" />
         </Button>
-        <!-- Not a nav landmark: it holds the page's heading, and the home link and pager are the navigation. -->
-        <div class="bench-bar__crumb">
-            <a class="bench-bar__category" href={`/gallery/#${category.id}`}
-                >{category.title}</a
-            >
-            <span class="bench-bar__separator" aria-hidden="true">/</span>
-            <h1 class="bench-bar__title" {title}>{title}</h1>
-            {@render menu?.()}
-        </div>
+        <Breadcrumbs
+            class="bench-bar__crumb"
+            items={[
+                { label: category.title, href: `/gallery/#${category.id}` },
+                { label: title },
+            ]}
+            currentTag="h1"
+            label="Breadcrumb"
+        />
     </div>
     <div class="bench-bar__stage">
+        {#if compact}
+            <div class="bench-bar__jump bench-bar__jump--compact">
+                <BenchJump options={jump} {current} compact />
+            </div>
+        {/if}
         <!-- A missing link leaves a gap, so the other one stays put. -->
         <div class="bench-bar__pager bar">
             {#if previous}
@@ -108,9 +114,11 @@ const {
         <span class="bench-bar__spacer"></span>
     </div>
     <div class="bench-bar__side">
-        <div class="bench-bar__jump">
-            <BenchJump options={jump} {current} />
-        </div>
+        {#if !compact}
+            <div class="bench-bar__jump">
+                <BenchJump options={jump} {current} />
+            </div>
+        {/if}
         {@render actions?.()}
     </div>
 </div>
@@ -118,6 +126,7 @@ const {
 <style>
 /* Pager and Jump stay put, and the divider meets the stage's border. */
 .bench-bar {
+    position: relative;
     display: grid;
     grid-template-columns: var(--bench-columns);
     width: 100%;
@@ -158,43 +167,8 @@ const {
     min-width: 0;
 }
 
-.bench-bar__crumb {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
+.bench-bar :global(.bench-bar__crumb) {
     min-width: 0;
-}
-
-.bench-bar__category {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--control-height-sm);
-    font: var(--type-ui);
-    /* The site's link colour is the primary; this is a quiet breadcrumb. */
-    color: var(--color-text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-
-    /* The site's a:hover fills the link with the primary, which fails contrast here. */
-    &:hover {
-        color: var(--color-text);
-        background-color: transparent;
-        text-decoration: underline;
-    }
-}
-
-.bench-bar__separator {
-    color: var(--color-text-muted);
-}
-
-/* The only part that gives way, so the menu button stays in the cell. */
-.bench-bar__title {
-    min-width: 0;
-    margin: 0;
-    font: var(--type-body-strong);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .bench-bar__spacer {
@@ -234,20 +208,29 @@ const {
         display: contents;
     }
 
-    .bench-bar__crumb {
-        flex: 0 1 auto;
+    /* Only the title shows. */
+    .bench-bar :global(.breadcrumbs__item:not(:last-child)),
+    .bench-bar :global(.breadcrumbs__item:last-child::before) {
+        display: none;
     }
 
     /* Hidden, not removed: the page's colour radios keep working through :has(). */
-    .bench-bar__category,
-    .bench-bar__separator,
     .bench-bar__spacer,
     .bench-bar__side {
         display: none;
     }
 
-    .bench-bar__pager {
+    .bench-bar__pager,
+    .bench-bar__jump--compact {
         margin-inline-start: auto;
+    }
+
+    .bench-bar__jump--compact {
+        flex: none;
+    }
+
+    .bench-bar__jump--compact + .bench-bar__pager {
+        margin-inline-start: 0;
     }
 
     /* Visually hidden, not display: none, so a screen reader still reads "1 of 22". */

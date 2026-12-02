@@ -278,21 +278,23 @@ test.describe("a component's bench", () => {
         );
     });
 
-    test("has one bar, with working menus and links to the next component", async ({
+    test("has one bar, with breadcrumbs and links to the next component", async ({
         page,
     }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
         await expect(page.locator("header")).toHaveCount(0);
-        await expect(page.locator("#gallery-menu")).toHaveCount(1);
+        await expect(page.locator("#gallery-menu")).toHaveCount(0);
         await expect(
             page.getByRole("link", { name: "Component gallery" }),
         ).toHaveAttribute("href", "/gallery/");
 
-        await page.getByRole("button", { name: "Components" }).click();
+        const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
         await expect(
-            page.locator("#gallery-menu").getByRole("link", { name: "Badges" }),
+            crumbs.getByRole("link", { name: "Primitives" }),
+        ).toHaveAttribute("href", "/gallery/#primitives");
+        await expect(
+            page.getByRole("heading", { level: 1, name: "Buttons" }),
         ).toBeVisible();
-        await page.keyboard.press("Escape");
 
         await expect(
             page.getByRole("group", { name: "Page colours" }),
@@ -343,6 +345,30 @@ test.describe("a component's bench", () => {
         await page.keyboard.press("Enter");
 
         await expect(page).toHaveURL(/\/gallery\/badges\/$/);
+    });
+
+    test("Jump lists components by category with their story counts, and picking the current one closes it for good", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/buttons/");
+        const jump = page.getByRole("combobox", { name: "Jump to component" });
+        const list = page.getByRole("listbox", { name: "Jump to component" });
+
+        await jump.click();
+        await expect(list).toBeVisible();
+        await expect(
+            list.getByText("Primitives", { exact: true }),
+        ).toBeVisible();
+        await expect(
+            list.getByRole("option", { name: /^Buttons\s*\d+$/ }),
+        ).toBeVisible();
+
+        await list.getByRole("option", { name: /^Buttons/ }).click();
+        await expect(list).toBeHidden();
+        await expect(jump).toBeFocused();
+        await page.waitForTimeout(500);
+        await expect(list).toBeHidden();
+        await expect(page).toHaveURL(/\/gallery\/buttons\/$/);
     });
 
     test("the footer shows the pick and the values that aren't the story's own", async ({
@@ -1208,7 +1234,7 @@ test.describe("a component's bench", () => {
             return page.locator("[popover]:popover-open");
         };
 
-        test("has a one-row bar without Jump, and a sheet that peeks with four tabs", async ({
+        test("has a one-row bar with a search button, and a sheet that peeks with four tabs", async ({
             page,
         }) => {
             await page.goto("/gallery/buttons/#button-size/sm");
@@ -1222,10 +1248,45 @@ test.describe("a component's bench", () => {
             await expect(
                 page.getByRole("combobox", { name: "Jump to component" }),
             ).toBeHidden();
+            await expect(
+                page.getByRole("button", { name: "Jump to component" }),
+            ).toBeVisible();
             await expect(inspector(page)).toHaveCount(0);
 
             const bar = await page.locator(".bench-bar").boundingBox();
             expect(bar?.height).toBeLessThan(64);
+        });
+
+        test("the search button opens Jump over the bar, and Escape closes it again", async ({
+            page,
+        }) => {
+            await page.goto("/gallery/buttons/");
+            const search = page.getByRole("button", {
+                name: "Jump to component",
+            });
+            const jump = page.getByRole("combobox", {
+                name: "Jump to component",
+            });
+            const list = page.getByRole("listbox", {
+                name: "Jump to component",
+            });
+
+            await search.click();
+            await expect(jump).toBeFocused();
+            await expect(list).toBeVisible();
+            const box = await jump.boundingBox();
+            expect(box?.width).toBeGreaterThan(390 - 48);
+
+            await page.keyboard.press("Escape");
+            await expect(list).toBeHidden();
+            await expect(jump).toBeVisible();
+            await page.keyboard.press("Escape");
+            await expect(jump).toBeHidden();
+            await expect(search).toBeFocused();
+
+            await search.click();
+            await list.getByRole("option", { name: /^Badges/ }).click();
+            await expect(page).toHaveURL(/\/gallery\/badges\/$/);
         });
 
         test("opens the sheet from Props, even when Props is the tab already, and sets props", async ({

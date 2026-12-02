@@ -46,11 +46,9 @@ type Props = {
     /** Every component, for the bar's jump field. */
     jump: ComboboxOption[];
     componentId: string;
-    /** The bar's Components menu, from the page's Astro slot. */
-    menu?: Snippet;
     /** The bar's colour switch, from the page's Astro slot. */
     actions?: Snippet;
-    /** Lets the page's two named slots type-check. */
+    /** Lets the page's named slot type-check. */
     children?: Snippet;
     description?: string;
     sources: string[];
@@ -70,7 +68,6 @@ const {
     next,
     jump,
     componentId,
-    menu,
     actions,
     description,
     sources,
@@ -236,7 +233,7 @@ onMount(() => {
             {next}
             {jump}
             current={componentId}
-            {menu}
+            compact={narrow}
             {actions}
         />
         <div class="bench__columns">

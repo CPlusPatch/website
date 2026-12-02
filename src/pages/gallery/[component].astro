@@ -8,11 +8,11 @@ import {
     type GalleryComponent,
     origin,
     sourceOf,
+    storyCount,
     tagsOf,
 } from "../../gallery/components.ts";
 import { normaliseControls } from "../../gallery/controls.ts";
 import GalleryLayout from "../../gallery/gallery-layout.astro";
-import GalleryMenu from "../../gallery/gallery-menu.astro";
 import SchemeSwitch from "../../gallery/scheme-switch.astro";
 import { displayName, storySource } from "../../gallery/source.ts";
 import { playPath, storyTitle } from "../../gallery/story.ts";
@@ -36,10 +36,16 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { component, previous, next } = Astro.props;
 const category = categories.find((c) => c.id === component.category);
 const siblings = category?.components ?? [];
-// The jump field's options: every component, in gallery order. No icons, as
-// the Svelte icon only draws the built-in ones, which the categories' aren't.
+// The jump field's options: every component, in gallery order, grouped by
+// category with its story count. No icons, as the Svelte icon only draws the
+// built-in ones, which the categories' aren't.
 const jump = categories.flatMap((c) =>
-    c.components.map((item) => ({ value: item.id, label: item.title })),
+    c.components.map((item) => ({
+        value: item.id,
+        label: item.title,
+        group: c.title,
+        meta: String(storyCount(item)),
+    })),
 );
 const sources = [...new Set(component.groups.map(sourceOf))];
 // A component of several groups shows each group's tags with the group.
@@ -100,9 +106,6 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
         {tags}
         {groups}
     >
-        <Fragment slot="menu">
-            <GalleryMenu current={component.id} />
-        </Fragment>
         <Fragment slot="actions">
             <SchemeSwitch />
         </Fragment>

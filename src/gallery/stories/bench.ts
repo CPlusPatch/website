@@ -255,12 +255,12 @@ const toolbar = {
 
 // Some of the gallery's components, as the jump field lists them.
 const jumpOptions = [
-    { value: "badges", label: "Badges" },
-    { value: "buttons", label: "Buttons" },
-    { value: "cards", label: "Cards" },
-    { value: "combobox", label: "Combobox" },
-    { value: "input", label: "Input" },
-    { value: "message", label: "Messages" },
+    { value: "badges", label: "Badges", group: "Primitives", meta: "3" },
+    { value: "buttons", label: "Buttons", group: "Primitives", meta: "12" },
+    { value: "cards", label: "Cards", group: "Layout", meta: "4" },
+    { value: "combobox", label: "Combobox", group: "Forms", meta: "8" },
+    { value: "input", label: "Input", group: "Forms", meta: "6" },
+    { value: "message", label: "Messages", group: "Chat", meta: "5" },
 ];
 
 export const bench: StoryGroup[] = [
@@ -374,6 +374,11 @@ export const bench: StoryGroup[] = [
             svelteStory("default", BenchJump, {
                 options: jumpOptions,
                 current: "buttons",
+            }),
+            svelteStory("compact", BenchJump, {
+                options: jumpOptions,
+                current: "buttons",
+                compact: true,
             }),
         ],
     },
