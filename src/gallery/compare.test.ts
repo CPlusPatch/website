@@ -7,10 +7,10 @@ import { DEFAULT_LOOK } from "./look.ts";
 
 const look = (theme: string) => ({ ...DEFAULT_LOOK, theme });
 
-Deno.test("stageCopy: the stage is the dark pane by scheme", () => {
+Deno.test("stageCopy: the stage is the light pane by scheme", () => {
     assertEquals(stageCopy("schemes", DEFAULT_LOOK), {
-        label: "Dark",
-        params: { scheme: "dark" },
+        label: "Light",
+        params: { scheme: "light" },
     });
 });
 
@@ -25,9 +25,9 @@ Deno.test("stageCopy: none when off", () => {
     assertEquals(stageCopy("off", DEFAULT_LOOK), undefined);
 });
 
-Deno.test("copies: light under the dark stage by scheme", () => {
+Deno.test("copies: dark under the light stage by scheme", () => {
     assertEquals(copies("schemes", DEFAULT_LOOK), [
-        { label: "Light", params: { scheme: "light" } },
+        { label: "Dark", params: { scheme: "dark" } },
     ]);
 });
 

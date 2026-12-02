@@ -23,7 +23,7 @@ export interface Copy {
 export const stageCopy = (mode: CompareMode, look: Look): Copy | undefined => {
     switch (mode) {
         case "schemes":
-            return { label: "Dark", params: { scheme: "dark" } };
+            return { label: "Light", params: { scheme: "light" } };
         case "themes": {
             const theme = THEMES.find((t) => t.value === look.theme);
 
@@ -38,7 +38,7 @@ export const stageCopy = (mode: CompareMode, look: Look): Copy | undefined => {
 export const copies = (mode: CompareMode, look: Look): Copy[] => {
     switch (mode) {
         case "schemes":
-            return [{ label: "Light", params: { scheme: "light" } }];
+            return [{ label: "Dark", params: { scheme: "dark" } }];
         case "themes":
             return THEMES.filter((t) => t.value !== look.theme).map((t) => ({
                 label: t.label,

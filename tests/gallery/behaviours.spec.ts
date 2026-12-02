@@ -1080,7 +1080,7 @@ test.describe("a component's bench", () => {
         await expect(page.locator(".bench-chip")).toHaveCount(0);
     });
 
-    test("compares light and dark, the stage being the dark pane", async ({
+    test("compares light and dark, the stage being the light pane", async ({
         page,
     }) => {
         await page.goto("/gallery/buttons/#button-size/sm");
@@ -1088,10 +1088,10 @@ test.describe("a component's bench", () => {
 
         await expect(panes(page)).toHaveCount(1);
         expect(await paneSrcs(page)).toEqual([
-            "/gallery/story/button-size/sm/?scheme=light",
+            "/gallery/story/button-size/sm/?scheme=dark",
         ]);
-        await expect.poll(() => frameRoot(page, "scheme")).toBe("dark");
-        await expect(page.locator(".bench-chip")).toHaveText(["Dark", "Light"]);
+        await expect.poll(() => frameRoot(page, "scheme")).toBe("light");
+        await expect(page.locator(".bench-chip")).toHaveText(["Light", "Dark"]);
     });
 
     test("compares every theme, the stage being the look's", async ({
@@ -1115,7 +1115,7 @@ test.describe("a component's bench", () => {
 
         await expect
             .poll(() => paneSrcs(page))
-            .toEqual(["/gallery/story/button-size/lg/?scheme=light"]);
+            .toEqual(["/gallery/story/button-size/lg/?scheme=dark"]);
     });
 
     test("keeps the compare mode on the next component", async ({ page }) => {
@@ -1391,7 +1391,7 @@ test.describe("a component's bench", () => {
                 .click();
 
             await expect(panes(page)).toHaveCount(1);
-            await expect.poll(() => frameRoot(page, "scheme")).toBe("dark");
+            await expect.poll(() => frameRoot(page, "scheme")).toBe("light");
             await expect(
                 toolbar(page).getByRole("button", { name: "Light · Dark" }),
             ).toBeVisible();
