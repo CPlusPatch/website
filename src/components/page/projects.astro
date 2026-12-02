@@ -1,13 +1,13 @@
 ---
 import Section from "@cpluspatch/ui/sections/section/section.astro";
-import Button from "@cpluspatch/ui/ui/button/button.astro";
-import Icon from "@cpluspatch/ui/ui/icon/icon.astro";
 import {
     otherProjects,
     ownLinks,
     versia,
     versiaParts,
 } from "../../data/home.ts";
+import ProjectLinks from "../blocks/project/project-links.astro";
+import ProjectPart from "../blocks/project/project-part.astro";
 import Shot from "../blocks/shot.astro";
 import FlaviArt from "./flavi-art.astro";
 
@@ -29,47 +29,17 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
             <div class="versia__intro stack">
                 <h3 id="versia-title" class="versia__title">{versia.title}</h3>
                 <p class="lead">{versia.body}</p>
-                <ul class="links cluster">
-                    {versia.links.map((link) => (
-                        <li>
-                            <Button
-                                href={link.href}
-                                size="sm"
-                                variant="outline"
-                            >
-                                <Icon name={link.icon} aria-hidden="true" />
-                                {link.label}
-                            </Button>
-                        </li>
-                    ))}
-                </ul>
+                <ProjectLinks links={versia.links} />
             </div>
             <ul class="versia__parts">
                 {versiaParts.map(({ title, body, links }) => (
-                    <li class="part stack">
-                        <h4 class="part__title">{title}</h4>
-                        <p class="part__body">{body}</p>
-                        <ul class="links links--quiet cluster">
-                            {ownLinks(links).map((link) => (
-                                <li>
-                                    <Button
-                                        href={link.href}
-                                        size="sm"
-                                        variant="ghost"
-                                        tone="neutral"
-                                    >
-                                        <Icon
-                                            name={link.icon}
-                                            aria-hidden="true"
-                                        />
-                                        {link.label}
-                                        <span class="visually-hidden">
-                                            , {title}
-                                        </span>
-                                    </Button>
-                                </li>
-                            ))}
-                        </ul>
+                    <li>
+                        <ProjectPart
+                            {title}
+                            {body}
+                            links={ownLinks(links)}
+                            level={4}
+                        />
                     </li>
                 ))}
             </ul>
@@ -96,24 +66,11 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
                         <h3 class="other__title">{title}</h3>
                         <p class="other__body">{body}</p>
                     </div>
-                    <ul class="links links--quiet other__links cluster">
-                        {links.map((link) => (
-                            <li>
-                                <Button
-                                    href={link.href}
-                                    size="sm"
-                                    variant="ghost"
-                                    tone="neutral"
-                                >
-                                    <Icon name={link.icon} aria-hidden="true" />
-                                    {link.label}
-                                    <span class="visually-hidden">
-                                        , {title}
-                                    </span>
-                                </Button>
-                            </li>
-                        ))}
-                    </ul>
+                    <ProjectLinks
+                        links={links}
+                        variant="quiet"
+                        context={title}
+                    />
                 </li>
             ))}
         </ul>
@@ -123,23 +80,6 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
 <style>
 .projects {
     container-type: inline-size;
-
-    .links {
-        --cluster-gap: var(--space-xs);
-
-        margin: 0;
-        padding: 0;
-        list-style: none;
-
-        /* Ghost buttons have no edge, so align the label with the text. */
-        &.links--quiet {
-            margin-top: auto;
-
-            li:first-child {
-                margin-inline-start: calc(-1 * (var(--space-sm) + 1px));
-            }
-        }
-    }
 
     .versia {
         display: grid;
@@ -182,28 +122,11 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
             @container (min-width: 60rem) {
                 grid-template-columns: repeat(4, minmax(0, 1fr));
             }
-        }
 
-        /* Ruled like the stack and the reviews: a line above, no box */
-        .part {
-            --stack-gap: var(--space-xs);
-
-            padding-top: var(--space-md);
-            border-top: var(--border-width) solid var(--border-color);
-
-            .part__title {
-                margin: 0;
-                font: var(--type-body-strong);
-            }
-
-            .part__body {
-                margin: 0;
-                color: var(--color-text-muted);
-            }
-
-            /* Apart from the text, even under the longest */
-            .links {
-                padding-top: var(--space-sm);
+            /* So a part fills its row and keeps its links at the bottom */
+            > li {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     }
@@ -242,9 +165,8 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
                 }
             }
 
-            .other__links {
+            :global(.project-links) {
                 grid-column: 2;
-                margin-top: 0;
 
                 @container (min-width: 48rem) {
                     grid-column: auto;

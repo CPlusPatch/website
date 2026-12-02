@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ProjectLinks from "./project-links.astro";
+
+/**
+ * One part of a project: a title, a line about it and its links. It fills
+ * its parent's height, so the links sit at the bottom of a row of parts.
+ */
+interface Props extends HTMLAttributes<"div"> {
+    title: string;
+    body: string;
+    links: { href: string; icon: string; label: string }[];
+    /** The title's heading level. */
+    level?: 3 | 4;
+}
+
+const {
+    title,
+    body,
+    links,
+    level = 3,
+    class: className,
+    ...rest
+} = Astro.props;
+
+const Heading = `h${level}` as const;
+---
+
+<div class:list={["project-part", "stack", className]} {...rest}>
+    <Heading class="project-part__title">{title}</Heading>
+    <p class="project-part__body">{body}</p>
+    <ProjectLinks {links} variant="quiet" context={title} />
+</div>
+
+<style>
+/* Ruled like the stack and the reviews: a line above, no box */
+.project-part {
+    --stack-gap: var(--space-xs);
+
+    padding-top: var(--space-md);
+    border-top: var(--border-width) solid var(--border-color);
+}
+
+/* Apart from the text, even under the longest */
+.project-part :global(.project-links) {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+}
+
+.project-part__title {
+    margin: 0;
+    font: var(--type-body-strong);
+}
+
+.project-part__body {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+</style>

@@ -5,8 +5,6 @@
  */
 
 import Window from "@cpluspatch/ui/desktop/window/window.astro";
-import Button from "@cpluspatch/ui/ui/button/button.astro";
-import Icon from "@cpluspatch/ui/ui/icon/icon.astro";
 import { projectId } from "../../data/desktop.ts";
 import {
     otherProjects,
@@ -14,6 +12,8 @@ import {
     versia,
     versiaParts,
 } from "../../data/home.ts";
+import ProjectLinks from "../blocks/project/project-links.astro";
+import ProjectPart from "../blocks/project/project-part.astro";
 import Shot from "../blocks/shot.astro";
 import FlaviArt from "../page/flavi-art.astro";
 
@@ -74,30 +74,13 @@ const tiles = [
         />
         <div class="viewer__text">
             <p class="lead">{versia.body}</p>
-            <div class="viewer__links cluster">
-                {versia.links.map(({ href, icon, label }) => (
-                    <Button {href} variant="outline" size="sm">
-                        <Icon name={icon} aria-hidden="true" />
-                        {label}
-                    </Button>
-                ))}
-            </div>
+            <ProjectLinks links={versia.links} />
         </div>
     </div>
     <ul class="parts">
         {versiaParts.map(({ title, body, links }) => (
-            <li class="part stack">
-                <h3 class="part__title">{title}</h3>
-                <p class="part__body">{body}</p>
-                <div class="part__links cluster">
-                    {ownLinks(links).map(({ href, icon, label }) => (
-                        <Button {href} size="sm" variant="ghost" tone="neutral">
-                            <Icon name={icon} aria-hidden="true" />
-                            {label}
-                            <span class="visually-hidden">, {title}</span>
-                        </Button>
-                    ))}
-                </div>
+            <li>
+                <ProjectPart {title} {body} links={ownLinks(links)} />
             </li>
         ))}
     </ul>
@@ -128,16 +111,7 @@ const tiles = [
             )}
             <div class="viewer__text">
                 <p>{body}</p>
-                {links.length > 0 && (
-                    <div class="viewer__links cluster">
-                        {links.map(({ href, icon, label }) => (
-                            <Button {href} variant="outline" size="sm">
-                                <Icon name={icon} aria-hidden="true" />
-                                {label}
-                            </Button>
-                        ))}
-                    </div>
-                )}
+                <ProjectLinks {links} />
             </div>
         </div>
     </Window>
@@ -210,7 +184,7 @@ const tiles = [
         grid-template-columns: 18rem minmax(0, 1fr);
     }
 
-    .viewer__links {
+    .viewer__text :global(.project-links) {
         margin-top: var(--space-md);
     }
 }
@@ -226,33 +200,10 @@ const tiles = [
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .part {
-        --stack-gap: var(--space-xs);
-
-        padding-top: var(--space-md);
-        border-top: var(--border-width) solid var(--border-color);
-    }
-
-    .part__title {
-        margin: 0;
-        font: var(--type-body-strong);
-    }
-
-    .part__body {
-        margin: 0;
-        color: var(--color-text-muted);
-    }
-
-    /* Ghost buttons have no edge: line the first label up with the text */
-    .part__links {
-        --cluster-gap: var(--space-xs);
-
-        margin-top: auto;
-        padding-top: var(--space-sm);
-
-        > :first-child {
-            margin-inline-start: calc(-1 * (var(--space-sm) + 1px));
-        }
+    /* So a part fills its row and keeps its links at the bottom */
+    > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 </style>

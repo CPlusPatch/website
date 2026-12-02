@@ -1,0 +1,71 @@
+---
+import Button from "@cpluspatch/ui/ui/button/button.astro";
+import Icon from "@cpluspatch/ui/ui/icon/icon.astro";
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * A row of a project's links. Place it from a wrapper or `:global`, not a
+ * class passed in.
+ */
+interface Props extends HTMLAttributes<"ul"> {
+    links: { href: string; icon: string; label: string }[];
+    /** Outline buttons, or quiet ones with no edge, lined up with the text. */
+    variant?: "outline" | "quiet";
+    /** What the links are for, added to each name for screen readers. */
+    context?: string;
+}
+
+const {
+    links,
+    variant = "outline",
+    context,
+    class: className,
+    ...rest
+} = Astro.props;
+
+const quiet = variant === "quiet";
+---
+
+{links.length > 0 && (
+    <ul
+        class:list={[
+            "project-links",
+            "cluster",
+            quiet && "project-links--quiet",
+            className,
+        ]}
+        {...rest}
+    >
+        {links.map(({ href, icon, label }) => (
+            <li>
+                <Button
+                    {href}
+                    size="sm"
+                    variant={quiet ? "ghost" : "outline"}
+                    tone={quiet ? "neutral" : undefined}
+                >
+                    <Icon name={icon} aria-hidden="true" />
+                    {label}
+                    {context && (
+                        <span class="visually-hidden">, {context}</span>
+                    )}
+                </Button>
+            </li>
+        ))}
+    </ul>
+)}
+
+<style>
+.project-links {
+    --cluster-gap: var(--space-xs);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    /* Ghost buttons have no edge, so align the label with the text. */
+    &.project-links--quiet li:first-child {
+        margin-inline-start: calc(-1 * (var(--space-sm) + 1px));
+    }
+}
+</style>
