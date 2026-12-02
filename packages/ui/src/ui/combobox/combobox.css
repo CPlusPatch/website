@@ -21,9 +21,10 @@
             padding-inline-start: calc(var(--space-sm) * 2 + 1em);
         }
 
-        /* Room for the hint, so the text never runs under it. */
-        &:has(> .combobox__hint) .combobox__input {
-            padding-inline-end: calc(var(--space-md) + 1.25rem + 4.5rem);
+        /* Room for the hint ("Ctrl K" is about 2.75rem) only while it shows. */
+        &[data-ready]:has(> .combobox__hint):not(:focus-within)
+            .combobox__input {
+            padding-inline-end: calc(var(--space-md) + 1.25rem + 3rem);
         }
 
         .combobox__icon,
