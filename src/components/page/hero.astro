@@ -47,39 +47,39 @@ import { neofetch, whoami } from "../blocks/terminal/terminal.ts";
         var(--header-height) -
         var(--control-height-lg)
     );
+}
 
-    .hero__inner {
-        display: grid;
-        flex: 1;
-        gap: var(--space-xl);
-        align-items: center;
+.hero__inner {
+    display: grid;
+    flex: 1;
+    gap: var(--space-xl);
+    align-items: center;
 
-        @container (min-width: 60rem) {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: var(--space-lg);
+    @container (min-width: 60rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+    }
+}
+
+.hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    container: hero-intro / inline-size;
+
+    /* On the smallest phones, a little smaller so each line fits. */
+    @container hero-intro (max-width: 20rem) {
+        .text-poster {
+            font-size: min(
+                calc(var(--font-size-6xl) * var(--display-scale)),
+                14cqi
+            );
         }
     }
+}
 
-    .hero__intro {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        container: hero-intro / inline-size;
-
-        /* On the smallest phones, a little smaller so each line fits. */
-        @container hero-intro (max-width: 20rem) {
-            .text-poster {
-                font-size: min(
-                    calc(var(--font-size-6xl) * var(--display-scale)),
-                    14cqi
-                );
-            }
-        }
-    }
-
-    /* A line each, so breaks fall between the greeting and sentences. */
-    .hero__line {
-        display: block;
-    }
+/* A line each, so breaks fall between the greeting and sentences. */
+.hero__line {
+    display: block;
 }
 </style>

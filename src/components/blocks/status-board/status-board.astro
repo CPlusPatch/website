@@ -128,85 +128,6 @@ for (const root of document.querySelectorAll<HTMLElement>(
     /* Laid out from the board's width, not the page's. */
     container-type: inline-size;
 
-    /* The headline, centred on the counts beside it, or above them. */
-    .status-board__head {
-        --cluster-justify: space-between;
-        --cluster-gap: var(--space-sm) var(--space-md);
-
-        padding: var(--space-md);
-        border-bottom: var(--border-width) solid var(--border-color);
-    }
-
-    /* The answer, so at least the size of the figures beside it. */
-    .status-board__headline {
-        font: var(--type-title);
-        letter-spacing: var(--tracking-tight);
-    }
-
-    .status-board__overview {
-        display: flex;
-        margin: 0;
-    }
-
-    /* A figure over its label, divided from the one before by a rule. */
-    .status-board__count {
-        display: flex;
-        flex-direction: column-reverse;
-        padding-inline: var(--space-md);
-
-        /* Closer on a small phone, where three labels don't fit apart */
-        @container (max-width: 20rem) {
-            padding-inline: var(--space-sm);
-        }
-
-        &:first-child {
-            padding-inline-start: 0;
-        }
-
-        &:last-child {
-            padding-inline-end: 0;
-        }
-
-        & + .status-board__count {
-            border-inline-start: var(--border-width) solid var(--border-color);
-        }
-
-        dt {
-            white-space: nowrap;
-
-            /* Unless even that's too wide, as in a wide face like Mono's */
-            @container (max-width: 20rem) {
-                white-space: normal;
-            }
-        }
-
-        dd {
-            margin: 0;
-            font-variant-numeric: tabular-nums;
-        }
-
-        /* Only what's wrong in colour. */
-        &:is(.tone-destructive, .tone-warning) dd {
-            color: var(--tone);
-        }
-    }
-
-    .status-board__hosts {
-        --stack-gap: var(--space-lg);
-
-        padding: var(--space-md);
-    }
-
-    .status-board__footer {
-        --cluster-justify: space-between;
-        --cluster-gap: var(--space-sm) var(--space-md);
-
-        min-height: 2.75rem;
-        padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
-        border-top: var(--border-width) solid var(--border-color);
-        color: var(--color-text-muted);
-    }
-
     /* Before any results, the headline says so, not every cell. */
     &.tone-neutral
         :global(.status-probe__state .status:not(:has(.status__light--toned))) {
@@ -231,5 +152,84 @@ for (const root of document.querySelectorAll<HTMLElement>(
             flex: 1;
         }
     }
+}
+
+/* The headline, centred on the counts beside it, or above them. */
+.status-board__head {
+    --cluster-justify: space-between;
+    --cluster-gap: var(--space-sm) var(--space-md);
+
+    padding: var(--space-md);
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+/* The answer, so at least the size of the figures beside it. */
+.status-board__headline {
+    font: var(--type-title);
+    letter-spacing: var(--tracking-tight);
+}
+
+.status-board__overview {
+    display: flex;
+    margin: 0;
+}
+
+/* A figure over its label, divided from the one before by a rule. */
+.status-board__count {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-inline: var(--space-md);
+
+    /* Closer on a small phone, where three labels don't fit apart */
+    @container (max-width: 20rem) {
+        padding-inline: var(--space-sm);
+    }
+
+    &:first-child {
+        padding-inline-start: 0;
+    }
+
+    &:last-child {
+        padding-inline-end: 0;
+    }
+
+    & + .status-board__count {
+        border-inline-start: var(--border-width) solid var(--border-color);
+    }
+
+    dt {
+        white-space: nowrap;
+
+        /* Unless even that's too wide, as in a wide face like Mono's */
+        @container (max-width: 20rem) {
+            white-space: normal;
+        }
+    }
+
+    dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Only what's wrong in colour. */
+    &:is(.tone-destructive, .tone-warning) dd {
+        color: var(--tone);
+    }
+}
+
+.status-board__hosts {
+    --stack-gap: var(--space-lg);
+
+    padding: var(--space-md);
+}
+
+.status-board__footer {
+    --cluster-justify: space-between;
+    --cluster-gap: var(--space-sm) var(--space-md);
+
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+    border-top: var(--border-width) solid var(--border-color);
+    color: var(--color-text-muted);
 }
 </style>

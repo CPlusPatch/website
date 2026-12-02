@@ -49,24 +49,6 @@ const { icon, pressedIcon, label, class: className, ...rest } = Astro.props;
     border: 0;
     cursor: pointer;
 
-    .short-button__icon {
-        display: grid;
-        place-items: center;
-        inline-size: var(--short-button-size, var(--control-height-lg));
-        block-size: var(--short-button-size, var(--control-height-lg));
-        background: rgb(0 0 0 / 0.5);
-        border-radius: var(--radius);
-        transition:
-            background-color var(--transition),
-            color var(--transition);
-
-        svg {
-            grid-area: 1 / 1;
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-    }
-
     /* On the square, which is what looks like the button. */
     &:focus-visible {
         outline: none;
@@ -93,11 +75,29 @@ const { icon, pressedIcon, label, class: className, ...rest } = Astro.props;
             display: none;
         }
     }
+}
 
-    .short-button__label {
-        font: var(--type-label);
-        font-size: var(--font-size-xs);
-        text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+.short-button__icon {
+    display: grid;
+    place-items: center;
+    inline-size: var(--short-button-size, var(--control-height-lg));
+    block-size: var(--short-button-size, var(--control-height-lg));
+    background: rgb(0 0 0 / 0.5);
+    border-radius: var(--radius);
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+    svg {
+        grid-area: 1 / 1;
+        width: 1.25rem;
+        height: 1.25rem;
     }
+}
+
+.short-button__label {
+    font: var(--type-label);
+    font-size: var(--font-size-xs);
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
 }
 </style>

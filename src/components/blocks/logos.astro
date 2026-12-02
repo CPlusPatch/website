@@ -56,11 +56,6 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
     width: 100%;
     min-width: 0;
 
-    .logos__controls {
-        display: flex;
-        justify-content: flex-end;
-    }
-
     .logo-marquee {
         --stack-gap: var(--space-sm);
 
@@ -77,27 +72,32 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
             #000 70%,
             transparent
         );
+    }
 
-        .logo-marquee__logo {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-md);
-            width: max-content;
-            min-width: 0;
-            white-space: nowrap;
+    .logo-marquee__logo {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-md);
+        width: max-content;
+        min-width: 0;
+        white-space: nowrap;
 
-            svg {
-                height: 2rem;
-                width: 2rem;
-            }
+        svg {
+            height: 2rem;
+            width: 2rem;
+        }
 
-            h3 {
-                font: var(--type-heading);
-                margin: 0;
-            }
+        h3 {
+            font: var(--type-heading);
+            margin: 0;
         }
     }
+}
+
+.logos__controls {
+    display: flex;
+    justify-content: flex-end;
 }
 </style>

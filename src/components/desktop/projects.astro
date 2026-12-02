@@ -132,45 +132,45 @@ const tiles = [
     @container (min-width: 40rem) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+}
 
-    .folder__name {
-        font: var(--type-ui);
-        text-align: center;
-        overflow-wrap: anywhere;
+.folder__name {
+    font: var(--type-ui);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.folder__tile {
+    --stack-gap: var(--space-sm);
+
+    color: var(--color-text);
+    text-decoration: none;
+    outline-offset: var(--space-xs);
+
+    :global(.shot) {
+        transition:
+            border-color var(--transition),
+            translate var(--transition);
     }
 
-    .folder__tile {
-        --stack-gap: var(--space-sm);
-
+    /* Not the site's link hover, which fills the link with the accent. */
+    &:hover {
         color: var(--color-text);
-        text-decoration: none;
-        outline-offset: var(--space-xs);
+        background-color: transparent;
+    }
 
-        :global(.shot) {
-            transition:
-                border-color var(--transition),
-                translate var(--transition);
-        }
+    &:hover :global(.shot) {
+        border-color: var(--color-primary);
+        translate: 0 -2px;
+    }
 
-        /* Not the site's link hover, which fills the link with the accent. */
-        &:hover {
-            color: var(--color-text);
-            background-color: transparent;
-        }
+    &:hover .folder__name {
+        color: var(--color-primary);
+    }
 
+    @media (prefers-reduced-motion: reduce) {
         &:hover :global(.shot) {
-            border-color: var(--color-primary);
-            translate: 0 -2px;
-        }
-
-        &:hover .folder__name {
-            color: var(--color-primary);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            &:hover :global(.shot) {
-                translate: none;
-            }
+            translate: none;
         }
     }
 }
@@ -183,10 +183,10 @@ const tiles = [
     @container (min-width: 36rem) {
         grid-template-columns: 18rem minmax(0, 1fr);
     }
+}
 
-    .viewer__text :global(.project-links) {
-        margin-top: var(--space-md);
-    }
+.viewer__text :global(.project-links) {
+    margin-top: var(--space-md);
 }
 
 .parts {

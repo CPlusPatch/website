@@ -65,68 +65,68 @@ const { latency, label, tone } = stateOf(feed, name);
     &:has(.status__light.tone-destructive) {
         border-color: var(--color-destructive);
     }
+}
 
-    .status-probe__name,
-    .status-probe__state {
-        align-self: first baseline;
-    }
+.status-probe__name,
+.status-probe__state {
+    align-self: first baseline;
+}
 
-    .status-probe__name {
-        grid-area: name;
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
+.status-probe__name {
+    grid-area: name;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
 
-        .status-probe__target {
-            overflow: hidden;
-            color: var(--color-text-muted);
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    }
-
-    /* Oldest on the left, so the newest comes in at the right. */
-    .status-probe__beats {
-        grid-area: beats;
-        display: flex;
-        gap: var(--beat-gap);
-        height: var(--beat-height);
-
-        .status-board__beat {
-            flex: 1;
-            min-width: 0;
-        }
-
-        @container (max-width: 11rem) {
-            .status-board__beat:nth-child(-n + 10) {
-                display: none;
-            }
-        }
-
-        .status-board__beat:last-child {
-            animation: status-probe-beat 0.3s ease-out;
-
-            @media (prefers-reduced-motion: reduce) {
-                animation: none;
-            }
-        }
-    }
-
-    .status-probe__state {
-        grid-area: state;
-        display: flex;
-        align-items: center;
-        font-variant-numeric: tabular-nums;
+    .status-probe__target {
+        overflow: hidden;
+        color: var(--color-text-muted);
+        text-overflow: ellipsis;
         white-space: nowrap;
+    }
+}
 
-        .status:has(.tone-success),
-        &:not(:has(.tone-success)) .status-probe__latency {
+/* Oldest on the left, so the newest comes in at the right. */
+.status-probe__beats {
+    grid-area: beats;
+    display: flex;
+    gap: var(--beat-gap);
+    height: var(--beat-height);
+
+    .status-board__beat {
+        flex: 1;
+        min-width: 0;
+    }
+
+    @container (max-width: 11rem) {
+        .status-board__beat:nth-child(-n + 10) {
             display: none;
         }
+    }
 
-        .status {
-            color: var(--color-text);
+    .status-board__beat:last-child {
+        animation: status-probe-beat 0.3s ease-out;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
         }
+    }
+}
+
+.status-probe__state {
+    grid-area: state;
+    display: flex;
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    .status:has(.tone-success),
+    &:not(:has(.tone-success)) .status-probe__latency {
+        display: none;
+    }
+
+    .status {
+        color: var(--color-text);
     }
 }
 

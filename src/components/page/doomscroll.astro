@@ -68,16 +68,6 @@ import Shorts from "../blocks/shorts/shorts.astro";
         display: flex;
     }
 
-    .doomscroll__header {
-        display: flex;
-        flex: none;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-sm);
-        padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
-        border-bottom: var(--border-width) solid var(--color-border);
-    }
-
     @media (width >= 40rem) and (height >= 32rem) {
         --doomscroll-bottom: calc(
             var(--space-md) +
@@ -115,10 +105,6 @@ import Shorts from "../blocks/shorts/shorts.astro";
             direction: ltr;
         }
 
-        .doomscroll__feed {
-            --shorts-height: calc(100cqw * 16 / 9);
-        }
-
         inset: auto calc(var(--space-md) + env(safe-area-inset-right))
             var(--doomscroll-bottom) auto;
         margin: 0;
@@ -145,6 +131,22 @@ import Shorts from "../blocks/shorts/shorts.astro";
             opacity: 0;
             scale: 0.96;
         }
+    }
+}
+
+.doomscroll__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.doomscroll__feed {
+    @media (width >= 40rem) and (height >= 32rem) {
+        --shorts-height: calc(100cqw * 16 / 9);
     }
 }
 </style>

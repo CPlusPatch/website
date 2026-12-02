@@ -55,27 +55,27 @@ import Layout from "../layouts/base.astro";
     display: flex;
     flex: 1;
     align-items: center;
+}
 
-    .not-found__inner {
-        display: grid;
-        gap: var(--space-xl);
-        align-items: center;
+.not-found__inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
 
-        @container (min-width: 60rem) {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-            gap: var(--space-lg);
-        }
+    @container (min-width: 60rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: var(--space-lg);
     }
+}
 
-    .not-found__intro {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.not-found__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
 
-    /* Its own line, so the break falls between the sentences. */
-    .not-found__headline {
-        display: block;
-    }
+/* Its own line, so the break falls between the sentences. */
+.not-found__headline {
+    display: block;
 }
 </style>

@@ -63,74 +63,74 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-john]")) {
     flex: 1;
     place-items: center;
     padding: var(--space-lg) var(--space-md);
+}
 
-    /* Above the fx overlays and the skip link, covering everything. */
-    .john__stage {
-        position: fixed;
-        inset: 0;
-        z-index: 1000;
-        background-color: black;
+/* Above the fx overlays and the skip link, covering everything. */
+.john__stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: black;
 
-        &[hidden] {
-            display: none;
-        }
-
-        video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    &[hidden] {
+        display: none;
     }
 
-    .john__card {
-        width: min(100%, 32rem);
-        padding: var(--space-lg);
+    video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
 
-        & p {
+.john__card {
+    width: min(100%, 32rem);
+    padding: var(--space-lg);
+
+    & p {
+        margin: 0;
+    }
+
+    .john__head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+
+        & h1 {
             margin: 0;
         }
 
-        .john__head {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-
-            & h1 {
-                margin: 0;
-            }
-
-            .john__icon {
-                display: grid;
-                flex: none;
-                place-items: center;
-                width: var(--control-height-lg);
-                height: var(--control-height-lg);
-                font-size: var(--font-size-xl);
-                color: var(--color-on-accent);
-                background-color: var(--color-primary);
-                border-radius: var(--radius);
-            }
+        .john__icon {
+            display: grid;
+            flex: none;
+            place-items: center;
+            width: var(--control-height-lg);
+            height: var(--control-height-lg);
+            font-size: var(--font-size-xl);
+            color: var(--color-on-accent);
+            background-color: var(--color-primary);
+            border-radius: var(--radius);
         }
+    }
 
-        .john__actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-            margin-block-start: var(--space-xs);
+    .john__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin-block-start: var(--space-xs);
 
-            & > :global(.button) {
-                flex: 1 1 10rem;
-            }
+        & > :global(.button) {
+            flex: 1 1 10rem;
         }
+    }
 
-        .john__thanks {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
+    .john__thanks {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
 
-            &[hidden] {
-                display: none;
-            }
+        &[hidden] {
+            display: none;
         }
     }
 }

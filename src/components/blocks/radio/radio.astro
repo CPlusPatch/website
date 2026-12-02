@@ -161,55 +161,55 @@ const [first] = optimised;
         width: 100%;
     }
 
-    .radio__header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: var(--space-sm);
-    }
-
-    .radio__name,
-    .radio__air,
-    .radio__artist {
-        color: var(--color-text-muted);
-    }
-
     &:not([data-playing]) :global(.radio__on-air),
     &[data-playing] :global(.radio__off-air) {
         display: none;
     }
+}
 
-    .radio__now {
-        --bar-gap: var(--space-md);
+.radio__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+}
 
-        min-width: 0;
-    }
+.radio__name,
+.radio__air,
+.radio__artist {
+    color: var(--color-text-muted);
+}
 
-    .radio__meta {
-        display: flex;
-        flex-direction: column;
+.radio__now {
+    --bar-gap: var(--space-md);
 
-        > * {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    }
+    min-width: 0;
+}
 
-    .radio__controls {
-        --bar-gap: var(--space-xs);
-    }
+.radio__meta {
+    display: flex;
+    flex-direction: column;
 
-    .radio__seek {
-        margin-inline: var(--space-sm);
-    }
-
-    .radio__time {
-        color: var(--color-text-muted);
-        font: var(--type-meta);
-        font-variant-numeric: tabular-nums;
+    > * {
+        overflow: hidden;
+        text-overflow: ellipsis;
         white-space: nowrap;
     }
+}
+
+.radio__controls {
+    --bar-gap: var(--space-xs);
+}
+
+.radio__seek {
+    margin-inline: var(--space-sm);
+}
+
+.radio__time {
+    color: var(--color-text-muted);
+    font: var(--type-meta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 </style>
 

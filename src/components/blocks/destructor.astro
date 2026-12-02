@@ -46,64 +46,64 @@ const { ground, class: className, ...rest } = Astro.props;
 
     align-items: center;
 
-    /* The package writes aria-pressed, data-hint and data-wiggle. */
-    .destructor__trigger {
-        width: 180px;
-        aspect-ratio: 360 / 187;
-        padding: 0;
-        border: 0;
-        background:
-            url("../../images/destructor/gravgun-outline.webp") center / contain
-            no-repeat;
-        cursor: pointer;
-        transition: scale var(--transition);
-
-        /* Sprite swaps are instant, like in the game. */
-        &:hover,
-        &[data-hint] {
-            background-image: url("../../images/destructor/gravgun-hover.webp");
-        }
-
-        &[aria-pressed="true"] {
-            background-image: url("../../images/destructor/gravgun-inset.webp");
-
-            &:hover {
-                background-image: url("../../images/destructor/gravgun-inset-hover.webp");
-            }
-        }
-
-        &:active {
-            scale: 0.97;
-        }
-
-        &[data-wiggle] {
-            animation: destructor-wiggle 0.5s ease-in-out;
-
-            @media (prefers-reduced-motion: reduce) {
-                animation: none;
-            }
-        }
-
-        /* It does nothing without JS, so it shouldn't look like it would. */
-        @media (scripting: none) {
-            pointer-events: none;
-        }
-    }
-
-    /* The gun needs a mouse. Shown after a touch press, until it's equipped. */
-    .destructor__hint {
-        min-height: 1lh;
-        color: var(--color-text-muted);
-        text-align: center;
-
-        span {
-            display: none;
-        }
-    }
-
     &:has([data-hint="mouse"]) [data-hint-for="mouse"],
     &:has([data-hint="desktop"]) [data-hint-for="desktop"] {
         display: inline;
+    }
+}
+
+/* The package writes aria-pressed, data-hint and data-wiggle. */
+.destructor__trigger {
+    width: 180px;
+    aspect-ratio: 360 / 187;
+    padding: 0;
+    border: 0;
+    background:
+        url("../../images/destructor/gravgun-outline.webp") center / contain
+        no-repeat;
+    cursor: pointer;
+    transition: scale var(--transition);
+
+    /* Sprite swaps are instant, like in the game. */
+    &:hover,
+    &[data-hint] {
+        background-image: url("../../images/destructor/gravgun-hover.webp");
+    }
+
+    &[aria-pressed="true"] {
+        background-image: url("../../images/destructor/gravgun-inset.webp");
+
+        &:hover {
+            background-image: url("../../images/destructor/gravgun-inset-hover.webp");
+        }
+    }
+
+    &:active {
+        scale: 0.97;
+    }
+
+    &[data-wiggle] {
+        animation: destructor-wiggle 0.5s ease-in-out;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    /* It does nothing without JS, so it shouldn't look like it would. */
+    @media (scripting: none) {
+        pointer-events: none;
+    }
+}
+
+/* The gun needs a mouse. Shown after a touch press, until it's equipped. */
+.destructor__hint {
+    min-height: 1lh;
+    color: var(--color-text-muted);
+    text-align: center;
+
+    span {
+        display: none;
     }
 }
 
@@ -112,11 +112,13 @@ const { ground, class: className, ...rest } = Astro.props;
     100% {
         rotate: 0deg;
     }
+
     10%,
     50%,
     90% {
         rotate: 10deg;
     }
+
     30%,
     70% {
         rotate: -10deg;

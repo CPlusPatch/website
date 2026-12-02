@@ -29,32 +29,32 @@ import Layout from "../layouts/base.astro";
 
     flex: 1;
     padding: var(--space-md);
+}
 
-    .status-page__bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--space-xs) var(--space-md);
+.status-page__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-md);
+}
+
+.status-page__title {
+    margin: 0;
+}
+
+.status-page__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+
+    &:hover {
+        color: var(--color-text);
     }
+}
 
-    .status-page__title {
-        margin: 0;
-    }
-
-    .status-page__back {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-xs);
-        color: var(--color-text-muted);
-
-        &:hover {
-            color: var(--color-text);
-        }
-    }
-
-    .status-page__board {
-        flex: 1;
-    }
+.status-page__board {
+    flex: 1;
 }
 </style>

@@ -89,45 +89,45 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
         @container (min-width: 56rem) {
             grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
         }
+    }
 
-        .versia__intro {
-            align-self: center;
+    .versia__intro {
+        align-self: center;
 
-            /* A step under the section title, in its face */
-            .versia__title {
-                margin: 0;
-                font:
-                    var(--weight-display)
-                    calc(var(--font-size-4xl) * var(--display-scale)) /
-                    var(--leading-poster) var(--font-display);
-            }
-
-            .lead {
-                margin: 0;
-            }
+        /* A step under the section title, in its face */
+        .versia__title {
+            margin: 0;
+            font:
+                var(--weight-display)
+                calc(var(--font-size-4xl) * var(--display-scale)) /
+                var(--leading-poster) var(--font-display);
         }
 
-        .versia__parts {
-            display: grid;
-            grid-column: 1 / -1;
-            gap: var(--space-md) var(--space-lg);
+        .lead {
             margin: 0;
-            padding: 0;
-            list-style: none;
+        }
+    }
 
-            @container (min-width: 36rem) {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
+    .versia__parts {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: var(--space-md) var(--space-lg);
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
-            @container (min-width: 60rem) {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
+        @container (min-width: 36rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
 
-            /* So a part fills its row and keeps its links at the bottom */
-            > li {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr);
-            }
+        @container (min-width: 60rem) {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        /* So a part fills its row and keeps its links at the bottom */
+        > li {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
         }
     }
 
@@ -151,26 +151,26 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
                 align-items: center;
             }
 
-            .other__text {
-                --stack-gap: var(--space-xs);
-
-                .other__title {
-                    margin: 0;
-                    font: var(--type-body-strong);
-                }
-
-                .other__body {
-                    margin: 0;
-                    color: var(--color-text-muted);
-                }
-            }
-
             :global(.project-links) {
                 grid-column: 2;
 
                 @container (min-width: 48rem) {
                     grid-column: auto;
                 }
+            }
+        }
+
+        .other__text {
+            --stack-gap: var(--space-xs);
+
+            .other__title {
+                margin: 0;
+                font: var(--type-body-strong);
+            }
+
+            .other__body {
+                margin: 0;
+                color: var(--color-text-muted);
             }
         }
     }
