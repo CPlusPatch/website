@@ -1,19 +1,20 @@
 ---
+import type { HTMLAttributes } from "astro/types";
 import { Icon } from "astro-icon/components";
 
 /**
  * The playing track's cover, for <Radio>. The disc under it shows while the
  * cover loads or is missing, and spins while the radio plays.
  */
-interface Props {
+interface Props extends HTMLAttributes<"div"> {
     /** An optimised image URL. */
     src?: string;
 }
 
-const { src } = Astro.props;
+const { src, class: className, ...rest } = Astro.props;
 ---
 
-<div class="radio-cover">
+<div class:list={["radio-cover", className]} {...rest}>
     <Icon name="lucide:disc-3" aria-hidden="true" />
     <img
         src={src}

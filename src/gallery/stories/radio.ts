@@ -1,5 +1,7 @@
 import testTone from "../../audio/test-tone.ogg";
 import Radio from "../../components/blocks/radio/radio.astro";
+import RadioCover from "../../components/blocks/radio/radio-cover.astro";
+import RadioTracklist from "../../components/blocks/radio/radio-tracklist.astro";
 import greg from "../../images/greg.jpg";
 import testPattern from "../../images/test-pattern.jpg";
 import { type StoryGroup, story } from "../story.ts";
@@ -25,6 +27,9 @@ const tracks = [
     },
     { src: testTone, title: "Instrumental" },
 ];
+
+// The parts take their colour from the radio's tone, so a story gives one.
+const tone = "tone-primary";
 
 export const radio: StoryGroup[] = [
     {
@@ -65,6 +70,44 @@ export const radio: StoryGroup[] = [
                     framed: false,
                 },
                 { title: "Without frame" },
+            ),
+        ],
+    },
+    {
+        id: "radio-tracklist",
+        title: "Radio tracklist",
+        category: "media",
+        description:
+            "The tracks as links to their files, with the first marked as current.",
+        min: 24,
+        stories: [
+            story("default", RadioTracklist, { tracks, class: tone }),
+            story(
+                "no-covers",
+                RadioTracklist,
+                {
+                    tracks: tracks.map(({ cover: _, ...track }) => track),
+                    class: tone,
+                },
+                { title: "Without covers" },
+            ),
+        ],
+    },
+    {
+        id: "radio-cover",
+        title: "Radio cover",
+        category: "media",
+        description: "The playing track's cover, or a disc when it has none.",
+        stories: [
+            story("with-cover", RadioCover, {
+                src: testPattern.src,
+                class: tone,
+            }),
+            story(
+                "no-cover",
+                RadioCover,
+                { class: tone },
+                { title: "Without a cover" },
             ),
         ],
     },

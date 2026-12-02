@@ -83,6 +83,27 @@ const SEVERAL: Several[] = [
             "Classes that place their children: a column, a wrapping row, a one-line bar, a grid, a scrolling reel and a fading scroller.",
         groups: ["stack", "cluster", "bar", "grid", "reel", "scroll-fade"],
     },
+    {
+        id: "status-board",
+        title: "Status board",
+        description:
+            "Hosts and the probes run against them, with a timeline of results from a live status feed. A host also stands alone.",
+        groups: ["status-board", "status-board-host"],
+    },
+    {
+        id: "radio",
+        title: "Radio",
+        description:
+            "A playlist player, and its tracklist and cover on their own.",
+        groups: ["radio", "radio-tracklist", "radio-cover"],
+    },
+    {
+        id: "shorts",
+        title: "Shorts",
+        description:
+            "A feed of short videos, and the button that sits over each one.",
+        groups: ["shorts", "short-button"],
+    },
 ];
 
 /** Path segments the gallery keeps for itself. */

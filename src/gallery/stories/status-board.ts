@@ -1,5 +1,6 @@
 import type { StatusFeed } from "../../components/blocks/status-board/feed.ts";
 import StatusBoard from "../../components/blocks/status-board/status-board.astro";
+import StatusBoardHost from "../../components/blocks/status-board/status-board-host.astro";
 import { status } from "../../data/status.ts";
 import { type StoryGroup, story } from "../story.ts";
 
@@ -47,6 +48,16 @@ const hostDown = feedWith({
     failures: 12,
     hosts: { faithplate: true, freeman: true, eli: false },
     alerts: 2,
+});
+
+const [faithplate] = status.hosts;
+if (!faithplate) throw new Error("The status data has no hosts");
+
+const faithplateDown = feedWith({
+    failing: faithplate.probes.map(({ name }) => name),
+    failures: 12,
+    hosts: { faithplate: false, freeman: true, eli: true },
+    alerts: 1,
 });
 
 export const statusBoard: StoryGroup[] = [
@@ -113,6 +124,40 @@ export const statusBoard: StoryGroup[] = [
                     slot: "Live from Prometheus",
                     tags: ["animated", "live"],
                 },
+            ),
+        ],
+    },
+    {
+        id: "status-board-host",
+        title: "Status board host",
+        category: "toys",
+        description:
+            "One host of the board: its name and a cell for each of its probes.",
+        min: 30,
+        stories: [
+            story(
+                "up",
+                StatusBoardHost,
+                { ...faithplate, feed: healthy, beats: 30 },
+                { title: "All probes up" },
+            ),
+            story(
+                "probe-down",
+                StatusBoardHost,
+                { ...faithplate, feed: outage, beats: 30 },
+                { title: "One probe down" },
+            ),
+            story(
+                "host-down",
+                StatusBoardHost,
+                { ...faithplate, feed: faithplateDown, beats: 30 },
+                { title: "Host down" },
+            ),
+            story(
+                "no-results",
+                StatusBoardHost,
+                { ...faithplate, beats: 30 },
+                { title: "No results" },
             ),
         ],
     },
