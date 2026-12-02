@@ -10,15 +10,15 @@ Licensed under the [LGPL-3.0-only](COPYING.LESSER), with the [GPL](COPYING) it b
 
 ## What's in it
 
-| Import | What |
-|---|---|
-| `@cpluspatch/ui/styles.css` | Reset, tokens, themes, typography |
-| `@cpluspatch/ui/components.css` | The CSS of every component (or `<tier>/<name>/<name>.css` for one) |
-| `@cpluspatch/ui` | Class builders, types and helpers. Safe on the server |
-| `@cpluspatch/ui/<tier>/<name>/<name>.behaviour.ts` | The scripts, as `initX(root)` functions |
-| `@cpluspatch/ui/lib/<name>.ts` | Smaller helpers (`image.ts`, `shortcuts.ts`, ...) |
-| `@cpluspatch/ui/<tier>/<name>/<name>.astro` | Astro components, in `ui/`, `blocks/`, `sections/` and `desktop/` |
-| `@cpluspatch/ui/<tier>/<name>/<name>.svelte` | Svelte components: a subset of the Astro ones, in the same folders |
+| Import                                             | What                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------ |
+| `@cpluspatch/ui/styles.css`                        | Reset, tokens, themes, typography                                  |
+| `@cpluspatch/ui/components.css`                    | The CSS of every component (or `<tier>/<name>/<name>.css` for one) |
+| `@cpluspatch/ui`                                   | Class builders, types and helpers. Safe on the server              |
+| `@cpluspatch/ui/<tier>/<name>/<name>.behaviour.ts` | The scripts, as `initX(root)` functions                            |
+| `@cpluspatch/ui/lib/<name>.ts`                     | Smaller helpers (`image.ts`, `shortcuts.ts`, ...)                  |
+| `@cpluspatch/ui/<tier>/<name>/<name>.astro`        | Astro components, in `ui/`, `blocks/`, `sections/` and `desktop/`  |
+| `@cpluspatch/ui/<tier>/<name>/<name>.svelte`       | Svelte components: a subset of the Astro ones, in the same folders |
 
 It ships source as written (`.ts`, `.astro`, `.css`), so you need a bundler like Astro or Vite.
 
@@ -49,6 +49,7 @@ The theme picker is a group of radio buttons, and the CSS reads the checked one 
 ---
 import { themeInitScript } from "@cpluspatch/ui/sections/display/display-menu.ts";
 ---
+
 <script is:inline set:html={themeInitScript}></script>
 ```
 
@@ -61,7 +62,10 @@ The library doesn't load any fonts. It uses `--font-inter` and `--font-jetbrains
 A behaviour is a function that attaches to markup that already exists, whoever rendered it:
 
 ```ts
-import { initDropdown, initDropdowns } from "@cpluspatch/ui/ui/dropdown/dropdown.behaviour.ts";
+import {
+    initDropdown,
+    initDropdowns,
+} from "@cpluspatch/ui/ui/dropdown/dropdown.behaviour.ts";
 
 const stop = initDropdown(element); // one element, returns a cleanup
 const stopAll = initDropdowns(document); // everything inside a scope
@@ -98,6 +102,7 @@ Three things the Astro components take from outside:
 ---
 import Button from "@cpluspatch/ui/ui/button/button.astro";
 ---
+
 <Button href="/about" variant="outline">About</Button>
 ```
 

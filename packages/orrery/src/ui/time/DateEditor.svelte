@@ -131,11 +131,7 @@ $effect(() => {
 });
 </script>
 
-{#snippet preset(
-    label: string,
-    onclick: () => void,
-    iso?: string,
-)}
+{#snippet preset(label: string, onclick: () => void, iso?: string)}
     <button type="button" class={outline} {onclick}>
         {label}
         {#if iso}

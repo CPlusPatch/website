@@ -13,8 +13,14 @@ Source code for my website, and the components it's built from.
 **[Open the gallery](https://cpluspatch.com/gallery/)** · [Docs](docs/) · [License](LICENSE)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/home-dark.webp">
-  <img src="docs/assets/home-light.webp" alt="The front page of the site, with a terminal beside the introduction">
+    <source
+        media="(prefers-color-scheme: dark)"
+        srcset="docs/assets/home-dark.webp"
+    >
+    <img
+        src="docs/assets/home-light.webp"
+        alt="The front page of the site, with a terminal beside the introduction"
+    >
 </picture>
 
 </div>

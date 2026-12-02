@@ -148,7 +148,7 @@ export const close = (): boolean => {
 
 /* The keys card takes the orbit card's place while it's open. */
 :global(.orrery__panel--right):has(.orrery__keys:not([hidden]))
-> :global(.orrery__inspector) {
+    > :global(.orrery__inspector) {
     display: none;
 }
 

@@ -8,26 +8,26 @@ Before calling a change done, look at it in the bench's Look tab (themes, styles
 
 ## Checks
 
-| Command                  | What it runs                                                                 |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| `deno run check`         | Biome, `astro check`, `svelte-check`, the theme contrast check, unit tests and the Svelte parity tests. Same as CI. |
-| `deno run lint:fix`      | Fixes most format and lint problems                                          |
-| `deno run test`          | Unit tests: `*.test.ts` files next to the code in `packages/` and `src/`     |
-| `deno run test:gallery`  | Builds the site and runs the browser tests in `tests/gallery/`               |
-| `deno run gallery:diff`  | Shows what a change does to every story                                      |
+| Command                 | What it runs                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `deno run check`        | Biome, `astro check`, `svelte-check`, the theme contrast check, unit tests and the Svelte parity tests. Same as CI. |
+| `deno run lint:fix`     | Fixes most format and lint problems                                                                                 |
+| `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/` and `src/`                                            |
+| `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                      |
+| `deno run gallery:diff` | Shows what a change does to every story                                                                             |
 
 ## Gallery tests
 
 The browser tests run with Playwright against `astro preview` on port 4322. Install the browser once with `npx playwright install chromium`. Every story is checked:
 
-| Spec                 | Checks                                                                  |
-| -------------------- | ----------------------------------------------------------------------- |
-| `no-js.spec.ts`      | Renders, hides script-only controls and opens `<details>` with JS off   |
-| `a11y.spec.ts`       | axe in light and dark, and in two other themes                          |
-| `console.spec.ts`    | No errors logged and no failed requests                                 |
-| `layout.spec.ts`     | No sideways scroll at the tablet, phone and tiny widths                 |
-| `motion.spec.ts`     | Holds still with reduced motion, settles after its entrance unless `animated` |
-| `focus.spec.ts`      | Focus is visible on everything Tab reaches                              |
+| Spec              | Checks                                                                        |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `no-js.spec.ts`   | Renders, hides script-only controls and opens `<details>` with JS off         |
+| `a11y.spec.ts`    | axe in light and dark, and in two other themes                                |
+| `console.spec.ts` | No errors logged and no failed requests                                       |
+| `layout.spec.ts`  | No sideways scroll at the tablet, phone and tiny widths                       |
+| `motion.spec.ts`  | Holds still with reduced motion, settles after its entrance unless `animated` |
+| `focus.spec.ts`   | Focus is visible on everything Tab reaches                                    |
 
 `behaviours.spec.ts` drives a few components the way a reader would, like the dropdown, the carousel and the terminal.
 
@@ -65,11 +65,11 @@ Pushing to `main` runs CI, and if it passes, the site deploys to GitHub Pages. P
 
 The Shorts videos, the Radio music and the terminal's movie aren't in git. CI downloads them from URLs in these repository variables (Settings → Secrets and variables → Actions → Variables):
 
-| Variable        | Contents                                 |
-| --------------- | ---------------------------------------- |
+| Variable         | Contents                                     |
+| ---------------- | -------------------------------------------- |
 | `SHORTS_ZIP_URL` | Zip of `src/data/shorts/`, files at its root |
 | `RADIO_ZIP_URL`  | Zip of `src/data/radio/`, files at its root  |
-| `MOVIE_URL`      | The movie file                           |
+| `MOVIE_URL`      | The movie file                               |
 
 To zip a folder and upload it to Cloudflare R2 (after `wrangler login`):
 

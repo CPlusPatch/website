@@ -2,14 +2,14 @@
 
 ## Where it goes
 
-| Folder                              | What goes there                                          |
-| ----------------------------------- | -------------------------------------------------------- |
-| `packages/ui/src/ui/`               | Small standalone components                              |
-| `packages/ui/src/blocks/`           | Bigger components built from those                       |
-| `packages/ui/src/sections/`         | Page-level parts, like the navbar                        |
-| `packages/ui/src/desktop/`          | The desktop: windows, taskbar, launcher, terminal        |
-| `src/components/`                   | Anything tied to this site: its content, data or media   |
-| `src/components/page/`              | Sections of one page. Their content lives in `src/data/` |
+| Folder                      | What goes there                                          |
+| --------------------------- | -------------------------------------------------------- |
+| `packages/ui/src/ui/`       | Small standalone components                              |
+| `packages/ui/src/blocks/`   | Bigger components built from those                       |
+| `packages/ui/src/sections/` | Page-level parts, like the navbar                        |
+| `packages/ui/src/desktop/`  | The desktop: windows, taskbar, launcher, terminal        |
+| `src/components/`           | Anything tied to this site: its content, data or media   |
+| `src/components/page/`      | Sections of one page. Their content lives in `src/data/` |
 
 Each component has one folder named after it, holding all its files. Library components are imported as `@cpluspatch/ui/<tier>/<name>/<name>.astro`, and must not import from the site's `src/`. They get what the site supplies through props and slots.
 
@@ -32,13 +32,13 @@ blocks/message/
 
 Copy a similar component and start from there. Each part has its own file:
 
-| File                                                | Contents                                                              |
-| --------------------------------------------------- | --------------------------------------------------------------------- |
-| `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, every selector under the component's BEM class |
-| `packages/ui/src/<tier>/<name>/<name>.ts`           | Everything pure: class lists (`buttonClasses`), ids, types, constants, state maths like `nextTabIndex` |
+| File                                                | Contents                                                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, every selector under the component's BEM class                      |
+| `packages/ui/src/<tier>/<name>/<name>.ts`           | Everything pure: class lists (`buttonClasses`), ids, types, constants, state maths like `nextTabIndex`   |
 | `packages/ui/src/<tier>/<name>/<name>.behaviour.ts` | Only binds the DOM, written with `behaviour(selector, setup)`. It imports what it needs from `<name>.ts` |
-| `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                            |
-| `packages/ui/src/<tier>/<name>/<name>.svelte`       | The Svelte port, if there is one                                      |
+| `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                                                               |
+| `packages/ui/src/<tier>/<name>/<name>.svelte`       | The Svelte port, if there is one                                                                         |
 
 `packages/ui/src/lib/` only holds helpers shared across components.
 
@@ -61,14 +61,14 @@ A component never sizes or places itself. It fills the box it's given, and the p
 
 Each class reads its own properties, set in a `style` attribute or a rule. They don't inherit, so a layout inside another one keeps its own defaults.
 
-| Class | What it does | Properties (default) |
-| --- | --- | --- |
-| `.stack` | Children in a column | `--stack-gap` (`--space-md`) |
-| `.cluster` | Children in a row that wraps, centered on the cross axis | `--cluster-gap` (`--space-sm`), `--cluster-justify` (`flex-start`) |
-| `.bar` | One row that never wraps. Children keep their size, and `.bar__fill` takes the rest. Add `.bar__fill--truncate` to the `.bar__fill` element to cut its text with an ellipsis instead of wrapping | `--bar-gap` (`--space-sm`) |
-| `.grid` | As many equal columns as fit | `--grid-gap` (`--space-md`), `--grid-min` (`16rem`, the narrowest column) |
-| `.reel` | One row that scrolls sideways and snaps to each child, with the same fade as `.scroll-fade` | `--reel-gap` (`--space-sm`), `--scroll-fade` |
-| `.scroll-fade` | Scrolls sideways and fades the edge that hides content. Add `.scroll-fade--block` to scroll up and down, and `.scroll-fade--end` to fade the end edge only. The modifiers need the base class | `--scroll-fade` (`--space-md`, `0` turns it off) |
+| Class          | What it does                                                                                                                                                                                     | Properties (default)                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `.stack`       | Children in a column                                                                                                                                                                             | `--stack-gap` (`--space-md`)                                              |
+| `.cluster`     | Children in a row that wraps, centered on the cross axis                                                                                                                                         | `--cluster-gap` (`--space-sm`), `--cluster-justify` (`flex-start`)        |
+| `.bar`         | One row that never wraps. Children keep their size, and `.bar__fill` takes the rest. Add `.bar__fill--truncate` to the `.bar__fill` element to cut its text with an ellipsis instead of wrapping | `--bar-gap` (`--space-sm`)                                                |
+| `.grid`        | As many equal columns as fit                                                                                                                                                                     | `--grid-gap` (`--space-md`), `--grid-min` (`16rem`, the narrowest column) |
+| `.reel`        | One row that scrolls sideways and snaps to each child, with the same fade as `.scroll-fade`                                                                                                      | `--reel-gap` (`--space-sm`), `--scroll-fade`                              |
+| `.scroll-fade` | Scrolls sideways and fades the edge that hides content. Add `.scroll-fade--block` to scroll up and down, and `.scroll-fade--end` to fade the end edge only. The modifiers need the base class    | `--scroll-fade` (`--space-md`, `0` turns it off)                          |
 
 A reel or a `.scroll-fade` element needs a focusable child, or `tabindex="0"` and an accessible name on itself, so keyboard users can scroll it.
 
@@ -76,11 +76,11 @@ A reel or a `.scroll-fade` element needs a focusable child, or `tabindex="0"` an
 
 Only the `.astro` files import `astro` or `astro-icon`. These three have plain contracts so other frameworks can fill them:
 
-| Need            | How                                                                                    |
-| --------------- | -------------------------------------------------------------------------------------- |
-| Icon            | `<Icon>` from `ui/icon/icon.astro`. `lucide:` names come from `ICONS` in `packages/ui/src/icons.ts`, other names fall through to `astro-icon`. A test fails on a `lucide:` name that isn't in `ICONS`. |
-| Image           | Props take `ImageMetadata` or an `ImageSource` (a URL or `{ src, width, height, srcset? }`). `ui/image/image.astro` picks between them; `lib/image.ts` has the same logic for other frameworks. |
-| Highlighted code | `blocks/code/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `blocks/code/code-theme.ts`. |
+| Need             | How                                                                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Icon             | `<Icon>` from `ui/icon/icon.astro`. `lucide:` names come from `ICONS` in `packages/ui/src/icons.ts`, other names fall through to `astro-icon`. A test fails on a `lucide:` name that isn't in `ICONS`. |
+| Image            | Props take `ImageMetadata` or an `ImageSource` (a URL or `{ src, width, height, srcset? }`). `ui/image/image.astro` picks between them; `lib/image.ts` has the same logic for other frameworks.        |
+| Highlighted code | `blocks/code/code.astro` renders the HTML in its slot. With an empty slot it uses Astro's `<Code>` (Shiki), themed from `blocks/code/code-theme.ts`.                                                   |
 
 ## Slots
 
@@ -118,7 +118,7 @@ Add a story for each state worth looking at, not each combination of props. The 
     - `"text"`, for a string prop that the story sets
     - `slot: "text"` and `icon: "icon"` for the story's label and icon. Icons are the ones in `packages/ui/src/icons.ts`.
 
-  The story's own props, `slot` and `icon` are the defaults. The bench renders the story at `/gallery/play/<group-id>/<story>/` and puts the values in its query, like `?variant=ghost&tone=destructive`. The story's page under `/gallery/story/` shows the defaults only.
+    The story's own props, `slot` and `icon` are the defaults. The bench renders the story at `/gallery/play/<group-id>/<story>/` and puts the values in its query, like `?variant=ghost&tone=destructive`. The story's page under `/gallery/story/` shows the defaults only.
 - Tag a story that keeps moving on its own (autoplay, a count-up) as `animated`, and one that fetches data as `live`. The tests let only `animated` stories keep moving, and never compare `live` ones as pictures.
 - Each group gets a page at `/gallery/<group-id>/`. To put several groups on one page, list them together in `src/gallery/components.ts`.
 

@@ -87,9 +87,7 @@ const onPaste = (event: ClipboardEvent) => {
 };
 </script>
 
-{#snippet segment(
-    name: PartName,
-)}
+{#snippet segment(name: PartName)}
     <input
         class="orrery__date-part"
         data-part={name}
@@ -106,9 +104,7 @@ const onPaste = (event: ClipboardEvent) => {
     >
 {/snippet}
 
-{#snippet separator(
-    text: string,
-)}
+{#snippet separator(text: string)}
     <span class="orrery__date-sep" aria-hidden="true">{text}</span>
 {/snippet}
 

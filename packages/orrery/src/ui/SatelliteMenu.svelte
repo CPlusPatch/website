@@ -127,19 +127,12 @@ export const setAvailable = (on: boolean): void => {
 };
 </script>
 
-{#snippet seg(
-    orbit: OrbitClass | "rest",
-    count: number,
-)}
+{#snippet seg(orbit: OrbitClass | "rest", count: number)}
     <!-- biome-ignore format: Whitespace between the elements would be rendered. -->
     <span class="orrery__satellite-seg orrery__satellite-seg--{orbit}" style:--n={count} data-zero={count === 0 ? "" : undefined}></span>
 {/snippet}
 
-{#snippet cell(
-    orbit: OrbitClass,
-    count?: string,
-    zero?: boolean,
-)}
+{#snippet cell(orbit: OrbitClass, count?: string, zero?: boolean)}
     <!-- biome-ignore format: Same. -->
     <span class="orrery__satellite-cell" data-zero={zero ? "" : undefined}><i class="orrery__satellite-swatch orrery__satellite-seg--{orbit}"></i><span>{orbit.toUpperCase()}</span>{#if count !== undefined}<span class="orrery__satellite-count">{count}</span>{/if}</span>
 {/snippet}

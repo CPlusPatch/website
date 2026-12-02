@@ -83,10 +83,7 @@ const onDouble = (event: MouseEvent) => {
 };
 </script>
 
-{#snippet heading(
-    label: string,
-    count?: number,
-)}
+{#snippet heading(label: string, count?: number)}
     <div class="orrery__search-group" role="presentation">
         {label}
         {#if count !== undefined}
