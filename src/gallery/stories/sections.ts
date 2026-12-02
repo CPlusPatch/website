@@ -1,3 +1,4 @@
+import DisplayMenu from "@cpluspatch/ui/sections/display/display-menu.astro";
 import Footer from "@cpluspatch/ui/sections/footer/footer.astro";
 import Navbar from "@cpluspatch/ui/sections/navbar/navbar.astro";
 import Section from "@cpluspatch/ui/sections/section/section.astro";
@@ -11,6 +12,8 @@ import { friends } from "../../data/friends.ts";
 import jessew from "../../images/88x31s/jessew.png";
 import greg from "../../images/greg.jpg";
 import { BODY, type StoryGroup, story } from "../story.ts";
+import Stack from "../story-stack.astro";
+import { atEdge } from "./edges.ts";
 
 const NAV_LINKS = [
     { href: "/", label: "Home", active: true },
@@ -229,6 +232,41 @@ export const sections: StoryGroup[] = [
                             }),
                         ),
                     },
+                },
+            ),
+        ],
+    },
+    {
+        id: "display-menu",
+        title: "Display menu",
+        category: "sections",
+        description:
+            "Theme, look overrides and effects for the whole page, through :has(), so a pick restyles this page. Here the choices aren't saved.",
+        // One story: a second menu would share its radio names.
+        stories: [
+            story(
+                "default",
+                Stack,
+                { style: atEdge("start", "end") },
+                {
+                    children: [
+                        story("menu", DisplayMenu, {
+                            id: "story-display-menu",
+                            persist: false,
+                            effects: [
+                                {
+                                    name: "story-scanlines",
+                                    label: "Scanlines",
+                                    key: "s",
+                                },
+                                {
+                                    name: "story-cursor",
+                                    label: "Cursor trail",
+                                    fine: true,
+                                },
+                            ],
+                        }),
+                    ],
                 },
             ),
         ],

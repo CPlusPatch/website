@@ -34,10 +34,19 @@ interface Props {
     effects: DisplayEffect[];
     size?: "sm" | "default";
     collapseBelow?: "30rem" | "52rem";
+    /** Restore and save the choices across pages. Off, they last until a reload. */
+    persist?: boolean;
     class?: string;
 }
 
-const { id, effects, size, collapseBelow, class: className } = Astro.props;
+const {
+    id,
+    effects,
+    size,
+    collapseBelow,
+    persist = true,
+    class: className,
+} = Astro.props;
 
 const overrides = OVERRIDES.map((override) => {
     const [first] = override.options;
@@ -72,7 +81,7 @@ const themes = THEMES.map(({ value, label }) => ({
         labelled
         options={themes}
         value="default"
-        data-persist
+        data-persist={persist || undefined}
         data-shortcut="T"
         data-theme-select
     >
@@ -83,7 +92,11 @@ const themes = THEMES.map(({ value, label }) => ({
     </SwatchPicker>
 
     {overrides.map((override) => (
-        <DisplayRow label={override.label} key={override.key} data-persist>
+        <DisplayRow
+            label={override.label}
+            key={override.key}
+            data-persist={persist || undefined}
+        >
             <SegmentedControl
                 name={override.name}
                 label={override.label}
@@ -97,7 +110,10 @@ const themes = THEMES.map(({ value, label }) => ({
 
     <slot />
 
-    <fieldset class="display-menu__group display-menu__effects" data-persist>
+    <fieldset
+        class="display-menu__group display-menu__effects"
+        data-persist={persist || undefined}
+    >
         <legend class="display-menu__heading text-ui">Effects</legend>
         {effects.map(({ name, label, key, checked, fine, hidden }) => (
             <DisplayRow {key} {fine} {hidden}>

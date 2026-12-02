@@ -1581,6 +1581,27 @@ test("gallery pages ignore the saved Display choices", async ({ page }) => {
     }
 });
 
+test("the Display menu story restyles the page without saving", async ({
+    page,
+}) => {
+    const background = () =>
+        page.evaluate(() =>
+            getComputedStyle(document.documentElement).getPropertyValue(
+                "--color-bg",
+            ),
+        );
+    await open(page, "display-menu/default");
+    const before = await background();
+
+    await page.getByRole("button", { name: "Display" }).click();
+    await page.locator("label", { hasText: "Nord" }).click();
+
+    await expect.poll(background).not.toBe(before);
+    expect(await page.evaluate(() => localStorage.getItem("display"))).toBe(
+        null,
+    );
+});
+
 test("tabs switch panels by click and by keys", async ({ page }) => {
     await open(page, "tabs/default");
     const props = page.getByRole("tab", { name: "Props" });
