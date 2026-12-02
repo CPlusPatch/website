@@ -1,10 +1,22 @@
+import BenchBackdrops from "../../bench-backdrops.svelte";
+import BenchChip from "../../bench-chip.svelte";
 import BenchPane from "../../bench-pane.svelte";
 import BenchStage from "../../bench-stage.svelte";
 import BenchStageButtons from "../../bench-stage-buttons.svelte";
 import BenchToolbar from "../../bench-toolbar.svelte";
 import BenchWidths from "../../bench-widths.svelte";
-import { type StoryGroup, storyPath, svelteStory } from "../../story.ts";
+import { type StoryGroup, story, storyPath, svelteStory } from "../../story.ts";
+import Stack from "../../story-stack.astro";
 import { ignore, toolbar } from "./fixtures.ts";
+
+// The chip is zero tall, so a box gives its hanging label room.
+const chip = (name: string, label: string, params: Record<string, string>) =>
+    story(
+        name,
+        Stack,
+        { style: "display: flex; flex-direction: column; height: 4rem" },
+        { children: [svelteStory("chip", BenchChip, { label, params })] },
+    );
 
 export const stage: StoryGroup[] = [
     {
@@ -181,5 +193,31 @@ export const stage: StoryGroup[] = [
                 width: 320,
             }),
         ],
+    },
+    {
+        id: "bench-chip",
+        title: "Bench chip",
+        category: "gallery",
+        source: "src/gallery/bench-chip.svelte",
+        min: 12,
+        stories: [
+            chip("light", "Light", { scheme: "light" }),
+            chip("dark", "Dark", { scheme: "dark" }),
+            chip("theme", "Dracula", { theme: "dracula" }),
+        ],
+    },
+    {
+        id: "bench-backdrops",
+        title: "Bench backdrops",
+        category: "gallery",
+        source: "src/gallery/bench-backdrops.svelte",
+        min: 16,
+        stories: (["plain", "dots", "surface"] as const).map((stage) =>
+            svelteStory(stage, BenchBackdrops, {
+                stage,
+                onstage: ignore,
+                name: `bench-backdrops-${stage}`,
+            }),
+        ),
     },
 ];

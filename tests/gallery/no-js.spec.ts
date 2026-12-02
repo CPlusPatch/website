@@ -11,7 +11,7 @@ test.use({ javaScriptEnabled: false });
 for (const story of stories) {
     test(story.id, async ({ page }) => {
         await page.goto(story.path);
-        const preview = page.locator("#main .story-preview");
+        const preview = page.locator("#main .story-preview").first();
         const box = await preview.boundingBox();
         expect(box?.width, "story has width").toBeGreaterThan(0);
         expect(box?.height, "story has height").toBeGreaterThan(0);

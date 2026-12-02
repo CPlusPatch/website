@@ -4,6 +4,7 @@ import GalleryCategory from "../gallery-category.astro";
 import GalleryRail from "../gallery-rail.astro";
 import GalleryTile from "../gallery-tile.astro";
 import { CATEGORIES, type StoryGroup, story } from "../story.ts";
+import StoryCell from "../story-cell.astro";
 import Stack from "../story-stack.astro";
 
 const preview = story("preview", Button, {}, { slot: "Button" });
@@ -128,6 +129,29 @@ export const galleryIndex: StoryGroup[] = [
                     counts: { forms: 2, showcase: 1 },
                 },
             }),
+        ],
+    },
+    {
+        id: "story-cell",
+        title: "Story cell",
+        category: "gallery",
+        min: 20,
+        stories: [
+            story("default", StoryCell, { group: "sample", story: preview }),
+            story(
+                "tagged",
+                StoryCell,
+                {
+                    group: "sample",
+                    story: story(
+                        "tagged",
+                        Button,
+                        {},
+                        { slot: "Button", tags: ["animated"] },
+                    ),
+                },
+                { title: "With tags" },
+            ),
         ],
     },
 ];

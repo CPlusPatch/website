@@ -5,6 +5,7 @@ import BenchControls from "../../bench-controls.svelte";
 import BenchInspector from "../../bench-inspector.svelte";
 import BenchLook from "../../bench-look.svelte";
 import BenchProps from "../../bench-props.svelte";
+import BenchSheet from "../../bench-sheet.svelte";
 import BenchTags from "../../bench-tags.svelte";
 import BenchTiles from "../../bench-tiles.svelte";
 import type { Control } from "../../controls.ts";
@@ -12,11 +13,13 @@ import { DEFAULT_LOOK } from "../../look.ts";
 import PortView from "../../port-view.svelte";
 import SchemeSwitch from "../../scheme-switch.astro";
 import { type StoryGroup, story, svelteStory } from "../../story.ts";
+import Stack from "../../story-stack.astro";
 import {
     anchor,
     buttonPreview,
     buttonsDefault,
     control,
+    groups,
     ignore,
     inspector,
     sizes,
@@ -24,6 +27,38 @@ import {
     variant,
     widgets,
 } from "./fixtures.ts";
+
+/** The box a sheet sits in. `contain: layout` makes it the sheet's container. */
+const BOX =
+    "position: relative; contain: layout; overflow: hidden; width: 100%; height: 30rem; border: var(--border-width) dashed var(--color-border); --bottom-sheet-viewport: 100%;";
+
+// Svelte stories render without hydrating, so this is the sheet before its script runs.
+const sheet = story(
+    "before-script",
+    Stack,
+    { style: BOX },
+    {
+        title: "Before the script runs",
+        children: [
+            svelteStory("sheet", BenchSheet, {
+                title: "Buttons",
+                description: "Buttons, and links that look like them.",
+                sources,
+                site: false,
+                tags: [],
+                groups,
+                group: sizes,
+                current: {
+                    group: "button-size",
+                    story: "spinning",
+                    query: "",
+                },
+                onpick: ignore,
+                ...inspector,
+            }),
+        ],
+    },
+);
 
 export const inspectorGroups: StoryGroup[] = [
     {
@@ -105,6 +140,14 @@ export const inspectorGroups: StoryGroup[] = [
                 ...inspector,
             }),
         ],
+    },
+    {
+        id: "bench-sheet",
+        title: "Bench sheet",
+        category: "gallery",
+        source: "src/gallery/bench-sheet.svelte",
+        min: 24,
+        stories: [sheet],
     },
     {
         id: "bench-about",
