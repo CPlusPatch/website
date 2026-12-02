@@ -58,10 +58,12 @@ test("the scheme switch changes the page's colours", async ({ page }) => {
 
 test("the index shows every component, and no filter", async ({ page }) => {
     await page.goto("/gallery/");
-    await expect(page.locator(".gallery-filter")).toBeHidden();
+    await expect(
+        page.locator(".gallery-index__rail .gallery-rail__search"),
+    ).toBeHidden();
     await expect(page.locator(".gallery-index__empty")).toBeHidden();
-    const cards = page.locator(".gallery-card");
-    await expect(page.locator(".gallery-card:visible")).toHaveCount(
+    const cards = page.locator("[data-search]");
+    await expect(page.locator("[data-search]:visible")).toHaveCount(
         await cards.count(),
     );
 });

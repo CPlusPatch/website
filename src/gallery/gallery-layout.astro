@@ -31,9 +31,11 @@ interface Props {
      * No bar, width cap or page padding: the page fills the viewport and
      * carries its own bar, with the Components menu (gallery-menu.astro) and
      * the light and dark switch (scheme-switch.astro). The skip link goes to
-     * its `#stage`. Ignores `sidebar` and `menu`.
+     * its `#stage`, unless `skipTo` says another. Ignores `sidebar` and `menu`.
      */
     bare?: boolean;
+    /** The skip link's target id. A `bare` page's is `stage`, the others' `main`. */
+    skipTo?: string;
 }
 
 const {
@@ -43,6 +45,7 @@ const {
     sidebar = true,
     menu = false,
     bare = false,
+    skipTo = bare ? "stage" : "main",
 } = Astro.props;
 
 // A name for <main>: the bench's frame has one too, and landmarks must differ.
@@ -53,7 +56,7 @@ const main = title ?? "Component gallery";
     title={title ? `${title} · Component gallery` : "Component gallery"}
     {description}
     noindex
-    skipTo={bare ? "stage" : "main"}
+    {skipTo}
     savedDisplay={false}
 >
     {/* The page's own scheme, before first paint. */}

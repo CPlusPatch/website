@@ -1,6 +1,5 @@
 ---
-import Badge from "@cpluspatch/ui/ui/badge/badge.astro";
-import Input from "@cpluspatch/ui/ui/input/input.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
 import { Icon } from "astro-icon/components";
 import {
     categories,
@@ -12,16 +11,17 @@ import {
     tagsOf,
 } from "../../gallery/components.ts";
 import GalleryLayout from "../../gallery/gallery-layout.astro";
+import GalleryRail from "../../gallery/gallery-rail.astro";
+import GalleryTile from "../../gallery/gallery-tile.astro";
+import SchemeSwitch from "../../gallery/scheme-switch.astro";
 import { groups } from "../../gallery/stories/index.ts";
 import { storyTitle } from "../../gallery/story.ts";
-import StoryNode from "../../gallery/story-node.astro";
 
 /**
- * The gallery's front page: every component, by category, each a card with
- * a small live preview of its first story that links to its page.
+ * The gallery's front page, as a thumbnail index: a bar, a rail of the
+ * categories with the filter, and a grid of every component as a tile with a
+ * small live preview of its first story. It fills the viewport like the bench.
  */
-const plural = (n: number, one: string, many = `${one}s`) =>
-    `${n} ${n === 1 ? one : many}`;
 const stories = groups.reduce((n, group) => n + group.stories.length, 0);
 
 // The gallery used to be one page, with each group at /gallery/#<group-id>.
@@ -35,9 +35,10 @@ const moved = Object.fromEntries(
 );
 
 /**
- * What the filter matches a card on, lowercased: its names, its groups' and
+ * What the filter matches a tile on, lowercased: its names, its groups' and
  * stories' names and titles (so "autoplay" finds the carousel), its files,
- * its tags and its category.
+ * its tags and its category. Tiles show no description or badge, so "site
+ * only" is only here.
  */
 const searchText = (component: GalleryComponent, category: string) =>
     [
@@ -59,11 +60,19 @@ const searchText = (component: GalleryComponent, category: string) =>
     ]
         .join(" ")
         .toLowerCase();
+
+const railCategories = categories.map(({ id, title, icon, components }) => ({
+    id,
+    title,
+    icon,
+    count: components.length,
+}));
 ---
 
 <GalleryLayout
     description="The UI components this site is built from, with their variants and states."
-    sidebar={false}
+    bare
+    skipTo="sheet"
 >
     {/* Sends an old link to a group on to the page it is on now. */}
     <script is:inline define:vars={{ moved }}>
@@ -71,209 +80,298 @@ const searchText = (component: GalleryComponent, category: string) =>
     if (to) location.replace(to);
     </script>
 
-    <header class="gallery-index__hero stack">
-        <h1 class="text-headline">Components</h1>
-        <p class="gallery-index__intro">
-            The building blocks of this site, most of them from{" "}
-            <code>packages/ui</code>. Pick one to see all its stories.
-        </p>
-        <p class="text-meta">
-            {`${plural(components.length, "component")} · ${plural(stories, "story", "stories")}`}
-        </p>
-        {/* A script's control: hidden until it runs. */}
-        <search class="gallery-filter" hidden>
-            <Input
-                class="gallery-filter__input"
-                type="search"
-                label="Filter components"
-                placeholder="Filter by name, story, file or tag (/)"
-                aria-keyshortcuts="/"
-                aria-describedby="gallery-filter-status"
-            />
-            <p
-                class="gallery-filter__status text-meta"
-                id="gallery-filter-status"
-                role="status"
-            ></p>
-        </search>
-        {/*
-         * Shown as soon as it is parsed when there is JS, rather than when the
-         * module below runs, which pushed everything under it down after the
-         * first paint. What was typed by then is applied once it runs.
-         */}
-        <script is:inline>
-        document.currentScript.previousElementSibling.hidden = false;
-        </script>
-    </header>
-
-    {categories.map((category) => (
-        <section class="gallery-index__category" aria-labelledby={category.id}>
-            <header class="gallery-index__category-header">
-                <h2 class="text-heading" id={category.id}>
-                    <Icon name={category.icon} aria-hidden="true" />
-                    {category.title}
-                </h2>
-                <p class="text-meta" data-count={category.components.length}>
-                    {plural(category.components.length, "component")}
+    <div class="gallery-index">
+        <header class="gallery-index__bar">
+            <div class="gallery-index__lead">
+                <Button
+                    href="/gallery/"
+                    variant="ghost"
+                    tone="neutral"
+                    size="icon"
+                    aria-label="Component gallery"
+                    aria-current="page"
+                >
+                    <Icon name="lucide:layout-grid" aria-hidden="true" />
+                </Button>
+                <h1 class="gallery-index__title">Components</h1>
+            </div>
+            <div class="gallery-index__actions">
+                <p class="gallery-index__hint">
+                    Pick one to open it on the bench.
                 </p>
-            </header>
-            <ul class="gallery-index__grid">
-                {category.components.map((component) => {
-                    const first = component.groups[0]?.stories[0];
-                    if (!first) {
-                        throw new Error(`${component.id} has no stories`);
-                    }
+                <SchemeSwitch />
+            </div>
+        </header>
 
-                    return (
-                        <li
-                            class="gallery-card"
-                            data-search={searchText(component, category.title)}
-                        >
-                            {/* Where /gallery/#<group-id> lands without JS. */}
-                            {component.groups.map((group) => (
-                                <span
-                                    class="gallery-card__anchor"
-                                    id={group.id}
-                                />
-                            ))}
-                            <div class="gallery-card__thumb" inert>
-                                <div class="gallery-card__preview">
-                                    <StoryNode story={first} />
-                                </div>
-                            </div>
-                            <div class="gallery-card__body stack">
-                                <h3 class="gallery-card__title text-subheading">
-                                    <a href={`/gallery/${component.id}/`}>
-                                        {component.title}
-                                    </a>
-                                </h3>
-                                {component.description && (
-                                    <p class="gallery-card__description text-body-sm">
-                                        {component.description}
-                                    </p>
-                                )}
-                                <p class="gallery-card__meta text-meta cluster">
-                                    <span>
-                                        {plural(
-                                            storyCount(component),
-                                            "story",
-                                            "stories",
+        <div class="gallery-index__columns">
+            <GalleryRail
+                class="gallery-index__rail"
+                categories={railCategories}
+                components={components.length}
+                {stories}
+            />
+
+            <div class="gallery-index__sheet" id="sheet">
+                {categories.map((category) => (
+                    <section
+                        class="gallery-index__category"
+                        id={category.id}
+                        aria-labelledby={`${category.id}-title`}
+                    >
+                        <header class="gallery-index__category-header">
+                            <h2
+                                class="gallery-index__category-title"
+                                id={`${category.id}-title`}
+                            >
+                                <Icon name={category.icon} aria-hidden="true" />
+                                {category.title}
+                            </h2>
+                            <p class="gallery-index__category-count">
+                                <span data-n>{category.components.length}</span>
+                                <span class="visually-hidden" data-unit>
+                                    {category.components.length === 1
+                                        ? " component"
+                                        : " components"}
+                                </span>
+                            </p>
+                        </header>
+                        <ul class="gallery-index__grid">
+                            {category.components.map((component) => {
+                                const first = component.groups[0]?.stories[0];
+                                if (!first) {
+                                    throw new Error(
+                                        `${component.id} has no stories`,
+                                    );
+                                }
+
+                                return (
+                                    <li
+                                        data-search={searchText(
+                                            component,
+                                            category.title,
                                         )}
-                                    </span>
-                                    {origin(component) === "site" && (
-                                        <Badge
-                                            variant="outline"
-                                            tone="secondary"
-                                            size="sm"
-                                        >
-                                            site only
-                                        </Badge>
-                                    )}
-                                </p>
-                            </div>
-                        </li>
-                    );
-                })}
-            </ul>
-        </section>
-    ))}
-    <p class="gallery-index__empty" hidden>
-        No component matches that. Try fewer words, or clear the filter with
-        Escape.
-    </p>
+                                    >
+                                        <GalleryTile
+                                            href={`/gallery/${component.id}/`}
+                                            title={component.title}
+                                            count={storyCount(component)}
+                                            story={first}
+                                            anchors={component.groups.map(
+                                                (group) => group.id,
+                                            )}
+                                        />
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </section>
+                ))}
+                <p class="gallery-index__empty" hidden>
+                    No component matches that. Try fewer words, or clear the
+                    filter with Escape.
+                </p>
+            </div>
+        </div>
+    </div>
 </GalleryLayout>
 
 <script>
-// The filter: hides the cards that don't have every word typed, and the
-// categories left empty, and says how many are left.
-const filter = document.querySelector<HTMLElement>(".gallery-filter");
-const input = filter?.querySelector("input");
-const status = filter?.querySelector(".gallery-filter__status");
+// The filter hides the tiles that don't have every word typed and the
+// categories left empty, and counts what's left. The rail marks the
+// category in view.
+const rail = document.querySelector<HTMLElement>(".gallery-rail");
+const input = rail?.querySelector("input");
+const status = rail?.querySelector('[role="status"]');
 const empty = document.querySelector<HTMLElement>(".gallery-index__empty");
-const cards = [...document.querySelectorAll<HTMLElement>("[data-search]")];
-const categories = [
+const tiles = [...document.querySelectorAll<HTMLElement>("[data-search]")];
+const sections = [
     ...document.querySelectorAll<HTMLElement>(".gallery-index__category"),
 ];
 
-if (filter && input && status && empty) {
+const setCount = (counter: Element | null, n: number) => {
+    const number = counter?.querySelector("[data-n]");
+    const unit = counter?.querySelector("[data-unit]");
+    if (!number || !unit) return;
+
+    number.textContent = String(n);
+    unit.textContent = n === 1 ? " component" : " components";
+};
+
+const linkOf = (section: Element) =>
+    rail?.querySelector<HTMLElement>(`[data-category="${section.id}"]`) ?? null;
+
+if (rail && input && status && empty) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const apply = () => {
         const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
         let shown = 0;
-        for (const card of cards) {
-            const text = card.dataset.search ?? "";
-            card.hidden = !words.every((word) => text.includes(word));
-            if (!card.hidden) shown++;
+        for (const tile of tiles) {
+            const text = tile.dataset.search ?? "";
+            tile.hidden = !words.every((word) => text.includes(word));
+            if (!tile.hidden) shown++;
         }
-        for (const category of categories) {
-            category.hidden = !category.querySelector(
+        for (const section of sections) {
+            const left = section.querySelectorAll(
                 "[data-search]:not([hidden])",
+            ).length;
+            section.hidden = left === 0;
+            setCount(
+                section.querySelector(".gallery-index__category-count"),
+                left,
             );
+            const link = linkOf(section);
+            setCount(link?.querySelector(".gallery-rail__count") ?? null, left);
+            link?.toggleAttribute("data-empty", left === 0);
         }
         empty.hidden = shown > 0;
+        // No category is on the page to be in.
+        if (shown === 0) {
+            for (const link of rail.querySelectorAll("[aria-current]")) {
+                link.removeAttribute("aria-current");
+            }
+        }
         // Said once typing stops, not at every key.
         clearTimeout(timer);
         timer = setTimeout(() => {
             status.textContent = words.length
-                ? `${shown} of ${cards.length} components`
+                ? `${shown} of ${tiles.length} components`
                 : "";
         }, 400);
     };
+    // Escape clears the field and fires this too (SearchField).
     input.addEventListener("input", apply);
-    input.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && input.value) {
-            input.value = "";
-            apply();
-        }
-    });
-    // "/" from anywhere but a field jumps to the filter.
-    document.addEventListener("keydown", (e) => {
-        if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-        const target = e.target as HTMLElement;
-        if (target.closest("input, textarea, select, [contenteditable]"))
-            return;
-        e.preventDefault();
-        input.focus();
-    });
-    filter.hidden = false;
     // A value the browser kept from before going back
     if (input.value) apply();
+
+    // The category in view is the first one in a band near the top.
+    const mark = (section: Element) => {
+        for (const link of rail.querySelectorAll("[data-category]")) {
+            if (link === linkOf(section)) {
+                link.setAttribute("aria-current", "true");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        }
+    };
+    const inBand = new Set<Element>();
+    // Events that start a scroll of the reader's own, unlike a link's jump.
+    const READER_SCROLLS = ["wheel", "touchmove", "keydown"] as const;
+    /*
+     * A clicked category stays marked until the reader scrolls on their own:
+     * the last ones can't reach the band, as the page ends first.
+     */
+    let locked = false;
+    const observer = new IntersectionObserver(
+        (entries) => {
+            for (const { target, isIntersecting } of entries) {
+                if (isIntersecting) inBand.add(target);
+                else inBand.delete(target);
+            }
+            const first = sections.find((section) => inBand.has(section));
+            if (first && !locked) mark(first);
+        },
+        { rootMargin: "-25% 0px -65% 0px" },
+    );
+    for (const section of sections) observer.observe(section);
+    rail.addEventListener("click", (event) => {
+        const link = (event.target as Element).closest<HTMLElement>(
+            "[data-category]",
+        );
+        const section = sections.find((s) => s.id === link?.dataset.category);
+        if (!section) return;
+
+        mark(section);
+        locked = true;
+        const unlock = () => {
+            locked = false;
+            for (const type of READER_SCROLLS) {
+                removeEventListener(type, unlock);
+            }
+        };
+        for (const type of READER_SCROLLS) {
+            addEventListener(type, unlock, { passive: true });
+        }
+    });
 }
 </script>
 
 <style>
-.gallery-index__hero {
-    --stack-gap: var(--space-sm);
-
-    padding-block: var(--space-md) 0;
-
-    h1,
-    p {
-        margin: 0;
-    }
+.gallery-index {
+    /* The bench's first two columns, so the bar's divider meets the rail's edge. */
+    --index-columns: minmax(12rem, 16rem) minmax(0, 1fr);
 }
 
-.gallery-index__intro {
-    max-width: 60ch;
+:global(html):has(.gallery-index) {
+    /* Anchors land below the sticky bar. */
+    scroll-padding-block-start: calc(var(--header-height) + var(--space-md));
+}
+
+/* Sticky, like the bench's bar, with the same columns as the page under it. */
+.gallery-index__bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    display: grid;
+    grid-template-columns: var(--index-columns);
+    height: var(--header-height);
+    box-sizing: border-box;
+    background-color: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.gallery-index__lead,
+.gallery-index__actions {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.gallery-index__lead {
+    gap: var(--space-xs);
+    padding-inline: var(--space-sm);
+    border-inline-end: var(--border-width) solid var(--border-color);
+}
+
+.gallery-index__title {
+    min-width: 0;
+    margin: 0;
+    font: var(--type-body-strong);
+    font-size: var(--font-size-base);
+    white-space: nowrap;
+}
+
+.gallery-index__actions {
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-inline: var(--space-md);
+}
+
+.gallery-index__hint {
+    min-width: 0;
+    margin: 0;
+    font-size: var(--font-size-sm);
     color: var(--color-text-muted);
 }
 
-/* The filter's line under the intro, once its script has shown it. */
-.gallery-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-xs) var(--space-sm);
-    margin-top: var(--space-sm);
-
-    &[hidden] {
-        display: none;
-    }
+.gallery-index__columns {
+    display: grid;
+    grid-template-columns: var(--index-columns);
+    align-items: start;
 }
 
-.gallery-filter__input {
-    flex: 1 1 16rem;
-    max-width: 28rem;
+/* Under the bar, as tall as what is left of the window; it scrolls on its own. */
+.gallery-index :global(.gallery-index__rail) {
+    position: sticky;
+    top: var(--header-height);
+    height: calc(100dvh - var(--header-height));
+}
+
+.gallery-index__sheet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-width: 0;
+    padding: var(--space-md-lg);
 }
 
 .gallery-index__empty {
@@ -291,143 +389,78 @@ if (filter && input && status && empty) {
     }
 }
 
-/* A full-strength heading on a solid rule, clear over the page. */
 .gallery-index__category-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-md);
     padding-bottom: var(--space-sm);
-    border-bottom: 2px solid var(--color-border-strong);
+    border-bottom: var(--border-width) solid var(--color-border-strong);
+}
 
-    h2 {
-        display: flex;
-        align-items: center;
-        gap: var(--space-sm);
-        margin: 0;
+.gallery-index__category-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: 1.3;
 
-        svg {
-            color: var(--color-primary);
-        }
+    svg {
+        flex-shrink: 0;
+        color: var(--color-primary);
     }
+}
 
-    p {
-        margin: 0;
-    }
+.gallery-index__category-count {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
 }
 
 .gallery-index__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
     gap: var(--space-md);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-/* The whole card is the link: the title's ::after stretches over it. */
-.gallery-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    /*
-     * Off-screen cards skip layout and paint until scrolled near. Each is
-     * about as tall at every width, so the page keeps its height meanwhile.
-     */
-    content-visibility: auto;
-    contain-intrinsic-size: auto 230px;
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--border-color);
-    border-radius: var(--radius);
-    transition: border-color var(--transition);
-
-    &:hover,
-    &:focus-within {
-        border-color: var(--color-primary);
+/* Narrow: one column, with the rail a block under the bar. */
+@container (width < 52rem) {
+    .gallery-index__bar {
+        display: flex;
     }
 
-    &[hidden] {
+    .gallery-index__lead {
+        flex: 1;
+        border-inline-end: 0;
+    }
+
+    .gallery-index__hint {
         display: none;
     }
-}
 
-.gallery-card__anchor {
-    position: absolute;
-    top: 0;
-}
-
-/* A scaled-down preview, centred and cut to the card: a glimpse, not a working copy. */
-.gallery-card__thumb {
-    --thumb-scale: 0.7;
-
-    position: relative;
-    height: 8.5rem;
-    background-color: var(--color-bg);
-    background-image: radial-gradient(
-        color-mix(in oklab, var(--color-text) 16%, transparent) 1px,
-        transparent 1px
-    );
-    background-size: 12px 12px;
-    overflow: hidden;
-    border-bottom: var(--border-width) solid var(--border-color);
-    contain: paint;
-}
-
-/* Full size, then scaled to fit, so it centres in the whole thumbnail. */
-.gallery-card__preview {
-    container-type: inline-size;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: calc(100% / var(--thumb-scale));
-    height: calc(100% / var(--thumb-scale));
-    padding: var(--space-md);
-    box-sizing: border-box;
-    transform: scale(var(--thumb-scale));
-    transform-origin: top left;
-}
-
-.gallery-card__body {
-    --stack-gap: var(--space-xs);
-
-    padding: var(--space-sm) var(--space-md) var(--space-md);
-
-    p {
-        margin: 0;
+    .gallery-index__columns {
+        grid-template-columns: minmax(0, 1fr);
     }
-}
 
-.gallery-card__title {
-    margin: 0;
-
-    a {
-        color: inherit;
-        text-decoration: none;
-
-        &:hover {
-            color: var(--color-primary);
-            background-color: transparent;
-        }
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-        }
+    .gallery-index :global(.gallery-index__rail) {
+        position: static;
+        height: auto;
     }
-}
 
-.gallery-card__description {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--color-text-muted);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-}
+    .gallery-index__sheet {
+        padding: var(--space-md);
+    }
 
-.gallery-card__meta {
-    margin-top: auto;
+    .gallery-index__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 </style>

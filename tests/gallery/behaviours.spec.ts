@@ -164,11 +164,11 @@ test("code copies to the clipboard", async ({ page, context }) => {
 });
 
 test.describe("the index's filter", () => {
-    test("narrows the cards by every word, and Escape clears it", async ({
+    test("narrows the tiles by every word, and Escape clears it", async ({
         page,
     }) => {
         await page.goto("/gallery/");
-        const cards = page.locator(".gallery-card:visible");
+        const cards = page.locator("[data-search]:visible");
         const all = await cards.count();
         const input = page.getByRole("searchbox", {
             name: "Filter components",
@@ -197,6 +197,28 @@ test.describe("the index's filter", () => {
         await expect(page.locator(".gallery-index__empty")).toBeHidden();
     });
 
+    test("counts the matches in each category and dims the empty ones", async ({
+        page,
+    }) => {
+        await page.goto("/gallery/");
+        const rail = page.getByRole("navigation", { name: "Categories" });
+        const forms = rail.locator('[data-category="forms"]');
+        const toys = rail.locator('[data-category="toys"]');
+        const total = Number(await forms.locator("[data-n]").textContent());
+        const input = page.getByRole("searchbox", {
+            name: "Filter components",
+        });
+
+        await input.fill("carousel");
+        await expect(toys).toHaveAttribute("data-empty", "");
+        await expect(toys.locator("[data-n]")).toHaveText("0");
+        await expect(toys).toBeVisible();
+
+        await input.press("Escape");
+        await expect(toys).not.toHaveAttribute("data-empty");
+        await expect(forms.locator("[data-n]")).toHaveText(String(total));
+    });
+
     test("lets a / be typed into it", async ({ page }) => {
         await page.goto("/gallery/");
         const input = page.getByRole("searchbox", {
@@ -206,6 +228,30 @@ test.describe("the index's filter", () => {
         await page.keyboard.type("a/b");
         await expect(input).toHaveValue("a/b");
     });
+});
+
+test("a category link in the rail marks its category and scrolls to it", async ({
+    page,
+}) => {
+    await page.goto("/gallery/");
+    const rail = page.getByRole("navigation", { name: "Categories" });
+    const link = rail.locator('[data-category="media"]');
+    await expect(rail.locator('[aria-current="true"]')).toHaveCount(1);
+
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "true");
+    await expect(rail.locator('[aria-current="true"]')).toHaveCount(1);
+    await expect(page.locator("section#media")).toBeInViewport();
+    // The sticky bar doesn't cover its heading.
+    const covered = await page.evaluate(() => {
+        const bar = document.querySelector(".gallery-index__bar");
+        const heading = document.querySelector("#media-title");
+        return (
+            (heading?.getBoundingClientRect().top ?? 0) <
+            (bar?.getBoundingClientRect().bottom ?? 0)
+        );
+    });
+    expect(covered).toBe(false);
 });
 
 test.describe("a component's bench", () => {
