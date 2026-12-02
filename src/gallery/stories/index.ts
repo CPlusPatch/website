@@ -20,6 +20,7 @@ import { dialogs } from "./dialogs.ts";
 import { dropdowns } from "./dropdowns.ts";
 import { figures } from "./figures.ts";
 import { forms } from "./forms.ts";
+import { galleryIndex } from "./gallery-index.ts";
 import { heatmap } from "./heatmap.ts";
 import { iconList } from "./icon-list.ts";
 import { kbd } from "./kbd.ts";
@@ -99,4 +100,5 @@ export const groups: StoryGroup[] = [
     ...statusBoard,
     ...sections,
     ...bench,
+    ...galleryIndex,
 ];

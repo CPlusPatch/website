@@ -1,0 +1,284 @@
+---
+import SearchField from "@cpluspatch/ui/ui/search-field/search-field.astro";
+import { Icon } from "astro-icon/components";
+
+/**
+ * The gallery index's rail: the filter field, a link to each category with
+ * its component count, and the totals. The page's script (index.astro) runs
+ * the filter and marks the category in view. Narrow, it's a block under the
+ * bar: the field, then the categories as a row of chips.
+ */
+type Props = {
+    categories: { id: string; title: string; icon: string; count: number }[];
+    /** How many components there are, for the footer. */
+    components: number;
+    /** How many stories there are, for the footer. */
+    stories: number;
+    /** The id of the category marked as the one in view. */
+    current?: string;
+    /** The categories list's name, which differs between rails on one page. */
+    label?: string;
+    /** Distinguishes the status line's id when a page has several rails. */
+    id?: string;
+    /** A filter already typed, as the script leaves the rail: its text and what it counts. */
+    filter?: {
+        query: string;
+        status: string;
+        /** Matching components by category id, in place of each total. */
+        counts: Record<string, number>;
+    };
+    class?: string;
+};
+
+const {
+    categories,
+    components,
+    stories,
+    current,
+    label = "Categories",
+    id = "gallery-rail",
+    filter,
+    class: className,
+} = Astro.props;
+const plural = (n: number, one: string, many = `${one}s`) =>
+    `${n} ${n === 1 ? one : many}`;
+const totals = `${plural(components, "component")} · ${plural(stories, "story", "stories")}`;
+---
+
+<div class:list={["gallery-rail", className]}>
+    {/* A script's control: hidden until it runs. */}
+    <search class="gallery-rail__search" hidden>
+        <SearchField
+            label="Filter components"
+            shortcut="/"
+            value={filter?.query}
+            aria-describedby={`${id}-status`}
+        />
+        <p class="gallery-rail__status" id={`${id}-status`} role="status">
+            {filter?.status}
+        </p>
+    </search>
+    {/*
+     * Shown as soon as it is parsed when there is JS, rather than when the
+     * module runs, which pushed the rest down after the first paint. What was
+     * typed by then is applied once it runs.
+     */}
+    <script is:inline>
+    document.currentScript.previousElementSibling.hidden = false;
+    </script>
+    <nav class="gallery-rail__nav scroll-fade" aria-label={label}>
+        <ul>
+            {categories.map((category) => {
+                const count = filter
+                    ? (filter.counts[category.id] ?? 0)
+                    : category.count;
+
+                return (
+                    <li>
+                        <a
+                            class="gallery-rail__link"
+                            href={`#${category.id}`}
+                            data-category={category.id}
+                            data-total={category.count}
+                            data-empty={count === 0 ? "" : undefined}
+                            aria-current={
+                                category.id === current ? "true" : undefined
+                            }
+                        >
+                            <Icon name={category.icon} aria-hidden="true" />
+                            <span class="gallery-rail__name">
+                                {category.title}
+                            </span>
+                            <span class="gallery-rail__count">
+                                <span data-n>{count}</span>
+                                <span class="visually-hidden" data-unit>
+                                    {count === 1 ? " component" : " components"}
+                                </span>
+                            </span>
+                        </a>
+                    </li>
+                );
+            })}
+        </ul>
+    </nav>
+    <p class="gallery-rail__totals">{totals}</p>
+</div>
+
+<style>
+.gallery-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--space-sm);
+    overflow-y: auto;
+    font-size: var(--font-size-sm);
+    background-color: var(--color-surface);
+    border-inline-end: var(--border-width) solid var(--border-color);
+
+    /* The field and the status read as one unit, apart from the list. */
+    .gallery-rail__search {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+.gallery-rail__status {
+    min-height: 1lh;
+    margin: 0;
+    padding-inline: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.gallery-rail__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gallery-rail__link {
+    /* Holds the visually hidden unit, which the chip row's scroll would not clip otherwise. */
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: var(--control-height-md);
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-text);
+    text-decoration: none;
+    border-inline-start: 2px solid transparent;
+    transition: opacity var(--transition);
+
+    /* The global link hover fills the link with the primary, which fails contrast here. */
+    @media (hover: hover) {
+        &:hover {
+            color: var(--color-text);
+            background-color: transparent;
+            border-inline-start-color: var(--color-border-strong);
+        }
+    }
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+
+    /* After :hover, so the current one keeps its fill under the pointer. */
+    &[aria-current] {
+        font-weight: 500;
+        background-color: var(--color-surface-raised);
+        border-inline-start-color: var(--color-primary);
+    }
+
+    /* The raised fill is lighter than the rail, which some themes' muted text can't take. */
+    &[aria-current] .gallery-rail__count {
+        color: var(--color-text);
+    }
+
+    /* Still a link, just with nothing to show while filtering. Colour, not opacity, which fails contrast. */
+    &[data-empty] {
+        color: var(--color-text-muted);
+    }
+
+    /* Forced colours paint every link's spare border, which would mark them all. */
+    @media (forced-colors: active) {
+        forced-color-adjust: none;
+        color: LinkText;
+        border-inline-start-color: transparent;
+
+        &[aria-current] {
+            background: Highlight;
+            color: HighlightText;
+        }
+    }
+}
+
+.gallery-rail__link :global(svg) {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+.gallery-rail__name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.gallery-rail__count {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+}
+
+/* At the foot of the rail, or under the list when that is longer. */
+.gallery-rail__totals {
+    margin: auto 0 0;
+    padding: var(--space-sm) var(--space-xs) 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* Narrow: a block under the bar, with the categories as chips in a row of their own. */
+@container (width < 52rem) {
+    .gallery-rail {
+        overflow-y: visible;
+        padding: var(--space-sm) var(--space-md);
+        border-inline-end: 0;
+        border-block-end: var(--border-width) solid var(--border-color);
+    }
+
+    /* Space when empty would push the chips down; the count shows while filtering. */
+    .gallery-rail__status:empty {
+        min-height: 0;
+    }
+
+    /*
+     * Room for the focus ring, which the row would clip. The row runs to the
+     * screen's edge and fades there, so a chip past it always shows a part.
+     */
+    .gallery-rail__nav {
+        margin: calc(-1 * var(--space-xs));
+        margin-inline-end: calc(-1 * var(--space-md));
+        padding: var(--space-xs);
+        padding-inline-end: var(--space-md);
+    }
+
+    .gallery-rail__nav ul {
+        display: flex;
+        gap: var(--space-sm);
+        width: max-content;
+    }
+
+    .gallery-rail__link {
+        min-height: var(--control-height-sm);
+        padding: var(--space-xs) var(--space-sm);
+        white-space: nowrap;
+        border: var(--border-width) solid var(--color-border-strong);
+
+        &[aria-current] {
+            background-color: var(--pick-fill);
+            border-color: var(--color-primary);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                border-color: var(--color-text-muted);
+            }
+        }
+    }
+
+    .gallery-rail__link :global(svg),
+    .gallery-rail__totals {
+        display: none;
+    }
+}
+</style>
