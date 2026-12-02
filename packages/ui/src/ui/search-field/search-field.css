@@ -12,6 +12,11 @@
         position: relative;
         min-width: 0;
 
+        /* The browser's clear button is blue in every theme; Escape clears instead. */
+        .search-field__input::-webkit-search-cancel-button {
+            appearance: none;
+        }
+
         /* Room for the hint, so the text never runs under it. */
         &:has(> .search-field__hint) .search-field__input {
             padding-inline-end: calc(var(--space-sm) * 2 + 1.5rem);
