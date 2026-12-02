@@ -1,11 +1,29 @@
 .orrery {
-    .orrery__form {
-        display: grid;
-        gap: 0.625rem;
-        min-inline-size: 0;
+    /*
+     * A disabled primary drops the fill and dashes its frame, so it differs
+     * from Cancel in kind.
+     */
+    .button.button--solid:disabled {
+        border-style: dashed;
+        border-color: var(--orrery-control-frame);
+        background-color: transparent;
+        color: var(--orrery-dim);
+        opacity: 1;
     }
 
-    .orrery__form--pairs {
+    @media (max-width: 720px) {
+        &:has(.orrery__form) .orrery__panel--bottom {
+            display: none;
+        }
+    }
+}
+
+.orrery__form {
+    display: grid;
+    gap: 0.625rem;
+    min-inline-size: 0;
+
+    &.orrery__form--pairs {
         /* Tighter steppers, so a in km (9 digits for Earth) fits half a row. */
         --orrery-stepper-step: 1.5rem;
         --orrery-stepper-pad: 0.25rem;
@@ -22,249 +40,230 @@
             grid-column: 1 / -1;
         }
     }
+}
 
-    .orrery__form-hint {
-        margin: 0;
+.orrery__form-hint {
+    margin: 0;
+    color: var(--orrery-muted);
+    font-size: var(--orrery-size-sm);
+
+    /* The actions need the room, so the hint and the time bar give way. */
+    @media (max-width: 720px) {
+        display: none;
+    }
+}
+
+.orrery__form-row {
+    display: grid;
+    gap: 0.3125rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    label {
         color: var(--orrery-muted);
         font-size: var(--orrery-size-sm);
     }
+}
 
-    .orrery__form-row {
-        display: grid;
-        gap: 0.3125rem;
-        grid-template-columns: minmax(0, 1fr);
+.orrery__stepper-hint {
+    margin: 0;
+    color: var(--orrery-muted);
+    font-size: var(--orrery-size-xs);
+}
 
-        label {
-            color: var(--orrery-muted);
-            font-size: var(--orrery-size-sm);
+.orrery__stepper {
+    display: flex;
+    align-items: stretch;
+    block-size: var(--orrery-control-lg);
+    border: 1px solid var(--orrery-control-frame);
+    background-color: var(--orrery-ground);
+
+    &:focus-within {
+        outline: 2px solid var(--orrery-text);
+        outline-offset: 1px;
+    }
+
+    &:has([aria-invalid="true"]) {
+        border-color: var(--orrery-abort);
+    }
+
+    /*
+     * The unit is set smaller, so centring it would lift it off the
+     * number's baseline.
+     */
+    &:has(.orrery__stepper-unit:not(:empty))
+        > :is(input, .orrery__stepper-unit) {
+        align-self: baseline;
+        block-size: 100%;
+    }
+
+    input {
+        flex: 1;
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: 0 var(--orrery-stepper-pad, var(--space-sm));
+        border: 0;
+        outline: none;
+        background: none;
+        color: var(--orrery-text);
+        font: 400 var(--orrery-size-sm) var(--orrery-font-data);
+        font-variant-numeric: tabular-nums;
+        text-align: end;
+        appearance: textfield;
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            appearance: none;
+            margin: 0;
         }
     }
 
-    .orrery__stepper-hint {
-        margin: 0;
-        color: var(--orrery-muted);
-        font-size: var(--orrery-size-xs);
+    &.orrery__stepper--text input,
+    &.orrery__stepper--select select {
+        text-align: start;
+        font: 500 var(--orrery-size-md) var(--orrery-font-ui);
     }
 
-    .orrery__stepper {
-        display: flex;
-        align-items: stretch;
-        block-size: var(--orrery-control-lg);
-        border: 1px solid var(--orrery-control-frame);
-        background-color: var(--orrery-ground);
+    &.orrery__stepper--select {
+        position: relative;
 
-        &:focus-within {
-            outline: 2px solid var(--orrery-text);
-            outline-offset: 1px;
+        /* The caret is drawn here, so the select keeps its native menu. */
+        &::after {
+            content: "";
+            position: absolute;
+            inset-block-start: calc(50% - 0.1875rem);
+            inset-inline-end: var(--space-sm);
+            inline-size: 0.4375rem;
+            block-size: 0.4375rem;
+            border: solid var(--orrery-muted);
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg) scale(0.8);
+            pointer-events: none;
         }
 
-        &:has([aria-invalid="true"]) {
-            border-color: var(--orrery-abort);
-        }
-
-        /*
-         * The unit is set smaller, so centring it would lift it off the
-         * number's baseline.
-         */
-        &:has(.orrery__stepper-unit:not(:empty))
-            > :is(input, .orrery__stepper-unit) {
-            align-self: baseline;
-            block-size: 100%;
-        }
-
-        input {
+        select {
             flex: 1;
             inline-size: 100%;
             min-inline-size: 0;
-            padding: 0 var(--orrery-stepper-pad, var(--space-sm));
+            padding: 0 calc(var(--space-sm) * 2 + 0.4375rem) 0 var(--space-sm);
             border: 0;
             outline: none;
             background: none;
             color: var(--orrery-text);
-            font: 400 var(--orrery-size-sm) var(--orrery-font-data);
-            font-variant-numeric: tabular-nums;
-            text-align: end;
-            appearance: textfield;
+            appearance: none;
+            cursor: pointer;
 
-            &::-webkit-inner-spin-button,
-            &::-webkit-outer-spin-button {
-                appearance: none;
-                margin: 0;
-            }
-        }
-
-        &.orrery__stepper--text input,
-        &.orrery__stepper--select select {
-            text-align: start;
-            font: 500 var(--orrery-size-md) var(--orrery-font-ui);
-        }
-
-        &.orrery__stepper--select {
-            position: relative;
-
-            /* The caret is drawn here, so the select keeps its native menu. */
-            &::after {
-                content: "";
-                position: absolute;
-                inset-block-start: calc(50% - 0.1875rem);
-                inset-inline-end: var(--space-sm);
-                inline-size: 0.4375rem;
-                block-size: 0.4375rem;
-                border: solid var(--orrery-muted);
-                border-width: 0 1.5px 1.5px 0;
-                transform: rotate(45deg) scale(0.8);
-                pointer-events: none;
-            }
-
-            select {
-                flex: 1;
-                inline-size: 100%;
-                min-inline-size: 0;
-                padding: 0 calc(var(--space-sm) * 2 + 0.4375rem) 0
-                    var(--space-sm);
-                border: 0;
-                outline: none;
-                background: none;
+            option {
+                background-color: var(--orrery-panel-solid);
                 color: var(--orrery-text);
-                appearance: none;
-                cursor: pointer;
-
-                option {
-                    background-color: var(--orrery-panel-solid);
-                    color: var(--orrery-text);
-                }
             }
+        }
 
-            @media (forced-colors: active) {
-                &::after {
-                    border-color: ButtonText;
-                }
+        @media (forced-colors: active) {
+            &::after {
+                border-color: ButtonText;
             }
         }
     }
+}
 
-    .orrery__stepper-unit {
+.orrery__stepper-unit {
+    display: grid;
+    flex: none;
+    place-items: center start;
+    inline-size: calc(3ch + 0.375rem);
+    padding-inline-end: 0.375rem;
+    white-space: nowrap;
+    /*
+     * On the number's baseline exactly, the small unit and its underline
+     * read as low.
+     */
+    translate: 0 -0.1em;
+    color: var(--orrery-muted);
+    font-size: var(--orrery-size-xs);
+    font-variant-numeric: tabular-nums;
+
+    /*
+     * This rule comes after panel-parts.css, so the switch's forced colour
+     * is set again here.
+     */
+    &.orrery__unit-switch {
+        @media (forced-colors: active) {
+            color: ButtonText;
+        }
+    }
+}
+
+.orrery__stepper-step {
+    flex: none;
+    inline-size: var(--orrery-stepper-step, 1.875rem);
+    padding: 0;
+    border: solid var(--orrery-frame);
+    border-width: 0 1px 0 0;
+    background-color: var(--orrery-panel-raised);
+    color: var(--orrery-muted);
+    font-size: var(--orrery-size-md);
+    cursor: pointer;
+
+    .orrery__stepper-unit + & {
+        border-width: 0 0 0 1px;
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            color: var(--orrery-text);
+        }
+    }
+}
+
+.orrery__stepper-error {
+    display: flex;
+    gap: 0.375rem;
+    margin: 0;
+    color: var(--orrery-abort);
+    font-size: var(--orrery-size-sm);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &::before {
+        content: "!";
+        flex: none;
         display: grid;
-        flex: none;
-        place-items: center start;
-        inline-size: calc(3ch + 0.375rem);
-        padding-inline-end: 0.375rem;
-        white-space: nowrap;
-        /*
-         * On the number's baseline exactly, the small unit and its underline
-         * read as low.
-         */
-        translate: 0 -0.1em;
-        color: var(--orrery-muted);
+        place-items: center;
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin-block-start: 1px;
+        background-color: var(--orrery-abort);
+        color: var(--orrery-ground);
         font-size: var(--orrery-size-xs);
-        font-variant-numeric: tabular-nums;
-
-        /*
-         * This rule comes after panel-parts.css, so the switch's forced colour
-         * is set again here.
-         */
-        &.orrery__unit-switch {
-            @media (forced-colors: active) {
-                color: ButtonText;
-            }
-        }
+        font-weight: 700;
     }
+}
 
-    .orrery__stepper-step {
-        flex: none;
-        inline-size: var(--orrery-stepper-step, 1.875rem);
-        padding: 0;
-        border: solid var(--orrery-frame);
-        border-width: 0 1px 0 0;
+.orrery__small-button {
+    gap: 0.375rem;
+    block-size: var(--orrery-control);
+    padding: 0 0.625rem;
+    font: 500 var(--orrery-size-sm) / 1 var(--orrery-font-ui);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+
+    &:not(.button--solid, .orrery__orbit-quiet) {
+        border-color: var(--orrery-control-frame);
         background-color: var(--orrery-panel-raised);
-        color: var(--orrery-muted);
-        font-size: var(--orrery-size-md);
-        cursor: pointer;
-
-        .orrery__stepper-unit + & {
-            border-width: 0 0 0 1px;
-        }
+        color: var(--orrery-text);
 
         @media (hover: hover) {
             &:hover {
+                border-color: var(--orrery-text);
+                background-color: var(--orrery-panel-raised);
                 color: var(--orrery-text);
             }
         }
     }
 
-    .orrery__stepper-error {
-        display: flex;
-        gap: 0.375rem;
-        margin: 0;
-        color: var(--orrery-abort);
-        font-size: var(--orrery-size-sm);
-
-        &[hidden] {
-            display: none;
-        }
-
-        &::before {
-            content: "!";
-            flex: none;
-            display: grid;
-            place-items: center;
-            inline-size: 1rem;
-            block-size: 1rem;
-            margin-block-start: 1px;
-            background-color: var(--orrery-abort);
-            color: var(--orrery-ground);
-            font-size: var(--orrery-size-xs);
-            font-weight: 700;
-        }
-    }
-
-    .orrery__small-button {
-        gap: 0.375rem;
-        block-size: var(--orrery-control);
-        padding: 0 0.625rem;
-        font: 500 var(--orrery-size-sm) / 1 var(--orrery-font-ui);
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-
-        &:not(.button--solid, .orrery__orbit-quiet) {
-            border-color: var(--orrery-control-frame);
-            background-color: var(--orrery-panel-raised);
-            color: var(--orrery-text);
-
-            @media (hover: hover) {
-                &:hover {
-                    border-color: var(--orrery-text);
-                    background-color: var(--orrery-panel-raised);
-                    color: var(--orrery-text);
-                }
-            }
-        }
-    }
-
-    /*
-     * A disabled primary drops the fill and dashes its frame, so it differs
-     * from Cancel in kind.
-     */
-    .button.button--solid:disabled {
-        border-style: dashed;
-        border-color: var(--orrery-control-frame);
-        background-color: transparent;
-        color: var(--orrery-dim);
-        opacity: 1;
-    }
-
     @media (max-width: 720px) {
-        .orrery__small-button {
-            min-block-size: var(--control-height-sm);
-        }
-
-        /* The actions need the room, so the hint and the time bar give way. */
-        .orrery__form-hint {
-            display: none;
-        }
-
-        &:has(.orrery__form) .orrery__panel--bottom {
-            display: none;
-        }
+        min-block-size: var(--control-height-sm);
     }
 }

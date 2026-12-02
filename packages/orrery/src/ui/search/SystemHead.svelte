@@ -174,39 +174,39 @@ const entries = $derived.by((): [string, string][] => {
     @media (pointer: coarse), (max-width: 720px) {
         block-size: var(--control-height-sm);
     }
-}
 
-.orrery__search-button--pick {
-    border-color: var(--orrery-pick);
-    background-color: var(--orrery-pick);
-    color: var(--orrery-pick-ink);
-    font-weight: 600;
-
-    &:hover {
-        background-color: var(--orrery-pick);
-        filter: brightness(1.1);
-    }
-
-    &:disabled {
+    &.orrery__search-button--pick {
         border-color: var(--orrery-pick);
-        background: none;
-        color: var(--orrery-pick);
-        cursor: default;
-        filter: none;
+        background-color: var(--orrery-pick);
+        color: var(--orrery-pick-ink);
+        font-weight: 600;
+
+        &:hover {
+            background-color: var(--orrery-pick);
+            filter: brightness(1.1);
+        }
+
+        &:disabled {
+            border-color: var(--orrery-pick);
+            background: none;
+            color: var(--orrery-pick);
+            cursor: default;
+            filter: none;
+        }
+
+        @media (forced-colors: active) {
+            border-color: ButtonText;
+
+            &:disabled {
+                border-color: GrayText;
+            }
+        }
     }
 }
 
 @media (forced-colors: active) {
     .orrery__search-picked {
         background-color: CanvasText;
-    }
-
-    .orrery__search-button--pick {
-        border-color: ButtonText;
-
-        &:disabled {
-            border-color: GrayText;
-        }
     }
 }
 </style>

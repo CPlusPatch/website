@@ -367,26 +367,26 @@ export const setAvailable = (on: boolean): void => {
     &[data-zero] {
         display: none;
     }
-}
 
-.orrery__satellite-seg--leo {
-    --seg-colour: var(--orrery-orbit-leo);
-}
+    &.orrery__satellite-seg--leo {
+        --seg-colour: var(--orrery-orbit-leo);
+    }
 
-.orrery__satellite-seg--meo {
-    --seg-colour: var(--orrery-orbit-meo);
-}
+    &.orrery__satellite-seg--meo {
+        --seg-colour: var(--orrery-orbit-meo);
+    }
 
-.orrery__satellite-seg--geo {
-    --seg-colour: var(--orrery-orbit-geo);
-}
+    &.orrery__satellite-seg--geo {
+        --seg-colour: var(--orrery-orbit-geo);
+    }
 
-.orrery__satellite-seg--heo {
-    --seg-colour: var(--orrery-orbit-heo);
-}
+    &.orrery__satellite-seg--heo {
+        --seg-colour: var(--orrery-orbit-heo);
+    }
 
-.orrery__satellite-seg--rest {
-    --seg-colour: var(--orrery-frame);
+    &.orrery__satellite-seg--rest {
+        --seg-colour: var(--orrery-frame);
+    }
 }
 
 .orrery__satellite-swatch {
@@ -505,7 +505,6 @@ export const setAvailable = (on: boolean): void => {
     overflow-wrap: anywhere;
     text-wrap: balance;
 
-    /* biome-ignore lint/style/noDescendingSpecificity: the rule it's flagged against styles .orrery__satellite-bar, not this */
     & + & {
         margin-block-start: -0.125rem;
         padding-block-start: 0;

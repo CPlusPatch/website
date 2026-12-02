@@ -120,6 +120,12 @@ const labelled = $derived(
         inset-block-start: 50%;
         transform: translate(-50%, -50%);
     }
+
+    &::before {
+        @media (forced-colors: active) {
+            border-color: CanvasText;
+        }
+    }
 }
 
 /* Each mark sits at its --at, from 0 to 1 along the free track. */
@@ -152,12 +158,12 @@ const labelled = $derived(
         outline: 2px solid var(--orrery-text);
         outline-offset: 2px;
     }
-}
 
-.orrery__search-rail-mark--craft {
-    inline-size: 3px;
-    block-size: 20px;
-    border-radius: 0;
+    &.orrery__search-rail-mark--craft {
+        inline-size: 3px;
+        block-size: 20px;
+        border-radius: 0;
+    }
 }
 
 .orrery__search-rail-track .orrery__search-rail-grid {
@@ -192,10 +198,6 @@ const labelled = $derived(
 
     .orrery__search-rail-mark[data-active] {
         outline-color: Highlight;
-    }
-
-    .orrery__search-rail-track::before {
-        border-color: CanvasText;
     }
 
     .orrery__search-rail-track .orrery__search-rail-grid {

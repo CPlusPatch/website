@@ -150,18 +150,18 @@ const opens = $derived(
     @media (pointer: coarse), (max-width: 720px) {
         min-block-size: 2.5rem;
     }
-}
 
-.orrery__search-row--nested {
-    padding-inline-start: calc(var(--orrery-pad) + 1.5rem);
-}
+    &.orrery__search-row--nested {
+        padding-inline-start: calc(var(--orrery-pad) + 1.5rem);
+    }
 
-.orrery__search-row--two {
-    min-block-size: 2.75rem;
-    padding-block: 0.25rem;
+    &.orrery__search-row--two {
+        min-block-size: 2.75rem;
+        padding-block: 0.25rem;
 
-    @media (pointer: coarse), (max-width: 720px) {
-        min-block-size: 3rem;
+        @media (pointer: coarse), (max-width: 720px) {
+            min-block-size: 3rem;
+        }
     }
 }
 

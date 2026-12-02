@@ -207,10 +207,10 @@ $effect(() => {
             background: var(--orrery-panel-raised);
         }
     }
-}
 
-.orrery__orbit-chip--more {
-    color: var(--orrery-muted);
+    &.orrery__orbit-chip--more {
+        color: var(--orrery-muted);
+    }
 }
 
 .orrery__orbit-chip-marker {

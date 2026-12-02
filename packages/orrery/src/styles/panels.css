@@ -1,53 +1,51 @@
-.orrery {
-    /* Clicks between the controls reach the canvas. */
-    .orrery__panel {
-        position: absolute;
-        z-index: 1;
-        display: flex;
-        gap: var(--space-sm);
-        padding: var(--orrery-inset);
-        pointer-events: none;
+.orrery .dialog,
+.orrery__scenarios {
+    border: 1px solid var(--orrery-frame);
+    border-radius: 0;
+    background-color: var(--orrery-panel-solid);
+    backdrop-filter: none;
+    box-shadow: none;
+}
 
-        &[hidden] {
-            display: none;
-        }
+/* Clicks between the controls reach the canvas. */
+.orrery__panel {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    gap: var(--space-sm);
+    padding: var(--orrery-inset);
+    pointer-events: none;
 
-        .orrery--bare & {
-            display: none;
-        }
-
-        > * {
-            pointer-events: auto;
-        }
-
-        > :not(
-                .orrery__notices,
-                .orrery__crumbs,
-                .orrery__scenarios,
-                .orrery__spacer,
-                .orrery__hud-scale,
-                .orrery__clock
-            ),
-        .orrery__notices > * {
-            border: 1px solid var(--orrery-frame);
-            border-radius: 0;
-            background-color: var(--orrery-panel);
-            backdrop-filter: blur(6px);
-            box-shadow: none;
-        }
+    &[hidden] {
+        display: none;
     }
 
-    .dialog,
-    .orrery__scenarios {
+    .orrery--bare & {
+        display: none;
+    }
+
+    > * {
+        pointer-events: auto;
+    }
+
+    > :not(
+            .orrery__notices,
+            .orrery__crumbs,
+            .orrery__scenarios,
+            .orrery__spacer,
+            .orrery__hud-scale,
+            .orrery__clock
+        ),
+    .orrery__notices > * {
         border: 1px solid var(--orrery-frame);
         border-radius: 0;
-        background-color: var(--orrery-panel-solid);
-        backdrop-filter: none;
+        background-color: var(--orrery-panel);
+        backdrop-filter: blur(6px);
         box-shadow: none;
     }
 
     /* Above the side panels, so a long notice covers them instead. */
-    .orrery__panel--top {
+    &.orrery__panel--top {
         z-index: 2;
         inset-block-start: 0;
         inset-inline: 0;
@@ -55,7 +53,7 @@
         align-items: flex-start;
     }
 
-    .orrery__panel--bottom {
+    &.orrery__panel--bottom {
         inset-block-end: 0;
         inset-inline: 0;
         flex-wrap: wrap;
@@ -64,7 +62,7 @@
         padding: 0;
     }
 
-    .orrery__panel--hud {
+    &.orrery__panel--hud {
         inset-block-end: var(--orrery-bottom-space);
         inset-inline-start: 0;
         display: grid;
@@ -77,12 +75,7 @@
         );
     }
 
-    .orrery__spacer {
-        flex: 1;
-        pointer-events: none;
-    }
-
-    .orrery__panel--right {
+    &.orrery__panel--right {
         inset-block: var(--orrery-top-space) var(--orrery-bottom-space);
         inset-inline-end: 0;
         flex-direction: column;
@@ -91,12 +84,12 @@
         inline-size: min(var(--orrery-side-width), 100%);
     }
 
-    @media (max-width: 720px) {
-        /*
-         * A sheet above the time bar, that stops under the top bar on a short
-         * screen.
-         */
-        .orrery__panel--right {
+    /*
+     * A sheet above the time bar, that stops under the top bar on a short
+     * screen.
+     */
+    &.orrery__panel--right {
+        @media (max-width: 720px) {
             inset-inline: 0;
             justify-content: flex-end;
             align-items: stretch;
@@ -109,8 +102,10 @@
                 var(--orrery-inset)
             );
         }
+    }
 
-        .orrery__panel--hud {
+    &.orrery__panel--hud {
+        @media (max-width: 720px) {
             inset: 0;
             grid-template-columns: auto minmax(0, 1fr) auto auto;
             grid-template-rows: auto minmax(0, 1fr) auto;
@@ -126,9 +121,14 @@
                 env(safe-area-inset-right, 0px)
             );
         }
+    }
+}
 
-        .orrery__spacer {
-            display: none;
-        }
+.orrery__spacer {
+    flex: 1;
+    pointer-events: none;
+
+    @media (max-width: 720px) {
+        display: none;
     }
 }
