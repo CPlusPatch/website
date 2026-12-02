@@ -13,34 +13,34 @@
         gap: var(--space-xs);
         min-width: 0;
 
-        .control-row__header {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: var(--space-sm);
-        }
-
-        .control-row__label {
-            font: var(--type-label);
-            color: var(--color-text);
-
-            &.control-row__label--mono {
-                font-family: var(--font-mono);
-            }
-        }
-
-        .control-row__value,
-        .control-row__note {
-            font-family: var(--font-mono);
-            font-size: var(--font-size-xs);
-            font-variant-numeric: tabular-nums;
-            color: var(--color-text-muted);
-            text-align: end;
-        }
-
         /* Dims the control only; the header stays readable. */
         &.control-row--disabled .control-row__control:not(:has(:disabled)) {
             opacity: 0.5;
         }
+    }
+
+    .control-row__header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-sm);
+    }
+
+    .control-row__label {
+        font: var(--type-label);
+        color: var(--color-text);
+
+        &.control-row__label--mono {
+            font-family: var(--font-mono);
+        }
+    }
+
+    .control-row__value,
+    .control-row__note {
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+        text-align: end;
     }
 }

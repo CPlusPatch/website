@@ -25,11 +25,6 @@
             justify-self: start;
         }
 
-        .display-row__label {
-            grid-area: label;
-            color: var(--color-text-muted);
-        }
-
         > .display-key {
             grid-area: key;
         }
@@ -53,5 +48,10 @@
                 display: none;
             }
         }
+    }
+
+    .display-row__label {
+        grid-area: label;
+        color: var(--color-text-muted);
     }
 }

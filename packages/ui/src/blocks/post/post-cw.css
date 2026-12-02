@@ -41,57 +41,53 @@
             }
         }
 
-        .post-cw__text {
-            flex: 1 1 auto;
-            min-inline-size: 0;
-            overflow-wrap: anywhere;
-        }
-
-        /* Reads as a control, so it is the one thing on the line that is boxed. */
-        .post-cw__toggle {
-            display: inline-flex;
-            align-items: center;
-            flex: none;
-            gap: var(--space-xs);
-            padding: calc(var(--space-xs) / 2) var(--space-sm);
-            font: var(--type-label);
-            color: var(--color-text-muted);
-            border: var(--border-width) solid var(--border-color);
-            border-radius: var(--radius);
-            transition:
-                color var(--transition),
-                background-color var(--transition),
-                border-color var(--transition);
-
-            [data-icon] {
-                transition: rotate var(--transition);
-            }
-        }
-
         > summary:hover .post-cw__toggle {
             color: var(--color-text);
             background-color: var(--color-bg-alt);
             border-color: var(--color-border-strong);
         }
 
-        .post-cw__hide,
+        &:not([open]) .post-cw__hide,
         &[open] .post-cw__show {
             display: none;
-        }
-
-        &[open] .post-cw__hide {
-            display: inline;
         }
 
         &[open] .post-cw__toggle [data-icon] {
             rotate: 180deg;
         }
+    }
 
-        /* The chevron is enough, and the warning gets the room. */
+    .post-cw__text {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+
+    /* Reads as a control, so it is the one thing on the line that is boxed. */
+    .post-cw__toggle {
+        display: inline-flex;
+        align-items: center;
+        flex: none;
+        gap: var(--space-xs);
+        padding: calc(var(--space-xs) / 2) var(--space-sm);
+        font: var(--type-label);
+        color: var(--color-text-muted);
+        border: var(--border-width) solid var(--border-color);
+        border-radius: var(--radius);
+        transition:
+            color var(--transition),
+            background-color var(--transition),
+            border-color var(--transition);
+
+        [data-icon] {
+            transition: rotate var(--transition);
+        }
+    }
+
+    /* The chevron is enough, and the warning gets the room. */
+    .post-cw__label {
         @media (max-width: 30rem) {
-            .post-cw__label {
-                display: none;
-            }
+            display: none;
         }
     }
 }

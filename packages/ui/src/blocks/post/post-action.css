@@ -26,32 +26,10 @@
             color var(--transition),
             translate var(--transition);
 
-        .post-action__body {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            min-block-size: var(--control-height-sm);
-            padding: calc(var(--space-xs) / 2)
-                var(--post-action-pad, var(--space-xs));
-            border-radius: var(--radius);
-            transition: background-color var(--transition);
-        }
-
         svg {
             flex: none;
             inline-size: 1.125rem;
             block-size: 1.125rem;
-        }
-
-        /* The label is for assistive technology; the icon and count are shown. */
-        .post-action__label {
-            position: absolute;
-            inline-size: 1px;
-            block-size: 1px;
-            margin: -1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
         }
 
         @media (hover: hover) {
@@ -135,5 +113,27 @@
                 block-size: 1rem;
             }
         }
+    }
+
+    .post-action__body {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-block-size: var(--control-height-sm);
+        padding: calc(var(--space-xs) / 2)
+            var(--post-action-pad, var(--space-xs));
+        border-radius: var(--radius);
+        transition: background-color var(--transition);
+    }
+
+    /* The label is for assistive technology; the icon and count are shown. */
+    .post-action__label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }

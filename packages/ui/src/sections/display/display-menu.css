@@ -13,41 +13,6 @@
             width: min(23rem, 100vw - 2 * var(--space-md));
         }
 
-        .display-menu__group {
-            display: grid;
-            gap: var(--space-sm);
-            min-width: 0;
-            margin: 0;
-            padding: 0;
-            border: 0;
-        }
-
-        .display-menu__effects {
-            padding-top: var(--space-md);
-            border-top: var(--border-width) solid var(--border-color);
-        }
-
-        /* Floated, so the grid's gap applies below it like any other row. */
-        .display-menu__heading {
-            float: left;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-sm);
-            /* A legend shrinks to its text otherwise. */
-            width: 100%;
-            padding: 0;
-            color: var(--color-text-muted);
-        }
-
-        .display-menu__hint {
-            display: none;
-            justify-content: space-between;
-            gap: var(--space-sm);
-            margin: 0;
-            color: var(--color-text-muted);
-        }
-
         /* Key hints here and in DisplayRow. They sit on Kbd's root. */
         .display-key {
             display: none;
@@ -65,5 +30,40 @@
                 }
             }
         }
+    }
+
+    .display-menu__group {
+        display: grid;
+        gap: var(--space-sm);
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .display-menu__effects {
+        padding-top: var(--space-md);
+        border-top: var(--border-width) solid var(--border-color);
+    }
+
+    /* Floated, so the grid's gap applies below it like any other row. */
+    .display-menu__heading {
+        float: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        /* A legend shrinks to its text otherwise. */
+        width: 100%;
+        padding: 0;
+        color: var(--color-text-muted);
+    }
+
+    .display-menu__hint {
+        display: none;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        margin: 0;
+        color: var(--color-text-muted);
     }
 }

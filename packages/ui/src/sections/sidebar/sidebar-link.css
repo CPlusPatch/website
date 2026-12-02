@@ -8,66 +8,64 @@
 
 @layer ui.components {
     /* Hover and the current link mark their segment of the group's guide. */
-    .sidebar-link {
-        .sidebar-link__anchor {
-            /* Sits on the guide, so the marker replaces that stretch. */
-            margin-left: calc(var(--border-width) * -1);
-            padding: var(--space-xs) var(--space-md);
-            /* WCAG 2.2 minimum target size. */
-            min-height: 1.5rem;
-            color: var(--color-text-muted);
-            text-decoration: none;
-            border-left: 2px solid transparent;
-            transition:
-                color var(--transition),
-                border-color var(--transition);
+    .sidebar-link__anchor {
+        /* Sits on the guide, so the marker replaces that stretch. */
+        margin-left: calc(var(--border-width) * -1);
+        padding: var(--space-xs) var(--space-md);
+        /* WCAG 2.2 minimum target size. */
+        min-height: 1.5rem;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        border-left: 2px solid transparent;
+        transition:
+            color var(--transition),
+            border-color var(--transition);
 
-            /* Also replaces the global link hover's highlighter fill. */
+        /* Also replaces the global link hover's highlighter fill. */
+        @media (hover: hover) {
+            &:hover {
+                color: var(--color-text);
+                background-color: transparent;
+                border-left-color: var(--color-border-strong);
+            }
+        }
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+
+        /* "page" from `current`, or "location" from the scroll spy. */
+        &[aria-current] {
+            color: var(--color-text);
+            font-weight: 500;
+            border-left-color: var(--color-primary);
+        }
+
+        @media (pointer: coarse) {
+            min-height: var(--control-height-sm);
+        }
+
+        /* Forced colours would mark every link's spare border. */
+        @media (forced-colors: active) {
+            forced-color-adjust: none;
+            color: LinkText;
+            border-left-color: transparent;
+
             @media (hover: hover) {
                 &:hover {
-                    color: var(--color-text);
-                    background-color: transparent;
-                    border-left-color: var(--color-border-strong);
+                    border-left-color: CanvasText;
                 }
             }
 
-            &:focus-visible {
-                outline-offset: -2px;
-            }
-
-            /* "page" from `current`, or "location" from the scroll spy. */
             &[aria-current] {
-                color: var(--color-text);
-                font-weight: 500;
-                border-left-color: var(--color-primary);
-            }
-
-            @media (pointer: coarse) {
-                min-height: var(--control-height-sm);
-            }
-
-            /* Forced colours would mark every link's spare border. */
-            @media (forced-colors: active) {
-                forced-color-adjust: none;
-                color: LinkText;
-                border-left-color: transparent;
-
-                @media (hover: hover) {
-                    &:hover {
-                        border-left-color: CanvasText;
-                    }
-                }
-
-                &[aria-current] {
-                    color: Highlight;
-                    border-left-color: Highlight;
-                }
+                color: Highlight;
+                border-left-color: Highlight;
             }
         }
+    }
 
-        /* A label wider than a narrow group wraps instead of sticking out. */
-        .sidebar-link__label {
-            overflow-wrap: anywhere;
-        }
+    /* A label wider than a narrow group wraps instead of sticking out. */
+    .sidebar-link__label {
+        overflow-wrap: anywhere;
     }
 }

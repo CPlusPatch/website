@@ -76,55 +76,55 @@
             user-select: none;
         }
 
-        .bottom-sheet__handle {
-            display: flex;
-            flex: none;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            min-height: 2.75rem;
-            padding: 0;
-            color: var(--color-text-muted);
-            background: none;
-            border: 0;
-            cursor: grab;
-            touch-action: none;
-            user-select: none;
-
-            &[hidden] {
-                display: none;
-            }
-
-            /* The sheet's overflow would clip a ring outside the button. */
-            &:focus-visible {
-                outline-offset: calc(var(--focus-ring-width) * -1);
-            }
-
-            @media (hover: hover) {
-                &:hover {
-                    color: var(--color-text);
-                }
-            }
-        }
-
-        .bottom-sheet__body {
-            flex: 1 1 0;
-            min-height: 0;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            /* Scrolled text would run into the header. */
-            border-top: var(--border-width) solid var(--color-border);
-
-            &:focus-visible {
-                outline-offset: calc(var(--focus-ring-width) * -1);
-            }
-        }
-
         /* Hidden at peek so tab can't reach it. */
         &[data-snap="peek"][data-ready]:not([data-dragging])
             .bottom-sheet__body {
             visibility: hidden;
             transition: visibility 0s linear var(--bottom-sheet-duration);
+        }
+    }
+
+    .bottom-sheet__handle {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0;
+        color: var(--color-text-muted);
+        background: none;
+        border: 0;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+
+        &[hidden] {
+            display: none;
+        }
+
+        /* The sheet's overflow would clip a ring outside the button. */
+        &:focus-visible {
+            outline-offset: calc(var(--focus-ring-width) * -1);
+        }
+
+        @media (hover: hover) {
+            &:hover {
+                color: var(--color-text);
+            }
+        }
+    }
+
+    .bottom-sheet__body {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        /* Scrolled text would run into the header. */
+        border-top: var(--border-width) solid var(--color-border);
+
+        &:focus-visible {
+            outline-offset: calc(var(--focus-ring-width) * -1);
         }
     }
 }

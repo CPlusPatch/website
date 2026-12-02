@@ -13,88 +13,86 @@
         --desk-icons-width: 4.5rem;
     }
 
-    .desk-icons {
-        .desk-icons__list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-xs);
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
+    .desk-icons__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
 
-        .desk-icons__tile {
-            display: grid;
-            place-items: center;
-            inline-size: 3rem;
-            aspect-ratio: 1;
-            background-color: var(--color-surface);
-            border: var(--border-width) solid var(--color-border-strong);
-            border-radius: var(--radius);
-            transition:
-                background-color var(--transition),
-                border-color var(--transition);
-        }
+    .desk-icons__tile {
+        display: grid;
+        place-items: center;
+        inline-size: 3rem;
+        aspect-ratio: 1;
+        background-color: var(--color-surface);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--radius);
+        transition:
+            background-color var(--transition),
+            border-color var(--transition);
+    }
 
-        .desk-icons__link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--space-xs);
-            inline-size: var(--desk-icons-width);
-            padding: var(--space-xs);
-            font: var(--type-caption);
-            color: var(--color-text);
-            text-align: center;
-            text-decoration: none;
-            border-radius: calc(var(--radius) + var(--space-xs));
+    .desk-icons__link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-xs);
+        inline-size: var(--desk-icons-width);
+        padding: var(--space-xs);
+        font: var(--type-caption);
+        color: var(--color-text);
+        text-align: center;
+        text-decoration: none;
+        border-radius: calc(var(--radius) + var(--space-xs));
 
-            @media (hover: hover) {
-                &:hover {
-                    color: var(--color-text);
-                    background-color: transparent;
+        @media (hover: hover) {
+            &:hover {
+                color: var(--color-text);
+                background-color: transparent;
 
-                    .desk-icons__tile {
-                        /* The tint over the tile's own fill, as the tile isn't see-through. */
-                        background-image: linear-gradient(
-                            var(--hover-fill),
-                            var(--hover-fill)
-                        );
-                        border-color: var(--color-text);
-                    }
+                .desk-icons__tile {
+                    /* The tint over the tile's own fill, as the tile isn't see-through. */
+                    background-image: linear-gradient(
+                        var(--hover-fill),
+                        var(--hover-fill)
+                    );
+                    border-color: var(--color-text);
+                }
 
-                    /* Forced colours drop the tile's tint, so the link is outlined. */
-                    @media (forced-colors: active) {
-                        outline: 1px solid LinkText;
-                        outline-offset: -1px;
-                    }
+                /* Forced colours drop the tile's tint, so the link is outlined. */
+                @media (forced-colors: active) {
+                    outline: 1px solid LinkText;
+                    outline-offset: -1px;
                 }
             }
-
-            /*
-             * On the link's edge, clear of the icon above. The column's padding
-             * leaves room, as it scrolls and would clip it.
-             */
-            &:focus-visible {
-                outline: var(--focus-ring-width) solid var(--focus-ring-color);
-                outline-offset: 0;
-            }
         }
 
-        .desk-icons__icon {
-            width: 2rem;
-            height: 2rem;
-            color: var(--color-primary);
-
-            @media (forced-colors: active) {
-                color: CanvasText;
-            }
+        /*
+         * On the link's edge, clear of the icon above. The column's padding
+         * leaves room, as it scrolls and would clip it.
+         */
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--focus-ring-color);
+            outline-offset: 0;
         }
+    }
 
-        .desk-icons__label {
-            max-inline-size: 100%;
-            overflow-wrap: anywhere;
+    .desk-icons__icon {
+        width: 2rem;
+        height: 2rem;
+        color: var(--color-primary);
+
+        @media (forced-colors: active) {
+            color: CanvasText;
         }
+    }
+
+    .desk-icons__label {
+        max-inline-size: 100%;
+        overflow-wrap: anywhere;
     }
 
     /*

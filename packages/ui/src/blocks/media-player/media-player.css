@@ -37,46 +37,42 @@
             color: var(--color-text-muted);
         }
 
-        .media-player__controls {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-        }
-
-        .media-player__seek {
-            flex: 1;
-            margin-inline: var(--space-sm);
-        }
-
-        .media-player__time {
-            margin-inline-end: var(--space-sm);
-            color: var(--color-text-muted);
-            font: var(--type-meta);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
-
-        .media-player__volume {
-            width: 4rem;
-            margin-inline-end: var(--space-sm);
-        }
-
-        /* Touch devices have hardware volume (iOS ignores ours). */
-        @media (pointer: coarse) {
-            .media-player__volume {
-                display: none;
-            }
-        }
-
-        @container (width < 28rem) {
-            .media-player__volume {
-                display: none;
-            }
-        }
-
         /* The browser sizes captions to the video; only the face is ours. */
         video::cue {
             font-family: var(--font-base);
+        }
+    }
+
+    .media-player__controls {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+
+    .media-player__seek {
+        flex: 1;
+        margin-inline: var(--space-sm);
+    }
+
+    .media-player__time {
+        margin-inline-end: var(--space-sm);
+        color: var(--color-text-muted);
+        font: var(--type-meta);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .media-player__volume {
+        width: 4rem;
+        margin-inline-end: var(--space-sm);
+
+        /* Touch devices have hardware volume (iOS ignores ours). */
+        @media (pointer: coarse) {
+            display: none;
+        }
+
+        @container (width < 28rem) {
+            display: none;
         }
     }
 }

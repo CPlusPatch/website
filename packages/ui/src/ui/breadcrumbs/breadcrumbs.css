@@ -44,6 +44,13 @@
         font: inherit;
         color: var(--color-text-muted);
         white-space: nowrap;
+
+        &.breadcrumbs__crumb--current {
+            min-width: 0;
+            overflow: hidden;
+            color: var(--color-text);
+            text-overflow: ellipsis;
+        }
     }
 
     a.breadcrumbs__crumb {
@@ -59,12 +66,5 @@
         @media (forced-colors: active) {
             color: LinkText;
         }
-    }
-
-    .breadcrumbs__crumb--current {
-        min-width: 0;
-        overflow: hidden;
-        color: var(--color-text);
-        text-overflow: ellipsis;
     }
 }

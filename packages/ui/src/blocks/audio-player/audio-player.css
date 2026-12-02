@@ -24,22 +24,22 @@
         figcaption {
             color: var(--color-text-muted);
         }
+    }
 
-        .audio-player__controls {
-            display: flex;
-            align-items: center;
-            gap: var(--space-md);
-        }
+    .audio-player__controls {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+    }
 
-        .audio-player__seek {
-            flex: 1;
-        }
+    .audio-player__seek {
+        flex: 1;
+    }
 
-        .audio-player__time {
-            color: var(--color-text-muted);
-            font: var(--type-meta);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-        }
+    .audio-player__time {
+        color: var(--color-text-muted);
+        font: var(--type-meta);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 }

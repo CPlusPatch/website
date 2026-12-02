@@ -10,56 +10,9 @@
     .marquee {
         position: relative;
 
-        /* Hidden until hover or focus-within; always shown without hover. */
-        .marquee__pause {
-            position: absolute;
-            top: var(--space-xs);
-            right: var(--space-xs);
-            z-index: 1;
-            background-color: var(--color-surface);
-            opacity: 0;
-            transition: opacity var(--transition);
-        }
-
         &:hover .marquee__pause,
-        &:focus-within .marquee__pause,
-        .marquee__pause[aria-pressed="true"] {
+        &:focus-within .marquee__pause {
             opacity: 1;
-        }
-
-        @media (hover: none) {
-            .marquee__pause {
-                opacity: 1;
-            }
-        }
-
-        .marquee__definitions {
-            position: absolute;
-            width: 0;
-            height: 0;
-            overflow: hidden;
-        }
-
-        .marquee__track {
-            display: flex;
-            gap: var(--gap);
-            width: max-content;
-            animation: marquee-scroll var(--duration) linear infinite;
-
-            @media (prefers-reduced-motion: reduce) {
-                animation: none;
-            }
-
-            .marquee__group {
-                display: flex;
-                flex: none;
-                align-items: center;
-                justify-content: space-around;
-                gap: var(--gap);
-                margin: 0;
-                padding: 0;
-                list-style: none;
-            }
         }
 
         &[data-reverse] .marquee__track {
@@ -72,12 +25,57 @@
 
         /* Equal specificity to [data-reverse]: keep this rule after it. */
         &[data-paused] .marquee__track,
-        /* biome-ignore lint/style/noDescendingSpecificity: deliberately after the [data-reverse] rule, see above */
-            [data-paused]
-            &
-            .marquee__track,
+        [data-paused] & .marquee__track,
         &[data-offscreen] .marquee__track {
             animation-play-state: paused;
+        }
+    }
+
+    /* Hidden until hover or focus-within; always shown without hover. */
+    .marquee__pause {
+        position: absolute;
+        top: var(--space-xs);
+        right: var(--space-xs);
+        z-index: 1;
+        background-color: var(--color-surface);
+        opacity: 0;
+        transition: opacity var(--transition);
+
+        &[aria-pressed="true"] {
+            opacity: 1;
+        }
+
+        @media (hover: none) {
+            opacity: 1;
+        }
+    }
+
+    .marquee__definitions {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+    }
+
+    .marquee__track {
+        display: flex;
+        gap: var(--gap);
+        width: max-content;
+        animation: marquee-scroll var(--duration) linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        .marquee__group {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: space-around;
+            gap: var(--gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
     }
 

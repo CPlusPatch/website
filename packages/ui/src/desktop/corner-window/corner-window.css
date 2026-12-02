@@ -45,10 +45,6 @@
             }
         }
 
-        .corner-window__close {
-            display: none;
-        }
-
         &:has(.corner-window__panel:popover-open) {
             .corner-window__open {
                 display: none;
@@ -58,69 +54,70 @@
                 display: block;
             }
         }
+    }
 
-        .corner-window__panel {
-            flex-direction: column;
+    .corner-window__close {
+        display: none;
+    }
 
-            &:popover-open {
-                display: flex;
-            }
+    .corner-window__panel {
+        flex-direction: column;
+
+        &:popover-open {
+            display: flex;
         }
 
         /* A narrow or short screen gets the sheet instead (see .sheet). */
         @media (width >= 40rem) and (height >= 32rem) {
-            .corner-window__panel {
-                width: 24rem;
-                max-height: min(
-                    36rem,
-                    100dvh -
-                    3 *
-                    var(--corner-window-gap) -
-                    var(--control-height-lg)
-                );
-                transform-origin: var(--corner-window-origin);
-                transition:
-                    opacity var(--transition),
-                    scale var(--transition),
-                    display var(--transition) allow-discrete,
-                    overlay var(--transition) allow-discrete;
+            width: 24rem;
+            max-height: min(
+                36rem,
+                100dvh -
+                3 *
+                var(--corner-window-gap) -
+                var(--control-height-lg)
+            );
+            transform-origin: var(--corner-window-origin);
+            transition:
+                opacity var(--transition),
+                scale var(--transition),
+                display var(--transition) allow-discrete,
+                overlay var(--transition) allow-discrete;
 
-                &:popover-open {
-                    @starting-style {
-                        opacity: 0;
-                        scale: 0.96;
-                    }
-                }
-
-                &:not(:popover-open) {
+            &:popover-open {
+                @starting-style {
                     opacity: 0;
                     scale: 0.96;
                 }
+            }
 
-                /* Above the button unless it doesn't fit, not on the roomier side. */
-                @supports (position-area: top) {
-                    margin: 0 0 var(--space-sm);
-                    position-try-order: normal;
-                }
+            &:not(:popover-open) {
+                opacity: 0;
+                scale: 0.96;
+            }
+
+            /* Above the button unless it doesn't fit, not on the roomier side. */
+            @supports (position-area: top) {
+                margin: 0 0 var(--space-sm);
+                position-try-order: normal;
             }
         }
+    }
 
-        .corner-window__header {
-            flex: none;
-            padding: var(--space-xs) var(--space-xs) var(--space-xs)
-                var(--space-md);
-            border-bottom: var(--border-width) solid var(--color-border);
-        }
+    .corner-window__header {
+        flex: none;
+        padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-md);
+        border-bottom: var(--border-width) solid var(--color-border);
+    }
 
-        .corner-window__body {
-            display: flex;
-            flex: 1 1 auto;
-            flex-direction: column;
-            gap: var(--space-md);
-            min-height: 0;
-            padding: var(--space-md);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
+    .corner-window__body {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: var(--space-md);
+        min-height: 0;
+        padding: var(--space-md);
+        overflow-y: auto;
+        overscroll-behavior: contain;
     }
 }

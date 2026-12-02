@@ -32,93 +32,6 @@
             min-height: var(--header-height);
         }
 
-        /* Display face, like the page's headings. */
-        .navbar__brand {
-            color: var(--color-text);
-            font: var(--type-wordmark);
-            text-decoration: none;
-            transition: color var(--transition);
-
-            /* Not the prose-link hover, which fills the background. */
-            &:hover,
-            &:focus-visible {
-                color: var(--color-primary);
-                background-color: transparent;
-            }
-        }
-
-        /* Desktop: the wrappers vanish so brand, nav and final link share one row */
-        .navbar__menu,
-        .navbar__menu-inner {
-            display: contents;
-        }
-
-        .navbar__toggle {
-            display: none;
-        }
-
-        .navbar__actions {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-        }
-
-        /*
-         * Plain text, as tall as the bar, so the current page's marker sits on
-         * its lower edge. Button renders the links, so they are styled by class.
-         */
-        .navbar__nav {
-            display: flex;
-            align-self: stretch;
-            gap: var(--space-xs);
-            margin-inline-end: auto;
-
-            /* Hover darkens, keeping the accent for the marker and Email. */
-            .navbar__link {
-                --button-color: var(--color-text-muted);
-                --button-color-hover: var(--color-text);
-                position: relative;
-                min-height: var(--control-height-md);
-                padding: var(--space-sm) var(--space-md);
-                border: var(--border-width) solid transparent;
-                text-decoration: none;
-
-                /* Inside the link, from the bar's top to its border. */
-                &:focus-visible {
-                    outline-offset: calc(-2px - var(--border-width));
-                }
-
-                &::after {
-                    position: absolute;
-                    inset: auto 0 calc(-1 * var(--border-width));
-                    height: var(--space-xs);
-                    content: "";
-                }
-            }
-
-            .navbar__link--active {
-                --button-color: var(--color-text);
-
-                &::after {
-                    background-color: var(--color-primary);
-                }
-            }
-        }
-
-        /* The one link in the accent, at the end with the actions. */
-        .navbar__final-link {
-            --button-color: var(--color-primary);
-            min-height: var(--control-height-md);
-            padding: var(--space-xs);
-            border: var(--border-width) solid transparent;
-            text-decoration: none;
-
-            /* Undoes the link variant's offset, which is for underlined text. */
-            &.button:focus-visible {
-                outline-offset: 2px;
-            }
-        }
-
         @container not (max-width: 52rem) {
             &:has(.navbar__actions) .navbar__actions {
                 margin-inline-start: calc(var(--space-sm) - var(--space-lg));
@@ -130,13 +43,6 @@
                 gap: 0;
             }
 
-            /* The top row keeps the bar's height when the menu opens below. */
-            .navbar__brand {
-                display: flex;
-                align-items: center;
-                min-height: var(--header-height);
-            }
-
             /* The actions join the menu button in the top row, the menu below. */
             &:has(.navbar__actions) {
                 .navbar__toggle {
@@ -145,119 +51,6 @@
 
                 .navbar__menu {
                     order: 1;
-                }
-            }
-
-            .navbar__actions {
-                margin-inline-start: var(--space-sm);
-
-                /* As tall as the menu button beside it. */
-                .dropdown__trigger {
-                    height: var(--control-height-md);
-                }
-            }
-
-            .navbar__toggle {
-                position: relative;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: var(--control-height-md);
-                height: var(--control-height-md);
-                color: var(--color-text);
-                border: var(--border-width) solid var(--color-border-strong);
-                border-radius: var(--radius);
-                cursor: pointer;
-                transition:
-                    border-color var(--transition),
-                    color var(--transition);
-
-                &:hover {
-                    color: var(--color-primary);
-                    border-color: var(--color-primary);
-                }
-
-                &:has(.navbar__toggle-input:focus-visible) {
-                    outline: var(--focus-ring-width) solid
-                        var(--focus-ring-color);
-                    outline-offset: 2px;
-                }
-
-                .navbar__toggle-input {
-                    position: absolute;
-                    inset: 0;
-                    margin: 0;
-                    opacity: 0;
-                    cursor: pointer;
-                }
-
-                .navbar__toggle-icon {
-                    position: absolute;
-                    width: 1.25rem;
-                    height: 1.25rem;
-                    transition:
-                        opacity var(--navbar-transition),
-                        rotate var(--navbar-transition);
-                }
-
-                .navbar__toggle-icon--close {
-                    opacity: 0;
-                    rotate: -90deg;
-                }
-            }
-
-            /*
-             * grid-template-rows 0fr to 1fr animates to an intrinsic height.
-             * visibility keeps closed links out of the tab order.
-             */
-            .navbar__menu {
-                display: grid;
-                grid-template-rows: 0fr;
-                flex-basis: 100%;
-                visibility: hidden;
-                transition:
-                    grid-template-rows var(--navbar-transition),
-                    visibility var(--navbar-transition);
-
-                .navbar__menu-inner {
-                    display: flex;
-                    flex-direction: column;
-                    align-items: stretch;
-                    gap: var(--space-sm);
-                    min-height: 0;
-                    overflow: hidden;
-                }
-
-                .navbar__nav {
-                    flex-direction: column;
-                    align-items: stretch;
-                    gap: 0;
-                    margin-inline-end: 0;
-
-                    .navbar__link {
-                        justify-content: flex-start;
-                        height: var(--control-height-lg);
-                        padding-inline: var(--space-md);
-
-                        /* The marker moves to the start of the row. */
-                        &::after {
-                            inset: 0 auto 0 0;
-                            width: var(--space-xs);
-                            height: auto;
-                        }
-                    }
-                }
-
-                .navbar__final-link {
-                    justify-content: flex-start;
-                    height: var(--control-height-lg);
-                    padding-inline: var(--space-md);
-                    border-top: var(--border-width) solid var(--border-color);
-                }
-
-                /* Margin, not padding, so it collapses away with the row */
-                .navbar__menu-inner > :last-child {
-                    margin-bottom: var(--space-md);
                 }
             }
 
@@ -287,6 +80,216 @@
 
         @media (prefers-reduced-motion: reduce) {
             --navbar-transition: 0s;
+        }
+    }
+
+    /* Display face, like the page's headings. */
+    .navbar__brand {
+        color: var(--color-text);
+        font: var(--type-wordmark);
+        text-decoration: none;
+        transition: color var(--transition);
+
+        /* Not the prose-link hover, which fills the background. */
+        &:hover,
+        &:focus-visible {
+            color: var(--color-primary);
+            background-color: transparent;
+        }
+
+        /* The top row keeps the bar's height when the menu opens below. */
+        @container (max-width: 52rem) {
+            display: flex;
+            align-items: center;
+            min-height: var(--header-height);
+        }
+    }
+
+    /* Desktop: the wrappers vanish so brand, nav and final link share one row */
+    .navbar__menu,
+    .navbar__menu-inner {
+        display: contents;
+    }
+
+    .navbar__toggle {
+        display: none;
+
+        @container (max-width: 52rem) {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--control-height-md);
+            height: var(--control-height-md);
+            color: var(--color-text);
+            border: var(--border-width) solid var(--color-border-strong);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition:
+                border-color var(--transition),
+                color var(--transition);
+
+            &:hover {
+                color: var(--color-primary);
+                border-color: var(--color-primary);
+            }
+
+            &:has(.navbar__toggle-input:focus-visible) {
+                outline: var(--focus-ring-width) solid var(--focus-ring-color);
+                outline-offset: 2px;
+            }
+
+            .navbar__toggle-input {
+                position: absolute;
+                inset: 0;
+                margin: 0;
+                opacity: 0;
+                cursor: pointer;
+            }
+
+            .navbar__toggle-icon {
+                position: absolute;
+                width: 1.25rem;
+                height: 1.25rem;
+                transition:
+                    opacity var(--navbar-transition),
+                    rotate var(--navbar-transition);
+            }
+
+            .navbar__toggle-icon--close {
+                opacity: 0;
+                rotate: -90deg;
+            }
+        }
+    }
+
+    .navbar__actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+
+        @container (max-width: 52rem) {
+            margin-inline-start: var(--space-sm);
+
+            /* As tall as the menu button beside it. */
+            .dropdown__trigger {
+                height: var(--control-height-md);
+            }
+        }
+    }
+
+    /*
+     * Plain text, as tall as the bar, so the current page's marker sits on
+     * its lower edge. Button renders the links, so they are styled by class.
+     */
+    .navbar__nav {
+        display: flex;
+        align-self: stretch;
+        gap: var(--space-xs);
+        margin-inline-end: auto;
+
+        /* Hover darkens, keeping the accent for the marker and Email. */
+        .navbar__link {
+            --button-color: var(--color-text-muted);
+            --button-color-hover: var(--color-text);
+            position: relative;
+            min-height: var(--control-height-md);
+            padding: var(--space-sm) var(--space-md);
+            border: var(--border-width) solid transparent;
+            text-decoration: none;
+
+            /* Inside the link, from the bar's top to its border. */
+            &:focus-visible {
+                outline-offset: calc(-2px - var(--border-width));
+            }
+
+            &::after {
+                position: absolute;
+                inset: auto 0 calc(-1 * var(--border-width));
+                height: var(--space-xs);
+                content: "";
+            }
+        }
+
+        .navbar__link--active {
+            --button-color: var(--color-text);
+
+            &::after {
+                background-color: var(--color-primary);
+            }
+        }
+    }
+
+    /* The one link in the accent, at the end with the actions. */
+    .navbar__final-link {
+        /* `.button` to beat `.button.button--link`, whose underline and offset are for inline text. */
+        &.button {
+            --button-color: var(--color-primary);
+            min-height: var(--control-height-md);
+            padding: var(--space-xs);
+            border: var(--border-width) solid transparent;
+            text-decoration: none;
+        }
+
+        &.button:focus-visible {
+            outline-offset: 2px;
+        }
+    }
+
+    /*
+     * grid-template-rows 0fr to 1fr animates to an intrinsic height.
+     * visibility keeps closed links out of the tab order.
+     */
+    .navbar__menu {
+        @container (max-width: 52rem) {
+            display: grid;
+            grid-template-rows: 0fr;
+            flex-basis: 100%;
+            visibility: hidden;
+            transition:
+                grid-template-rows var(--navbar-transition),
+                visibility var(--navbar-transition);
+
+            .navbar__menu-inner {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: var(--space-sm);
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            .navbar__nav {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                margin-inline-end: 0;
+
+                .navbar__link {
+                    justify-content: flex-start;
+                    height: var(--control-height-lg);
+                    padding-inline: var(--space-md);
+
+                    /* The marker moves to the start of the row. */
+                    &::after {
+                        inset: 0 auto 0 0;
+                        width: var(--space-xs);
+                        height: auto;
+                    }
+                }
+            }
+
+            .navbar__final-link {
+                justify-content: flex-start;
+                height: var(--control-height-lg);
+                padding-inline: var(--space-md);
+                border-top: var(--border-width) solid var(--border-color);
+            }
+
+            /* Margin, not padding, so it collapses away with the row */
+            .navbar__menu-inner > :last-child {
+                margin-bottom: var(--space-md);
+            }
         }
     }
 }

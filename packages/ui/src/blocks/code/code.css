@@ -27,66 +27,6 @@
         /* Clip the scrolling code to the corners when --radius is set. */
         overflow: hidden;
 
-        .code__header {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            min-height: var(--control-height-md);
-            /* None on the right: the copy button fills that corner. */
-            padding-inline: var(--space-md) 0;
-            border-bottom: var(--border-width) solid var(--border-color);
-        }
-
-        .code__title {
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            color: var(--color-text);
-        }
-
-        /* Scripted: hidden until the script below reveals it. */
-        .code__copy[hidden] {
-            display: none;
-        }
-
-        .code__copy-done {
-            display: none;
-        }
-
-        .code__copy[data-copied] {
-            color: var(--color-success);
-
-            .code__copy-idle {
-                display: none;
-            }
-
-            .code__copy-done {
-                display: block;
-            }
-        }
-
-        .code__pre {
-            margin: 0;
-            padding: var(--space-sm) var(--space-md);
-            font: var(--type-code);
-            /* The characters as typed: != shouldn't read as ≠ in code to copy. */
-            font-variant-ligatures: none;
-            tab-size: 4;
-            scrollbar-width: thin;
-            scrollbar-color: var(--color-border-strong) transparent;
-
-            /* The global code rule shrinks code to 0.9em; here it is the block. */
-            code {
-                font: inherit;
-            }
-
-            &:focus-visible {
-                outline-offset: -2px;
-            }
-        }
-
         &.code--numbered .code__pre code {
             counter-reset: line;
 
@@ -100,6 +40,66 @@
                 color: var(--code-line-number, var(--color-border-strong));
                 user-select: none;
             }
+        }
+    }
+
+    .code__header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: var(--control-height-md);
+        /* None on the right: the copy button fills that corner. */
+        padding-inline: var(--space-md) 0;
+        border-bottom: var(--border-width) solid var(--border-color);
+    }
+
+    .code__title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--color-text);
+    }
+
+    /* Scripted: hidden until the script below reveals it. */
+    .code__copy[hidden] {
+        display: none;
+    }
+
+    .code__copy-done {
+        display: none;
+    }
+
+    .code__copy[data-copied] {
+        color: var(--color-success);
+
+        .code__copy-idle {
+            display: none;
+        }
+
+        .code__copy-done {
+            display: block;
+        }
+    }
+
+    .code__pre {
+        margin: 0;
+        padding: var(--space-sm) var(--space-md);
+        font: var(--type-code);
+        /* The characters as typed: != shouldn't read as ≠ in code to copy. */
+        font-variant-ligatures: none;
+        tab-size: 4;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-border-strong) transparent;
+
+        /* The global code rule shrinks code to 0.9em; here it is the block. */
+        code {
+            font: inherit;
+        }
+
+        &:focus-visible {
+            outline-offset: -2px;
         }
     }
 

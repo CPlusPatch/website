@@ -10,27 +10,27 @@
     .sidebar-layout {
         --sidebar-width: 15rem;
         container: sidebar-layout / inline-size;
+    }
 
-        .sidebar-layout__grid {
-            display: grid;
-            gap: var(--space-lg);
-        }
-
-        .sidebar-layout__main {
-            min-width: 0;
-        }
+    .sidebar-layout__grid {
+        display: grid;
+        gap: var(--space-lg);
 
         /* Keep in step with the same query in sidebar.css. */
         @container sidebar-layout (width >= 56rem) {
-            .sidebar-layout__grid {
-                grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-                align-items: start;
-            }
+            grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+            align-items: start;
+        }
+    }
 
-            /* Full height gives the sidebar room to stick. */
-            .sidebar-layout__aside {
-                align-self: stretch;
-            }
+    .sidebar-layout__main {
+        min-width: 0;
+    }
+
+    /* Full height gives the sidebar room to stick. */
+    .sidebar-layout__aside {
+        @container sidebar-layout (width >= 56rem) {
+            align-self: stretch;
         }
     }
 }

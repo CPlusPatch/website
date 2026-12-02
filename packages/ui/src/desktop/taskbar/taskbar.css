@@ -19,176 +19,6 @@
         align-items: center;
         gap: var(--space-md);
 
-        .taskbar__start {
-            flex: none;
-        }
-
-        .taskbar__tray {
-            display: flex;
-            flex: 1;
-            align-items: center;
-            gap: var(--space-md);
-        }
-
-        .taskbar__windows {
-            /*
-             * A fade's width: a 44px button and the gap after it, so part of a
-             * button is always under it.
-             */
-            --scroll-fade: calc(var(--space-lg) + var(--space-md));
-            --reel-gap: var(--space-xs);
-
-            flex: 1;
-            align-items: stretch;
-            align-self: stretch;
-            min-width: 0;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            scrollbar-width: thin;
-
-            > li {
-                display: flex;
-                flex: 0 1 11rem;
-                /* Not squeezed past 44px a button, so a crowded bar scrolls. */
-                min-width: 2.75rem;
-                /* So a button can drop its label when it's too narrow for one. */
-                container-type: inline-size;
-            }
-        }
-
-        .taskbar__icon {
-            width: 1rem;
-            height: 1rem;
-            color: var(--color-primary);
-
-            @media (forced-colors: active) {
-                color: CanvasText;
-            }
-        }
-
-        .taskbar__state {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip-path: inset(50%);
-            white-space: nowrap;
-        }
-
-        .taskbar__item {
-            position: relative;
-            flex: 1;
-            min-width: 0;
-            min-block-size: 2.75rem;
-            padding-inline: var(--space-sm);
-            font: var(--type-ui);
-            text-align: start;
-            color: var(--color-text);
-            background: none;
-            border: 0;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: background-color var(--transition);
-
-            /* Too close to the bar for --color-bg-alt to show. */
-            @media (hover: hover) {
-                &:hover {
-                    background-color: var(--hover-fill);
-                }
-            }
-
-            /* Forced colours turn a transparent border into a rule, so only the active one has one. */
-            @media (forced-colors: active) {
-                border-bottom: 3px solid Canvas;
-                /* Balances the rule, so the label stays centred. */
-                border-top: 3px solid Canvas;
-            }
-
-            /*
-             * The rule is a bar, not a shadow, so it stays straight under round
-             * corners. Forced colours drop it for a border.
-             */
-            &[aria-current="true"] {
-                font-weight: 700;
-
-                &::after {
-                    content: "";
-                    position: absolute;
-                    inset-inline: 0;
-                    inset-block-end: 0;
-                    block-size: 3px;
-                    background: var(--color-text);
-                }
-
-                @media (forced-colors: active) {
-                    border-bottom-color: Highlight;
-
-                    &::after {
-                        display: none;
-                    }
-                }
-            }
-
-            /* Quieter and in italics, so it isn't colour alone. */
-            &.taskbar__item--minimised {
-                font-style: italic;
-                color: var(--color-text-muted);
-                /* A shape cue that stays when the label is hidden. Focus's ring, below, wins. */
-                outline: 1px dashed var(--color-border-strong);
-                outline-offset: calc(-1 * var(--space-xs));
-
-                /* The muted colour is under 4.5:1 on the hover fill. */
-                @media (hover: hover) {
-                    &:hover {
-                        color: var(--color-text);
-                    }
-                }
-
-                /* The slanted last letter overhangs the label's box. */
-                .taskbar__label {
-                    padding-inline-end: 0.1em;
-                }
-
-                .taskbar__icon {
-                    opacity: 0.6;
-                }
-
-                @media (forced-colors: active) {
-                    color: GrayText;
-                    outline-color: GrayText;
-                }
-            }
-
-            /*
-             * After the minimised rule, so a focused minimised button keeps the
-             * ring.
-             */
-            &:focus-visible {
-                outline: var(--focus-ring-width) solid var(--focus-ring-color);
-                outline-offset: var(--taskbar-focus-inset);
-            }
-        }
-
-        /*
-         * Under 5.5rem a label is cut to a letter or two, so the icon stands
-         * for it.
-         */
-        @container (width < 5.5rem) {
-            .taskbar__item {
-                justify-content: center;
-                padding-inline: 0;
-            }
-
-            .taskbar__label {
-                position: absolute;
-                width: 1px;
-                height: 1px;
-                overflow: hidden;
-                clip-path: inset(50%);
-            }
-        }
-
         &:not(.taskbar--on) {
             .taskbar__start,
             .taskbar__windows {
@@ -244,6 +74,176 @@
                     margin-bottom: var(--taskbar-menu-gap);
                 }
             }
+        }
+    }
+
+    .taskbar__start {
+        flex: none;
+    }
+
+    .taskbar__tray {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .taskbar__windows {
+        /*
+         * A fade's width: a 44px button and the gap after it, so part of a
+         * button is always under it.
+         */
+        --scroll-fade: calc(var(--space-lg) + var(--space-md));
+        --reel-gap: var(--space-xs);
+
+        flex: 1;
+        align-items: stretch;
+        align-self: stretch;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        scrollbar-width: thin;
+
+        > li {
+            display: flex;
+            flex: 0 1 11rem;
+            /* Not squeezed past 44px a button, so a crowded bar scrolls. */
+            min-width: 2.75rem;
+            /* So a button can drop its label when it's too narrow for one. */
+            container-type: inline-size;
+        }
+    }
+
+    .taskbar__icon {
+        width: 1rem;
+        height: 1rem;
+        color: var(--color-primary);
+
+        @media (forced-colors: active) {
+            color: CanvasText;
+        }
+    }
+
+    .taskbar__state {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .taskbar__item {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        min-block-size: 2.75rem;
+        padding-inline: var(--space-sm);
+        font: var(--type-ui);
+        text-align: start;
+        color: var(--color-text);
+        background: none;
+        border: 0;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: background-color var(--transition);
+
+        /* Too close to the bar for --color-bg-alt to show. */
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--hover-fill);
+            }
+        }
+
+        /* Forced colours turn a transparent border into a rule, so only the active one has one. */
+        @media (forced-colors: active) {
+            border-bottom: 3px solid Canvas;
+            /* Balances the rule, so the label stays centred. */
+            border-top: 3px solid Canvas;
+        }
+
+        /*
+         * The rule is a bar, not a shadow, so it stays straight under round
+         * corners. Forced colours drop it for a border.
+         */
+        &[aria-current="true"] {
+            font-weight: 700;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset-inline: 0;
+                inset-block-end: 0;
+                block-size: 3px;
+                background: var(--color-text);
+            }
+
+            @media (forced-colors: active) {
+                border-bottom-color: Highlight;
+
+                &::after {
+                    display: none;
+                }
+            }
+        }
+
+        /* Quieter and in italics, so it isn't colour alone. */
+        &.taskbar__item--minimised {
+            font-style: italic;
+            color: var(--color-text-muted);
+            /* A shape cue that stays when the label is hidden. Focus's ring, below, wins. */
+            outline: 1px dashed var(--color-border-strong);
+            outline-offset: calc(-1 * var(--space-xs));
+
+            /* The muted colour is under 4.5:1 on the hover fill. */
+            @media (hover: hover) {
+                &:hover {
+                    color: var(--color-text);
+                }
+            }
+
+            /* The slanted last letter overhangs the label's box. */
+            .taskbar__label {
+                padding-inline-end: 0.1em;
+            }
+
+            .taskbar__icon {
+                opacity: 0.6;
+            }
+
+            @media (forced-colors: active) {
+                color: GrayText;
+                outline-color: GrayText;
+            }
+        }
+
+        /*
+         * After the minimised rule, so a focused minimised button keeps the
+         * ring.
+         */
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--focus-ring-color);
+            outline-offset: var(--taskbar-focus-inset);
+        }
+
+        /*
+         * Under 5.5rem a label is cut to a letter or two, so the icon stands
+         * for it.
+         */
+        @container (width < 5.5rem) {
+            justify-content: center;
+            padding-inline: 0;
+        }
+    }
+
+    .taskbar__label {
+        @container (width < 5.5rem) {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
         }
     }
 }

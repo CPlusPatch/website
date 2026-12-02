@@ -13,149 +13,153 @@
         padding-block: var(--space-xl) var(--space-lg);
         background-color: var(--color-surface);
         border-top: var(--border-width) solid var(--border-color);
+    }
 
-        .footer__inner {
-            display: grid;
-            gap: var(--space-lg);
-            align-items: start;
-        }
-
-        /* Display face, as section titles. Long lines wrap. */
-        .footer__tagline {
-            margin: 0;
-            font: var(--type-section);
-            color: var(--color-text);
-
-            span {
-                display: block;
-                text-wrap: balance;
-            }
-
-            span:last-of-type {
-                color: var(--color-primary);
-            }
-        }
-
-        .footer__label {
-            margin: 0 0 var(--space-sm);
-            font: var(--type-meta);
-            color: var(--color-text-muted);
-        }
-
-        /* Name and handle as a ruled list, the icon leading each row. */
-        .footer__socials {
-            display: grid;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-
-            .footer__social-name {
-                font: var(--type-label);
-            }
-
-            .footer__social-handle {
-                font: var(--type-meta);
-                color: var(--color-text-muted);
-                overflow-wrap: anywhere;
-                transition: color var(--transition);
-            }
-
-            li + li {
-                border-top: var(--border-width) solid var(--border-color);
-            }
-
-            a {
-                display: grid;
-                grid-template-columns: auto minmax(0, 1fr);
-                align-items: center;
-                column-gap: var(--space-sm);
-                padding-block: var(--space-sm);
-                color: var(--color-text);
-                text-decoration: none;
-
-                svg {
-                    grid-row: span 2;
-                    width: 1.25rem;
-                    height: 1.25rem;
-                }
-
-                &:hover,
-                &:focus-visible {
-                    color: var(--color-primary);
-                    background-color: transparent;
-
-                    .footer__social-handle {
-                        color: inherit;
-                    }
-                }
-            }
-        }
-
-        /* A wall of badges, a little apart so each reads on its own. */
-        .footer__friends-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-            margin: 0;
-            padding: 0;
-            list-style: none;
-
-            > * {
-                display: flex;
-            }
-        }
-
-        .footer__branding {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-
-            .footer__badge {
-                width: 88px;
-                height: 31px;
-            }
-        }
-
-        .footer__copyright {
-            margin: 0;
-            padding-top: var(--space-md);
-            font: var(--type-meta);
-            color: var(--color-text-muted);
-            border-top: var(--border-width) solid var(--border-color);
-        }
+    .footer__inner {
+        display: grid;
+        gap: var(--space-lg);
+        align-items: start;
 
         /* Wide: tagline across the page, links beside the friends. */
         @container footer (min-width: 48rem) {
-            .footer__inner {
-                grid-template:
-                    "tagline tagline" auto
-                    "socials friends" auto
-                    "socials branding" 1fr
-                    "copyright copyright" auto
-                    / minmax(0, 1fr) minmax(0, 1.6fr);
-                column-gap: var(--space-xl);
+            grid-template:
+                "tagline tagline" auto
+                "socials friends" auto
+                "socials branding" 1fr
+                "copyright copyright" auto
+                / minmax(0, 1fr) minmax(0, 1.6fr);
+            column-gap: var(--space-xl);
+        }
+    }
+
+    /* Display face, as section titles. Long lines wrap. */
+    .footer__tagline {
+        margin: 0;
+        font: var(--type-section);
+        color: var(--color-text);
+
+        span {
+            display: block;
+            text-wrap: balance;
+        }
+
+        span:last-of-type {
+            color: var(--color-primary);
+        }
+
+        @container footer (min-width: 48rem) {
+            grid-area: tagline;
+            margin-bottom: var(--space-md);
+        }
+    }
+
+    .footer__label {
+        margin: 0 0 var(--space-sm);
+        font: var(--type-meta);
+        color: var(--color-text-muted);
+    }
+
+    /* Name and handle as a ruled list, the icon leading each row. */
+    .footer__socials {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        .footer__social-name {
+            font: var(--type-label);
+        }
+
+        .footer__social-handle {
+            font: var(--type-meta);
+            color: var(--color-text-muted);
+            overflow-wrap: anywhere;
+            transition: color var(--transition);
+        }
+
+        li + li {
+            border-top: var(--border-width) solid var(--border-color);
+        }
+
+        a {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            column-gap: var(--space-sm);
+            padding-block: var(--space-sm);
+            color: var(--color-text);
+            text-decoration: none;
+
+            svg {
+                grid-row: span 2;
+                width: 1.25rem;
+                height: 1.25rem;
             }
 
-            .footer__tagline {
-                grid-area: tagline;
-                margin-bottom: var(--space-md);
-            }
+            &:hover,
+            &:focus-visible {
+                color: var(--color-primary);
+                background-color: transparent;
 
-            .footer__group--socials {
-                grid-area: socials;
+                .footer__social-handle {
+                    color: inherit;
+                }
             }
+        }
+    }
 
-            .footer__group--friends {
-                grid-area: friends;
-            }
+    /* A wall of badges, a little apart so each reads on its own. */
+    .footer__friends-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
-            .footer__group--branding {
-                grid-area: branding;
-            }
+        > * {
+            display: flex;
+        }
+    }
 
-            .footer__copyright {
-                grid-area: copyright;
-            }
+    .footer__branding {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+
+        .footer__badge {
+            width: 88px;
+            height: 31px;
+        }
+    }
+
+    .footer__copyright {
+        margin: 0;
+        padding-top: var(--space-md);
+        font: var(--type-meta);
+        color: var(--color-text-muted);
+        border-top: var(--border-width) solid var(--border-color);
+
+        @container footer (min-width: 48rem) {
+            grid-area: copyright;
+        }
+    }
+
+    .footer__group--socials {
+        @container footer (min-width: 48rem) {
+            grid-area: socials;
+        }
+    }
+
+    .footer__group--friends {
+        @container footer (min-width: 48rem) {
+            grid-area: friends;
+        }
+    }
+
+    .footer__group--branding {
+        @container footer (min-width: 48rem) {
+            grid-area: branding;
         }
     }
 }

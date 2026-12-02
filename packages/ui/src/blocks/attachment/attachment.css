@@ -38,31 +38,6 @@
             --attachment-title-size: var(--font-size-base);
         }
 
-        .attachment__content {
-            display: flex;
-            flex-direction: column;
-            gap: 0.125rem;
-            min-inline-size: 0;
-        }
-
-        .attachment__title,
-        .attachment__description {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .attachment__title {
-            font: var(--type-label);
-            font-size: var(--attachment-title-size);
-            color: var(--color-text);
-        }
-
-        .attachment__description {
-            font: var(--type-meta);
-            color: var(--color-text-muted);
-        }
-
         /*
          * The stretched link covers the card, so the whole card opens the file.
          * Actions sit above it and stay clickable.
@@ -98,20 +73,6 @@
         /* The link covers the card, so the card shows its hover. */
         &.attachment--linked:hover {
             border-color: var(--tone-accent);
-        }
-
-        .attachment__actions {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-        }
-
-        .attachment__progress {
-            position: absolute;
-            inset: auto 0 0;
-            block-size: 2px;
         }
 
         /* Selected but not sent yet: a dashed frame, like a slot to be filled. */
@@ -198,6 +159,45 @@
                 padding: var(--space-sm) var(--space-sm) 0 0;
             }
         }
+    }
+
+    .attachment__content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+        min-inline-size: 0;
+    }
+
+    .attachment__title,
+    .attachment__description {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .attachment__title {
+        font: var(--type-label);
+        font-size: var(--attachment-title-size);
+        color: var(--color-text);
+    }
+
+    .attachment__description {
+        font: var(--type-meta);
+        color: var(--color-text-muted);
+    }
+
+    .attachment__actions {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+
+    .attachment__progress {
+        position: absolute;
+        inset: auto 0 0;
+        block-size: 2px;
     }
 
     @keyframes attachment-shimmer {

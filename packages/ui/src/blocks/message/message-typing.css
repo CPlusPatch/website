@@ -13,31 +13,31 @@
         gap: 0.3em;
         /* A line of text tall, so the bubble doesn't shrink while it waits. */
         block-size: 1lh;
+    }
 
-        .message-typing__dot {
-            inline-size: 0.4em;
-            block-size: 0.4em;
-            background-color: currentColor;
-            border-radius: 50%;
-            animation: message-typing 1.2s ease-in-out infinite;
+    .message-typing__dot {
+        inline-size: 0.4em;
+        block-size: 0.4em;
+        background-color: currentColor;
+        border-radius: 50%;
+        animation: message-typing 1.2s ease-in-out infinite;
 
-            &:nth-child(2) {
-                animation-delay: 0.15s;
-            }
+        &:nth-child(2) {
+            animation-delay: 0.15s;
+        }
 
-            &:nth-child(3) {
-                animation-delay: 0.3s;
-            }
+        &:nth-child(3) {
+            animation-delay: 0.3s;
+        }
 
-            @media (prefers-reduced-motion: reduce) {
-                animation: none;
-                opacity: 0.6;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            opacity: 0.6;
+        }
 
-            /* Forced colours repaint backgrounds as Canvas, hiding the dots. */
-            @media (forced-colors: active) {
-                background-color: CanvasText;
-            }
+        /* Forced colours repaint backgrounds as Canvas, hiding the dots. */
+        @media (forced-colors: active) {
+            background-color: CanvasText;
         }
     }
 

@@ -14,13 +14,13 @@
         margin: 0;
         padding: 0;
         border: 0;
+    }
 
-        .option-list__label {
-            padding: var(--space-xs) var(--space-sm);
-            font: var(--type-caption);
-            font-weight: 500;
-            color: var(--color-text-muted);
-        }
+    .option-list__label {
+        padding: var(--space-xs) var(--space-sm);
+        font: var(--type-caption);
+        font-weight: 500;
+        color: var(--color-text-muted);
     }
 
     .option-item {
@@ -48,29 +48,29 @@
             outline-offset: -2px;
         }
 
-        .option-item__preview {
-            display: flex;
-            flex: none;
-
-            &:empty {
-                display: none;
-            }
-        }
-
-        .option-item__label {
-            flex: 1 1 auto;
-            min-width: 0;
-        }
-
-        .option-item__check {
-            flex: none;
-            width: 1em;
-            height: 1em;
-        }
-
         /* Hidden but kept, so a pick doesn't change the row's width. */
         &:not(:has(:checked)) .option-item__check {
             visibility: hidden;
         }
+    }
+
+    .option-item__preview {
+        display: flex;
+        flex: none;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .option-item__label {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .option-item__check {
+        flex: none;
+        width: 1em;
+        height: 1em;
     }
 }

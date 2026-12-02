@@ -32,28 +32,28 @@
             background: var(--color-border-strong);
             translate: 0 -50%;
         }
+    }
 
-        .ruler__tick {
-            position: absolute;
-            top: 0;
-            left: calc(var(--at) * 1rem);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: var(--ruler-gap);
-            white-space: nowrap;
-            translate: -50% 0;
+    .ruler__tick {
+        position: absolute;
+        top: 0;
+        left: calc(var(--at) * 1rem);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--ruler-gap);
+        white-space: nowrap;
+        translate: -50% 0;
 
-            &[hidden] {
-                display: none;
-            }
+        &[hidden] {
+            display: none;
+        }
 
-            &::before {
-                content: "";
-                width: var(--border-width);
-                height: var(--ruler-mark);
-                background: var(--color-border-strong);
-            }
+        &::before {
+            content: "";
+            width: var(--border-width);
+            height: var(--ruler-mark);
+            background: var(--color-border-strong);
         }
     }
 }

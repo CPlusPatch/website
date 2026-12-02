@@ -66,20 +66,20 @@
             grid-template-rows: 1fr;
         }
 
-        /* Lets the row shrink below the content's height */
-        .accordion-item__body {
-            min-height: 0;
-            overflow: hidden;
-
-            /* Padding a level down, as the body's own would hold the row open */
-            .accordion-item__content {
-                padding: 0 var(--space-md) var(--space-md);
-                color: var(--color-text-muted);
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             --accordion-duration: 0s;
+        }
+    }
+
+    /* Lets the row shrink below the content's height */
+    .accordion-item__body {
+        min-height: 0;
+        overflow: hidden;
+
+        /* Padding a level down, as the body's own would hold the row open */
+        .accordion-item__content {
+            padding: 0 var(--space-md) var(--space-md);
+            color: var(--color-text-muted);
         }
     }
 }

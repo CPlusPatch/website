@@ -10,11 +10,11 @@
     .section {
         width: 100%;
         padding-block: var(--space-section);
-    }
 
-    .section--alt {
-        background-color: var(--color-bg-alt);
-        border-block: var(--border-width) solid var(--border-color);
+        &.section--alt {
+            background-color: var(--color-bg-alt);
+            border-block: var(--border-width) solid var(--border-color);
+        }
     }
 
     /* In the display face, big: the titles carry the page's voice */

@@ -11,27 +11,8 @@
         position: relative;
         min-width: 0;
 
-        /* The browser's clear button is blue in every theme; Escape clears instead. */
-        .search-field__input::-webkit-search-cancel-button {
-            appearance: none;
-        }
-
         &:has(> .search-field__hint) .search-field__input {
             padding-inline-end: calc(var(--space-sm) * 2 + 1.5rem);
-        }
-
-        .search-field__hint {
-            position: absolute;
-            inset-block: 0;
-            inset-inline-end: var(--space-sm);
-            block-size: fit-content;
-            margin-block: auto;
-            pointer-events: none;
-
-            font-size: var(--font-size-xs);
-            color: var(--color-text-muted);
-            background-color: transparent;
-            border-color: var(--color-border);
         }
 
         /* The key only works with the script, and is only for an empty, idle field. */
@@ -41,5 +22,24 @@
             .search-field__hint {
             display: none;
         }
+    }
+
+    /* The browser's clear button is blue in every theme; Escape clears instead. */
+    .search-field__input::-webkit-search-cancel-button {
+        appearance: none;
+    }
+
+    .search-field__hint {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--space-sm);
+        block-size: fit-content;
+        margin-block: auto;
+        pointer-events: none;
+
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        background-color: transparent;
+        border-color: var(--color-border);
     }
 }

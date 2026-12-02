@@ -66,81 +66,6 @@
             color: var(--color-border-strong);
         }
 
-        /* The scroller: it clips the washes and the bar to the rounded corners. */
-        .segmented-control__options {
-            position: relative;
-            display: grid;
-            flex: 1 1 auto;
-            grid-auto-flow: column;
-            /* 1fr keeps the columns equal; min-width would hide the label. */
-            grid-auto-columns: minmax(max-content, 1fr);
-            min-width: 0;
-            scrollbar-width: none;
-            border-radius: var(--segmented-control-inner-radius);
-
-            /* No background: the fade shows the fieldset's surface. */
-            padding-block-end: var(--segmented-control-edge-size);
-        }
-
-        .segmented-control__option {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-xs);
-            min-width: var(--segmented-control-height);
-
-            height: calc(
-                var(--segmented-control-height) -
-                var(--border-width) -
-                var(--segmented-control-edge-size)
-            );
-            padding-inline: var(--space-sm);
-            font: var(--type-label);
-            color: var(--color-text-muted);
-            cursor: pointer;
-            transition:
-                background-color var(--transition),
-                color var(--transition);
-
-            /* Without anchor positioning, the checked option draws the bar over the edge. */
-            &:has(:checked) {
-                color: var(--color-text);
-                background-color: var(--segmented-control-wash-pick);
-                box-shadow:
-                    0 var(--segmented-control-edge-size) 0 0
-                    var(--segmented-control-bar),
-                    inset 0
-                    calc(
-                        var(--segmented-control-edge-size) -
-                        var(--segmented-control-bar-size)
-                    )
-                    0 var(--segmented-control-bar);
-            }
-
-            /* Inside the option, since the scroller would clip a ring outside it. */
-            &:has(:focus-visible)::before {
-                content: "";
-                position: absolute;
-                inset: 2px;
-                border: 2px solid var(--color-primary);
-                pointer-events: none;
-            }
-
-            /* The bar reaches up past the edge, so the ring keeps 2px clear of it. */
-            &:has(:checked:focus-visible)::before {
-                inset-block-end: calc(
-                    2px +
-                    var(--segmented-control-bar-size) -
-                    var(--segmented-control-edge-size)
-                );
-            }
-
-            > :is(svg, .segmented-control__text) {
-                transition: translate var(--transition);
-            }
-        }
-
         /* Gated, since a tap would leave :hover stuck on and read as a second pick. */
         @media (hover: hover) {
             &:not(:disabled)
@@ -168,45 +93,14 @@
             }
         }
 
-        &:disabled .segmented-control__option,
-        .segmented-control__option:has(:disabled) {
+        &:disabled .segmented-control__option {
             color: var(--color-border-strong);
             cursor: not-allowed;
         }
 
-        .segmented-control__text {
-            white-space: nowrap;
-        }
-
         @supports (anchor-scope: all) {
-            .segmented-control__options {
-                anchor-scope: --segmented-control-pick;
-
-                &:has(:checked)::after {
-                    content: "";
-                    position: absolute;
-                    position-anchor: --segmented-control-pick;
-                    inset-block-end: 0;
-                    left: anchor(left);
-                    right: anchor(right);
-                    height: var(--segmented-control-bar-size);
-                    background-color: var(--segmented-control-bar);
-                }
-            }
-
-            .segmented-control__option:has(:checked) {
-                anchor-name: --segmented-control-pick;
-                box-shadow: none;
-            }
-
             /* The leading edge moves first, then the bar catches up. */
             @media (prefers-reduced-motion: no-preference) {
-                .segmented-control__options::after {
-                    transition:
-                        left 200ms var(--segmented-control-curve),
-                        right 200ms var(--segmented-control-curve);
-                }
-
                 &[data-direction="forward"]:dir(ltr)
                     .segmented-control__options::after,
                 &[data-direction="back"]:dir(rtl)
@@ -232,29 +126,149 @@
             padding: 0;
             background: none;
             border: var(--border-width) solid CanvasText;
+        }
+    }
 
-            .segmented-control__options {
-                padding-block-end: 0;
+    /* The scroller: it clips the washes and the bar to the rounded corners. */
+    .segmented-control__options {
+        position: relative;
+        display: grid;
+        flex: 1 1 auto;
+        grid-auto-flow: column;
+        /* 1fr keeps the columns equal; min-width would hide the label. */
+        grid-auto-columns: minmax(max-content, 1fr);
+        min-width: 0;
+        scrollbar-width: none;
+        border-radius: var(--segmented-control-inner-radius);
+
+        /* No background: the fade shows the fieldset's surface. */
+        padding-block-end: var(--segmented-control-edge-size);
+
+        @supports (anchor-scope: all) {
+            anchor-scope: --segmented-control-pick;
+
+            &:has(:checked)::after {
+                content: "";
+                position: absolute;
+                position-anchor: --segmented-control-pick;
+                inset-block-end: 0;
+                left: anchor(left);
+                right: anchor(right);
+                height: var(--segmented-control-bar-size);
+                background-color: var(--segmented-control-bar);
             }
+        }
 
-            .segmented-control__option {
-                height: calc(
-                    var(--segmented-control-height) -
-                    2 *
-                    var(--border-width)
-                );
+        &::after {
+            @supports (anchor-scope: all) {
+                @media (prefers-reduced-motion: no-preference) {
+                    transition:
+                        left 200ms var(--segmented-control-curve),
+                        right 200ms var(--segmented-control-curve);
+                }
             }
+        }
 
-            .segmented-control__option:has(:checked) {
+        @media (forced-colors: active) {
+            padding-block-end: 0;
+        }
+    }
+
+    .segmented-control__option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        min-width: var(--segmented-control-height);
+
+        height: calc(
+            var(--segmented-control-height) -
+            var(--border-width) -
+            var(--segmented-control-edge-size)
+        );
+        padding-inline: var(--space-sm);
+        font: var(--type-label);
+        color: var(--color-text-muted);
+        cursor: pointer;
+        transition:
+            background-color var(--transition),
+            color var(--transition);
+
+        /* Without anchor positioning, the checked option draws the bar over the edge. */
+        &:has(:checked) {
+            color: var(--color-text);
+            background-color: var(--segmented-control-wash-pick);
+            box-shadow:
+                0 var(--segmented-control-edge-size) 0 0
+                var(--segmented-control-bar),
+                inset 0
+                calc(
+                    var(--segmented-control-edge-size) -
+                    var(--segmented-control-bar-size)
+                )
+                0 var(--segmented-control-bar);
+        }
+
+        &:has(:disabled) {
+            color: var(--color-border-strong);
+            cursor: not-allowed;
+        }
+
+        /* Inside the option, since the scroller would clip a ring outside it. */
+        &:has(:focus-visible)::before {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            border: 2px solid var(--color-primary);
+            pointer-events: none;
+        }
+
+        /* The bar reaches up past the edge, so the ring keeps 2px clear of it. */
+        &:has(:checked:focus-visible)::before {
+            inset-block-end: calc(
+                2px +
+                var(--segmented-control-bar-size) -
+                var(--segmented-control-edge-size)
+            );
+        }
+
+        > :is(svg, .segmented-control__text) {
+            transition: translate var(--transition);
+        }
+
+        &:has(:checked) {
+            @supports (anchor-scope: all) {
+                anchor-name: --segmented-control-pick;
+                box-shadow: none;
+            }
+        }
+
+        @media (forced-colors: active) {
+            height: calc(
+                var(--segmented-control-height) -
+                2 *
+                var(--border-width)
+            );
+        }
+
+        &:has(:checked) {
+            @media (forced-colors: active) {
                 color: HighlightText;
                 background-color: Highlight;
                 forced-color-adjust: none;
             }
+        }
+    }
 
-            .segmented-control__options:has(:checked)::after {
-                background-color: HighlightText;
-                forced-color-adjust: none;
-            }
+    .segmented-control__text {
+        white-space: nowrap;
+    }
+
+    .segmented-control__options:has(:checked)::after {
+        @media (forced-colors: active) {
+            background-color: HighlightText;
+            forced-color-adjust: none;
         }
     }
 }

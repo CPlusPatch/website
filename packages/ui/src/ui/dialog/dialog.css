@@ -85,69 +85,6 @@
             margin: 0;
         }
 
-        .dialog__header {
-            display: flex;
-            flex: none;
-            align-items: start;
-            justify-content: space-between;
-            gap: var(--space-sm);
-            min-height: calc(2 * var(--space-sm) + var(--control-height-md));
-            padding: var(--space-sm) var(--space-sm) var(--space-sm)
-                var(--space-md);
-            border-bottom: var(--border-width) solid var(--color-border);
-        }
-
-        .dialog__close {
-            flex: none;
-        }
-
-        .dialog__title {
-            min-width: 0;
-            margin: 0;
-            padding-block: calc((var(--control-height-md) - 1lh) / 2);
-            font: var(--type-subheading);
-            letter-spacing: normal;
-            overflow-wrap: anywhere;
-        }
-
-        .dialog__form {
-            display: contents;
-        }
-
-        .dialog__body {
-            display: flex;
-            flex: 1 1 auto;
-            flex-direction: column;
-            gap: var(--space-md);
-            min-height: 0;
-            padding: var(--space-md);
-            overflow-y: auto;
-            overscroll-behavior: contain;
-
-            /* Focusable so a keyboard can scroll it. */
-            &:focus-visible {
-                outline-offset: -2px;
-            }
-
-            p {
-                margin: 0;
-            }
-        }
-
-        .dialog__footer {
-            display: flex;
-            flex: none;
-            flex-wrap: wrap;
-            justify-content: end;
-            gap: var(--space-sm);
-            padding: var(--space-sm) var(--space-md);
-            border-top: var(--border-width) solid var(--color-border);
-
-            &:empty {
-                display: none;
-            }
-        }
-
         @media (width < 40rem), (height < 32rem) {
             &:not(.dialog--inline) {
                 /* Wide but short: no wider than a modal would be. */
@@ -161,6 +98,68 @@
                     min-inline-size: fit-content;
                 }
             }
+        }
+    }
+
+    .dialog__header {
+        display: flex;
+        flex: none;
+        align-items: start;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        min-height: calc(2 * var(--space-sm) + var(--control-height-md));
+        padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+        border-bottom: var(--border-width) solid var(--color-border);
+    }
+
+    .dialog__close {
+        flex: none;
+    }
+
+    .dialog__title {
+        min-width: 0;
+        margin: 0;
+        padding-block: calc((var(--control-height-md) - 1lh) / 2);
+        font: var(--type-subheading);
+        letter-spacing: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .dialog__form {
+        display: contents;
+    }
+
+    .dialog__body {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: var(--space-md);
+        min-height: 0;
+        padding: var(--space-md);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        /* Focusable so a keyboard can scroll it. */
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .dialog__footer {
+        display: flex;
+        flex: none;
+        flex-wrap: wrap;
+        justify-content: end;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border-top: var(--border-width) solid var(--color-border);
+
+        &:empty {
+            display: none;
         }
     }
 }

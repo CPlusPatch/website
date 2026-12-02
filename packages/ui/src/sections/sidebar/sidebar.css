@@ -12,41 +12,8 @@
         border: var(--border-width) solid var(--border-color);
         border-radius: var(--radius);
 
-        .sidebar__toggle {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            min-height: var(--control-height-lg);
-            padding: var(--space-sm) var(--space-md);
-            cursor: pointer;
-            list-style: none;
-
-            /* Safari still draws its own marker without this */
-            &::-webkit-details-marker {
-                display: none;
-            }
-
-            &:focus-visible {
-                outline-offset: -2px;
-            }
-        }
-
-        .sidebar__label {
-            flex: 1;
-        }
-
-        .sidebar__chevron {
-            color: var(--color-text-muted);
-            transition: rotate var(--transition);
-        }
-
         &[open] .sidebar__chevron {
             rotate: 180deg;
-        }
-
-        .sidebar__nav {
-            padding: var(--space-md);
-            border-top: var(--border-width) solid var(--border-color);
         }
 
         /* Needs ::details-content, or hiding the toggle would hide the menu. */
@@ -77,5 +44,38 @@
                 }
             }
         }
+    }
+
+    .sidebar__toggle {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-height: var(--control-height-lg);
+        padding: var(--space-sm) var(--space-md);
+        cursor: pointer;
+        list-style: none;
+
+        /* Safari still draws its own marker without this */
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &:focus-visible {
+            outline-offset: -2px;
+        }
+    }
+
+    .sidebar__label {
+        flex: 1;
+    }
+
+    .sidebar__chevron {
+        color: var(--color-text-muted);
+        transition: rotate var(--transition);
+    }
+
+    .sidebar__nav {
+        padding: var(--space-md);
+        border-top: var(--border-width) solid var(--border-color);
     }
 }

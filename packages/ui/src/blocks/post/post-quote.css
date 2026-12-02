@@ -25,67 +25,6 @@
             --avatar-size: 1.25rem;
         }
 
-        .post-quote__header {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-            min-inline-size: 0;
-            line-height: var(--leading-snug);
-        }
-
-        .post-quote__author {
-            display: flex;
-            flex: 0 1 auto;
-            min-inline-size: 0;
-            color: inherit;
-            text-decoration: none;
-
-            &:hover {
-                color: inherit;
-                background-color: transparent;
-            }
-        }
-
-        .post-quote__name {
-            min-inline-size: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            font: var(--type-body-strong);
-            line-height: var(--leading-snug);
-        }
-
-        /* Gives way before the name does. */
-        .post-quote__handle {
-            flex: 0 100000 auto;
-            min-inline-size: 0;
-            overflow: hidden;
-            white-space: nowrap;
-            text-overflow: ellipsis;
-            font: var(--type-ui);
-            color: var(--color-text-muted);
-        }
-
-        .post-quote__dot,
-        .post-quote__time {
-            flex: none;
-            font: var(--type-ui);
-            font-variant-numeric: tabular-nums;
-            color: var(--color-text-muted);
-        }
-
-        .post-quote__body {
-            margin: 0;
-            font: var(--type-body);
-            line-height: var(--leading-normal);
-            overflow-wrap: anywhere;
-            display: -webkit-box;
-            -webkit-box-orient: vertical;
-            -webkit-line-clamp: 4;
-            line-clamp: 4;
-            overflow: hidden;
-        }
-
         &.post-quote--link {
             .post-quote__author::after {
                 content: "";
@@ -128,11 +67,70 @@
                 line-height: var(--leading-snug);
             }
         }
+    }
+
+    .post-quote__header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        min-inline-size: 0;
+        line-height: var(--leading-snug);
+    }
+
+    .post-quote__author {
+        display: flex;
+        flex: 0 1 auto;
+        min-inline-size: 0;
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+            color: inherit;
+            background-color: transparent;
+        }
+    }
+
+    .post-quote__name {
+        min-inline-size: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font: var(--type-body-strong);
+        line-height: var(--leading-snug);
+    }
+
+    /* Gives way before the name does. */
+    .post-quote__handle {
+        flex: 0 100000 auto;
+        min-inline-size: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        font: var(--type-ui);
+        color: var(--color-text-muted);
 
         @media (max-width: 24rem) {
-            .post-quote__handle {
-                display: none;
-            }
+            display: none;
         }
+    }
+
+    .post-quote__dot,
+    .post-quote__time {
+        flex: none;
+        font: var(--type-ui);
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+    }
+
+    .post-quote__body {
+        margin: 0;
+        font: var(--type-body);
+        line-height: var(--leading-normal);
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+        overflow: hidden;
     }
 }

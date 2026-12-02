@@ -10,17 +10,6 @@
     .dropdown {
         display: inline-block;
 
-        /* Button lifts icons 0.05em; this centres the chevron to match. */
-        .dropdown__trigger svg {
-            margin-bottom: 0;
-        }
-
-        /* Follows the button's own text colour, so it suits every variant. */
-        .dropdown__chevron {
-            opacity: 0.75;
-            transition: rotate var(--transition);
-        }
-
         &.dropdown--hide-label {
             .dropdown__trigger {
                 gap: var(--space-xs);
@@ -81,25 +70,36 @@
                 }
             }
         }
+    }
 
-        .dropdown__panel {
-            width: min(20rem, 100vw - 2 * var(--space-md));
-            padding: var(--space-md);
+    /* Button lifts icons 0.05em; this centres the chevron to match. */
+    .dropdown__trigger svg {
+        margin-bottom: 0;
+    }
 
-            &:popover-open {
-                display: flex;
-                flex-direction: column;
-                gap: var(--space-md);
-            }
+    /* Follows the button's own text colour, so it suits every variant. */
+    .dropdown__chevron {
+        opacity: 0.75;
+        transition: rotate var(--transition);
+    }
 
-            /* The side it lines up with; floating.css flips it without room. */
-            &.dropdown__panel--align-end {
-                --floating-inline: span-inline-start;
-            }
+    .dropdown__panel {
+        width: min(20rem, 100vw - 2 * var(--space-md));
+        padding: var(--space-md);
+
+        &:popover-open {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
         }
 
-        .dropdown__header {
-            margin-block: calc(var(--space-xs) * -1);
+        /* The side it lines up with; floating.css flips it without room. */
+        &.dropdown__panel--align-end {
+            --floating-inline: span-inline-start;
         }
+    }
+
+    .dropdown__header {
+        margin-block: calc(var(--space-xs) * -1);
     }
 }

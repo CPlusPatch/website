@@ -14,33 +14,6 @@
         width: 100%;
         padding: var(--space-md);
 
-        .stat__value {
-            color: var(--tone);
-            font-size: clamp(2.5rem, 3vw + 1.5rem, 4rem);
-            letter-spacing: -0.03em;
-            font-variant-numeric: tabular-nums;
-
-            /* Flex, so template whitespace doesn't space the prefix and suffix */
-            .stat__display {
-                display: flex;
-                align-items: baseline;
-                white-space: nowrap;
-
-                .stat__affix {
-                    font-size: 0.6em;
-                    font-weight: 700;
-                }
-            }
-        }
-
-        /* At the foot, so labels line up across a row of stats */
-        .stat__label {
-            margin-top: auto;
-            padding-top: var(--space-sm);
-            border-top: var(--border-width) dashed var(--color-border-strong);
-            color: var(--color-text-muted);
-        }
-
         /* Sentence size: only its colour and figures set it apart */
         &.stat--inline {
             display: inline;
@@ -61,5 +34,32 @@
                 }
             }
         }
+    }
+
+    .stat__value {
+        color: var(--tone);
+        font-size: clamp(2.5rem, 3vw + 1.5rem, 4rem);
+        letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums;
+
+        /* Flex, so template whitespace doesn't space the prefix and suffix */
+        .stat__display {
+            display: flex;
+            align-items: baseline;
+            white-space: nowrap;
+
+            .stat__affix {
+                font-size: 0.6em;
+                font-weight: 700;
+            }
+        }
+    }
+
+    /* At the foot, so labels line up across a row of stats */
+    .stat__label {
+        margin-top: auto;
+        padding-top: var(--space-sm);
+        border-top: var(--border-width) dashed var(--color-border-strong);
+        color: var(--color-text-muted);
     }
 }

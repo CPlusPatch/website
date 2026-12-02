@@ -15,23 +15,23 @@
         color: var(--color-text-muted);
         white-space: nowrap;
 
-        &.kbd__key,
-        .kbd__key {
-            display: inline-block;
-            min-width: 1.75em;
-            padding: 0.0625rem 0.3125rem 0;
-            font: inherit;
-            line-height: 1.4;
-            text-align: center;
-            color: var(--color-text);
-            background-color: var(--color-surface-raised);
-            border: var(--border-width) solid var(--color-border-strong);
-            border-bottom-width: 2px;
-            border-radius: var(--radius);
-        }
-
         &[data-apple] .kbd__plus {
             display: none;
         }
+    }
+
+    /* Also on a lone key, which is the `.kbd` itself. */
+    .kbd__key {
+        display: inline-block;
+        min-width: 1.75em;
+        padding: 0.0625rem 0.3125rem 0;
+        font: inherit;
+        line-height: 1.4;
+        text-align: center;
+        color: var(--color-text);
+        background-color: var(--color-surface-raised);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-bottom-width: 2px;
+        border-radius: var(--radius);
     }
 }

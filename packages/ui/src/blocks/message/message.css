@@ -34,32 +34,6 @@
             }
         }
 
-        .message__header {
-            grid-area: header;
-            margin-bottom: var(--space-xs);
-            display: flex;
-            align-items: baseline;
-            gap: var(--space-sm);
-        }
-
-        .message__author {
-            font: var(--type-label);
-        }
-
-        .message__time {
-            font: var(--type-meta);
-            color: var(--color-text-muted);
-        }
-
-        .message__avatar {
-            grid-area: avatar;
-            align-self: end;
-        }
-
-        .message__bubble {
-            grid-area: bubble;
-        }
-
         &.message--ghost.message--avatar {
             grid-template-areas: "avatar header" "avatar bubble" "avatar footer";
 
@@ -70,16 +44,6 @@
             &.message--end {
                 grid-template-areas: "header avatar" "bubble avatar" "footer avatar";
             }
-        }
-
-        .message__footer {
-            grid-area: footer;
-            margin-top: var(--space-xs);
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-            font: var(--type-meta);
-            color: var(--color-text-muted);
         }
 
         /*
@@ -104,5 +68,41 @@
             .button--size-icon-sm:last-child {
             margin-inline-end: var(--message-icon-inset);
         }
+    }
+
+    .message__header {
+        grid-area: header;
+        margin-bottom: var(--space-xs);
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-sm);
+    }
+
+    .message__author {
+        font: var(--type-label);
+    }
+
+    .message__time {
+        font: var(--type-meta);
+        color: var(--color-text-muted);
+    }
+
+    .message__avatar {
+        grid-area: avatar;
+        align-self: end;
+    }
+
+    .message__bubble {
+        grid-area: bubble;
+    }
+
+    .message__footer {
+        grid-area: footer;
+        margin-top: var(--space-xs);
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        font: var(--type-meta);
+        color: var(--color-text-muted);
     }
 }

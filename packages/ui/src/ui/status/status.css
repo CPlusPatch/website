@@ -11,31 +11,31 @@
         display: inline-flex;
         align-items: center;
         gap: var(--space-sm);
+    }
 
-        .status__light {
-            position: relative;
-            flex: none;
-            width: 0.5em;
-            height: 0.5em;
-            background-color: currentColor;
-            border-radius: var(--radius);
+    .status__light {
+        position: relative;
+        flex: none;
+        width: 0.5em;
+        height: 0.5em;
+        background-color: currentColor;
+        border-radius: var(--radius);
 
-            &.status__light--toned {
-                color: var(--tone);
-            }
+        &.status__light--toned {
+            color: var(--tone);
+        }
 
-            /* Scale and opacity: that loop would repaint with box-shadow. */
-            &.status__light--pulse::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background-color: inherit;
-                border-radius: inherit;
-                animation: status-pulse 2s ease-out infinite;
+        /* Scale and opacity: that loop would repaint with box-shadow. */
+        &.status__light--pulse::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: inherit;
+            border-radius: inherit;
+            animation: status-pulse 2s ease-out infinite;
 
-                @media (prefers-reduced-motion: reduce) {
-                    display: none;
-                }
+            @media (prefers-reduced-motion: reduce) {
+                display: none;
             }
         }
     }
@@ -45,6 +45,7 @@
             opacity: 0.6;
             scale: 1;
         }
+
         to {
             opacity: 0;
             scale: 2.5;

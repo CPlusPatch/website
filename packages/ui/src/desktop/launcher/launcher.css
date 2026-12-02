@@ -10,17 +10,6 @@
     .launcher {
         display: inline-block;
 
-        .launcher__trigger {
-            position: relative;
-
-            &::before {
-                content: "";
-                position: absolute;
-                inset-block: -0.5rem;
-                inset-inline: 0;
-            }
-        }
-
         /* The menu is open: the button keeps a fill after the pointer leaves, like the Display menu's chevron. */
         &:has(.launcher__panel:popover-open) .launcher__trigger:not(:hover) {
             color: var(--color-text);
@@ -30,60 +19,71 @@
                 border-color: Highlight;
             }
         }
+    }
 
-        .launcher__panel {
-            width: min(16rem, 100vw - 2 * var(--space-md));
-            padding: var(--space-sm);
-            --floating-block: block-start;
+    .launcher__trigger {
+        position: relative;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset-block: -0.5rem;
+            inset-inline: 0;
+        }
+    }
+
+    .launcher__panel {
+        width: min(16rem, 100vw - 2 * var(--space-md));
+        padding: var(--space-sm);
+        --floating-block: block-start;
+    }
+
+    .launcher__list {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .launcher__link {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        min-block-size: 2.75rem;
+        padding-inline: var(--space-sm);
+        font: var(--type-ui);
+        color: var(--color-text);
+        text-decoration: none;
+        /* Nests in the panel's corners: its radius less its padding. */
+        border-radius: max(0px, var(--radius) - var(--space-sm));
+
+        svg {
+            flex: none;
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--color-primary);
+
+            @media (forced-colors: active) {
+                color: CanvasText;
+            }
         }
 
-        .launcher__list {
-            display: flex;
-            flex-direction: column;
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-
-        .launcher__link {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            min-block-size: 2.75rem;
-            padding-inline: var(--space-sm);
-            font: var(--type-ui);
-            color: var(--color-text);
-            text-decoration: none;
-            /* Nests in the panel's corners: its radius less its padding. */
-            border-radius: max(0px, var(--radius) - var(--space-sm));
-
-            svg {
-                flex: none;
-                width: 1.25rem;
-                height: 1.25rem;
-                color: var(--color-primary);
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--hover-fill);
 
                 @media (forced-colors: active) {
-                    color: CanvasText;
+                    outline: 1px solid LinkText;
+                    outline-offset: -1px;
                 }
             }
+        }
 
-            @media (hover: hover) {
-                &:hover {
-                    background-color: var(--hover-fill);
-
-                    @media (forced-colors: active) {
-                        outline: 1px solid LinkText;
-                        outline-offset: -1px;
-                    }
-                }
-            }
-
-            /* After the hover rule, so a focused, hovered link keeps the ring. */
-            &:focus-visible {
-                outline: var(--focus-ring-width) solid var(--focus-ring-color);
-                outline-offset: -2px;
-            }
+        /* After the hover rule, so a focused, hovered link keeps the ring. */
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--focus-ring-color);
+            outline-offset: -2px;
         }
     }
 }

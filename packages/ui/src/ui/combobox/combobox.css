@@ -11,12 +11,6 @@
         position: relative;
         min-width: 0;
 
-        .combobox__input {
-            height: var(--control-height-md);
-            padding-block: var(--space-xs);
-            padding-inline: var(--space-sm) calc(var(--space-md) + 1.25rem);
-        }
-
         &:has(> .combobox__icon) .combobox__input {
             padding-inline-start: calc(var(--space-sm) * 2 + 1em);
         }
@@ -27,53 +21,8 @@
             padding-inline-end: calc(var(--space-md) + 1.25rem + 3rem);
         }
 
-        .combobox__icon,
-        .combobox__chevron {
-            position: absolute;
-            inset-block: 0;
-            display: grid;
-            place-items: center;
-            pointer-events: none;
-            color: var(--color-text-muted);
-        }
-
-        .combobox__icon {
-            inset-inline-start: var(--space-sm);
-            color: var(--color-text);
-        }
-
-        /* The chevron needs script; the input is the keyboard's way in. */
-        .combobox__chevron {
-            inset-inline-end: 0;
-            inline-size: calc(var(--space-md) + 1.25rem);
-            cursor: pointer;
-            pointer-events: auto;
-            transition: color var(--transition);
-        }
-
         &:not([data-ready]) .combobox__chevron {
             display: none;
-        }
-
-        @media (hover: hover) {
-            .combobox__chevron:hover {
-                color: var(--color-text);
-            }
-        }
-
-        /* `.kbd` so it outranks kbd.css, which loads after this file. */
-        .combobox__hint.kbd {
-            position: absolute;
-            inset-block: 0;
-            inset-inline-end: calc(var(--space-md) + 1.25rem);
-            block-size: fit-content;
-            margin-block: auto;
-            pointer-events: none;
-
-            font-size: var(--font-size-xs);
-            color: var(--color-text-muted);
-            background-color: transparent;
-            border-color: var(--color-border);
         }
 
         /* The key needs script, and the hint shows on an idle field only. */
@@ -81,149 +30,198 @@
         &:focus-within .combobox__hint {
             display: none;
         }
+    }
 
-        /* The status isn't floating, so it draws its own surface. */
-        .combobox__empty {
-            color: var(--color-text);
-            background-color: var(--color-surface-raised);
-            border: var(--border-width) solid var(--color-border-strong);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-overlay);
+    .combobox__input {
+        height: var(--control-height-md);
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-sm) calc(var(--space-md) + 1.25rem);
+    }
+
+    .combobox__icon,
+    .combobox__chevron {
+        position: absolute;
+        inset-block: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        color: var(--color-text-muted);
+    }
+
+    .combobox__icon {
+        inset-inline-start: var(--space-sm);
+        color: var(--color-text);
+    }
+
+    /* The chevron needs script; the input is the keyboard's way in. */
+    .combobox__chevron {
+        inset-inline-end: 0;
+        inline-size: calc(var(--space-md) + 1.25rem);
+        cursor: pointer;
+        pointer-events: auto;
+        transition: color var(--transition);
+
+        &:hover {
+            @media (hover: hover) {
+                color: var(--color-text);
+            }
         }
+    }
 
-        .combobox__listbox {
-            max-block-size: min(
-                calc(var(--control-height-md) * 6.5 + 2 * var(--border-width)),
-                calc(100dvh - 2 * var(--space-md))
-            );
+    /* `.kbd` so it outranks kbd.css, which loads after this file. */
+    .combobox__hint.kbd {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: calc(var(--space-md) + 1.25rem);
+        block-size: fit-content;
+        margin-block: auto;
+        pointer-events: none;
+
+        font-size: var(--font-size-xs);
+        color: var(--color-text-muted);
+        background-color: transparent;
+        border-color: var(--color-border);
+    }
+
+    /*
+     * Always in the page, so screen readers catch the text arriving. It isn't
+     * floating, so it draws its own surface.
+     */
+    .combobox__empty {
+        background-color: var(--color-surface-raised);
+        border: var(--border-width) solid var(--color-border-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-overlay);
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: 100%;
+        z-index: 1;
+        margin: var(--space-xs) 0 0;
+        display: flex;
+        align-items: center;
+        min-block-size: calc(
+            var(--control-height-md) +
+            2 *
+            var(--border-width)
+        );
+        padding: var(--space-xs) var(--space-sm);
+        font: var(--type-ui);
+        color: var(--color-text-muted);
+
+        &:empty {
+            min-block-size: 0;
             padding: 0;
-            list-style: none;
+            border-width: 0;
+            box-shadow: none;
+        }
+    }
 
-            /*
-             * At least as wide as the field. Without anchor positioning the
-             * script sets the minimum width.
-             */
-            inline-size: max-content;
-            max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
+    .combobox__listbox {
+        max-block-size: min(
+            calc(var(--control-height-md) * 6.5 + 2 * var(--border-width)),
+            calc(100dvh - 2 * var(--space-md))
+        );
+        padding: 0;
+        list-style: none;
 
-            @supports (position-area: bottom) {
-                min-inline-size: anchor-size(inline);
+        /*
+         * At least as wide as the field. Without anchor positioning the
+         * script sets the minimum width.
+         */
+        inline-size: max-content;
+        max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
+
+        @supports (position-area: bottom) {
+            min-inline-size: anchor-size(inline);
+        }
+    }
+
+    .combobox__option {
+        min-block-size: var(--control-height-md);
+        padding: var(--space-xs) var(--space-sm);
+        font: var(--type-ui);
+        cursor: pointer;
+
+        &[hidden] {
+            display: none;
+        }
+
+        &::after {
+            content: "";
+            flex: none;
+            inline-size: 1em;
+            block-size: 1em;
+            background-color: var(--color-primary);
+            mask:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+                center / contain no-repeat;
+            visibility: hidden;
+        }
+
+        &[aria-selected="true"] {
+            font-weight: 500;
+
+            &::after {
+                visibility: visible;
             }
         }
 
-        /* Always in the page, so screen readers catch the text arriving. */
-        .combobox__empty {
-            position: absolute;
-            inset-inline: 0;
-            inset-block-start: 100%;
-            z-index: 1;
-            margin: var(--space-xs) 0 0;
-            display: flex;
-            align-items: center;
-            min-block-size: calc(
-                var(--control-height-md) +
-                2 *
-                var(--border-width)
-            );
-            padding: var(--space-xs) var(--space-sm);
-            font: var(--type-ui);
-            color: var(--color-text-muted);
-
-            &:empty {
-                min-block-size: 0;
-                padding: 0;
-                border-width: 0;
-                box-shadow: none;
-            }
+        &[data-active] {
+            background-color: var(--hover-fill);
         }
 
-        .combobox__option {
-            min-block-size: var(--control-height-md);
-            padding: var(--space-xs) var(--space-sm);
-            font: var(--type-ui);
-            cursor: pointer;
-
-            &[hidden] {
-                display: none;
+        @media (forced-colors: active) {
+            &[data-active] {
+                forced-color-adjust: none;
+                color: HighlightText;
+                background-color: Highlight;
             }
 
             &::after {
-                content: "";
-                flex: none;
-                inline-size: 1em;
-                block-size: 1em;
-                background-color: var(--color-primary);
-                mask:
-                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
-                    center / contain no-repeat;
-                visibility: hidden;
-            }
-
-            &[aria-selected="true"] {
-                font-weight: 500;
-
-                &::after {
-                    visibility: visible;
-                }
-            }
-
-            &[data-active] {
-                background-color: var(--hover-fill);
-            }
-
-            @media (forced-colors: active) {
-                &[data-active] {
-                    forced-color-adjust: none;
-                    color: HighlightText;
-                    background-color: Highlight;
-                }
-
-                &::after {
-                    forced-color-adjust: none;
-                    background-color: currentColor;
-                }
+                forced-color-adjust: none;
+                background-color: currentColor;
             }
         }
+    }
 
-        .combobox__group,
-        .combobox__group-list {
-            margin: 0;
-            padding: 0;
-            list-style: none;
+    .combobox__group,
+    .combobox__group-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
 
-            &[hidden] {
-                display: none;
-            }
+        &[hidden] {
+            display: none;
         }
+    }
 
-        .combobox__group-label {
-            padding: var(--space-xs) var(--space-sm);
-            font: var(--type-caption);
-            font-weight: 500;
-            color: var(--color-text-muted);
-        }
+    .combobox__group-label {
+        padding: var(--space-xs) var(--space-sm);
+        font: var(--type-caption);
+        font-weight: 500;
+        color: var(--color-text-muted);
+    }
 
-        .combobox__meta {
-            flex: none;
-            font: var(--type-caption);
-            font-variant-numeric: tabular-nums;
-            color: var(--color-text-muted);
-            white-space: nowrap;
-        }
+    .combobox__meta {
+        flex: none;
+        font: var(--type-caption);
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+    }
 
-        .combobox__value {
-            font-family: var(--font-mono);
-            font-size: var(--font-size-xs);
-            font-weight: 400;
-            color: var(--color-text-muted);
-            flex: none;
-            white-space: nowrap;
-        }
+    .combobox__value {
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        font-weight: 400;
+        color: var(--color-text-muted);
+        flex: none;
+        white-space: nowrap;
+    }
 
-        /* Muted text on the hover fill is under 4.5:1 in dark. */
-        .combobox__option[data-active] .combobox__value,
-        .combobox__option[data-active] .combobox__meta {
-            color: var(--color-text);
-        }
+    /* Muted text on the hover fill is under 4.5:1 in dark. */
+    .combobox__option[data-active] .combobox__value,
+    .combobox__option[data-active] .combobox__meta {
+        color: var(--color-text);
     }
 }

@@ -59,10 +59,10 @@
                 border-color: Highlight;
             }
         }
+    }
 
-        .select__option {
-            color: var(--color-text);
-            background-color: var(--color-surface);
-        }
+    .select__option {
+        color: var(--color-text);
+        background-color: var(--color-surface);
     }
 }

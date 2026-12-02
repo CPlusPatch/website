@@ -28,122 +28,120 @@
         width: fit-content;
         max-width: 100%;
         margin: 0;
+    }
 
-        /* rtl starts the scroll at the end, so the latest weeks show first. */
-        .heatmap__scroll {
-            overflow-x: auto;
-            direction: rtl;
-            scrollbar-width: thin;
-        }
+    /* rtl starts the scroll at the end, so the latest weeks show first. */
+    .heatmap__scroll {
+        overflow-x: auto;
+        direction: rtl;
+        scrollbar-width: thin;
+    }
 
-        .heatmap__body {
-            direction: ltr;
-            display: grid;
-            justify-content: start;
-            gap: var(--space-xs) var(--space-sm);
-            min-width: min-content;
-        }
+    .heatmap__body {
+        direction: ltr;
+        display: grid;
+        justify-content: start;
+        gap: var(--space-xs) var(--space-sm);
+        min-width: min-content;
 
-        .heatmap__body--calendar {
+        &.heatmap__body--calendar {
             grid-template-columns: auto auto;
             grid-template-areas:
                 ". months"
                 "days grid";
         }
+    }
 
-        .heatmap__grid {
-            grid-area: grid;
-            display: grid;
-            grid-template-columns: var(--heatmap-columns);
-            gap: var(--heatmap-gap);
+    .heatmap__grid {
+        grid-area: grid;
+        display: grid;
+        grid-template-columns: var(--heatmap-columns);
+        gap: var(--heatmap-gap);
+    }
+
+    .heatmap__months {
+        grid-area: months;
+        display: grid;
+        grid-template-columns: var(--heatmap-columns);
+        column-gap: var(--heatmap-gap);
+        white-space: nowrap;
+    }
+
+    .heatmap__days {
+        grid-area: days;
+        display: grid;
+        grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+        row-gap: var(--heatmap-gap);
+        align-items: center;
+        line-height: 1;
+    }
+
+    .heatmap__cell {
+        aspect-ratio: 1;
+        background-color: var(--heatmap-empty);
+        border-radius: min(var(--radius), 2px);
+        /* So empty cells still read on any surface. */
+        outline: 1px solid
+            color-mix(in oklab, var(--color-text) 6%, transparent);
+        outline-offset: -1px;
+
+        &[data-level="1"] {
+            background-color: color-mix(
+                in oklab,
+                var(--tone) 30%,
+                var(--heatmap-empty)
+            );
         }
 
-        .heatmap__months {
-            grid-area: months;
-            display: grid;
-            grid-template-columns: var(--heatmap-columns);
-            column-gap: var(--heatmap-gap);
-            white-space: nowrap;
+        &[data-level="2"] {
+            background-color: color-mix(
+                in oklab,
+                var(--tone) 55%,
+                var(--heatmap-empty)
+            );
         }
 
-        .heatmap__days {
-            grid-area: days;
-            display: grid;
-            grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
-            row-gap: var(--heatmap-gap);
-            align-items: center;
-            line-height: 1;
+        &[data-level="3"] {
+            background-color: color-mix(
+                in oklab,
+                var(--tone) 80%,
+                var(--heatmap-empty)
+            );
         }
 
-        .heatmap__cell {
-            aspect-ratio: 1;
-            background-color: var(--heatmap-empty);
-            border-radius: min(var(--radius), 2px);
-            /* So empty cells still read on any surface. */
-            outline: 1px solid
-                color-mix(in oklab, var(--color-text) 6%, transparent);
-            outline-offset: -1px;
-
-            &[data-level="1"] {
-                background-color: color-mix(
-                    in oklab,
-                    var(--tone) 30%,
-                    var(--heatmap-empty)
-                );
-            }
-
-            &[data-level="2"] {
-                background-color: color-mix(
-                    in oklab,
-                    var(--tone) 55%,
-                    var(--heatmap-empty)
-                );
-            }
-
-            &[data-level="3"] {
-                background-color: color-mix(
-                    in oklab,
-                    var(--tone) 80%,
-                    var(--heatmap-empty)
-                );
-            }
-
-            &[data-level="4"] {
-                background-color: var(--tone);
-            }
+        &[data-level="4"] {
+            background-color: var(--tone);
         }
 
         /* The shades are the content, so keep them. */
         @media (forced-colors: active) {
-            .heatmap__cell {
-                forced-color-adjust: none;
-            }
+            forced-color-adjust: none;
+        }
+    }
+
+    .heatmap__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-xs) var(--space-md);
+    }
+
+    .heatmap__key {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        margin-inline-start: auto;
+
+        .heatmap__cell {
+            inline-size: 0.75rem;
         }
 
-        .heatmap__footer {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: var(--space-xs) var(--space-md);
+        & > :first-child {
+            margin-inline-start: var(--space-xs);
         }
 
-        .heatmap__key {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            margin-inline-start: auto;
-
-            .heatmap__cell {
-                inline-size: 0.75rem;
-            }
-
-            & > :first-child {
-                margin-inline-start: var(--space-xs);
-            }
-
-            & > :last-child {
-                margin-inline-end: var(--space-xs);
-            }
+        & > :last-child {
+            margin-inline-end: var(--space-xs);
         }
     }
 }

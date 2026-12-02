@@ -67,21 +67,6 @@
             opacity: 0.5;
         }
 
-        /* The preview keeps full contrast; the caption dims. */
-        .tile__preview {
-            display: flex;
-            color: var(--color-text);
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-
-        .tile__caption {
-            font-size: var(--font-size-xs);
-            line-height: 1;
-            white-space: nowrap;
-        }
-
         /* Forced colours drop the tint, so the pick's border gets thicker. */
         @media (forced-colors: active) {
             &:has(:checked)::before {
@@ -89,5 +74,20 @@
                 border-width: 2px;
             }
         }
+    }
+
+    /* The preview keeps full contrast; the caption dims. */
+    .tile__preview {
+        display: flex;
+        color: var(--color-text);
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+    }
+
+    .tile__caption {
+        font-size: var(--font-size-xs);
+        line-height: 1;
+        white-space: nowrap;
     }
 }
