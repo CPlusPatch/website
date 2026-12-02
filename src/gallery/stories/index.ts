@@ -5,7 +5,7 @@ import { attachments } from "./attachments.ts";
 import { audioPlayer } from "./audio-player.ts";
 import { avatars } from "./avatars.ts";
 import { badges, badges88x31 } from "./badges.ts";
-import { bench } from "./bench.ts";
+import { bench } from "./bench/index.ts";
 import { blueprintFrame } from "./blueprint-frame.ts";
 import { bottomSheet } from "./bottom-sheet.ts";
 import { breadcrumbs } from "./breadcrumbs.ts";
