@@ -184,6 +184,32 @@
             }
         }
 
+        .combobox__group,
+        .combobox__group-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        .combobox__group-label {
+            padding: var(--space-xs) var(--space-sm);
+            font: var(--type-caption);
+            font-weight: 500;
+            color: var(--color-text-muted);
+        }
+
+        .combobox__meta {
+            flex: none;
+            font: var(--type-caption);
+            font-variant-numeric: tabular-nums;
+            color: var(--color-text-muted);
+            white-space: nowrap;
+        }
+
         .combobox__value {
             font-family: var(--font-mono);
             font-size: var(--font-size-xs);
@@ -194,7 +220,8 @@
         }
 
         /* Muted text on the hover fill is under 4.5:1 in dark. */
-        .combobox__option[data-active] .combobox__value {
+        .combobox__option[data-active] .combobox__value,
+        .combobox__option[data-active] .combobox__meta {
             color: var(--color-text);
         }
     }

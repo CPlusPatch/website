@@ -1,10 +1,14 @@
 import { type ClassValue, cx } from "../../lib/classes.ts";
 
-export interface ComboboxOption {
+export type ComboboxOption = {
     value: string;
     label: string;
     icon?: string;
-}
+    /** Options in a row with the same group share one heading. */
+    group?: string;
+    /** Short trailing text, such as a count. It replaces the value. */
+    meta?: string;
+};
 
 /** The classes of a <Combobox>. */
 export const comboboxClasses = (className?: ClassValue): string[] =>
@@ -32,6 +36,47 @@ export const comboboxOptionId = (prefix: string, index: number): string =>
 /** Whether an option shows its value beside its label. */
 export const showsValue = (option: ComboboxOption): boolean =>
     option.value.toLowerCase() !== option.label.toLowerCase();
+
+/** The id of a group's heading, named by the index of its first option. */
+export const comboboxGroupId = (prefix: string, start: number): string =>
+    `${prefix}-group-${start}`;
+
+/** A row of options with one `group`, or of ungrouped options. */
+export type ComboboxRun<T> = {
+    group: string | undefined;
+    /** The index of the first item in all the options. */
+    start: number;
+    items: T[];
+};
+
+/** Splits options into rows of consecutive options with the same group. */
+export const groupRuns = <T extends { group?: string }>(
+    options: readonly T[],
+): ComboboxRun<T>[] => {
+    const runs: ComboboxRun<T>[] = [];
+
+    options.forEach((option, index) => {
+        const last = runs.at(-1);
+
+        if (last && last.group === option.group) {
+            last.items.push(option);
+        } else {
+            runs.push({ group: option.group, start: index, items: [option] });
+        }
+    });
+
+    return runs;
+};
+
+/** For each run, whether it has a shown item, so its heading shows. */
+export const headingsShown = <T>(
+    runs: readonly { items: readonly T[] }[],
+    shown: readonly T[],
+): boolean[] => {
+    const visible = new Set(shown);
+
+    return runs.map((run) => run.items.some((item) => visible.has(item)));
+};
 
 export const filterOptions = <T extends { value: string; label: string }>(
     options: readonly T[],
@@ -121,12 +166,12 @@ export const keyShortcuts = (key: string): string => {
 export const shortcutLabel = (key: string, apple: boolean): string =>
     apple ? `⌘${key.toUpperCase()}` : `Ctrl ${key.toUpperCase()}`;
 
-export interface Box {
+export type Box = {
     top: number;
     left: number;
     width: number;
     height: number;
-}
+};
 
 const clamp = (value: number, min: number, max: number): number =>
     Math.max(min, Math.min(value, max));

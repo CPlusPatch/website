@@ -8,10 +8,12 @@ import {
     type ComboboxOption,
     comboboxAnchor,
     comboboxClasses,
+    comboboxGroupId,
     comboboxListClasses,
     comboboxListId,
     comboboxOptionId,
     comboboxPrefix,
+    groupRuns,
     keyShortcuts,
     shortcutLabel,
     showsValue,
@@ -58,6 +60,7 @@ let root: HTMLDivElement | undefined = $state();
 const prefix = $derived(comboboxPrefix(id, name));
 const anchor = $derived(comboboxAnchor(prefix));
 const picked = $derived(options.find((option) => option.value === value));
+const runs = $derived(groupRuns(options));
 
 // Reads `options` too: the behaviour takes them from the DOM when it binds.
 $effect(() => {
@@ -83,8 +86,25 @@ $effect(() => {
 });
 </script>
 
-<!-- biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: it's a <ul> so the list keeps its semantics -->
+<!-- biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: they're a <ul> and <li> so the list keeps its semantics -->
 <!-- biome-ignore-start lint/a11y/useFocusableInteractive: the options are never focused; the input points at them with aria-activedescendant -->
+<!-- biome-ignore-start lint/a11y/useSemanticElements: a <fieldset> isn't allowed inside a listbox -->
+<!-- biome-ignore format: no whitespace between the row's elements, like Astro -->
+{#snippet row(
+    option: ComboboxOption,
+    index: number,
+)}
+    <li
+        class="bar combobox__option"
+        role="option"
+        id={comboboxOptionId(prefix, index)}
+        data-value={option.value}
+        aria-selected={option === picked ? "true" : "false"}
+        >{#if option.icon}<Icon name={option.icon as IconName} aria-hidden="true" />{/if}<span class="bar__fill bar__fill--truncate combobox__label">{option.label}</span
+        >{#if option.meta}<span class="combobox__meta">{option.meta}</span>{:else if showsValue(option)}<span class="combobox__value" aria-hidden="true">{option.value}</span>{/if}</li
+    >
+{/snippet}
+
 <!-- biome-ignore format: Svelte renders whitespace between sibling elements as text, which Astro doesn't -->
 <div bind:this={root} class={[comboboxClasses(), className]} {...rest}
     >{#if picked?.icon}<span class="combobox__icon" aria-hidden="true"
@@ -114,16 +134,14 @@ $effect(() => {
         id={comboboxListId(prefix)}
         aria-label={label}
         style="position-anchor: {anchor}"
-        >{#each options as option, index (option.value)}<li
-                class="bar combobox__option"
-                role="option"
-                id={comboboxOptionId(prefix, index)}
-                data-value={option.value}
-                aria-selected={option === picked ? "true" : "false"}
-                >{#if option.icon}<Icon name={option.icon as IconName} aria-hidden="true" />{/if}<span class="bar__fill bar__fill--truncate combobox__label">{option.label}</span
-                >{#if showsValue(option)}<span class="combobox__value" aria-hidden="true">{option.value}</span>{/if}</li
-            >{/each}</ul
+        >{#each runs as run (run.start)}{#if run.group === undefined}{#each run.items as option, offset (option.value)}{@render row(option, run.start + offset)}{/each}{:else}<li class="combobox__group" role="presentation"
+                ><ul class="combobox__group-list" role="group" aria-labelledby={comboboxGroupId(prefix, run.start)}
+                    ><li class="combobox__group-label" role="presentation" id={comboboxGroupId(prefix, run.start)}>{run.group}</li
+                    >{#each run.items as option, offset (option.value)}{@render row(option, run.start + offset)}{/each}</ul
+            ></li
+            >{/if}{/each}</ul
     ><div class="combobox__empty" role="status"></div
 ></div>
+<!-- biome-ignore-end lint/a11y/useSemanticElements: see above -->
 <!-- biome-ignore-end lint/a11y/useFocusableInteractive: see above -->
 <!-- biome-ignore-end lint/a11y/noNoninteractiveElementToInteractiveRole: see above -->

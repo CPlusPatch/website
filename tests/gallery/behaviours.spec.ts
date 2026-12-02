@@ -1675,6 +1675,88 @@ test.describe("a combobox", () => {
     });
 });
 
+test.describe("a grouped combobox", () => {
+    const setup = async (page: import("@playwright/test").Page) => {
+        await open(page, "combobox/grouped");
+
+        return {
+            input: page.getByRole("combobox", { name: "Component" }),
+            list: page.getByRole("listbox", { name: "Component" }),
+            headings: page.locator(".combobox__group-label:visible"),
+        };
+    };
+
+    test("opens on click with every group under its heading", async ({
+        page,
+    }) => {
+        const { input, list, headings } = await setup(page);
+        await expect(list).toBeHidden();
+
+        await input.click();
+        await expect(list).toBeVisible();
+        await expect(headings).toHaveText(["Actions", "Forms", "Overlays"]);
+        await expect(
+            list.getByRole("group", { name: "Forms" }).getByRole("option"),
+        ).toHaveText([/^Combobox\s*6$/, /^Slider\s*3$/]);
+    });
+
+    test("opens on focus, but not again after a pick", async ({ page }) => {
+        const { input, list } = await setup(page);
+        await input.focus();
+        await expect(list).toBeVisible();
+
+        await page.getByRole("option", { name: "Dialog" }).click();
+        await expect(list).toBeHidden();
+
+        await input.blur();
+        await input.focus();
+        await expect(list).toBeHidden();
+    });
+
+    test("opens on a fresh focus once the pick is over", async ({ page }) => {
+        await page.clock.install();
+        const { input, list } = await setup(page);
+        await input.focus();
+        await page.getByRole("option", { name: "Dialog" }).click();
+        await expect(list).toBeHidden();
+
+        await input.blur();
+        await page.clock.runFor(400);
+        await input.focus();
+        await expect(list).toBeVisible();
+    });
+
+    test("typing hides the heading of a group with no match", async ({
+        page,
+    }) => {
+        const { input, headings } = await setup(page);
+        await input.fill("o");
+        await expect(headings).toHaveText(["Actions", "Forms", "Overlays"]);
+
+        await input.fill("slid");
+        await expect(headings).toHaveText(["Forms"]);
+    });
+
+    test("ArrowDown skips a heading", async ({ page }) => {
+        const { input } = await setup(page);
+        await input.click();
+        await input.press("ArrowDown");
+        await expect(input).toHaveAttribute(
+            "aria-activedescendant",
+            /-option-0$/,
+        );
+
+        await input.press("ArrowDown");
+        await input.press("ArrowDown");
+        const combobox = page.getByRole("option", { name: /^Combobox/ });
+        await expect(combobox).toHaveAttribute("data-active", "");
+        await expect(input).toHaveAttribute(
+            "aria-activedescendant",
+            /-option-2$/,
+        );
+    });
+});
+
 test("a combobox opens on Ctrl+K from anywhere in the page", async ({
     page,
 }) => {
@@ -1692,6 +1774,19 @@ test("a combobox opens on Ctrl+K from anywhere in the page", async ({
     await expect(input).toBeFocused();
     await expect(page.getByRole("listbox", { name: "Icon" })).toBeVisible();
     await expect(hint).toBeHidden();
+});
+
+test("a combobox lists every option on Ctrl+K, whatever it showed", async ({
+    page,
+}) => {
+    await open(page, "combobox/shortcut");
+    const input = page.getByRole("combobox", { name: "Icon" });
+    const all = await page.locator("[role=option]").count();
+
+    await page.locator("body").press("Control+k");
+
+    await expect(input).toBeFocused();
+    await expect(page.locator("[role=option]:not([hidden])")).toHaveCount(all);
 });
 
 test.describe("a search field", () => {

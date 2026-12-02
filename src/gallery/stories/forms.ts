@@ -79,6 +79,14 @@ const comboboxStory = (
         { title, children: [story("field", Combobox, props)] },
     );
 
+const COMPONENT_OPTIONS = [
+    { value: "button", label: "Button", group: "Actions", meta: "12" },
+    { value: "toggle", label: "Toggle", group: "Actions", meta: "4" },
+    { value: "combobox", label: "Combobox", group: "Forms", meta: "6" },
+    { value: "slider", label: "Slider", group: "Forms", meta: "3" },
+    { value: "dialog", label: "Dialog", group: "Overlays", meta: "5" },
+];
+
 const TONE_SWATCHES = [
     { value: "primary", label: "Primary", color: "var(--color-primary)" },
     { value: "secondary", label: "Secondary", color: "var(--color-secondary)" },
@@ -612,6 +620,13 @@ export const forms: StoryGroup[] = [
                 label: "Icon",
                 options: ICON_OPTIONS,
                 placeholder: "heart",
+            }),
+            comboboxStory("grouped", "Grouped, with counts", {
+                id: "story-combobox-grouped",
+                name: "story-combobox-grouped",
+                label: "Component",
+                options: COMPONENT_OPTIONS,
+                placeholder: "Jump to component…",
             }),
             comboboxStory("shortcut", "With a shortcut", {
                 id: "story-combobox-shortcut",

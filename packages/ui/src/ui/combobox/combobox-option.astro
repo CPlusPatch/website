@@ -1,0 +1,38 @@
+---
+import Icon from "../icon/icon.astro";
+import { type ComboboxOption, showsValue } from "./combobox.ts";
+
+interface Props {
+    option: ComboboxOption;
+    id: string;
+    selected: boolean;
+}
+
+const { option, id, selected } = Astro.props;
+---
+
+{/* biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: it's an <li> so the list keeps its semantics */}
+{/* biome-ignore-start lint/a11y/useFocusableInteractive: the options are never focused; the input points at them with aria-activedescendant */}
+<li
+    class="bar combobox__option"
+    role="option"
+    id={id}
+    data-value={option.value}
+    aria-selected={selected ? "true" : "false"}
+>
+    {option.icon && <Icon name={option.icon} aria-hidden="true" />}
+    <span class="bar__fill bar__fill--truncate combobox__label">
+        {option.label}
+    </span>
+    {option.meta ? (
+        <span class="combobox__meta">{option.meta}</span>
+    ) : (
+        showsValue(option) && (
+            <span class="combobox__value" aria-hidden="true">
+                {option.value}
+            </span>
+        )
+    )}
+</li>
+{/* biome-ignore-end lint/a11y/useFocusableInteractive: see above */}
+{/* biome-ignore-end lint/a11y/noNoninteractiveElementToInteractiveRole: see above */}

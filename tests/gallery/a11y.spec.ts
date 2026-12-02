@@ -85,5 +85,20 @@ test("the bench passes with the icon list open", async ({ page }) => {
     expect(violations.map(summary)).toEqual([]);
 });
 
+test("the grouped combobox passes with its list open", async ({ page }) => {
+    await page.goto("/gallery/story/combobox/grouped/");
+    const input = page.getByRole("combobox", { name: "Component" });
+    await input.click();
+    await expect(
+        page.getByRole("listbox", { name: "Component" }),
+    ).toBeVisible();
+
+    // A story page has no <h1>.
+    const { violations } = await new AxeBuilder({ page })
+        .disableRules("page-has-heading-one")
+        .analyze();
+    expect(violations.map(summary)).toEqual([]);
+});
+
 const summary = (v: { id: string; nodes: { target: unknown }[] }) =>
     `${v.id}: ${v.nodes.map((n) => JSON.stringify(n.target)).join(" ")}`;

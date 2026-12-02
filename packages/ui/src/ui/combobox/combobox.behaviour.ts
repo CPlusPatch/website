@@ -6,6 +6,7 @@ import { behaviour } from "../../lib/behaviour.ts";
 import { isApple, isFirstVisible } from "../../lib/shortcuts.ts";
 import {
     filterOptions,
+    headingsShown,
     matchesShortcut,
     nextActiveIndex,
     placeList,
@@ -19,6 +20,9 @@ const hasAnchorPositioning = (): boolean =>
 // --space-xs and --space-md in px, for when CSS can't place the list.
 const GAP = 4;
 const MARGIN = 16;
+
+// How long after a pick a focus on the field doesn't reopen the list.
+const REFOCUS_MS = 300;
 
 const placeByField = (field: HTMLElement, list: HTMLElement): void => {
     // Fixed at the corner first, so the list measures at its natural size.
@@ -88,10 +92,20 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
         all.find((element) => element.getAttribute("aria-selected") === "true")
             ?.dataset.value ?? "";
 
+    // The group wrappers, for hiding a heading with no shown option.
+    const groups = [
+        ...listbox.querySelectorAll<HTMLElement>(".combobox__group"),
+    ].map((element) => ({
+        element,
+        items: choices.filter((choice) => element.contains(choice.element)),
+    }));
+
     const anchored = hasAnchorPositioning();
     let open = false;
     let shown: typeof choices = [];
     let active = -1;
+    // A pick closes the list and the page may focus the field again.
+    let pickedAt = Number.NEGATIVE_INFINITY;
 
     const render = (scroll = true) => {
         const expanded = open && shown.length > 0;
@@ -109,10 +123,28 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
             );
         }
 
+        const withHeading = headingsShown(groups, shown);
+        groups.forEach((group, index) => {
+            group.element.hidden = !withHeading[index];
+        });
+
         const current = shown[active];
         if (expanded && current) {
             input.setAttribute("aria-activedescendant", current.element.id);
-            if (scroll) current.element.scrollIntoView({ block: "nearest" });
+            if (scroll) {
+                current.element.scrollIntoView({ block: "nearest" });
+
+                // The first shown option of a group brings its heading in too.
+                const group = current.element.closest(".combobox__group");
+                const first = shown.find((choice) =>
+                    group?.contains(choice.element),
+                );
+                if (first === current) {
+                    group
+                        ?.querySelector(".combobox__group-label")
+                        ?.scrollIntoView({ block: "nearest" });
+                }
+            }
         } else {
             input.removeAttribute("aria-activedescendant");
         }
@@ -160,6 +192,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
         }
         restore();
         if (root.dataset.icon !== "manual") showIcon(choice);
+        pickedAt = performance.now();
         close();
 
         if (changed) {
@@ -175,6 +208,37 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     input.addEventListener("input", () => show(input.value, true), {
         signal,
     });
+
+    // A window returning with the field still focused isn't a new focus.
+    let windowLeft = false;
+    window.addEventListener(
+        "blur",
+        () => {
+            windowLeft = document.activeElement === input;
+        },
+        { signal },
+    );
+
+    // Focus lists every option unless it only returned after a pick.
+    input.addEventListener(
+        "focus",
+        () => {
+            const returning = windowLeft;
+            windowLeft = false;
+            if (returning) return;
+            if (performance.now() - pickedAt > REFOCUS_MS) show("", false);
+        },
+        { signal },
+    );
+
+    // For a field that kept its focus but was closed, such as by Escape.
+    input.addEventListener(
+        "click",
+        () => {
+            if (!open) show("", false);
+        },
+        { signal },
+    );
 
     input.addEventListener(
         "keydown",
@@ -261,8 +325,11 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     chevron?.addEventListener(
         "click",
         () => {
+            // Read first: focusing the field opens the list.
+            const wasOpen = open;
+
             input.focus();
-            if (open) close();
+            if (wasOpen) close();
             else show("", false);
         },
         { signal },

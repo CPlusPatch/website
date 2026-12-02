@@ -6,14 +6,16 @@ import {
     type ComboboxOption,
     comboboxAnchor,
     comboboxClasses,
+    comboboxGroupId,
     comboboxListClasses,
     comboboxListId,
     comboboxOptionId,
     comboboxPrefix,
+    groupRuns,
     keyShortcuts,
     shortcutLabel,
-    showsValue,
 } from "./combobox.ts";
+import ComboboxOptionItem from "./combobox-option.astro";
 
 export type { ComboboxOption };
 
@@ -49,6 +51,7 @@ const {
 const prefix = comboboxPrefix(id, name);
 const anchor = comboboxAnchor(prefix);
 const picked = options.find((option) => option.value === value);
+const runs = groupRuns(options);
 ---
 
 <div class:list={comboboxClasses(className)} {...rest}>
@@ -83,6 +86,7 @@ const picked = options.find((option) => option.value === value);
         <Icon name="lucide:chevron-down" aria-hidden="true" />
     </span>
     {/* biome-ignore-start lint/a11y/noNoninteractiveElementToInteractiveRole: it's a <ul> so the list keeps its semantics */}
+    {/* biome-ignore-start lint/a11y/useSemanticElements: a <fieldset> isn't allowed inside a listbox */}
     {/* biome-ignore-start lint/a11y/useFocusableInteractive: the options are never focused; the input points at them with aria-activedescendant */}
     <ul
         class:list={comboboxListClasses()}
@@ -92,27 +96,39 @@ const picked = options.find((option) => option.value === value);
         aria-label={label}
         style={`position-anchor: ${anchor}`}
     >
-        {options.map((option, index) => (
-            <li
-                class="bar combobox__option"
-                role="option"
-                id={comboboxOptionId(prefix, index)}
-                data-value={option.value}
-                aria-selected={option === picked ? "true" : "false"}
-            >
-                {option.icon && <Icon name={option.icon} aria-hidden="true" />}
-                <span class="bar__fill bar__fill--truncate combobox__label">
-                    {option.label}
-                </span>
-                {showsValue(option) && (
-                    <span class="combobox__value" aria-hidden="true">
-                        {option.value}
-                    </span>
-                )}
-            </li>
-        ))}
+        {runs.map((run) => {
+            const rows = run.items.map((option, offset) => (
+                <ComboboxOptionItem
+                    option={option}
+                    id={comboboxOptionId(prefix, run.start + offset)}
+                    selected={option === picked}
+                />
+            ));
+
+            return run.group === undefined ? (
+                rows
+            ) : (
+                <li class="combobox__group" role="presentation">
+                    <ul
+                        class="combobox__group-list"
+                        role="group"
+                        aria-labelledby={comboboxGroupId(prefix, run.start)}
+                    >
+                        <li
+                            class="combobox__group-label"
+                            role="presentation"
+                            id={comboboxGroupId(prefix, run.start)}
+                        >
+                            {run.group}
+                        </li>
+                        {rows}
+                    </ul>
+                </li>
+            );
+        })}
     </ul>
     {/* biome-ignore-end lint/a11y/useFocusableInteractive: see above */}
+    {/* biome-ignore-end lint/a11y/useSemanticElements: see above */}
     {/* biome-ignore-end lint/a11y/noNoninteractiveElementToInteractiveRole: see above */}
     <div class="combobox__empty" role="status"></div>
 </div>

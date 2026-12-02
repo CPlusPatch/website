@@ -3,6 +3,8 @@ import { assertEquals } from "@std/assert";
 import {
     comboboxAnchor,
     filterOptions,
+    groupRuns,
+    headingsShown,
     keyShortcuts,
     matchesShortcut,
     nextActiveIndex,
@@ -176,4 +178,63 @@ Deno.test("in RTL the right edges line up", () => {
     const field = { top: 100, left: 50, width: 300, height: 40 };
 
     assertEquals(placeList(field, list, viewport, true, 4, 16).left, 150);
+});
+
+Deno.test("options in a row with one group make one run", () => {
+    const a = { value: "a", label: "A", group: "One" };
+    const b = { value: "b", label: "B", group: "One" };
+    const c = { value: "c", label: "C", group: "Two" };
+    const grouped = [a, b, c];
+
+    assertEquals(
+        groupRuns(grouped).map((run) => [run.group, run.start, run.items]),
+        [
+            ["One", 0, [a, b]],
+            ["Two", 2, [c]],
+        ],
+    );
+});
+
+Deno.test("a group that comes back after another makes a new run", () => {
+    const runs = groupRuns([
+        { group: "One" },
+        { group: "Two" },
+        { group: "One" },
+    ]);
+
+    assertEquals(
+        runs.map((run) => [run.group, run.start]),
+        [
+            ["One", 0],
+            ["Two", 1],
+            ["One", 2],
+        ],
+    );
+});
+
+Deno.test("ungrouped options make runs with no group", () => {
+    const runs = groupRuns([{}, {}, { group: "One" }, {}]);
+
+    assertEquals(
+        runs.map((run) => [run.group, run.items.length]),
+        [
+            [undefined, 2],
+            ["One", 1],
+            [undefined, 1],
+        ],
+    );
+});
+
+Deno.test("no options make no runs", () => {
+    assertEquals(groupRuns([]), []);
+});
+
+Deno.test("a heading shows only while one of its options is shown", () => {
+    const [a, b, c] = ["a", "b", "c"].map((value) => ({ value }));
+    const runs = [{ items: [a, b] }, { items: [c] }];
+
+    assertEquals(headingsShown(runs, [a, b, c]), [true, true]);
+    assertEquals(headingsShown(runs, [b]), [true, false]);
+    assertEquals(headingsShown(runs, [c]), [false, true]);
+    assertEquals(headingsShown(runs, []), [false, false]);
 });
