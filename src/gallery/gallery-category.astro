@@ -1,0 +1,114 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { Icon } from "astro-icon/components";
+import { componentUnit } from "./gallery-index.ts";
+import GalleryTile from "./gallery-tile.astro";
+import type { Story } from "./story.ts";
+
+/** A category on the gallery index: its heading, component count and tiles. */
+type Props = Omit<HTMLAttributes<"section">, "title"> & {
+    /** The section's id, which the rail links to. */
+    id: string;
+    title: string;
+    /** The icon's name, like `lucide:shapes`. */
+    icon: string;
+    tiles: {
+        href: string;
+        title: string;
+        count: number;
+        story: Story;
+        anchors?: string[];
+        /** The text the index filter matches. */
+        search: string;
+    }[];
+};
+
+const { id, title, icon, tiles, class: className, ...rest } = Astro.props;
+---
+
+<section
+    class:list={["gallery-category", className]}
+    id={id}
+    aria-labelledby={`${id}-title`}
+    {...rest}
+>
+    <header class="gallery-category__header">
+        <h2 class="gallery-category__title" id={`${id}-title`}>
+            <Icon name={icon} aria-hidden="true" />
+            {title}
+        </h2>
+        <p class="gallery-category__count">
+            <span data-n>{tiles.length}</span>
+            <span class="visually-hidden" data-unit>
+                {componentUnit(tiles.length)}
+            </span>
+        </p>
+    </header>
+    <ul class="gallery-category__grid">
+        {tiles.map(({ search, ...tile }) => (
+            <li data-search={search}>
+                <GalleryTile {...tile} />
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+.gallery-category {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.gallery-category__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: var(--border-width) solid var(--color-border-strong);
+}
+
+.gallery-category__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0;
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    line-height: 1.3;
+
+    svg {
+        flex-shrink: 0;
+        color: var(--color-primary);
+    }
+}
+
+.gallery-category__count {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+}
+
+.gallery-category__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@container (width < 52rem) {
+    .gallery-category__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>

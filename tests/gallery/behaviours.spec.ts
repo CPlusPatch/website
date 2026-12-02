@@ -174,9 +174,7 @@ test.describe("the index's filter", () => {
         await input.fill("carousel autoplay");
         await expect(cards).toHaveCount(1);
         await expect(cards).toContainText("Carousel");
-        await expect(
-            page.locator(".gallery-index__category:visible"),
-        ).toHaveCount(1);
+        await expect(page.locator(".gallery-category:visible")).toHaveCount(1);
         await expect(page.getByRole("status")).toHaveText(
             `1 of ${all} components`,
         );
