@@ -22,11 +22,9 @@ type Props = {
 /** How often the shown time refreshes while the clock runs, in ms. */
 const REFRESH_MS = 250;
 
-// Rewind: two triangles pointing left.
 const REVERSE_ICON =
     '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 3v10L2 8zM14 3v10L8 8z"/></svg>';
 
-/** The time as of the last refresh. */
 type Shown = {
     stamp: ReturnType<typeof stampParts>;
     on: boolean;
@@ -62,12 +60,12 @@ const readTime = (): Shown => {
 const first = readTime();
 let shown = $state.raw(first);
 
-// Placing the Now flag: the Go live button's own attributes are set here, not in the template.
+// The Go live button's attributes are set here, not in the template.
 let isOn = first.on;
 let offsetNow = first.offset;
 let nowMark: (NowMark & { width: number }) | null = null;
 
-// The flag's width and the tag's are read once, and again when they may have changed.
+// Flag and tag widths are read once, and again when they may have changed.
 let measured = false;
 let flagWidth = 0;
 let tagHalf = 0;
@@ -80,7 +78,7 @@ const setFlag = (flag: boolean) => {
     liveOffset.hidden = flag || offsetNow === null;
 };
 
-// The clash test needs the flag's width even while the button shows as the slot's text.
+// The clash test needs the flag's width even while the button is slot text.
 const measure = () => {
     if (!goLiveButton || !date) return;
 
@@ -91,7 +89,7 @@ const measure = () => {
     measured = flagWidth > 0;
 };
 
-// With Now in the window and clear of the tag, Go live becomes the Now flag on the Now line.
+// Go live becomes the Now flag when Now shows and clears the tag.
 const placeFlag = () => {
     if (!goLiveButton || !stage) return;
 
@@ -143,7 +141,6 @@ const remeasure = () => {
     placeFlag();
 };
 
-/** Sets the clock to the real time at 1 sec/s, running. */
 export const goLive = () => {
     view.setClock({
         t: unixMsToJ2000s(Date.now()),
@@ -152,7 +149,6 @@ export const goLive = () => {
     });
 };
 
-/** Opens the date editor, or closes it if it's open. */
 export const toggleDate = () => editor?.toggle();
 
 const reverse = () => {
@@ -209,7 +205,6 @@ onMount(() => {
                 : "Running. Hold time"}
             onclick={toggleRun}
         >
-            <!-- The glyph is the action, as on a media player. -->
             {@html iconSvg(view.clock.paused ? "play" : "pause")}
         </button>
         <div class="orrery__ratebox">
@@ -276,7 +271,6 @@ onMount(() => {
 
 <style>
 .orrery__clock {
-    /* The height of the buttons and the menu items in the bar. */
     --orrery-clock-control: var(--orrery-control-lg);
 
     position: relative;
@@ -344,7 +338,6 @@ onMount(() => {
         fill: currentColor;
     }
 
-    /* The orange frame and glyph mark the held state. */
     &.orrery__run--held {
         border-color: var(--orrery-hold);
         background-color: var(--orrery-panel-solid);
@@ -366,7 +359,6 @@ onMount(() => {
     }
 }
 
-/* Reverse and the rate button, joined. */
 .orrery__ratebox {
     display: flex;
 }
@@ -424,7 +416,6 @@ onMount(() => {
     }
 }
 
-/* The Now flag: the button over the Now line, placed in px by the time bar. */
 .orrery__go-live:global(.orrery__go-live--flag) {
     position: absolute;
     z-index: 2;
@@ -436,7 +427,6 @@ onMount(() => {
     overflow: visible;
     text-overflow: clip;
 
-    /* Clear of the bar's top border. */
     &:focus-visible {
         outline-offset: 0;
     }
@@ -447,7 +437,6 @@ onMount(() => {
 }
 
 @media (max-width: 720px) {
-    /* The timeline on top, then a row of controls. */
     .orrery__clock {
         --orrery-clock-control: var(--control-height-md);
 

@@ -1,6 +1,5 @@
 import type { Body } from "@cpluspatch/sim";
 
-/** The bodies from the root down to the one with `id`. */
 export const focusPath = (bodies: readonly Body[], id: string): Body[] => {
     const byId = new Map(bodies.map((body) => [body.id, body]));
     const path: Body[] = [];

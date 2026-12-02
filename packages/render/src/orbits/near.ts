@@ -9,8 +9,8 @@ import { SAMPLES, setVertex } from "./line-geometry.ts";
 import type { Orbit, Paint } from "./types.ts";
 
 /**
- * The static points sag off the ellipse and round badly at float32, so near the camera the
- * loop is resampled around the body, in float64 relative to the origin.
+ * Resamples the loop around the body near the camera, in float64: the static
+ * points sag and round badly at float32.
  */
 export const rebuildNear = (
     orbit: Orbit,
@@ -43,7 +43,7 @@ export const rebuildNear = (
     }
 
     for (let vertex = 0; vertex <= SAMPLES; vertex++) {
-        // Rounding to the trail's steps would paint every point near the body as its head.
+        // Rounding to the trail's steps would paint points near the body as head.
         const back = trailBackAt(
             (anomalies[vertex] ?? 0) - center,
             SAMPLES,
@@ -64,7 +64,7 @@ export const rebuildNear = (
         );
         setVertex(orbit.colors.array, vertex, mix(0), mix(1), mix(2));
     }
-    // The segment ahead of the body is long when zoomed in, and blending head into tail smears it.
+    // The segment ahead of the body is long when zoomed in: blending smears it.
     const half = SAMPLES / 2;
     const ahead = next.direction > 0 ? 6 * half : 6 * (half - 1);
     const [head, tail] =
@@ -83,7 +83,6 @@ export const rebuildNear = (
     }
 };
 
-/** Puts an orbit's line back on its static points. */
 export const restoreStatic = (orbit: Orbit): void => {
     for (let vertex = 0; vertex <= SAMPLES; vertex++) {
         setVertex(

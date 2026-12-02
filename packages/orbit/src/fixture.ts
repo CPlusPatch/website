@@ -3,7 +3,6 @@ import type { Elements } from "./kepler.ts";
 import type { Vec3 } from "./vec.ts";
 import { length, sub } from "./vec.ts";
 
-/** The Sun's gravitational parameter in m³/s². */
 export const MU = 1.32712440018e20;
 
 /** A seeded generator of numbers in [0, 1). */
@@ -19,7 +18,6 @@ export const mulberry32 = (seed: number): (() => number) => {
     };
 };
 
-/** Random elliptic elements with epoch 0. */
 export const randomElements = (rand: () => number): Elements => ({
     a: 7e6 + rand() * (5e12 - 7e6),
     e: rand() * 0.95,
@@ -30,7 +28,7 @@ export const randomElements = (rand: () => number): Elements => ({
     epoch: 0,
 });
 
-/** Asserts that two vectors differ by at most `tol` times the length of `expected`. */
+/** Asserts the vectors differ by at most `tol` times the length of `expected`. */
 export const assertVecClose = (
     actual: Vec3,
     expected: Vec3,
@@ -44,7 +42,7 @@ export const assertVecClose = (
     );
 };
 
-/** The `k`th point of a packed xyz array, such as the output of `orbitPoints`. */
+/** The `k`th point of a packed xyz array, like `orbitPoints` returns. */
 export const pointAt = (points: Float64Array, k: number): Vec3 => {
     const [x, y, z] = points.subarray(3 * k, 3 * k + 3);
 

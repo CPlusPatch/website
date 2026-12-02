@@ -6,39 +6,32 @@ export const MIN_PARENT_PX = 4.5;
 export type Point = { x: number; y: number };
 
 export type PlateInput = Pick<Elements, "a" | "e" | "raan" | "argp"> & {
-    /** The body's true anomaly in radians. */
     trueAnomaly: number;
-    /** The parent's radius in metres. */
     parentRadius: number;
-    /** The area in px the orbit must fit in. */
     box: { x: number; y: number; width: number; height: number };
-    /** The longest the scale bar may be, in px. */
     scaleMaxPx: number;
-    /** The metres in the unit the scale bar is read in: 1000 for km, `AU` for AU. */
+    /** The metres in the scale bar's unit: 1000 for km, `AU` for AU. */
     unitMetres: number;
 };
 
 export type Plate = {
-    /** Pixels per metre. */
     scale: number;
     centre: Point;
     rx: number;
     ry: number;
-    /** The major axis angle in degrees, clockwise-positive like SVG `rotate()`. */
     rotation: number;
     focus: Point;
     parentPx: number;
     periapsis: Point;
     apoapsis: Point;
     body: Point;
-    /** The unit vector of the body's direction of motion. */
     heading: Point;
     bounds: { left: number; top: number; right: number; bottom: number };
-    /** A bar of 1, 2 or 5 × 10^k of the input's `unitMetres`. */
+    /** A bar of 1, 2 or 5 × 10^k of `unitMetres`. */
     scaleBar: { metres: number; px: number; y: number };
 };
 
-/** The largest 1, 2 or 5 × 10^k that is at most `max`, in whatever unit `max` is in. */
+/** The largest 1, 2 or 5 × 10^k at most `max`. */
 const niceLength = (max: number): number => {
     const top = Math.floor(Math.log10(max)) + 1;
 
@@ -51,22 +44,19 @@ const niceLength = (max: number): number => {
 };
 
 /**
- * The 2D drawing of an orbit in its own plane, in screen px with y down. Periapsis sits at
- * angle `raan + argp` counter-clockwise from +x, and motion is always counter-clockwise.
- * Inclination is ignored.
+ * The 2D drawing of an orbit in its plane, in screen px with y down.
+ * Periapsis is at angle `raan + argp` counter-clockwise from +x.
  */
 export const plateGeometry = (input: PlateInput): Plate => {
     const { a, e, trueAnomaly: nu, parentRadius, box, scaleMaxPx } = input;
     const varpi = input.raan + input.argp;
     const b = a * Math.sqrt(1 - e * e);
 
-    // Unit vectors on screen for the perifocal x (towards periapsis) and y axes.
     const ux = Math.cos(varpi);
     const uy = -Math.sin(varpi);
     const vx = -Math.sin(varpi);
     const vy = -Math.cos(varpi);
 
-    // The exact half extents of a rotated ellipse, in metres.
     const halfWidth = Math.hypot(a * ux, b * vx);
     const halfHeight = Math.hypot(a * uy, b * vy);
     const scale = Math.min(
@@ -74,7 +64,6 @@ export const plateGeometry = (input: PlateInput): Plate => {
         box.height / (2 * halfHeight),
     );
 
-    // The box is centred on the ellipse, which is symmetric about its centre.
     const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     const focus = {
         x: centre.x + a * e * ux * scale,

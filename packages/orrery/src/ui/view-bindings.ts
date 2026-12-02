@@ -1,7 +1,6 @@
 /**
  * @module
- * What the Orrery does when its view reports a satellite pick or a chase change, and the
- * shortcuts that act on the view.
+ * Reactions to a view's pick and chase events, and the view's shortcuts.
  */
 
 import type { View } from "@cpluspatch/render";
@@ -16,13 +15,12 @@ import { cue } from "../audio/cues.ts";
 import type { Scene } from "../state/scene.ts";
 import type { ShortcutActions } from "./shortcuts.ts";
 
-/** The name of the body `id`, or `id` itself if the scenario has none by it. */
+/** The name of the body `id`, or `id` itself if the scenario has none. */
 export const bodyName = (
     bodies: readonly Pick<Body, "id" | "name">[],
     id: string,
 ): string => bodies.find((body) => body.id === id)?.name ?? id;
 
-/** What `bindViewEvents` calls that isn't the view's or the scene's. */
 export type ViewEventActions = {
     /** Shows the followed satellite in the crumbs, or drops it with `null`. */
     setSatellite: (crumb: { name: string; onClick: () => void } | null) => void;
@@ -30,10 +28,7 @@ export type ViewEventActions = {
     announce: (text: string) => void;
 };
 
-/**
- * Follows the satellite and chase events of `view`.
- * Returns a function that stops it and clears the crumbs' satellite.
- */
+/** Follows `view`'s satellite and chase events. Returns a function that stops it. */
 export const bindViewEvents = (
     view: View,
     scene: Scene,
@@ -57,7 +52,8 @@ export const bindViewEvents = (
             closeKeys();
         }
 
-        // A body pick clears the satellite, and the scene's "Selected ..." follows or comes first.
+        // A body pick clears the satellite, and the scene's "Selected ..."
+        // follows or comes first.
         if (
             event.type === "selection" &&
             k === null &&
@@ -90,11 +86,7 @@ export const bindViewEvents = (
     };
 };
 
-/**
- * Announces the selection and focus events of `scene`, except while `settling`, and plays the
- * select cue.
- * Returns a function that stops it.
- */
+/** Announces `scene`'s selection and focus events. Returns a stop function. */
 export const bindSceneEvents = (
     scene: Scene,
     settling: () => boolean,

@@ -10,7 +10,7 @@ export type Pnm = {
 export const UNIMAGED_BELOW = 8;
 /** Pixels the unimaged mask grows by, to cover the edge blended by the resize. */
 const GROW = 2;
-/** Pixels over which the filled area fades back into the image, so the patch has no hard edge. */
+/** Pixels over which the fill fades into the image, so there's no hard edge. */
 const FEATHER = 3;
 
 const isSpace = (byte: number): boolean =>
@@ -78,7 +78,6 @@ export type FillOptions = {
     side?: "north" | "south";
 };
 
-/** Grows a mask inside rows `first` to `end` by `radius`, as a square of side 2 * radius + 1. */
 const dilate = (
     mask: Uint8Array,
     width: number,
@@ -117,7 +116,6 @@ const dilate = (
     return out;
 };
 
-/** Blurs a mask with a box of side 2 * radius + 1, repeating the edge rows and columns. */
 const blur = (
     mask: Uint8Array,
     width: number,
@@ -156,9 +154,8 @@ const blur = (
 };
 
 /**
- * Fills the unimaged pixels of one hemisphere from their mirror in the other. A pixel is
- * unimaged when all its channels are below `UNIMAGED_BELOW`. The filled area fades into the
- * image over `FEATHER` pixels.
+ * Fills one hemisphere's unimaged pixels (every channel below `UNIMAGED_BELOW`)
+ * from their mirror in the other. The fill fades over `FEATHER` pixels.
  */
 export const mirrorFill = (
     pixels: Uint8Array,
@@ -274,7 +271,7 @@ export const saturate = (rgb: Uint8Array, factor: number): Uint8Array => {
         const b = rgb[i + 2] ?? 0;
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
-        // Scaling each channel's distance from the max scales the saturation and keeps the hue.
+        // Scales each channel's distance from the max, keeping the hue.
         // The cap stops the smallest channel going below 0.
         const ratio = max === min ? 1 : Math.min(factor, max / (max - min));
         for (let c = 0; c < 3; c++) {
@@ -300,13 +297,13 @@ export const luminanceMean = (rgb: Uint8Array): number => {
     return sum / (rgb.length / 3) / 255;
 };
 
-/** The share of pixels above which a plain gain counts as blowing out the highlights. */
+/** Share of pixels a plain gain may push to 255. */
 const CLIPPED = 0.01;
 
 /**
- * Scales interleaved RGB so its mean luminance is `target`. A plain gain is used unless it would
- * push more than `CLIPPED` of the pixels to 255. Then a gamma is used, which keeps the highlights
- * below white. A `target` the image can't reach gets as close as the method allows.
+ * Scales interleaved RGB to a mean luminance of `target`: a plain gain, or a
+ * gamma if the gain would clip more than `CLIPPED` of pixels. An unreachable
+ * `target` gets as close as it can.
  */
 export const scaleToMean = (rgb: Uint8Array, target: number): Uint8Array => {
     const mean = luminanceMean(rgb);

@@ -2,7 +2,7 @@ import { prepareTrack, type Track } from "../propagate/index.ts";
 import type { Body, OrbitingBody } from "../scenario.ts";
 import { type Segment, segmentIndex } from "./segments.ts";
 
-/** The track of `body` around `parent` that follows each of its `segments` in turn. */
+/** The track of `body` around `parent` through each of `segments`. */
 export const piecewiseTrack = (
     body: OrbitingBody,
     parent: Body,

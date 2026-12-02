@@ -7,9 +7,8 @@ export const A_MAX = 100 * AU;
 const TILT_PER_PX = Math.PI / 720;
 
 /**
- * The inclination after the Inc grip is dragged `dy` px down the screen from `i0`. Up tilts more.
- * It goes by a fixed rate, since the orbit tilting about its nodes moves toward the camera in most
- * views, where following the pointer jerks.
+ * The inclination after the Inc grip is dragged `dy` px down from `i0`. Up
+ * tilts more. The rate is fixed, since following the pointer jerks near the camera.
  */
 export const tiltInclination = (i0: number, dy: number): number =>
     Math.min(Math.max(i0 - dy * TILT_PER_PX, 0), Math.PI);

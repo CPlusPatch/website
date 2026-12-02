@@ -11,11 +11,10 @@ import { ROLE_LABELS } from "./labels.ts";
 import { MOD_KEY } from "./shortcuts.ts";
 
 type Props = {
-    /** The panel that holds the card. The button stays where the component is placed. */
+    /** The panel that holds the card. */
     host: HTMLElement | undefined;
 };
 
-/** The keys that work, as the keys to press and what they do. */
 const KEYS: [keys: string[], what: string][] = [
     [["/"], "Search bodies"],
     [["Space"], "Run or hold"],
@@ -68,7 +67,7 @@ let toggle: HTMLButtonElement | undefined;
 let card: HTMLElement | undefined;
 let open = $state(false);
 
-// The card sits in the side panel, with the other cards, and the button in the top bar.
+// The card lives in the side panel, beside the other cards.
 const moveTo =
     (panel: HTMLElement | undefined): Attachment<HTMLElement> =>
     (node) => {

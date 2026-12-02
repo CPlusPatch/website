@@ -9,11 +9,11 @@ import {
 
 const TEXTURE_PX = 128;
 const STOPS = 16;
-// The disc fills a third of the sprite, and this leaves 0.36 of the glow at its limb.
+// The disc fills a third of the sprite; this leaves 0.36 glow at its limb.
 const FALLOFF = 2.5;
 const OPACITY = 0.45;
 
-/** A white glow that is brightest at the centre and fades to nothing at the edge. */
+/** A white glow, brightest at the centre. */
 export const coronaTexture = (): CanvasTexture => {
     const canvas = document.createElement("canvas");
     canvas.width = TEXTURE_PX;
@@ -37,7 +37,7 @@ export const coronaTexture = (): CanvasTexture => {
     return texture;
 };
 
-/** A star's glow. Its scale is set each frame, and the star's disc hides the part behind it. */
+/** A star's glow. Its scale is set each frame. */
 export const createCorona = (texture: CanvasTexture, color: Color): Sprite => {
     const material = new SpriteMaterial({
         map: texture,
@@ -47,8 +47,8 @@ export const createCorona = (texture: CanvasTexture, color: Color): Sprite => {
         depthWrite: false,
         toneMapped: false,
     });
-    // At a w of ~1e11 km, SwiftShader interpolates the UVs wrong and the glow draws as an
-    // hourglass. The sprite always faces the camera, so dividing by w here loses nothing.
+    // At a w of ~1e11 km, SwiftShader interpolates UVs wrong and the glow draws
+    // as an hourglass. The sprite faces the camera, so dividing by w is safe.
     material.onBeforeCompile = (shader) => {
         shader.vertexShader = shader.vertexShader.replace(
             "#include <logdepthbuf_vertex>",

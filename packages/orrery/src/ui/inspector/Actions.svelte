@@ -30,7 +30,6 @@ const note = $derived(
     confirming ? removalNote(documents.doc.scenario, id) : "",
 );
 
-/** Moves the focus to the Edit or Burn button that opened a form. */
 export const focusOpener = (opener: "edit" | "burn") => {
     (opener === "edit" ? edit : burn)?.focus();
 };
@@ -48,7 +47,6 @@ const back = async () => {
 };
 
 const remove = async () => {
-    // Selecting the parent changes `id`.
     const target = id;
     const root = foot?.closest<HTMLElement>(".orrery");
     const parent = documents.doc.scenario.bodies.find(
@@ -67,7 +65,8 @@ const remove = async () => {
     root?.querySelector<HTMLElement>(".orrery__orbit-focus")?.focus();
 };
 
-// A native listener, as the shortcut that clears the selection would see a delegated one too late.
+// A native listener, as the shortcut that clears the selection would see a
+// delegated one too late.
 const backOnEscape: Attachment<HTMLElement> = (node) =>
     on(node, "keydown", (event) => {
         if (!confirming || event.key !== "Escape") return;
@@ -242,7 +241,6 @@ const focused = $derived(view.focus === id);
 }
 
 @media (max-width: 720px) {
-    /* Touch targets. */
     .orrery__foot-button,
     .orrery__foot-remove {
         min-block-size: var(--control-height-md);

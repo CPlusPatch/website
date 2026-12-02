@@ -103,7 +103,7 @@ const positionAt = (
     return [out[0] as number, out[1] as number, out[2] as number];
 };
 
-/** A reference propagation with Earth's equator at +z, rotated by the obliquity into the ecliptic. */
+/** Positions with Earth's equator at +z, tilted by the obliquity into the ecliptic. */
 const fixedFramePositions = (cat: Catalogue, t: number): Float64Array => {
     const epoch = unixMsToJ2000s(cat.epoch);
     const out = new Float64Array(cat.groups.length * 3);
@@ -271,7 +271,7 @@ Deno.test("a host without gravity gives satellites that don't precess", () => {
     assertAlmostEquals(later[2], start[2], 1e-2);
 });
 
-/** The unit normal of the orbit of particle 0 at `t`, in the host's equatorial frame given by pole `p`. */
+/** Unit normal of particle 0's orbit at `t`, in the frame given by pole `p`. */
 const orbitNode = (
     cat: Catalogue,
     host: CloudHost,
@@ -318,7 +318,6 @@ Deno.test("the node precesses at the J2 rate about the pole", () => {
 
     assertAlmostEquals(start, 1, 1e-5);
     assertAlmostEquals((later - start) / DAY, expected.nodeRate, 1e-9);
-    // A prograde orbit regresses.
     assert(expected.nodeRate < 0);
 });
 

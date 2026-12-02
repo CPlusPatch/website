@@ -34,42 +34,36 @@ export type Relative = { r: Vec3; v: Vec3 };
 export type Rig = {
     /** The world position in metres that the scene is drawn relative to. */
     origin: () => Vec3;
-    /** The id of the focused body. */
     focusId: () => string;
-    /** Places the camera above the ecliptic to frame the focus, or the inner planets for the root. */
+    /** Frames the focus from above the ecliptic, or the inner planets. */
     fit: () => void;
     /** Whether the user or a focus change has moved the camera since the first fit. */
     moved: () => boolean;
-    /** Takes the scenario's new reach: it sets the farthest zoom, and refits if the camera hasn't moved. */
+    /** Takes the new reach, and refits if the camera hasn't moved. */
     rescale: () => void;
-    /** Moves the view to a body, keeping the view direction. A body that is big on screen keeps its size, else it is framed. Ends `focusPoint`. */
+    /** Moves to a body. Keeps its size if big on screen, else frames it. */
     focus: (id: string) => void;
     /**
-     * Moves the view to a moving point and follows it, `distanceKm` away. `position` gives world
-     * metres. `relative` gives its state against the body it moves around, which a chase needs.
-     * `focusId` keeps the last focused body.
+     * Follows a moving point `distanceKm` away. `relative` is its state
+     * against its parent, which a chase needs.
      */
     focusPoint: (
         position: () => Vec3,
         distanceKm: number,
         relative: () => Relative | null,
     ) => void;
-    /** Glides in for a positive `steps`, out for a negative one, by the factor of the zoom keys. Presses add up. */
+    /** Glides in for positive `steps`, out for negative ones. */
     zoom: (steps: number) => void;
     /** Glides to the focus's framing distance, keeping the view direction. */
     fitFocus: () => void;
     /** The km one CSS pixel spans at the focus, in a viewport `viewportHeightPx` tall. */
     kmPerPx: (viewportHeightPx: number) => number;
-    /**
-     * Turns the chase camera on or off. The camera then orbits in the focus's own frame, behind it
-     * along its track. Returns false when `on` is asked of a focus that can't be chased.
-     */
+    /** Turns the chase camera on or off. Returns false if `on` can't chase. */
     chase: (on: boolean) => boolean;
-    /** Whether the camera is chasing the focus. */
     chasing: () => boolean;
     /** Whether the focus has a parent to chase against. */
     canChase: () => boolean;
-    /** Advances a focus move by `dt` seconds, follows the focus and updates the controls. */
+    /** Advances by `dt` seconds: the focus move, follow and controls. */
     update: (dt: number, frame: Frame) => void;
     /** Removes the controls' and the keys' listeners. */
     dispose: () => void;
@@ -83,10 +77,7 @@ const KEY_ZOOM = 1 / 1.25;
 const WHEEL_ZOOM_SPEED = 4.35;
 /** Line-mode notches (Firefox) are 3 lines, which OrbitControls reads as 48 px, not 100. */
 const LINE_WHEEL_ZOOM_SPEED = (WHEEL_ZOOM_SPEED * 100) / 48;
-/**
- * A trackpad pinch sends Ctrl-wheel events, which OrbitControls scales by 10. This speed makes
- * the scale `e^(-deltaY / 100)`, the browsers' own pinch zoom.
- */
+/** Makes a Ctrl-wheel pinch scale by `e^(-deltaY / 100)`, as browsers do. */
 const CTRL_WHEEL_ZOOM_SPEED = -1 / (10 * Math.log(0.95));
 /** OrbitControls raises the pinch ratio to this power, and a pinch should track the fingers. */
 const PINCH_ZOOM_SPEED = 1;
@@ -194,8 +185,6 @@ export const createRig = (
     let chasing = false;
     // Turns the proxy's offset into the world's. It's the identity unless chasing.
     const frame = new Quaternion();
-    // The focus move, the key zoom, and the glides of the proxy's direction to behind the focus,
-    // of the look target and of the camera's up.
     let glide: Glide<Target> = {
         move: null,
         zoom: null,
@@ -203,7 +192,6 @@ export const createRig = (
         look: null,
         up: null,
     };
-    // Where the camera looks, as a multiple of its distance from the focus, in the proxy's frame.
     const look = new Vector3();
     const up = new Vector3(0, 0, 1);
     const origin: Vec3 = { ...positionOf(focused) };
@@ -314,8 +302,7 @@ export const createRig = (
         startLook(goal.set(0, 0, 0));
     };
 
-    // A new focus keeps the chase if it has a parent. The camera stays put in the new frame, then
-    // glides behind, so the view doesn't snap.
+    // A new focus keeps the chase if it has a parent, so the view doesn't snap.
     const retargetChase = () => {
         if (!focusRelative()) {
             leaveChase();
@@ -366,7 +353,6 @@ export const createRig = (
         camera.lookAt(goal);
     };
 
-    // Where the camera goes to frame a body, in km.
     const frameDistance = (id: string) =>
         id === root.id
             ? openingDistance()

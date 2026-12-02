@@ -5,18 +5,13 @@ import NumberField from "../NumberField.svelte";
 import { moveMass } from "./fields.ts";
 
 type Props = {
-    /** The inputs of the fields, which the form reads. */
     inputs: Partial<Record<Exclude<AddField, "name">, HTMLInputElement>>;
     errors: Partial<Record<AddField, string | null>>;
-    /** The distance unit of the semi-major axis. */
     unit: AUnit;
-    /** Called when the unit switch is used. */
     onUnit: () => void;
     /** The text the semi-major axis starts with. */
     startA: string;
-    /** Called when any field changes. */
     onInput: () => void;
-    /** Called when the semi-major axis changes. */
     onA: () => void;
 };
 

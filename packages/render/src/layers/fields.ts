@@ -1,9 +1,4 @@
-/**
- * @module
- * The validators of the appearance fields that layers read, and what they share.
- */
-
-/** Checks one field of an `appearance` object, which is present. Pushes its errors. */
+/** Checks one field of an `appearance` object. Pushes its errors. */
 export type FieldValidator = (
     path: string,
     value: unknown,
@@ -66,7 +61,7 @@ const checkHex = (path: string, value: unknown, errors: string[]): void => {
     }
 };
 
-/** A validator for a field that's an object, which checks each of its own fields. */
+/** Validates an object field by checking each of its own fields. */
 export const objectOf =
     (name: string, checks: Record<string, FieldValidator>): FieldValidator =>
     (path, value, errors) => {

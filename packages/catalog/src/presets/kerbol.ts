@@ -1,8 +1,8 @@
 import { DAY, deg } from "@cpluspatch/orbit";
 import type { UniformRotation } from "@cpluspatch/sim";
 
-// Sidereal rotation periods in seconds, from the KSP wiki. The tidally locked bodies are in
-// `KERBOL_LOCKED` instead.
+// Sidereal rotation periods in seconds, from the KSP wiki. Locked bodies are
+// in `KERBOL_LOCKED`.
 const KERBOL_DAYS: Record<string, number> = {
     kerbol: 432_000,
     moho: 1_210_000,
@@ -15,7 +15,7 @@ const KERBOL_DAYS: Record<string, number> = {
     eeloo: 19_460,
 };
 
-/** The phase `w0` in degrees and the `rate` in degrees per day of each tidally locked Kerbol body. */
+/** Each locked body's phase `w0` and `rate`, in degrees and degrees per day. */
 export const KERBOL_LOCKED: Record<string, { w0: number; rate: number }> = {
     mun: { w0: 277.40282517223994, rate: 225.84939499116047 },
     ike: { w0: 277.40282517223994, rate: 489.1476395640759 },
@@ -27,7 +27,6 @@ export const KERBOL_LOCKED: Record<string, { w0: number; rate: number }> = {
     pol: { w0: 248.5662015617741, rate: 34.48713717360241 },
 };
 
-/** Degrees per day for a turn every `seconds`. */
 const turnRate = (seconds: number): number => (360 * DAY) / seconds;
 
 // KSP bodies have no axial tilt, so every pole is the ecliptic pole.
@@ -38,7 +37,6 @@ const uniform = (w0: number, ratePerDay: number): UniformRotation => ({
     rate: deg(ratePerDay) / DAY,
 });
 
-/** The rotation of each Kerbol body that has one. */
 export const KERBOL_ROTATIONS: Record<string, UniformRotation> = {
     ...Object.fromEntries(
         Object.entries(KERBOL_DAYS).map(([id, seconds]) => [

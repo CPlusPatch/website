@@ -1,14 +1,12 @@
 /**
  * @module
- * The reveal that ends the loading state once the first view is ready or the wait runs out.
+ * Ends the loading state once the first view is ready or the wait runs out.
  */
 
 import type { View } from "@cpluspatch/render";
 import type { Loading } from "./loading.ts";
 
-/** The reveal of the loading state. */
 export type Reveal = {
-    /** Whether the loading state is gone. */
     revealed: () => boolean;
     /** Starts the wait and reveals when `first` is ready or `afterMs` have passed. */
     start: (first: View, afterMs: number) => void;
@@ -20,7 +18,7 @@ export type Reveal = {
     destroy: () => void;
 };
 
-/** The reveal for `loading`, which also calls `onReveal` and shows the view from `current`. */
+/** The reveal for `loading`; calls `onReveal` and shows `current`. */
 export const createReveal = (
     loading: Pick<Loading, "reveal">,
     current: () => View | null,

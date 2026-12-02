@@ -402,7 +402,6 @@ Deno.test("an update and a rebuild that both throw show the notice and restore t
 
     assertEquals(scene.scenario, solarSystem);
     assertEquals(shown, ["The model can't be drawn."]);
-    // The failed rebuild, then the restore's.
     assertEquals(state.rebuilt, 2);
 
     session.destroy();

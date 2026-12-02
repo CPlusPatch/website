@@ -4,7 +4,6 @@ import { classes } from "./buttons.ts";
 import { type SavedRow, savedMeta } from "./rows.ts";
 
 type Props = {
-    /** The saved scenarios, newest first. */
     rows: SavedRow[];
     /** The index of the Delete button waiting for its second press. */
     armed: number | null;

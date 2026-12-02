@@ -6,13 +6,13 @@ const DOCUMENT = Symbol("orrery.document");
 const VIEW = Symbol("orrery.view");
 const ANNOUNCER = Symbol("orrery.announcer");
 
-/** Gives the components below the current one these stores. */
+/** Provides the stores to the components below. */
 export const setStores = (doc: DocumentStore, view: ViewState): void => {
     setContext(DOCUMENT, doc);
     setContext(VIEW, view);
 };
 
-/** Gives the components below the current one a function that says `text` to screen readers. */
+/** Provides a function that says `text` to screen readers. */
 export const setAnnouncer = (announce: (text: string) => void): void => {
     setContext(ANNOUNCER, announce);
 };
@@ -28,13 +28,10 @@ const need = <T>(key: symbol, name: string): T => {
     return value;
 };
 
-/** The document store of the Orrery this component is mounted in. */
 export const getDocument = (): DocumentStore =>
     need<DocumentStore>(DOCUMENT, "DocumentStore");
 
-/** The view state of the Orrery this component is mounted in. */
 export const getView = (): ViewState => need<ViewState>(VIEW, "ViewState");
 
-/** Says a message to screen readers. */
 export const getAnnouncer = (): ((text: string) => void) =>
     need<(text: string) => void>(ANNOUNCER, "announcer");

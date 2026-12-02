@@ -4,7 +4,6 @@ import { clampT, tipText } from "../../timeline.ts";
 import type { Hit } from "./draw.ts";
 import { DRAG_PX, flagAt, hoverTime, scrubTime, tipLeft } from "./strip.ts";
 
-/** What the scrubber reads from the strip it works on. */
 export type ScrubberDeps = {
     view: ViewState;
     element: () => HTMLElement | undefined;
@@ -12,9 +11,7 @@ export type ScrubberDeps = {
     tip: () => HTMLElement | undefined;
     width: () => number;
     height: () => number;
-    /** The window's half-width in seconds right now. */
     half: () => number;
-    /** Called when what's drawn changes. */
     markDirty: () => void;
 };
 
@@ -30,11 +27,9 @@ type Drag = {
     half: number;
 };
 
-/** The pointer handling of the strip: scrubbing the clock, the hover tip and clicking a flag. */
+/** The strip's pointer handling: scrubbing, the hover tip and flag clicks. */
 export class Scrubber {
-    /** The pointer's x in px on the strip, or null. */
     hover: number | null = null;
-    /** The marks of the last draw. */
     hits: Hit[] = [];
 
     #deps: ScrubberDeps;
@@ -151,7 +146,7 @@ export class Scrubber {
         if (!this.#drag) this.#hideTip();
     };
 
-    /** Makes a press-and-drag on `handle` scrub like the strip. A press without a drag is a click. */
+    /** Scrubs on press-and-drag of `handle`. Without a drag it's a click. */
     grab = (handle: HTMLElement) => {
         let moved = false;
 
@@ -166,11 +161,11 @@ export class Scrubber {
 
                     moved = this.#drag.moved;
                     this.onEnd(event);
-                    // The click that ends a drag comes right after, and mustn't open the editor.
+                    // The click that ends a drag mustn't open the editor.
                     if (moved) setTimeout(() => (moved = false));
                 }),
             ),
-            // In the capture phase, so it runs before the handle's own click listeners.
+            // Capture phase: runs before the handle's own click listeners.
             on(
                 handle,
                 "click",

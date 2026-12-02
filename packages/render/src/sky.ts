@@ -1,6 +1,7 @@
 /**
- * @module
  * The sky behind the scene: the Milky Way and the bright stars.
+ *
+ * @module
  */
 
 import { OBLIQUITY_J2000 } from "@cpluspatch/orbit";
@@ -34,16 +35,15 @@ import {
     starSize,
 } from "./stars.ts";
 
-/** How bright the Milky Way is, so it stays faint behind the bodies. */
+/** Keeps the Milky Way faint behind the bodies. */
 const MILKY_WAY_STRENGTH = 0.1;
 
-/** How much colour the Milky Way keeps, so its red core doesn't fill a phone screen. */
+/** Keeps the red core from filling a phone screen. */
 const MILKY_WAY_SATURATION = 0.7;
 
-/** The linear brightness where the Milky Way starts to compress, so the core stays dim. */
+/** The linear brightness where the Milky Way compresses, so the core's dim. */
 const MILKY_WAY_KNEE = 0.01;
 
-/** How long the sky takes to fade in, in ms. */
 const FADE_MS = 600;
 
 const STARS_URL = new URL("./assets/stars.bin", import.meta.url);
@@ -51,21 +51,18 @@ const MILKY_WAY_URL = new URL("./assets/milky-way.webp", import.meta.url);
 
 type Disposable = { dispose: () => void };
 
-/** The decoded stars and the Milky Way image, which every sky of a page is built from. */
+/** The decoded stars and Milky Way image that every sky of a page uses. */
 export type SkyData = {
     stars: Star[];
     milkyWay: HTMLImageElement;
 };
 
-/** The sky, drawn before the scene. */
 export type Sky = {
-    /** Builds the sky from `data`. */
     show: (data: SkyData) => void;
-    /** Marks the loading state as gone. A sky that arrives later fades in. */
+    /** A sky that arrives after this fades in. */
     reveal: () => void;
-    /** Draws the sky as seen by `camera`. Does nothing until `show` has run. */
+    /** Does nothing until `show` has run. */
     render: (renderer: WebGLRenderer, camera: PerspectiveCamera) => void;
-    /** Whether `render` draws anything yet. */
     shown: () => boolean;
     dispose: () => void;
 };
@@ -79,7 +76,7 @@ void main() {
 }
 `;
 
-// The lookup uses the direction, not the sphere's uv, so the texture has no seam or pinched poles.
+// Looks up by direction, not the sphere's uv, so there's no seam or pinch.
 const MILKY_WAY_FRAGMENT = /* glsl */ `
 uniform sampler2D map;
 uniform float strength;
@@ -241,7 +238,7 @@ const checkResponse = (response: Response, name: string) => {
     }
 };
 
-/** The sum of the `Content-Length`s, or `null` if a response has none. */
+/** The sum of the `Content-Length`s, or `null` if one is missing. */
 const totalLength = (responses: Response[]): number | null => {
     let total = 0;
     for (const response of responses) {
@@ -257,7 +254,6 @@ const totalLength = (responses: Response[]): number | null => {
     return total;
 };
 
-/** The body of `response`, reporting each chunk's size to `onChunk`. */
 const readBytes = async (
     response: Response,
     onChunk: (bytes: number) => void,
@@ -292,8 +288,8 @@ const readBytes = async (
 };
 
 /**
- * Fetches the stars and the Milky Way. Rejects if `signal` aborts or a fetch fails.
- * `onProgress` hears the fraction of the bytes received, when both files give their length.
+ * Fetches the stars and the Milky Way. Rejects if `signal` aborts or a fetch
+ * fails. `onProgress` gets the fraction received, if both lengths are known.
  */
 export const fetchSky = async (
     signal: AbortSignal,
@@ -343,14 +339,13 @@ export const fetchSky = async (
     return { stars, milkyWay };
 };
 
-/** A sky that draws nothing until it's shown. */
 export const createSky = (): Sky => {
     const scene = new Scene();
-    // The main camera can be ~1e10 km from the origin, too far for float32. This one stays put.
+    // The main camera can be ~1e10 km out, too far for float32. This stays put.
     const camera = new PerspectiveCamera();
     let disposables: Disposable[] = [];
     let pixelRatio = { value: 1 };
-    // Shared by both materials, so the whole sky fades together.
+    // Shared by both materials, so the sky fades together.
     const fade: Fade = { value: 0 };
     let shownAt: number | null = null;
     let ready = false;
@@ -371,7 +366,7 @@ export const createSky = (): Sky => {
                     ...points.disposables,
                     texture,
                 ];
-                // A sky that's ready before the reveal is part of the first picture.
+                // A sky ready before the reveal is part of the first picture.
                 if (!revealed) fade.value = 1;
                 ready = true;
             } catch (error) {

@@ -27,78 +27,60 @@ import { createTheme } from "./theme.ts";
 import { neutralNoToe } from "./tone-mapping.ts";
 import type { Units } from "./units.ts";
 
-/** How much brighter the mapped spheres are drawn, before tone mapping. */
 const EXPOSURE = 2.0;
 
 export type { SatelliteEvent };
 
-/** What a listener of `View.onChase` is told: whether the camera chases, and whether it could. */
 export type ChaseState = { chasing: boolean; canChase: boolean };
 
-/** The 3D view drawn into a container. */
 export type View = EditScene & {
-    /** Dollies in for a positive `steps`, out for a negative one. */
     zoom: (steps: number) => void;
-    /** Moves the camera to the focus's framing distance. */
     fitFocus: () => void;
-    /** Turns the chase camera on or off. Returns false when `on` is asked of a focus that can't be chased. */
+    /** Returns false when `on` is asked of a focus that can't be chased. */
     chase: (on: boolean) => boolean;
     chasing: () => boolean;
-    /** Whether the focus has a parent to chase against. */
     canChase: () => boolean;
-    /** Calls `fn` whenever the chase turns on or off, or the focus's `canChase` changes. Returns a function that stops it. */
+    /** Calls `fn` when the chase or the focus's `canChase` changes. */
     onChase: (fn: (state: ChaseState) => void) => () => void;
-    /** Hides the orbit lines and labels for a clear view, or shows them. */
+    /** Hides the orbit lines and labels. */
     bare: (bare: boolean) => void;
-    /** The km one CSS pixel spans at the focus, or 0 before the view has a size. */
+    /** The km one CSS pixel spans at the focus, or 0 before it has a size. */
     kmPerPx: () => number;
-    /** Sets the satellite groups drawn around Earth. The first non-empty list loads the snapshot. */
     satelliteGroups: (groups: readonly SatelliteGroup[]) => void;
-    /** Adds and removes bodies in place, without rebuilding the view. */
     patch: (change: { added: string[]; removed: string[] }) => void;
-    /** Marks the loading state as gone; a sky that arrives later fades in. */
+    /** Ends the loading state; a sky that arrives later fades in. */
     reveal: () => void;
-    /** The catalogue satellite that is selected or focused, by index. Selecting one clears the source's selection. */
+    /** The selected or focused catalogue satellite, by index. */
     satellite: {
         selected: () => number | null;
         focused: () => number | null;
         select: (k: number | null) => void;
-        /** Selects satellite `k` and follows it, framing its orbit. */
         focus: (k: number) => void;
         facts: (k: number) => SatelliteFacts | null;
-        /** Calls `fn` on every change. Returns a function that stops it. */
         on: (fn: (e: SatelliteEvent) => void) => () => void;
     };
-    /** Resolves once the first frame is drawn and the sky and every map asked for by then have settled. Never rejects. */
+    /** Resolves once the first frame is drawn and the sky and maps settle. */
     ready: Promise<void>;
     destroy: () => void;
 };
 
-/** What `createRenderer` takes. */
 export type RendererOptions = {
     source: SceneSource;
-    /** The rects, in px from the container's top left, that labels keep out of. */
+    /** Rects, in px from the container's top left, that labels keep out of. */
     blocked: () => Rect[];
     /** The rows the panels leave free, where the focus is centred. */
     band: () => Band;
-    /** Sets the unit of the distances in the notes. */
     units: Units;
-    /** Holds the sky, maps and satellites, which are fetched once for every view built on it. */
+    /** The sky, maps and satellites, fetched once for every view on it. */
     assets: Assets;
-    /**
-     * Hears the files done of the files started, for the sky and the maps, and how full the bar is, from 0 to 1.
-     * The sky counts as one file, and fills the bar by the bytes it has received.
-     */
+    /** Files done of started, and the bar's fill, 0 to 1. Sky is one file. */
     onLoading?: (done: number, total: number, fill: number) => void;
-    /** Called each time a grip drag moves to a new step. */
     onTick?: () => void;
-    /** Called when the user picks a body, or clears the pick with `null`. */
     onSelect: (id: string | null) => void;
-    /** Called when the user or the view focuses a body. */
     onFocus: (id: string) => void;
 };
 
-/** The 3D view of `options.source` in `container`, or `null` if WebGL isn't available. */
+/** The 3D view of `options.source` in `container`, or `null` without WebGL. */
 export const createRenderer = (
     container: HTMLElement,
     options: RendererOptions,
@@ -124,7 +106,7 @@ export const createRenderer = (
     }
 };
 
-/** Builds the view on `renderer`. Pushes each part's undo to `cleanup`, for a throw before it returns. */
+/** Builds the view on `renderer`. Each undo goes to `cleanup`, for a throw. */
 const assemble = (
     renderer: WebGLRenderer,
     cleanup: (() => void)[],
@@ -147,7 +129,7 @@ const assemble = (
         renderer.domElement.remove();
     });
 
-    // Only the mapped spheres are tone mapped; every flat colour sets `toneMapped: false`.
+    // Only mapped spheres are tone mapped; flat colours opt out.
     // Neutral, not AgX: AgX shifts the hue of dark night sides.
     renderer.toneMapping = neutralNoToe();
     renderer.toneMappingExposure = EXPOSURE;
@@ -167,7 +149,7 @@ const assemble = (
 
     const theme = createTheme(container);
     cleanup.push(theme.stop);
-    // The system's bodies have their presets filled in, which colour and appearance read.
+    // The bodies have presets filled in, which colour and appearance read.
     const expanded = (id: string | undefined): Body | undefined =>
         id !== undefined && source.system.index.has(id)
             ? source.system.body(id)
@@ -183,7 +165,7 @@ const assemble = (
         theme.pick(),
     );
     cleanup.push(orbits.dispose);
-    // Neither the sky nor the body maps are drawn where the user asks for more contrast.
+    // Neither the sky nor the maps are drawn when the user asks for contrast.
     const plain =
         matchMedia("(forced-colors: active)").matches ||
         matchMedia("(prefers-contrast: more)").matches;
@@ -197,10 +179,9 @@ const assemble = (
     });
     cleanup.push(bodies.dispose);
 
-    // The scene is rebuilt when the first cloud's host comes or goes, so the host is fixed here.
+    // The scene is rebuilt when the first cloud's host changes, so `host` is fixed.
     const hostId = source.scenario.clouds?.[0]?.host;
     const hostBody = source.scenario.bodies.find((body) => body.id === hostId);
-    // The system's body has its preset gravity filled in.
     const host = hostBody ? source.system.body(hostBody.id) : undefined;
     const swarmHost = {
         mu: host?.mass.mu ?? 0,
@@ -227,7 +208,7 @@ const assemble = (
     let size = { width: 0, height: 0 };
     let shift = 0;
     let ghostShown = false;
-    // Moves the picture, so the focus sits in the free band rather than under a panel.
+    // Moves the picture so the focus sits in the free band, not under a panel.
     const offset = (free: Band) => {
         const next = centreShift(size.height, free);
         if (next === shift) return;
@@ -270,7 +251,8 @@ const assemble = (
 
     let points: PickPoint[] = [];
     const unbindPointer = bindPointer(canvas, {
-        // A visible label names its body, so it wins over a nearby marker, and bodies win over satellites.
+        // A visible label names its body, so it beats a nearby marker, and
+        // bodies beat satellites.
         pick: (x, y) => {
             const body =
                 bodies.labelAt(x, y, canvas.getBoundingClientRect()) ??
@@ -319,7 +301,6 @@ const assemble = (
         chasing: rig.chasing(),
         canChase: rig.canChase(),
     };
-    // Called after anything that can change the rig's chase, and tells listeners only of a change.
     const notifyChase = () => {
         const next = { chasing: rig.chasing(), canChase: rig.canChase() };
         if (
@@ -372,7 +353,7 @@ const assemble = (
             .catch((error: unknown) => {
                 if (progress.destroyed()) return;
 
-                // The only report of a failed optional asset, and the project has no logger.
+                // The only report of a failed optional asset; no logger.
                 console.warn("Couldn't load the sky.", error);
             })
             .finally(progress.skyDone);
@@ -384,7 +365,7 @@ const assemble = (
     const draw = (now: number) => {
         frame = requestAnimationFrame(draw);
 
-        // Read before this frame's writes, so the layout isn't forced twice.
+        // Read before this frame's writes, so layout isn't forced twice.
         const keepOut = blocked();
         const free = band();
 
@@ -451,7 +432,7 @@ const assemble = (
         });
 
         if (sky.shown()) {
-            // The canvas is transparent, so the sky needs the ground colour under it.
+            // The canvas is transparent, so the sky needs the ground colour.
             if (!skyCleared) {
                 renderer.autoClear = false;
                 renderer.setClearColor(theme.background(), 1);

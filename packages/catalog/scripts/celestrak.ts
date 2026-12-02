@@ -3,7 +3,6 @@ import type { SatelliteGroup } from "@cpluspatch/sim";
 /** One row of a CelesTrak OMM CSV. Angles are in radians. */
 export type OmmRecord = {
     name: string;
-    /** NORAD catalog number. */
     norad: number;
     /** Unix ms. */
     epoch: number;
@@ -30,7 +29,6 @@ const COLUMNS = [
 
 const RADIANS = Math.PI / 180;
 
-/** The records of an OMM CSV, in file order. Columns are found by their header name. */
 export const parseOmmCsv = (text: string): OmmRecord[] => {
     const [headerLine, ...rows] = text
         .split(/\r?\n/)
@@ -45,7 +43,6 @@ export const parseOmmCsv = (text: string): OmmRecord[] => {
     }
 
     return rows.map((line, row) => {
-        // Line 1 is the header, so the first record is on line 2.
         const where = `line ${row + 2}`;
         if (line.includes('"')) {
             throw new Error(`Quoted fields aren't supported (${where}).`);
@@ -108,7 +105,7 @@ type Rule = {
     patterns?: RegExp[];
 };
 
-// The first match wins, so weather comes before imaging: GEO-KOMPSAT-2A is weather, KOMPSAT-3A isn't.
+// First match wins, so weather precedes imaging (GEO-KOMPSAT-2A is weather).
 const RULES: Rule[] = [
     { group: "starlink", prefixes: ["STARLINK"] },
     { group: "oneweb", prefixes: ["ONEWEB"] },
@@ -135,7 +132,7 @@ const RULES: Rule[] = [
     {
         group: "navigation",
         prefixes: ["NAVSTAR", "GPS", "BEIDOU", "IRNSS", "QZS"],
-        // Galileo is "GSAT0101 (GALILEO-PFM)" and GLONASS is "COSMOS 2433 [GLONASS-M]".
+        // Galileo names look like "GSAT0101 (GALILEO-PFM)".
         patterns: [/^GSAT0\d{3}/, /\(GALILEO/, /[[(]GLONASS/],
     },
     {
@@ -197,7 +194,6 @@ const RULES: Rule[] = [
     },
 ];
 
-/** The group a satellite is drawn in, from its name. */
 export const satelliteGroup = (name: string): SatelliteGroup => {
     const rule = RULES.find(
         ({ prefixes, patterns = [] }) =>

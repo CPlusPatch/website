@@ -25,7 +25,6 @@ import {
     total,
 } from "./satellite-groups.ts";
 
-/** What the menu needs from the scene's clock. */
 export type SatelliteClock = {
     /** The clock's time in seconds since J2000. */
     now: () => number;
@@ -65,7 +64,7 @@ let menu = $state.raw<ReturnType<typeof Menu>>();
 let active = $state.raw(new Set(untrack(() => readSatellites(storage))));
 let available = $state(true);
 
-// The last counts from inside the snapshot's window, which stay while the clock is outside it.
+// Last counts inside the snapshot window, kept while outside it.
 let row = $state.raw<ShownCounts | null>(null);
 let outside = $state.raw(false);
 let note = $state.raw("");
@@ -117,10 +116,8 @@ const onToggle = (open: boolean) => {
 
 onMount(() => stopRefresh);
 
-/** The wrapper of the button and its menu. */
 export const element = (): HTMLElement | undefined => wrapper;
 
-/** The groups that are on. */
 export const groups = list;
 
 /** Shows or hides the button. Hiding it closes the menu, and the groups stay on. */
@@ -247,7 +244,6 @@ export const setAvailable = (on: boolean): void => {
     grid-template-columns: var(--satellite-margin) minmax(0, 1fr) auto auto;
     align-items: baseline;
     inline-size: 100%;
-    /* Touch size below 720px. */
     min-block-size: 2.75rem;
     padding: 0.5rem var(--orrery-pad) 0.5rem 0;
     border-block-end: 1px solid var(--orrery-rule);

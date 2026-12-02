@@ -220,7 +220,8 @@ Deno.test("every moon's period matches its table period and its a is within 0.5%
         const p =
             period(moon.orbit.elements, parent.mass.mu + moon.mass.mu) / DAY;
 
-        // A mean-longitude period also holds the apsidal and nodal turns, which are up to 0.5%.
+        // A mean-longitude period also takes the apsidal and nodal turns
+        // (0.5%).
         assertAlmostEquals(
             p / row.P,
             1,
@@ -351,8 +352,8 @@ Deno.test("GPS orbits in 718 minutes and GOES-19 in 1436", () => {
     assertAlmostEquals(minutes("goes-19"), 1436, 2);
 });
 
-// Unit vectors from the parent to the moon in ecliptic J2000, from JPL Horizons (geometric
-// vectors, TDB, REF_PLANE=ECLIPTIC, REF_SYSTEM=ICRF) at 2015-01-01 00:00 TDB.
+// Unit vectors from the parent to each moon, ecliptic J2000, from JPL Horizons
+// at 2015-01-01 00:00 TDB.
 const HORIZONS_2015: Record<string, { toMoon: Vec3; degrees: number }> = {
     io: { toMoon: { x: 0.03687, y: -0.9987, z: -0.0352 }, degrees: 2 },
     dione: { toMoon: { x: -0.92357, y: -0.29585, z: 0.24391 }, degrees: 2 },
@@ -385,8 +386,8 @@ Deno.test("moons point where Horizons puts them in 2015", () => {
     }
 });
 
-// Geometric vectors from the parent in ecliptic J2000, in km, from JPL Horizons at
-// 2026-11-24 00:00 TDB, one day after the probes' epoch.
+// Geometric vectors from the parent, ecliptic J2000, in km, from JPL Horizons
+// at 2026-11-24 00:00 TDB.
 const HORIZONS_PROBES: Record<
     "mro" | "lro" | "juno" | "parker-solar-probe",
     Vec3
@@ -439,7 +440,6 @@ Deno.test("MRO and LRO are in their orbit planes a day after the epoch", () => {
 
         assert(elements, `no elements for ${id}`);
 
-        // The angle to the plane is 90° minus the angle to its normal.
         const offPlane = Math.abs(
             90 - angleBetween(HORIZONS_PROBES[id], normalOf(elements)),
         );

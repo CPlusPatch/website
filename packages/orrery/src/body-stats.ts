@@ -7,7 +7,7 @@ import {
     spinAxis,
 } from "@cpluspatch/sim";
 
-/** What a body is made of and how it spins, in SI units. A value is null when it has none. */
+/** A body's stats in SI units. A value is null when the body has none. */
 export type BodyStats = {
     /** The mass in kg. */
     mass: number | null;
@@ -19,7 +19,7 @@ export type BodyStats = {
     escapeSpeed: number | null;
     /** The sidereal rotation period in seconds. */
     day: number | null;
-    /** The angle between the spin axis and the orbit normal in radians, in [0, π]. */
+    /** Angle from the orbit normal to the spin axis, in radians, [0, π]. */
     tilt: number | null;
 };
 

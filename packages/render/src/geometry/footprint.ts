@@ -4,7 +4,7 @@ import type { Rect } from "./labels.ts";
 
 const corner = new Vector3();
 
-/** The px box that a world-space `box` covers on screen, or undefined when a corner is behind the camera. */
+/** The px box of a `box`, or undefined if a corner is behind the camera. */
 export const projectedBox = (
     box: Box3,
     camera: PerspectiveCamera,

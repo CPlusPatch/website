@@ -5,7 +5,6 @@ import { getDocument, getView } from "../../state/context.ts";
 import { bodyMarker } from "../body-marker.ts";
 
 type Props = {
-    /** The body whose satellites the section lists. */
     centre: Body;
 };
 
@@ -82,7 +81,8 @@ $effect(() => {
     if (node) untrack(() => update(node));
 });
 
-// Fitting changes what overflows, not the row's width, so only a new width refits.
+// Fitting changes what overflows, not the row's width, so only a new width
+// refits.
 $effect(() => {
     const node = list;
     if (!node) return;
@@ -132,7 +132,7 @@ $effect(() => {
                 </li>
             {/each}
             <li bind:this={toggleItem}>
-                <!-- One button for good, so focus stays on it when it toggles. fit() writes its label. -->
+                <!-- One button, so focus stays on it when it toggles. -->
                 <!-- svelte-ignore a11y_consider_explicit_label -->
                 <button
                     type="button"
@@ -159,7 +159,6 @@ $effect(() => {
         font-weight: 500;
     }
 
-    /* The scroll body has its own top padding. */
     &:first-child {
         margin-block-start: 0;
     }
@@ -227,7 +226,6 @@ $effect(() => {
 }
 
 @media (max-width: 720px) {
-    /* A touch target. */
     .orrery__orbit-chip {
         min-block-size: var(--control-height-md);
     }

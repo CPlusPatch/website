@@ -1,7 +1,7 @@
 import type { Elements } from "@cpluspatch/orbit";
 import { isOrbiting, type System } from "@cpluspatch/sim";
 
-/** The orbit body `id` has after its next event later than `t`, and when it starts, or `null` if there is none. */
+/** The orbit after `id`'s next event past `t`, and its start, or `null`. */
 export const plannedElements = (
     system: System,
     id: string,

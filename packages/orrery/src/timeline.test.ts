@@ -315,7 +315,8 @@ Deno.test("closer apsides all show, as squares", () => {
 });
 
 Deno.test("fast apsides keep only every Nth periapsis, on the same orbits", () => {
-    // 100 s per orbit at 0.1 px/s is 10 px, so every 2nd orbit clears 12 px: N = 2.
+    // 100 s per orbit at 0.1 px/s is 10 px, so every 2nd orbit clears 12 px: N
+    // = 2.
     const marks = apsisMarks(ORBIT, 1000, 0, 2000, 0.1);
 
     assertEquals(

@@ -4,19 +4,17 @@ import { nudge } from "../burning.ts";
 
 type Props = {
     id: string;
-    /** The field's name, for the form data and the buttons' labels. */
+    /** The form field name, also used in the buttons' labels. */
     name: string;
     label: string;
     unit: string;
     /** Makes the unit a button that calls this, to switch between km and AU. */
     onUnit?: () => void;
-    /** The text the field starts with. */
     value: string;
     /** How far − and + move the value. 1 by default. */
     step?: () => number;
-    /** Moves the value one step up (`1`) or down (`-1`), in place of adding or subtracting `step`. */
+    /** Moves by one step (`1`) or back (`-1`), in place of `step`. */
     move?: (value: number, sign: 1 | -1) => number;
-    /** The text of a value after − or +. */
     format?: (value: number) => string;
     /** The message under the field, `null` for none. `undefined` before it's first checked. */
     error?: string | null;
@@ -48,7 +46,6 @@ let {
 
 const errorId = $derived(`${id}-error`);
 const hintId = $derived(`${id}-hint`);
-// A switch's unit is km or AU.
 const shown = $derived<AUnit>(unit === "km" ? "km" : "AU");
 const other = $derived(otherUnit(shown));
 

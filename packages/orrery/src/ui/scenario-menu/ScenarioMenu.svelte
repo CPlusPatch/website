@@ -27,7 +27,6 @@ import type { Status } from "./status.ts";
 
 type Props = {
     storage: SavedStorage;
-    /** Opens the Add body form. */
     openAdd: () => void;
 };
 
@@ -191,7 +190,6 @@ const dialogEvents: Attachment<HTMLDialogElement> = (node) => {
     };
 };
 
-/** Moves focus to the menu's button. */
 export const focusToggle = (): void => toggle?.focus();
 
 // A scenario can load from anywhere, like a link in the address bar.
@@ -267,7 +265,7 @@ $effect(() => {
     color: var(--orrery-text);
     opacity: 0;
     scale: 0.97;
-    /* Display and overlay are discrete, so the dialog stays in the top layer while it fades out. */
+    /* Keeps the dialog in the top layer while it fades out. */
     transition:
         opacity var(--scenarios-fade) ease-out,
         scale var(--scenarios-fade) ease-out,

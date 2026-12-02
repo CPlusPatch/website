@@ -12,7 +12,7 @@ export type Atmosphere = {
     twilight: string;
     /** How bright the rim is, from 0 to 1. */
     rim: number;
-    /** How much of the glow lies over the middle of the disc, from 0 to 1. Thick for Venus and Titan. */
+    /** How much glow lies over the disc, 0 to 1. Thick for Venus and Titan. */
     haze: number;
 };
 

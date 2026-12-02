@@ -12,13 +12,12 @@ import {
 import { builtInScenarios } from "../src/built-in.ts";
 import { PRESETS } from "../src/presets/index.ts";
 
-/** One body in the fixture. `orientation` is the x, y and z axes, nine numbers. */
+/** One body in the fixture. `orientation` is nine numbers. */
 type GoldenBody = { r: number[]; v: number[]; orientation?: number[] };
 
-/** Bodies by id, by time. */
 type Snapshot = Record<string, Record<string, GoldenBody>>;
 
-/** The fixture: snapshots by built-in scenario name, and by payload file name in `fixtures/`. */
+/** Snapshots by scenario name, and by payload file in `fixtures/`. */
 type Golden = {
     times: number[];
     scenarios: Record<string, Snapshot>;
@@ -34,7 +33,6 @@ const times = [
     unixMsToJ2000s(Date.parse("2036-11-24T00:00:00Z")),
 ];
 
-/** The states and orientations of every body of a scenario at each time. */
 const snapshot = (scenario: Scenario): Snapshot => {
     const expanded = expandPresets(scenario, PRESETS);
     const order = sortByDepth(expanded);

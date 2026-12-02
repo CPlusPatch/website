@@ -4,7 +4,7 @@ import { isOrbiting } from "../scenario.ts";
 import { resolveJ2 } from "./j2.ts";
 import { secularPrecession } from "./secular.ts";
 
-/** The precession `perturbation` gives `body`. `body` and `parent` have their presets filled in. */
+/** The precession a perturbation gives `body`, with presets filled in. */
 export const resolvePerturbation = (
     perturbation: Perturbation,
     body: OrbitingBody,
@@ -20,7 +20,7 @@ export const precessionsOf = (body: OrbitingBody, parent: Body): Precession[] =>
         resolvePerturbation(perturbation, body, parent),
     );
 
-/** The precessions of every orbiting body of `bodies` by id. The bodies have their presets filled in. */
+/** Precessions of each orbiting body by id, with presets filled in. */
 export const precessionsByBody = (
     bodies: readonly Body[],
 ): Map<string, readonly Precession[]> => {

@@ -1,2 +1,2 @@
-/** What the status line shows: nothing, a message, or the errors of an invalid file. */
+/** The status line: nothing, a message, or an invalid file's errors. */
 export type Status = string | { invalid: string[] } | null;

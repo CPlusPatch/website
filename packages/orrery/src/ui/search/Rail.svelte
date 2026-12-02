@@ -21,7 +21,7 @@ const { body, bodies, metres, active, chosen }: Props = $props();
 
 const documents = getDocument();
 const unit = $derived(listUnit([metres.lo, metres.hi], chosen));
-// Ticks on powers of ten of the shown unit, so AU labels read 1 and 10, not 0.6685.
+// Ticks on powers of ten, so AU labels read 1 and 10, not 0.6685.
 const scale = $derived(
     unit === "AU" ? (rail(bodies, body.id, AU) ?? metres) : metres,
 );
@@ -122,7 +122,7 @@ const labelled = $derived(
     }
 }
 
-/* Each mark, gridline and label sits at its --at, from 0 to 1 along the free part of the track. */
+/* Each mark sits at its --at, from 0 to 1 along the free track. */
 .orrery__search-rail-mark,
 .orrery__search-rail-grid,
 .orrery__search-rail-labels span {

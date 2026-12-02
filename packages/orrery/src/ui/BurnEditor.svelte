@@ -20,13 +20,9 @@ type Axis = keyof Burn;
 
 type Props = {
     id: string;
-    /** Draws the orbit after the burn, or none with `null`. */
     ghost: (id: string, elements: Elements | null) => void;
-    /** The element the Cancel and Apply row moves to. */
     footTarget: HTMLElement;
-    /** Called when the form is done, whether it burned or was cancelled. */
     done: () => void;
-    /** Called when typing or stepping changes the burn. */
     onDraft: () => void;
 };
 
@@ -58,7 +54,6 @@ const context = () => {
 const start = context();
 if (!start) throw new Error("The body has no orbit to burn on.");
 
-/** The parent's and the body's `mu` added, for the true anomaly of the elements. */
 export const mu = start.mu;
 
 let ghosted: Elements | null = null;
@@ -73,7 +68,6 @@ let periodText = $state("");
 let applyDisabled = $state(true);
 const warning = $state({ text: "", hidden: true });
 
-/** The orbit after the burn, or `null` while there's no valid burn. */
 export const elements = (): Elements | null => predicted;
 
 $effect(() => {
@@ -96,7 +90,6 @@ const showGhost = (next: Elements | null) => {
     }
 };
 
-/** Predicts the burn again. */
 export const refresh = () => {
     const c = context();
     if (!c) return;
@@ -122,13 +115,15 @@ export const refresh = () => {
     showGhost(predicted);
 };
 
-// Not part of `refresh`, as the card's `onDraft` runs `refresh` again and would loop.
+// Not part of `refresh`, as the card's `onDraft` runs `refresh` again and would
+// loop.
 const redraw = () => {
     refresh();
     onDraft();
 };
 
-// The first nudge from zero stops the clock, so the burn is made where it's shown.
+// The first nudge from zero stops the clock, so the burn is made where it's
+// shown.
 const changed = () => {
     // A half-typed number like "-" reads as 0 but isn't a return to zero.
     if (Object.values(inputs).some((input) => input?.validity.badInput)) {

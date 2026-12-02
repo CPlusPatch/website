@@ -1,6 +1,6 @@
 import type { Colors } from "./draw.ts";
 
-/** Reads the strip's colours and fonts from the custom properties in `style`. */
+/** Reads the strip's colours and fonts from `style`. */
 export const readColors = (
     style: Pick<CSSStyleDeclaration, "getPropertyValue">,
 ): Colors => {

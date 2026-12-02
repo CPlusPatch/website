@@ -5,14 +5,11 @@
     --orrery-top-space: 3rem;
     --orrery-bottom-space: 4rem;
     --orrery-side-width: 23.25rem;
-    /* How tall the phone sheet is, set from script. */
     --orrery-sheet-space: 0px;
     /* The gap between the top bar, the HUD and the card and the canvas edge. */
     --orrery-inset: 0.625rem;
 
-    /* Neutral graphite. */
     --orrery-ground: #09090a;
-    /* For menus and tips that float over other panels. */
     --orrery-panel-solid: rgb(21 21 23);
     --orrery-panel: color-mix(
         in srgb,
@@ -27,36 +24,36 @@
         var(--orrery-text)
     );
     --orrery-frame: #46464b;
-    /* 3:1 on the panel, the ground and a raised fill, for the edge of a button or field. */
+    /*
+     * 3:1 on the panel, the ground and a raised fill, for the edge of a button
+     * or field.
+     */
     --orrery-control-frame: #6c6c72;
     --orrery-rule: #303034;
     --orrery-scanline: rgb(255 255 255 / 0.035);
     --orrery-backdrop: rgb(0 0 0 / 0.7);
-    /* Behind the Scenarios dialog. */
     --orrery-scrim: rgb(0 0 0 / 0.62);
     --orrery-text: #eeece6;
     --orrery-muted: #b3b0a7;
-    /* For marks that carry no text, like the crumbs' chevrons. */
     --orrery-dim: #8d8a82;
 
-    /* State colours, always paired with a word, shape or pattern. */
     --orrery-go: #4fe079;
     --orrery-go-ink: #04210d;
     --orrery-signal: #f4d24a;
-    /* For text on a signal fill, like the timeline's flags. */
     --orrery-signal-ink: #2a2100;
     --orrery-hold: #ff9f2e;
     --orrery-pick: #ff6fb5;
-    /* For text on a pick fill, like the selection's label. */
     --orrery-pick-ink: #2a0716;
     --orrery-abort: #ff6b5e;
 
-    /* The date tag is the one light block, so its text and its faded and muted digits are dark. All pass 4.5:1 on the text colour. */
+    /*
+     * The date tag is the one light block, so its text and its faded and muted
+     * digits are dark. All pass 4.5:1 on the text colour.
+     */
     --orrery-tag-ink: var(--orrery-ground);
     --orrery-tag-muted: #4c4a44;
     --orrery-tag-fade: #6a675f;
 
-    /* Earth satellites by orbit class. */
     --orrery-orbit-leo: #8fd694;
     --orrery-orbit-meo: #e8b75a;
     --orrery-orbit-geo: #a99cff;
@@ -71,18 +68,11 @@
     --orrery-size-md: 0.9375rem;
     --orrery-size-lg: 1.25rem;
 
-    /* A card's side padding, and its compact and full control heights. */
     --orrery-pad: 0.75rem;
     --orrery-control: 1.875rem;
     --orrery-control-lg: 2.125rem;
-    /* The gap between the moon chips. */
     --orrery-chip-gap: 3px;
 
-    /*
-     * The site's tokens, for the ui components. A theme sets them on `:root`, so
-     * setting them on this element wins over any theme and style, whatever its
-     * selector. Only a rule that targets `.orrery` itself could beat these.
-     */
     --color-bg: var(--orrery-ground);
     --color-bg-alt: var(--orrery-panel-solid);
     --color-surface: var(--orrery-panel-solid);
@@ -92,7 +82,10 @@
     --color-border: var(--orrery-rule);
     --color-border-strong: var(--orrery-frame);
     --color-scanline: var(--orrery-scanline);
-    /* The primary is the text colour, which also draws the library's focus ring. Green is for state. */
+    /*
+     * The primary is the text colour, which also draws the library's focus
+     * ring.
+     */
     --color-on-accent: var(--orrery-ground);
     --color-primary: var(--orrery-text);
     --color-primary-hover: color-mix(
@@ -131,7 +124,10 @@
     --color-success-accent: var(--orrery-go);
     --color-backdrop: var(--orrery-backdrop);
 
-    /* Tokens the library derives on `:root`, which would keep the site's colours here. */
+    /*
+     * Tokens the library derives on `:root`, which would keep the site's
+     * colours here.
+     */
     --border-color: var(--color-border);
     --hover-fill: color-mix(in oklab, var(--color-text) 10%, transparent);
     --radius: 0;
@@ -144,7 +140,9 @@
     --font-size-base: var(--orrery-size-md);
     --font-size-lg: var(--orrery-size-md);
 
-    /* Declared on `:root` in the library, with its font families fixed there. */
+    /*
+     * Declared on `:root` in the library, with its font families fixed there.
+     */
     --type-heading:
         700 var(--font-size-xl) / var(--leading-tight) var(--font-base);
     --type-subheading:
@@ -176,7 +174,10 @@
         --orrery-scrim: rgb(0 0 0 / 0.72);
         --orrery-inset: var(--space-sm);
 
-        /* The same sizes as a coarse pointer gets, since a narrow screen is touched. */
+        /*
+         * The same sizes as a coarse pointer gets, since a narrow screen is
+         * touched.
+         */
         --control-height-sm: 2.5rem;
         --control-height-md: 2.75rem;
         --control-height-lg: 3rem;

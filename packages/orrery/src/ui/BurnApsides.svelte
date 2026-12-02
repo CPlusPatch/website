@@ -2,7 +2,6 @@
 import { buttonClasses } from "@cpluspatch/ui/ui/button/button.ts";
 
 type Props = {
-    /** Moves the clock to the next periapsis or apoapsis, and pauses it. */
     goTo: (apsis: "periapsis" | "apoapsis") => void;
 };
 

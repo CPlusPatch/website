@@ -10,11 +10,9 @@ import SystemHead from "./SystemHead.svelte";
 
 type Props = {
     bodies: readonly Body[];
-    /** The id of the body whose system the right pane shows. */
     shown: string;
     pane: "left" | "right";
     active: string | null;
-    /** True when the right pane covers the left one. */
     narrow: boolean;
     picked: string | null;
     chosen: AUnit | null;
@@ -26,13 +24,9 @@ type Props = {
     left?: HTMLElement;
     systemList?: HTMLElement;
     right?: HTMLElement;
-    /** Fades the foot of a scrolling list while more rows are below. */
     more: Attachment<HTMLElement>;
-    /** A left row was clicked. */
     onshow: (id: string) => void;
-    /** A row of the right pane was clicked. */
     onpick: (id: string, andFocus: boolean) => void;
-    /** A left row was double-clicked. */
     ondouble: (id: string) => void;
     onact: (act: "pick" | "focus" | "back" | "add-blank") => void;
 };
@@ -237,7 +231,6 @@ const onDouble = (event: MouseEvent) => {
     overscroll-behavior: contain;
 }
 
-/* Fades the foot of a list while more rows are below. */
 .orrery__search-left,
 .orrery__search-system {
     &:global([data-more]) {
@@ -304,7 +297,7 @@ const onDouble = (event: MouseEvent) => {
 }
 
 .orrery__search-rail {
-    /* Where the marks start after the primary, and the room kept at the far end for labels. */
+    /* Where marks start after the primary, with room for labels at the far end. */
     --orrery-rail-start: 24px;
     --orrery-rail-end: 2rem;
 

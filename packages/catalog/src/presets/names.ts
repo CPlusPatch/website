@@ -1,8 +1,6 @@
 import type { Body } from "@cpluspatch/sim";
 
-/** The bodies the render tables and presets know by name. */
 export const PRESET_NAMES: readonly string[] = [
-    // Solar system.
     "sun",
     "mercury",
     "venus",
@@ -34,7 +32,6 @@ export const PRESET_NAMES: readonly string[] = [
     "haumea",
     "makemake",
     "halley",
-    // Kerbol.
     "kerbol",
     "moho",
     "eve",
@@ -52,7 +49,6 @@ export const PRESET_NAMES: readonly string[] = [
     "bop",
     "pol",
     "eeloo",
-    // Spacecraft.
     "iss",
     "hubble",
     "tiangong",
@@ -74,7 +70,7 @@ export const PRESET_NAMES: readonly string[] = [
     "solar-orbiter",
 ];
 
-/** The bodies with `preset` set to the id wherever the id is a preset name and no preset is given. */
+/** Bodies whose `preset` is their id, where the id is a preset name. */
 export const fillPresets = (bodies: Body[]): Body[] =>
     bodies.map((body) =>
         PRESET_NAMES.includes(body.id) && body.preset === undefined

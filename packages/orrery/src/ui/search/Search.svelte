@@ -32,7 +32,6 @@ type Props = {
     /** The `.orrery` element, which the panel is appended to. */
     root: HTMLElement;
     units: Units;
-    /** Opens the Add body form, with `name` in its Name field. */
     openAdd: (name: string) => void;
 };
 
@@ -51,7 +50,7 @@ let panel = $state.raw<HTMLElement>();
 let input = $state.raw<HTMLInputElement>();
 let panes = $state.raw<HTMLElement>();
 let results = $state.raw<HTMLElement>();
-// It comes last in the panes so Tab reaches it after the pane's buttons. CSS places it.
+// Last in the panes, so Tab reaches it after the pane's buttons.
 let addButton = $state.raw<HTMLButtonElement>();
 let left = $state.raw<HTMLElement>();
 let systemList = $state.raw<HTMLElement>();
@@ -82,7 +81,6 @@ const resultsRange = $derived(
     ),
 );
 
-// The ids of the options in the list the input drives.
 const listed = $derived(rowIds(bodies, query, { shown, pane }));
 const activeOption = $derived(
     activeOptionOf(listed, active, searching ? "hit" : pane),
@@ -122,7 +120,6 @@ const close = (back: boolean) => {
     if (back) toggle?.focus();
 };
 
-/** Opens the panel and focuses its input. */
 export const open = (): void => {
     if (visible || !toggle || !panel || !input) return;
 
@@ -152,7 +149,6 @@ export const open = (): void => {
     input.focus();
 };
 
-/** Focuses the search button. */
 export const focusToggle = (): void => toggle?.focus();
 
 const pick = (id: string, andFocus: boolean) => {
@@ -216,7 +212,7 @@ $effect.pre(() => {
     });
 });
 
-/** Scrolls the active row into view and resets the scroll of a new system, after a render. */
+/** After a render: scroll the active row into view, reset a new system. */
 const afterRender = () => {
     // Narrow, the whole right pane scrolls rather than its list.
     if (!searching) {
@@ -409,7 +405,7 @@ const onInput = () => {
 {/if}
 
 <style>
-/* Above the side panels and the top bar, and below the dialogs, which sit in the top layer. */
+/* Above the side panels, below the dialogs in the top layer. */
 .orrery__search {
     /* Halfway between the panel and the shown fill. */
     --orrery-search-hover: color-mix(
@@ -425,7 +421,6 @@ const onInput = () => {
         var(--orrery-panel-raised)
     );
 
-    /* How long the right pane takes to slide in on a narrow screen. */
     --orrery-search-slide: 0.2s;
 
     position: absolute;

@@ -126,7 +126,7 @@ export const updateGhost = (
     }
 };
 
-/** Draws the dashed line for `elements` around `parent`, reusing the line of `previous` if there is one. */
+/** Draws the dashed line for `elements` around `parent`, reusing `previous`. */
 export const createGhost = (
     into: Object3D,
     previous: Ghost | null,

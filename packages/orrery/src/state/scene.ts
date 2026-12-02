@@ -16,20 +16,17 @@ import {
 } from "@cpluspatch/sim";
 import { previewBurn } from "../burning.ts";
 
-/** A document to restore, and what the edit that left it was. */
 export type HistoryEntry = { doc: Document; label: string };
 
 const HISTORY_LIMIT = 100;
 
-/** The bodies of `doc` by id. */
 const bodiesOf = (doc: Document): Map<string, Body> =>
     new Map(doc.scenario.bodies.map((body) => [body.id, body]));
 
-// `apply` validates, which rebuilds every body and event, so a reference check alone would flag them all.
+// `apply` rebuilds every body, so a reference check alone would flag them all.
 const same = (a: unknown, b: unknown): boolean =>
     a === b || JSON.stringify(a) === JSON.stringify(b);
 
-/** Whether `a` and `b` have the same events for body `id`. */
 const sameEvents = (a: Document, b: Document, id: string): boolean => {
     const mine = a.timeline.filter((event) => event.bodyId === id);
     const theirs = b.timeline.filter((event) => event.bodyId === id);
@@ -40,7 +37,6 @@ const sameEvents = (a: Document, b: Document, id: string): boolean => {
     );
 };
 
-/** What an edit is called in the history and the live region, from the edited body's name. */
 const HISTORY_LABELS = {
     "add-body": (name: string) => `adding ${name}`,
     "remove-body": (name: string) => `removing ${name}`,
@@ -51,42 +47,31 @@ const HISTORY_LABELS = {
     "remove-set-orbit": (name: string) => `removing the orbit edit on ${name}`,
 };
 
-/** The state a `Scene` reads and writes. The stores hold it as `$state`. */
 export type Held = {
     doc: Document;
-    /** Documents before each edit, oldest first. Replaced, never changed. */
     past: readonly HistoryEntry[];
-    /** Documents that undo left, the next redo last. Replaced, never changed. */
     future: readonly HistoryEntry[];
     focused: string;
     selected: string | null;
-    /** How many scenarios have been loaded. A body edit replaces `doc` too, but doesn't count. */
     loads: number;
-    /** The ids of the bodies absent at the clock's time. Replaced, never changed. */
     absent: readonly string[];
 };
 
-/** What left when the clock passed the end of a lifetime. */
 export type Departure = {
-    /** The ids that left: the focused body first, then the selected one if different. */
     gone: string[];
-    /** The id that took the focus, or `null` if the focus stayed. */
     focused: string | null;
     deselected: boolean;
 };
 
 const NONE: readonly string[] = [];
 
-/**
- * The scenario, the clock, what's focused and what's selected.
- * Plain TypeScript, so Deno can test it. The stores give it reactive fields through `hold`.
- */
+/** The scenario, clock, focus and selection. Plain TypeScript, for Deno. */
 export class Scene {
     readonly clock: Clock;
 
     #held: Held;
     #listeners = new Set<(e: SceneEvent) => void>();
-    // Each cache remembers the doc it was built from, so a doc swap invalidates it.
+    // Caches remember their doc, so a doc swap invalidates them.
     #order: { doc: Document; bodies: Body[] } | null = null;
     #present: {
         doc: Document;
@@ -127,7 +112,6 @@ export class Scene {
         return this.#held.selected;
     }
 
-    /** How many scenarios have been loaded. */
     get loads(): number {
         return this.#held.loads;
     }
@@ -140,17 +124,14 @@ export class Scene {
         return this.#held.future.length > 0;
     }
 
-    /** The scenario with its command history. */
     get doc(): Document {
         return this.#held.doc;
     }
 
-    /** The bodies and their orbits. */
     get scenario(): Scenario {
         return this.#held.doc.scenario;
     }
 
-    /** The bodies with every parent before its children. */
     get order(): Body[] {
         const doc = this.#held.doc;
 
@@ -161,7 +142,6 @@ export class Scene {
         return this.#order.bodies;
     }
 
-    /** The bodies present at the clock's time, as of the last `settlePresence`. */
     get presentBodies(): Body[] {
         const doc = this.#held.doc;
         const absent = this.#held.absent;
@@ -181,7 +161,6 @@ export class Scene {
         return this.#present.bodies;
     }
 
-    /** Calls `fn` on every change. Returns a function that stops it. */
     on(fn: (e: SceneEvent) => void): () => void {
         this.#listeners.add(fn);
 
@@ -190,7 +169,6 @@ export class Scene {
         };
     }
 
-    /** The scenario compiled for evaluation. Compiled on first use and again after a change. */
     get system(): System {
         const doc = this.#held.doc;
 
@@ -201,12 +179,10 @@ export class Scene {
         return this.#system.system;
     }
 
-    /** Every body at the clock's time. */
     snapshot(): Snapshot {
         return this.system.snapshot(this.clock.t);
     }
 
-    /** The state of every body at the clock's time. */
     states(): Map<string, State> {
         const doc = this.#held.doc;
         const t = this.clock.t;
@@ -240,10 +216,6 @@ export class Scene {
         this.#emit({ type: "clock" });
     }
 
-    /**
-     * Records which bodies are absent at the clock's time. Moves the focus to the nearest present
-     * ancestor and clears the selection if they're absent. Returns what left, or `null` if nothing did.
-     */
     settlePresence(): Departure | null {
         const bodies = this.#held.doc.scenario.bodies;
 
@@ -299,7 +271,6 @@ export class Scene {
         };
     }
 
-    /** Replaces the whole document and sets the clock to `t`. */
     load(doc: Document, t: number): void {
         const root = doc.scenario.bodies.find(
             (body) => body.orbit === undefined,
@@ -316,7 +287,6 @@ export class Scene {
         this.#emit({ type: "scenario" });
     }
 
-    /** Adds `body` to the scenario, or throws why it can't. Keeps the focus and selection. */
     addBody(body: Body): void {
         this.#dispatch(
             { type: "add-body", body },
@@ -325,7 +295,6 @@ export class Scene {
         this.#emit({ type: "bodies", added: [body.id], removed: [] });
     }
 
-    /** Removes body `id` and every body that orbits it. */
     removeBody(id: string): void {
         this.#check(id);
 
@@ -356,17 +325,15 @@ export class Scene {
         );
     }
 
-    /** Restores the document before the last edit. Returns what the edit was, or `null` if there's none. */
     undo(): string | null {
         return this.#travel("past", "future");
     }
 
-    /** Applies the edit the last undo took back. Returns what it was, or `null` if there's none. */
     redo(): string | null {
         return this.#travel("future", "past");
     }
 
-    /** Puts body `id` on a Kepler orbit of `el` from now on. Its perturbations keep acting. */
+    /** Puts body `id` on a Kepler orbit of `el`. Perturbations still act. */
     setElements(id: string, el: Elements): void {
         const result = this.dispatch({
             type: "set-orbit",
@@ -377,12 +344,12 @@ export class Scene {
         if (!result.ok) throw new Error(result.errors.join(" "));
     }
 
-    /** The orbit body `id` would have after burning `dv` now. Changes nothing. */
+    /** Body `id`'s orbit after burning `dv` now. Changes nothing. */
     previewBurn(id: string, dv: Burn): ElementsResult {
         return previewBurn(this.scenario, this.system, id, this.clock.t, dv);
     }
 
-    /** Burns `dv` on body `id` now as a timeline event, or says why it can't and changes nothing. */
+    /** Burns `dv` on body `id` as a timeline event, or changes nothing. */
     burn(
         id: string,
         dv: Burn,
@@ -401,7 +368,6 @@ export class Scene {
         return { ok: true };
     }
 
-    /** Runs a command on one body and tells listeners. A rejected command changes nothing. */
     dispatch(
         cmd: Extract<
             Command,
@@ -421,7 +387,6 @@ export class Scene {
         if (!result.ok) return { ok: false, errors: result.errors };
 
         if (cmd.type === "remove-event") {
-            // The command succeeded, so the event exists.
             const event = doc.timeline.find((e) => e.id === cmd.id);
             if (!event) throw new Error(`"${cmd.id}" has no event.`);
 
@@ -470,7 +435,6 @@ export class Scene {
         return { ok: true };
     }
 
-    /** Applies `cmd`, or throws why it can't. Records `label` in the history when given. */
     #dispatch(cmd: Command, label?: string): void {
         const result = apply(this.#held.doc, cmd, PRESETS);
         if (!result.ok) throw new Error(result.errors.join(" "));
@@ -486,7 +450,6 @@ export class Scene {
         this.#held.future = [];
     }
 
-    /** Moves the last entry of `from` to `to`, with the current document, and restores the entry's. */
     #travel(from: "past" | "future", to: "past" | "future"): string | null {
         const entry = this.#held[from].at(-1);
         if (!entry) return null;
@@ -498,11 +461,11 @@ export class Scene {
         ];
         this.#restore(entry.doc);
 
-        // A view that failed to draw it loaded the last good document instead, and cleared the history.
+        // A view that failed to draw it loaded the last good document instead,
+        // and cleared the history.
         return this.#held.doc === entry.doc ? entry.label : null;
     }
 
-    /** Swaps in `next` and emits what differs. A gone focus or selection moves like it does on a remove. */
     #restore(next: Document): void {
         const prev = this.#held.doc;
         const before = bodiesOf(prev);
@@ -555,12 +518,12 @@ export class Scene {
         );
     }
 
-    /** Runs `emit`, then announces the focus moved to `refocus` and a cleared selection. */
     #settle(emit: () => void, refocus: string | null, deselect: boolean): void {
         try {
             emit();
         } finally {
-            // A view that fails to draw restores the old scenario and its focus, which this mustn't undo.
+            // A view that fails to draw restores the old scenario and its
+            // focus, which this mustn't undo.
             try {
                 if (refocus !== null && this.#held.focused === refocus) {
                     this.#emit({ type: "focus", id: refocus });

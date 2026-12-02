@@ -1,8 +1,8 @@
-/** A preset's `appearance`: a colour, and the fields of the layers in `packages/render/src/layers/index.ts`. */
+/** A preset's `appearance`: a colour and the layers' fields. */
 type PresetAppearance = {
     color?: string;
     map?: string;
-    // Real heights, so the numbers can be checked against the sources. The colours are artistic.
+    // Real heights, to check against sources. The colours are artistic.
     atmosphere?: {
         top: number;
         day: string;
@@ -14,7 +14,7 @@ type PresetAppearance = {
     nightSide?: { map: string };
     rings?: { map: string; inner: number; outer: number };
     satellites?: "orbitClass";
-    // The mesh types and their params are in `packages/render/src/meshes/index.ts`.
+    // Mesh types and params: `packages/render/src/meshes/index.ts`.
     mesh?: {
         type: string;
         size?: [number, number, number];
@@ -28,7 +28,6 @@ type PresetAppearance = {
     };
 };
 
-/** The look of each model by preset, for the bodies that have one of their own. */
 export const APPEARANCE: Readonly<Record<string, PresetAppearance>> = {
     sun: { color: "#ffd27a", map: "sun" },
     mercury: { color: "#b9b2a6", map: "mercury" },
@@ -125,7 +124,7 @@ export const APPEARANCE: Readonly<Record<string, PresetAppearance>> = {
             haze: 0,
         },
     },
-    // Only bodies with a look of their own get a colour; grey moons keep their kind's.
+    // Grey moons keep their kind's colour; only bodies with their own get one.
     io: { color: "#e6cf63", map: "io" },
     europa: { color: "#dccdb2", map: "europa" },
     ganymede: { color: "#aa9f90", map: "ganymede" },
@@ -227,7 +226,6 @@ export const APPEARANCE: Readonly<Record<string, PresetAppearance>> = {
     bop: { map: "bop" },
     pol: { map: "pol" },
     eeloo: { map: "eeloo" },
-    // Spacecraft.
     iss: { mesh: { type: "iss" } },
     hubble: { mesh: { type: "hubble" } },
     tiangong: { mesh: { type: "tiangong" } },

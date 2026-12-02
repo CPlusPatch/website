@@ -12,7 +12,6 @@ import type { SkyData } from "./sky.ts";
 
 const fake = <T>(): T => ({}) as T;
 
-// Counts the calls of each loader.
 const loaders = (overrides: Partial<Loaders> = {}) => {
     const calls = { sky: 0, map: 0, prepare: 0 };
     const all: Loaders = {
@@ -39,7 +38,6 @@ const loaders = (overrides: Partial<Loaders> = {}) => {
     return { calls, all };
 };
 
-// Counts the calls of the satellite loader.
 const satellites = (fail = () => false) => {
     const calls = { count: 0 };
     const load = () => {

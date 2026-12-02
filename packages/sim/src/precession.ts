@@ -20,12 +20,11 @@ export type Precession = {
     argpRate: number;
 };
 
-/** A rotation about a unit axis. */
 export type Turn = { axis: Vec3; angle: number };
 
 /**
- * The two rotations that carry the epoch orbit of `el` to its orbit at `t`, in order: about the
- * epoch orbit normal by the periapsis rate, then about the pole by the node rate.
+ * The two rotations carrying the epoch orbit of `el` to time `t`: about the
+ * epoch normal by the periapsis rate, then about the pole by the node rate.
  */
 export const precessionTurns = (
     el: Elements,
@@ -84,7 +83,6 @@ export const precess = (el: Elements, p: Precession, t: number): Elements => {
     return { ...el, i, raan: wrapAngle(raan), argp: wrapAngle(argp) };
 };
 
-/** The orbit `el` at time `t`, after each of `precessions` has been applied in order. */
 export const elementsAt = (
     el: Elements,
     precessions: readonly Precession[],
@@ -92,8 +90,8 @@ export const elementsAt = (
 ): Elements => precessions.reduce((acc, p) => precess(acc, p, t), el);
 
 /**
- * The turns that carry the epoch orbit of `el` to its orbit at `t` through `precessions`, in
- * order. Each precession turns the elements as the ones before it left them.
+ * The turns carrying the epoch orbit of `el` to time `t` through
+ * `precessions`. Each one starts from the elements the one before left.
  */
 export const precessionTurnsThrough = (
     el: Elements,

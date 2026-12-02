@@ -1,25 +1,22 @@
 /**
  * @module
- * The loading state that covers the Orrery until its sky and maps are in.
+ * The loading state until the sky and maps are in.
  */
 
 import { reducedMotion } from "@cpluspatch/ui/lib/motion.ts";
 
-/** The ms the loading state fades out for. Keep in step with `styles/loading.css`. */
+/** Fade-out time in ms, in step with `styles/loading.css`. */
 const FADE_MS = 200;
 
-/** The loading state of the Orrery. */
 export type Loading = {
     /** Shows `done` of `total` files and fills the bar to `fill`, from 0 to 1. */
     progress: (done: number, total: number, fill: number) => void;
     /** Fades the loading state out and removes it. Does nothing the second time. */
     reveal: () => void;
-    /** Removes the loading state at once. */
     destroy: () => void;
 };
 
-/** The stage shown once the code is in. */
-// The trailing space parts it from the count, as Astro drops the one in the markup.
+// The trailing space parts it from the count, which Astro trims.
 const STAGE = "Loading sky and maps, ";
 
 /** The loading state in `root`, or one that does nothing if the page has none. */

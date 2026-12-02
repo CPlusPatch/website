@@ -7,9 +7,7 @@ import NumberField from "./NumberField.svelte";
 type Axis = keyof Burn;
 
 type Props = {
-    /** The field of each axis. */
     inputs: Partial<Record<Axis, HTMLInputElement>>;
-    /** Called when typing or stepping changes the burn. */
     onChange: () => void;
 };
 
@@ -69,7 +67,8 @@ let step = DEFAULT_STEP;
             {hint}
             onInput={onChange}
             onChange={() => {
-                // An empty or half-typed field reads as 0, so it says so on blur.
+                // An empty or half-typed field reads as 0, so it says so on
+                // blur.
                 const input = inputs[axis];
                 if (input?.value !== "") return;
 

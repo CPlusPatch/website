@@ -13,22 +13,19 @@ import type { Rings } from "../appearance.ts";
 import { ringSpan, ringUvs } from "../geometry/rings.ts";
 import { applyPatches, type Extra } from "./patches.ts";
 
-/** How dark a fully opaque part of the rings makes Saturn's direct light. */
+/** How dark opaque rings make Saturn's direct light. */
 const SHADOW = 0.8;
 
-/** How bright the face of the rings away from the sun is, against the face towards it. */
+/** The sun-away face's brightness, against the sun-facing face. */
 const BACKLIT = 0.4;
 
-/**
- * Sunlight the rings get at any sun angle. Each ring particle is lit like a small moon, so the
- * rings don't go dark when the sun lies in their plane, as a flat sheet would.
- */
+/** Sunlight the rings get at any sun angle, so they don't go dark edge-on. */
 const FILL = 0.12;
 
-/** How much of the sky shows through the rings where Saturn's shadow falls on them. */
+/** How much sky shows through the rings in Saturn's shadow. */
 const SHADOW_SEE_THROUGH = 0.6;
 
-/** A body's rings, lit on both faces, with their shadow on the body and its own on them. */
+/** A body's rings, lit on both faces, casting and receiving shadow. */
 export const ringsExtra = (
     rings: Rings,
     radius: number,
@@ -36,7 +33,7 @@ export const ringsExtra = (
     sphere: Mesh,
 ): Extra => {
     const { inner, outer } = ringSpan(rings.inner, rings.outer, radius);
-    // Uniforms shared by both materials, in view space and with the sphere's own units.
+    // Uniforms shared by both materials, in view space and the sphere's units.
     const shared = {
         saturnCenter: { value: new Vector3() },
         saturnPole: { value: new Vector3() },
@@ -69,7 +66,7 @@ export const ringsExtra = (
             uniforms: shared,
             declarations:
                 "uniform vec3 saturnCenter;\nuniform float saturnRadius;",
-            // A ray from the fragment to the sun is shadowed if it passes through Saturn's disc.
+            // Shadowed if the ray to the sun crosses Saturn's disc.
             code: `vec3 toSun = normalize(pointLights[0].position - geometryPosition);
             vec3 rel = (geometryPosition - saturnCenter) / saturnRadius;
             float along = dot(rel, toSun);
@@ -104,7 +101,7 @@ export const ringsExtra = (
                 uniform vec2 ringSpan;
                 uniform sampler2D ringShadowMap;
                 uniform float ringOn;`,
-                // The sun ray from the surface crosses the ring plane at a radius that sets u.
+                // The sun ray crosses the ring plane at a radius that sets u.
                 code: `if (ringOn > 0.5) {
                 vec3 toSun = normalize(pointLights[0].position - geometryPosition);
                 vec3 rel = (geometryPosition - saturnCenter) / saturnRadius;
@@ -125,7 +122,7 @@ export const ringsExtra = (
         ],
         load: (maps) =>
             maps.load(rings.map, (texture) => {
-                // Anisotropic filtering beaded the fine radial detail of the B ring.
+                // Anisotropic filtering beads the B ring's fine radial detail.
                 texture.anisotropy = 1;
                 material.map = texture;
                 material.needsUpdate = true;

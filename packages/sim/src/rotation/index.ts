@@ -18,10 +18,8 @@ export type { Orientation } from "./pole.ts";
 export { orientationFromPole } from "./pole.ts";
 export type { UniformRotation } from "./uniform.ts";
 
-/** How a body turns. */
 export type Rotation = UniformRotation | IauRotation;
 
-/** What every kind of rotation provides. */
 type Kind<R extends Rotation> = {
     /** The body axes at `t` seconds since J2000. */
     orientation(rotation: R, t: number): Orientation;
@@ -62,7 +60,7 @@ export const orientationAt = (rotation: Rotation, t: number): Orientation =>
 export const spinRateAt = (rotation: Rotation, t: number): number =>
     kindOf(rotation).spinRate(rotation, t);
 
-/** Checks a body's `rotation` and returns the clean value. Pushes `<path>.<field>: ...` errors. */
+/** Returns the clean `rotation`, or pushes `<path>.<field>: ...` errors. */
 export const validateRotation = (
     path: string,
     input: unknown,

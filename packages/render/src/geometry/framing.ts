@@ -1,6 +1,7 @@
 /**
+ * Camera distances for fits, frames and focus moves.
+ *
  * @module
- * The camera's distances, fit and focus moves, and the shift of the view's centre.
  */
 
 import type { Vec3 } from "@cpluspatch/orbit";
@@ -47,9 +48,8 @@ const apoapsisKm = (body: OrbitingBody): number =>
     (body.orbit.elements.a * (1 + body.orbit.elements.e)) / 1000;
 
 /**
- * The radius in km the opening view frames: the 4th planet's apoapsis from the root, so the inner
- * planets fill the view. With fewer planets it is the farthest one's, and with none it is `reachKm`.
- * Planets that aren't `present` don't count.
+ * The radius in km the opening view frames: the 4th planet's apoapsis from the
+ * root, so the inner planets fill the view. Absent planets don't count.
  */
 export const openingReachKm = (
     scenario: Scenario,
@@ -71,12 +71,12 @@ export const openingReachKm = (
     return chosen ? apoapsisKm(chosen) : reachKm(scenario, present);
 };
 
-/** The margin, as a share of the viewport, left around the orbit of the fit. */
+/** Margin around the fitted orbit, as a share of the viewport. */
 const FIT_MARGIN = 1.1;
 
 /**
- * The camera distance in km at which a circle of `radiusKm` in the ecliptic fits the view.
- * The camera looks at the circle's centre from `elevationRad` above the plane.
+ * The camera distance in km at which a circle of `radiusKm` in the ecliptic
+ * fits the view, looking at its centre from `elevationRad` above the plane.
  */
 export const fitDistanceKm = (
     radiusKm: number,
@@ -97,9 +97,9 @@ export const fitDistanceKm = (
 };
 
 /**
- * The camera distance in km that frames a body: its farthest child's orbit fits the view, or
- * the body spans 25% of the view's height if it has no children. Spacecraft are skipped when
- * the body has other children. Children that aren't `present` don't count.
+ * The camera distance in km that frames a body: its farthest child's orbit fits
+ * the view, or the body spans 25% of the height with no children. Children that
+ * aren't `present` don't count.
  */
 export const frameDistanceKm = (
     scenario: Scenario,
@@ -130,8 +130,8 @@ export const frameDistanceKm = (
 };
 
 /**
- * The camera distance in km at which a sphere of `radiusKm` spans the view with a 10% margin,
- * along the narrower of the vertical and horizontal fields of view.
+ * The camera distance in km at which a sphere of `radiusKm` spans the view with
+ * a 10% margin, along the narrower field of view.
  */
 export const pointFrameDistanceKm = (
     radiusKm: number,
@@ -144,7 +144,7 @@ export const pointFrameDistanceKm = (
     return (radiusKm * FIT_MARGIN) / tanNarrow;
 };
 
-/** The camera distance from a body of radius `rNew` that shows it as big as one of `rOld` at `distance`. */
+/** The distance at which a body of radius `rNew` looks as big as `rOld` did. */
 export const keepSizeDistanceKm = (
     distance: number,
     rOld: number,
@@ -165,11 +165,10 @@ export const ease = (s: number): number => {
     return c * c * (3 - 2 * c);
 };
 
-/** The zoom-out to zoom-in ratio of a focus glide's path, the value van Wijk and Nuij found best. */
+/** The zoom-out to zoom-in ratio that van Wijk and Nuij found best. */
 const RHO = Math.SQRT2;
 
-// The path between two poses: view widths and the move in km (positions are in metres), and, for
-// a move that isn't in place, the path parameter at each end.
+// The path between two poses, in view widths and km.
 const pathOf = (from: Pose, to: Pose, tanHalfFov: number) => {
     const w0 = 2 * from.distance * tanHalfFov;
     const w1 = 2 * to.distance * tanHalfFov;
@@ -197,10 +196,7 @@ const pathOf = (from: Pose, to: Pose, tanHalfFov: number) => {
     };
 };
 
-/**
- * The length of the focus path between two poses, in van Wijk and Nuij's units. A glide at
- * constant perceived speed takes a time in proportion to it.
- */
+/** The focus path length between two poses, in van Wijk and Nuij's units. */
 export const focusLength = (
     from: Pose,
     to: Pose,
@@ -214,9 +210,8 @@ export const focusLength = (
 };
 
 /**
- * The pose at progress `s` between two poses, on van Wijk and Nuij's smooth zoom and pan path. A
- * far move pulls back so both ends stay in view, and a move in place zooms by ratio.
- * `tanHalfFov` is the tangent of half the vertical field of view.
+ * The pose at progress `s` on van Wijk and Nuij's zoom and pan path. A far move
+ * pulls back so both ends stay in view.
  */
 export const focusTween = (
     from: Pose,
@@ -254,7 +249,7 @@ export const focusTween = (
     };
 };
 
-/** Moves a distance toward `to` by ratio, leaving `e^(-dt / tau)` of the gap, so held keys add up smoothly. */
+/** Moves toward `to` by `e^(-dt / tau)` of the gap, so keys add up. */
 export const approachDistance = (
     from: number,
     to: number,

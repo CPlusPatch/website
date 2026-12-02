@@ -5,7 +5,6 @@ import { download, fileName, readScenarioFile } from "./files.ts";
 import type { Status } from "./status.ts";
 
 type Props = {
-    /** The document as it is now. */
     current: () => Document;
     onLoad: (doc: Document) => void;
     onStatus: (status: Status) => void;

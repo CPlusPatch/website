@@ -1,10 +1,7 @@
 import type { Attachment } from "svelte/attachments";
 import { sheetSpace } from "./sheet.ts";
 
-/**
- * Sets `--orrery-top-space`, `--orrery-bottom-space` and `--orrery-sheet-space` on `root`.
- * Attach it to the side panel, which sits between the top and bottom ones.
- */
+/** Sets the `--orrery-*-space` vars on `root`; attach to the side panel. */
 export const measure =
     (
         root: HTMLElement,

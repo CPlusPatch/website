@@ -1,5 +1,4 @@
 .orrery {
-    /* A text button in the top bar, with its icon and key hint when it has them. */
     .orrery__tool {
         display: flex;
         align-items: center;
@@ -16,7 +15,10 @@
         }
     }
 
-    /* Plex's ascent and descent differ, so the untrimmed caps sat 1px above centre. */
+    /*
+     * Plex's ascent and descent differ, so the untrimmed caps sat 1px above
+     * centre.
+     */
     .orrery__tool-label {
         text-box: trim-both cap alphabetic;
     }
@@ -44,7 +46,6 @@
             padding-inline: 0.5rem;
         }
 
-        /* Only the icon shows, so the bar fits on a phone. */
         .orrery__tool-label,
         .orrery__tool-key {
             position: absolute;

@@ -13,7 +13,6 @@ const { error, onSave }: Props = $props();
 let input: HTMLInputElement | undefined;
 let name = $state("");
 
-/** Moves focus to the name field. */
 export const focus = (): void => input?.focus();
 </script>
 

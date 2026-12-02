@@ -2,7 +2,7 @@ import { rotateEclipticToEquatorial, type Vec3 } from "@cpluspatch/orbit";
 import { finite, validatePole } from "../validate.ts";
 import { type Orientation, orientationFromPole } from "./pole.ts";
 
-/** A fixed pole (unit vector, ecliptic J2000) and a constant spin. `w0` in rad at J2000, `rate` in rad/s (negative = retrograde). W is measured from the ascending node of the body's equator on the ICRF equator, as in the IAU models. */
+/** A fixed pole and constant spin: `w0` in rad at J2000, `rate` in rad/s. */
 export type UniformRotation = {
     type: "uniform";
     pole: Vec3;

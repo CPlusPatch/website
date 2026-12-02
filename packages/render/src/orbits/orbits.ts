@@ -42,12 +42,10 @@ import { rebuildNear, restoreStatic } from "./near.ts";
 import { plannedElements } from "./planned.ts";
 import type { Ghost, Orbit, Paint } from "./types.ts";
 
-/** The orbit lines of a scene. */
 export type Orbits = {
     /**
-     * Moves each line to its parent's position relative to `origin`, fades it back from its body
-     * against the clock's `rate`, turns it to its precession at the clock's time `t`, and hides it
-     * if it shows too small or too big.
+     * Places each line on its parent and fades it against `rate`, turns it to
+     * its precession at `t`, and hides it if too small or too big.
      */
     update: (
         origin: Vec3,
@@ -56,30 +54,26 @@ export type Orbits = {
         rate: number,
         t: number,
     ) => void;
-    /** Draws the orbit of a body, or of none, in the pick colour and thicker. */
+    /** Draws the orbit of a body, or none, in the pick colour and thicker. */
     highlight: (id: string | null) => void;
-    /** Draws the line of `body` again from its new elements, at the next `update`. */
+    /** Redraws the line of `body` from its new elements at the next `update`. */
     rebuild: (body: Body) => void;
-    /** Adds the line of `body`, if it has an orbit. */
     add: (body: Body) => void;
-    /** Removes and frees the line of body `id`, and hides the ghost if it was for it or around it. */
+    /** Frees body `id`'s line, and hides the ghost if it was about it. */
     remove: (id: string) => void;
-    /** Draws a dashed line for `elements` around the parent of `body`, or none with `null`. */
+    /** Draws a dashed line for `elements` around `body`'s parent, or none. */
     ghost: (body: Body, elements: Elements | null) => void;
-    /** Switches the lines to read over the sky, which has no flat ground colour to fade into. */
+    /** Makes the lines read over the sky, which has no ground to fade to. */
     sky: (shown: boolean) => void;
-    /** Shows the lines, or hides them all. */
     show: (shown: boolean) => void;
-    /** Sets the line width's screen size. */
     resize: (width: number, height: number) => void;
-    /** Removes the lines and frees them. */
     dispose: () => void;
 };
 
 /** How much a picked orbit's trail dims while a ghost shows. */
 const GHOST_DIM = 0.4;
 
-// Minor-body and craft lines cross the planets' and moons' frame, and shouldn't outshine them.
+// Minor-body and craft lines shouldn't outshine planets and moons.
 const MINOR_DIM = 0.6;
 
 /** One line per body that has an orbit, in km. */
@@ -97,7 +91,7 @@ export const createOrbits = (
     // The orbit after the picked body's next event, dashed like the ghost.
     let planned: Ghost | null = null;
     let plannedFrom = Number.NaN;
-    // Whether the ghost is hidden only because its body is absent, so it comes back with the body.
+    // Hidden only because its body is absent, so it returns with the body.
     let ghostSuspended = false;
     // The ghost may be made after the last resize.
     let size = { width: 0, height: 0 };
@@ -106,7 +100,7 @@ export const createOrbits = (
 
     const mixed = new Color();
     const paintRamp = (orbit: Orbit, picked: boolean, dim: number) => {
-        // Mixed in sRGB, like a canvas alpha blend, so faint lines don't wash out.
+        // Mixed in sRGB, like a canvas alpha blend, so faint lines stay visible.
         // Over the sky the tail fades to black, which the max blend leaves out.
         const from = skyShown
             ? { r: 0, g: 0, b: 0 }
@@ -163,14 +157,14 @@ export const createOrbits = (
     const relative = new Vector3();
     const inView = new Vector3();
 
-    // Over the sky the casing is a dark rail, and additive lines turn white where segments overlap.
+    // Over the sky the casing is a dark rail, since additive lines turn white.
     const styleLines = (orbit: Orbit) => {
         const { line, casing } = orbit;
         line.material.blending = skyShown ? CustomBlending : NormalBlending;
         line.material.blendEquation = MaxEquation;
         line.material.needsUpdate = true;
         casing.material.visible = !skyShown;
-        // Over the sky the lines fade toward black, which the max blend leaves out.
+
         if (skyShown) orbit.fade.ground.value.setRGB(0, 0, 0);
         else orbit.fade.ground.value.copy(background);
     };
@@ -185,7 +179,7 @@ export const createOrbits = (
         a.m0 === b.m0 &&
         a.epoch === b.epoch;
 
-    // The segment's elements change when the clock crosses an event, or the document changes.
+    // The segment changes when the clock crosses an event or the document does.
     const rebuildGeometry = (orbit: Orbit, segment: Segment) => {
         const { geometry, positions, colors, segments } = orbitGeometry(
             segment.elements,
@@ -198,7 +192,7 @@ export const createOrbits = (
         orbit.segments = segments;
         orbit.segment = segment;
         orbit.paint = null;
-        // The new geometry has the static layout.
+
         if (orbit.near) restoreStatic(orbit);
     };
 
@@ -212,7 +206,7 @@ export const createOrbits = (
             linewidth: LINE_PX,
             transparent: true,
             opacity: 1,
-            // The vertex colours carry the fade, so the line's own colour mustn't tint them.
+            // The vertex colours carry the fade, so the line's colour mustn't tint.
             color: 0xffffff,
             vertexColors: true,
             toneMapped: false,
@@ -243,7 +237,7 @@ export const createOrbits = (
             colors,
             segments,
             near: false,
-            // The first `update` builds the geometry for the segment at its time.
+            // The first `update` builds the geometry for its segment.
             segment: null,
             paint: null,
             ramp: new Float32Array(3 * SAMPLES),
@@ -254,7 +248,6 @@ export const createOrbits = (
         return orbit;
     };
 
-    // The geometry is shared by the line and its casing.
     const disposeOrbit = ({ line, casing }: Orbit) => {
         line.removeFromParent();
         casing.removeFromParent();
@@ -325,7 +318,7 @@ export const createOrbits = (
             const orbit = addOrbit(body);
             if (!orbit) return;
 
-            // A body made at startup gets these from the first `resize` and `highlight`.
+            // A body made at startup gets these at the first `resize`.
             orbit.line.material.resolution.set(size.width, size.height);
             orbit.casing.material.resolution.set(size.width, size.height);
             if (body.id === pickedId) {
@@ -387,7 +380,6 @@ export const createOrbits = (
                 ) {
                     rebuildGeometry(orbit, segment);
                 } else {
-                    // Keep the precessions current.
                     orbit.segment = segment;
                 }
 
@@ -414,7 +406,7 @@ export const createOrbits = (
                     orbit.fade.parentDepth.value = inView
                         .copy(parentAt)
                         .applyMatrix4(camera.matrixWorldInverse).z;
-                    // An escape orbit has no far point, so its depth is measured against |a|.
+                    // An escape orbit has no far point, so depth is measured vs |a|.
                     orbit.fade.reach.value =
                         (e < 1 ? a * (1 + e) : Math.abs(a)) / 1000;
                     orbit.fade.fade.value = fade;
@@ -434,7 +426,7 @@ export const createOrbits = (
                 const near = orbitNear(distance, elements.a / 1000);
                 if (orbit.near && !near) restoreStatic(orbit);
 
-                // The near points are already placed in the world, so they take no turn.
+                // The near points are placed in the world, so they take no turn.
                 turn.identity();
                 if (!near && segment.precessions.length > 0) {
                     const turns = precessionTurnsThrough(
@@ -442,7 +434,7 @@ export const createOrbits = (
                         segment.precessions,
                         t,
                     );
-                    // Each turn is applied after the ones before it.
+
                     for (const { axis: about, angle } of turns) {
                         normalTurn.setFromAxisAngle(
                             axis.set(about.x, about.y, about.z),
@@ -474,7 +466,7 @@ export const createOrbits = (
                     continue;
                 }
 
-                // The points are in the epoch orbit, so undo the turn on the body's position.
+                // The points are in the epoch orbit, so undo the turn on the position.
                 relative
                     .set(
                         (r.x - parentR.x) / 1000,

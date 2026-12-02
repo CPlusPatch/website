@@ -112,7 +112,7 @@ for (const scenario of builtInScenarios) {
     });
 }
 
-// Each payload is what a share link or saved copy held when the file was frozen.
+// Each payload is a share link or saved copy, as frozen.
 const payloads = {
     "solar-system-v2": solarSystemV2,
     "kerbol-v2": kerbolV2,

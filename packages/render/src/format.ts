@@ -40,8 +40,8 @@ const KM_PER_S = unit("kilometer-per-second", 2);
 const DEGREE_FORMAT = unit("degree", 1, "narrow");
 
 /**
- * A distance in metres as its number and its unit, like `["6,790", "km"]`, with a true minus sign.
- * `chosen` is the unit the reader picked. Without it, km shows under 0.1 AU and AU from there.
+ * A distance in metres as its number and unit, like `["6,790", "km"]`.
+ * Without `chosen`, km shows under 0.1 AU and AU from there.
  */
 export const distanceParts = (
     m: number,
@@ -66,10 +66,7 @@ export const formatDistance = (
     chosen: AUnit | null = null,
 ): string => distanceParts(m, chosen).join(" ");
 
-/**
- * A distance in metres for a list row: whole km like `6,790 km`, or AU with up to 4
- * significant digits like `36.32 AU` or `0.000297 AU`.
- */
+/** A list row's distance: whole km, or AU to 4 significant digits. */
 export const formatRange = (m: number, unit: AUnit): string => {
     const number =
         unit === "km" ? KM.format(m / 1000) : AU_RANGE.format(m / AU);
@@ -77,7 +74,7 @@ export const formatRange = (m: number, unit: AUnit): string => {
     return `${number.replace(/^-/, "\u2212")} ${unit}`;
 };
 
-/** A short distance in metres for the plate: `0.983 AU`, `4.46B km` from 1e9 km, `146.5M km` from 1e6 km, else `6,790 km`. */
+/** A short plate distance, like `0.983 AU` or `146.5M km`. */
 export const formatPlateDistance = (m: number, unit: AUnit): string => {
     if (unit === "AU") return `${AU_VALUE.format(m / AU)} AU`;
 
@@ -92,7 +89,7 @@ export const formatPlateDistance = (m: number, unit: AUnit): string => {
     return `${KM.format(km)} km`;
 };
 
-/** The length of a plate's scale bar as a number: `0.2` AU, `2B`, `20M`, `200k` or `5,000` km. */
+/** A plate's scale bar length, like `0.2` AU, `2B` or `5,000` km. */
 export const formatScaleLength = (m: number, unit: AUnit): string => {
     if (unit === "AU") return String(+(m / AU).toPrecision(6));
 
@@ -115,7 +112,7 @@ export const listUnit = (
 /** A speed in m/s, as `7.66 km/s`. */
 export const formatSpeed = (mps: number): string => KM_PER_S.format(mps / 1000);
 
-/** A radius in metres, as `6,371 km`, or with 3 significant figures under 100 km, like `6.20 km`. */
+/** A radius in metres, like `6,371 km` or `6.20 km` under 100 km. */
 export const formatRadius = (m: number): string => {
     const km = m / 1000;
 
@@ -126,7 +123,7 @@ export const formatRadius = (m: number): string => {
 export const formatGravity = (mps2: number): string =>
     `${THREE_SIGNIFICANT.format(mps2)} m/s²`;
 
-/** An escape speed in m/s with 3 significant figures, as `11.2 km/s`, or `11.4 m/s` under 1 km/s. */
+/** An escape speed, like `11.2 km/s` or `11.4 m/s` under 1 km/s. */
 export const formatEscapeSpeed = (mps: number): string =>
     mps < 1000
         ? `${THREE_SIGNIFICANT.format(mps)} m/s`
@@ -134,7 +131,7 @@ export const formatEscapeSpeed = (mps: number): string =>
 
 const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 
-/** A mass in kg in scientific notation with 3 significant figures, like `5.97 × 10²⁴ kg`. */
+/** A mass in kg, like `5.97 × 10²⁴ kg`. */
 export const formatMass = (kg: number): string => {
     const [mantissa = "", exponent = "0"] = kg.toExponential(2).split("e");
     const digits = exponent
@@ -190,7 +187,7 @@ export const formatSoon = (s: number): string => {
     return `${SHORT_YEARS.format(s / 31557600)}y`;
 };
 
-/** The distance of an apsis and its change, in one unit, like `Pe 1.023 AU (+0.050 AU)`. */
+/** An apsis distance and its change, like `Pe 1.023 AU (+0.050 AU)`. */
 export const formatApsisChange = (
     name: string,
     metres: number,

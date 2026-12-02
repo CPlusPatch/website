@@ -1,7 +1,6 @@
 /**
+ * Grips on the orbit being edited, drawn as DOM over the scene.
  * @module
- * The grips on the orbit being edited: Pe, Ap, the ascending node and the inclination (at the
- * descending node), drawn as DOM over the scene.
  */
 
 import { type Elements, type Vec3, wrapAngle } from "@cpluspatch/orbit";
@@ -29,7 +28,6 @@ import { createMeasure } from "../measure.ts";
 import type { Units } from "../units.ts";
 import type { GripTarget } from "./types.ts";
 
-/** What the grips need each frame. */
 export type GripsFrame = {
     camera: PerspectiveCamera;
     /** The floating origin, in metres. */
@@ -40,13 +38,11 @@ export type GripsFrame = {
     parentOf: (id: string) => string | null | undefined;
 };
 
-/** The grips of an edited orbit. */
 export type Grips = {
     /** Puts the grips on an orbit, or takes them off with `null`. */
     target: (next: GripTarget | null) => void;
-    /** Whether grips show this frame. */
     shown: () => boolean;
-    /** Moves the grips. Returns the rects they take, which labels keep out of. */
+    /** Moves the grips. Returns the rects they take. */
     update: (frame: GripsFrame) => Rect[];
     /** Places the drag note clear of `labels`, after the labels are placed. */
     placeNote: (labels: ReadonlyMap<string, Rect>) => void;
@@ -56,12 +52,12 @@ export type Grips = {
 type Kind = "pe" | "ap" | "node" | "inc";
 
 type Grip = {
-    /** What the grip does. The two apsis grips trade kinds when a drag swaps the apsides. */
+    /** What the grip does. Apsis grips swap kinds when a drag swaps apsides. */
     kind: Kind;
     name: string;
     element: HTMLElement;
     flag: HTMLElement;
-    /** The screen point, or `null` when it's behind the camera or off the viewport. */
+    /** Screen point, or `null` when behind the camera or off the viewport. */
     at: { x: number; y: number } | null;
 };
 
@@ -69,20 +65,19 @@ type Drag = {
     grip: Grip;
     /** The kind the grip had at the start, which picks the drag's axis. */
     kind: Kind;
-    /** Whether the apsides are swapped, so the periapsis is at the axis's other end. */
+    /** Whether the apsides are swapped: periapsis is at the other end. */
     swapped: boolean;
     target: GripTarget;
     pointerId: number;
     el0: Elements;
-    /** The pointer's value at the start, which is `null` until the pointer can say. */
+    /** Value at the start, `null` until the pointer can say. */
     t0: number | null;
-    /** The last value that played a tick. */
     last: number | null;
 };
 
 const FLAG_PAD_PX = 10;
 
-/** The size of the square drawn on a grip's point, `--grip-square` in styles/scene.css. */
+/** Square size in px, the same as `--grip-square` in styles/scene.css. */
 const SQUARE_PX = 9;
 
 const move = (element: HTMLElement, x: number, y: number) => {
@@ -123,7 +118,6 @@ export const createGrips = (
 
     const view = new Vector3();
     const ray = new Vector3();
-    // The parent's position in km from the floating origin, as of the last frame.
     const base = new Vector3();
     const size = { width: 0, height: 0 };
     let camera: PerspectiveCamera | null = null;
@@ -134,7 +128,6 @@ export const createGrips = (
     const rooms: Rect[] = [];
     let noteAt: { x: number; y: number; width: number } | null = null;
 
-    // The screen point of `point`, in km from the floating origin, or `null` behind the camera.
     const project = (
         eye: PerspectiveCamera,
         point: Vector3,
@@ -151,7 +144,6 @@ export const createGrips = (
         };
     };
 
-    // The pointer's position along the periapsis axis, its angle round the parent, or its screen y.
     const value = (event: PointerEvent, active: Drag): number | null => {
         if (!camera) return null;
 
@@ -162,7 +154,7 @@ export const createGrips = (
         const { el0, kind } = active;
         if (kind === "inc") return y;
         if (kind === "node") {
-            // In view space, then rotated, since `matrixWorld` is float32 and far from the origin.
+            // In view space, then rotated: `matrixWorld` is float32, far from origin.
             ray.set((x / size.width) * 2 - 1, 1 - (y / size.height) * 2, 0.5)
                 .applyMatrix4(camera.projectionMatrixInverse)
                 .transformDirection(camera.matrixWorld);
@@ -194,7 +186,6 @@ export const createGrips = (
         return axisPosition(x - o.x, y - o.y, end.x - o.x, end.y - o.y, aPx);
     };
 
-    // The held apsis grip becomes the other apsis, and the other grip takes its place.
     const swapApsisGrips = () => {
         const pe = grips.find(({ kind }) => kind === "pe");
         const ap = grips.find(({ kind }) => kind === "ap");
@@ -269,7 +260,6 @@ export const createGrips = (
                 return;
             }
 
-            // The periapsis is at the other end of the axis, and the body stays on its side.
             drag.swapped = swapped;
             swapApsisGrips();
             target.set({
@@ -410,7 +400,7 @@ export const createGrips = (
                     ),
                 );
                 const dragged = drag?.grip === grip;
-                // A hidden grip loses the pointer capture, so the dragged one stays at the edge.
+                // A hidden grip loses pointer capture, so the drag stays at the edge.
                 if (at && dragged) {
                     at.x = Math.min(Math.max(at.x, 0), size.width);
                     at.y = Math.min(Math.max(at.y, 0), size.height);
@@ -446,7 +436,7 @@ export const createGrips = (
                 }
 
                 const width = flagFont.width(grip.name) + FLAG_PAD_PX;
-                // The flag's 28px lift and 16px box in scene.css, apart so a note fits by the square.
+                // The flag's 28px lift and 16px box in scene.css..
                 rooms.push(
                     {
                         left: at.x - width / 2,
@@ -461,7 +451,7 @@ export const createGrips = (
             const dragged = drag?.grip;
             if (dragged?.at) {
                 const { original } = current;
-                // The held grip's role now, which differs from its first one after a swap.
+                // The held grip's role now, which can differ after a swap.
                 const text =
                     dragged.kind === "node"
                         ? formatNodeChange(elements.raan, original.raan)

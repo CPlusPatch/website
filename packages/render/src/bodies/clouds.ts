@@ -1,10 +1,9 @@
 import { Mesh, MeshStandardMaterial } from "three";
 import { applyPatches, type Extra } from "./patches.ts";
 
-/** The shell's size against the surface, enough to clear it without floating. */
 const SHELL = 1.002;
 
-/** A cloud shell on `sphere`, fixed to the surface, shown once `map` loads. */
+/** A cloud shell on `sphere` that shows once `map` loads. */
 export const cloudsExtra = (map: string, sphere: Mesh): Extra => {
     const material = new MeshStandardMaterial({
         color: 0xffffff,

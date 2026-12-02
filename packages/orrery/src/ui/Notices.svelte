@@ -6,7 +6,7 @@ import { onDestroy } from "svelte";
 import type { NoticeVariant } from "./notices.ts";
 
 type Props = {
-    /** Called when dismissing with the keyboard, as the button that had focus goes away. */
+    /** Called when a key dismisses it, as its focused button goes away. */
     returnFocus: () => void;
 };
 
@@ -33,7 +33,6 @@ export const show = (
     if (clearAfterMs !== undefined) timer = setTimeout(clear, clearAfterMs);
 };
 
-/** The live region. */
 export const element = (): HTMLElement | undefined => wrapper;
 
 const dismiss = (event: MouseEvent) => {
@@ -46,7 +45,7 @@ const dismiss = (event: MouseEvent) => {
 onDestroy(() => clearTimeout(timer));
 </script>
 
-<!-- A live region from the start, as one added with its content isn't announced. -->
+<!-- Present from the start: a region added with content isn't announced. -->
 <div
     class="orrery__notices"
     role="status"

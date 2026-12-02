@@ -12,13 +12,12 @@ import { styleOf } from "./tags.ts";
 export type Theme = {
     /** The colour of a body, given the body it orbits. */
     color: (body: Body, parent: Body | undefined) => Color;
-    /** The colour of a satellite of an orbit class, around a body that colours its satellites by it. */
+    /** A satellite's colour by orbit class, for a body that colours by it. */
     classColor: (orbitClass: OrbitClass) => Color;
     /** The colour of the page behind the scene. */
     background: () => Color;
     /** The colour of the selected body's orbit and of an orbit being edited. */
     pick: () => Color;
-    /** Removes the probe. */
     stop: () => void;
 };
 

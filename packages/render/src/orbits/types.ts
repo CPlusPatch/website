@@ -7,20 +7,18 @@ import type { LineFade } from "./fade-material.ts";
 export type Paint = {
     /** The loop point nearest the body, where the trail starts. */
     index: number;
-    /** The way the clock runs: 1 forward, -1 backward, which flips the trail to the other side. */
+    /** Clock direction: 1 forward, -1 backward, which flips the trail. */
     direction: -1 | 1;
     picked: boolean;
-    /** A picked orbit's trail alpha: `GHOST_DIM` while a ghost shows, else 1. */
+    /** Trail alpha: `GHOST_DIM` while a ghost shows, else 1. */
     dim: number;
 };
 
 export type Orbit = {
     body: OrbitingBody;
-    /** The orbit's coloured line. */
     line: Line2;
-    /** A wider dark line drawn under `line`, so it shows over bright backgrounds. */
+    /** A wider dark line under `line`, to show over bright backgrounds. */
     casing: Line2;
-    /** The line's depth and size fade. */
     fade: LineFade;
     /** The loop's points, in km. */
     positions: Float32Array;
@@ -30,7 +28,7 @@ export type Orbit = {
     segments: InterleavedBufferAttribute["data"];
     /** Whether the segments hold the near layout. */
     near: boolean;
-    /** The segment the geometry was built from, or `null` if the next update must build it again. */
+    /** Segment the geometry was built from, or `null` to rebuild it. */
     segment: Segment | null;
     /** What the colours show now, or `null` if they're stale. */
     paint: Paint | null;

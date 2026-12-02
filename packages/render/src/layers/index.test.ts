@@ -20,7 +20,7 @@ const MADE_UP: Appearance = {
     rings: { map: "strip", inner: 1, outer: 2 },
 };
 
-// The builders need WebGL objects, so the tests look at which layers ask for what.
+// Builders need WebGL, so these tests check which layers ask for what.
 const asking = (appearance: Appearance): string[] =>
     LAYERS.filter(({ field }) => appearance[field] !== undefined).map(
         ({ field }) => field,

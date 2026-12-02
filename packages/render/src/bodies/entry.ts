@@ -21,37 +21,30 @@ import { type Shape, shapeOf } from "./markers.ts";
 import type { Extra } from "./patches.ts";
 import { createStarMaterial } from "./star.ts";
 
-/** Everything one body has in the scene: its group, the parts of it, and its label. */
+/** One body in the scene: its group, its parts and its label. */
 export type Entry = {
     body: Body;
     group: Group;
     sphere: Mesh<SphereGeometry, MeshBasicMaterial | MeshStandardMaterial>;
-    /** A spacecraft's model, which stands in for its sphere. */
     model: Group | null;
     marker: Sprite;
-    /** A star's glow, drawn with its disc or its marker. */
     corona: Sprite | null;
     label: CSS2DObject;
-    /** The label's name and the "+N" count of the bodies folded into it. */
     name: HTMLElement;
     count: HTMLElement;
-    /** What the label is drawn and measured with, as a key. Empty until the first update. */
+    /** The label style key. Empty at first. */
     style: string;
-    /** The label's width and height in px, without its offset. */
     text: { width: number; height: number };
-    /** The px from the label's anchor to its box, which clears the sphere. */
     offset: number;
-    /** Where the label sits, as a class modifier. */
     side: Placement;
-    /** What the sphere has beyond its colour: its map and whatever its appearance's layers add. */
+    /** The sphere's maps and other layers, beyond its colour. */
     extras: Extra;
-    /** The keys of the maps `extras` loads. Kept from creation, since an edit replaces `body`. */
+    /** Keys of the maps `extras` loads, kept since an edit replaces `body`. */
     mapKeys: string[];
-    /** Whether the body's map has been asked for. */
     mapped: boolean;
 };
 
-/** A body's group, with its sphere, marker, corona and label made but not added to the scene. */
+/** Builds a body's group and parts, not yet added to the scene. */
 export const createEntry = (
     body: Body,
     color: (body: Body) => Color,
@@ -98,7 +91,6 @@ export const createEntry = (
     count.className = "orrery__label-count";
     text.append(name, count);
     const label = new CSS2DObject(text);
-    // Its left edge sits on the body.
     label.center.set(...CENTERS.right);
 
     // The sphere stays for occlusion, picking and framing.

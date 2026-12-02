@@ -14,13 +14,12 @@ import { styleOf } from "./tags.ts";
 /** A ring strip: its map, and its edges in m from the body's centre. */
 export type Rings = { map: string; inner: number; outer: number };
 
-/** A mesh drawn in place of the sphere: its `type` in `MESHES`, and the params of that type. */
+/** A mesh drawn instead of the sphere. `type` is a key of `MESHES`. */
 export type MeshAppearance = { type: string } & Partial<Bus>;
 
-/** The renderer's view of `Body.appearance`. Each field after `color` belongs to a layer. */
+/** The renderer's view of `Body.appearance`. Fields after `color` are per layer. */
 export type Appearance = {
     color?: string;
-    /** The surface map's key. */
     map?: string;
     /** Whether it's drawn as a star: its own light, a corona and no tone mapping. */
     glow?: boolean;
@@ -29,7 +28,7 @@ export type Appearance = {
     nightSide?: { map: string };
     rings?: Rings;
     mesh?: MeshAppearance;
-    /** How the bodies orbiting this one are coloured: `"orbitClass"` colours spacecraft by their orbit class. */
+    /** `"orbitClass"` colours the orbiting spacecraft by their orbit class. */
     satellites?: "orbitClass";
 };
 
@@ -51,7 +50,7 @@ const validateSatellites: FieldValidator = (path, value, errors) => {
     }
 };
 
-/** The validator of each appearance field the renderer knows. Other fields are ignored. */
+/** Validators for the fields the renderer knows. Others are ignored. */
 const FIELDS: Readonly<Record<string, FieldValidator>> = {
     color: validateColor,
     mesh: validateMesh,
@@ -61,7 +60,7 @@ const FIELDS: Readonly<Record<string, FieldValidator>> = {
     ),
 };
 
-/** Checks the fields of an `appearance` object that sim already knows is one. */
+/** Checks the fields of an `appearance` object. */
 export const validateAppearance: AppearanceValidator = (
     path,
     input,
@@ -76,7 +75,7 @@ export const validateAppearance: AppearanceValidator = (
     return input;
 };
 
-/** The appearance of `body`, which the loader has validated. Its tag's defaults sit under the body's own. */
+/** Appearance of `body`; its tag's defaults sit under its own fields. */
 export const appearanceOf = (body: Body): Appearance => ({
     ...styleOf(body).appearance,
     ...(body.appearance as Appearance | undefined),

@@ -6,7 +6,6 @@ import { validateElements } from "../scenario.ts";
 import { finite, isRecord, show } from "../validate.ts";
 import { segmentsByBody } from "./segments.ts";
 
-/** The result of `validateTimeline`: the clean events, or every reason they're invalid. */
 export type TimelineResult =
     | { ok: true; timeline: TimelineEvent[] }
     | { ok: false; errors: string[] };
@@ -119,8 +118,8 @@ const validateEvent = (
 };
 
 /**
- * Checks `input` as the timeline of `scenario` and returns the clean events. Every burn has to
- * succeed on the orbit the events before it leave. `scenario` must be valid.
+ * Checks `input` as the timeline of `scenario`, which must be valid. Every
+ * burn must succeed on the orbit the earlier events leave.
  */
 export const validateTimeline = (
     input: unknown,

@@ -1,6 +1,6 @@
 /**
+ * Extra layers a body's sphere draws on top of its colour.
  * @module
- * The layers a body's sphere draws on top of its colour, each from one field of its appearance.
  */
 
 import type { Body } from "@cpluspatch/sim";
@@ -34,27 +34,25 @@ export type Sphere = Mesh<
     MeshBasicMaterial | MeshStandardMaterial
 >;
 
-/** What a layer builds from. */
 export type LayerContext = {
     body: Body;
-    /** The body's appearance with its tag's defaults and its preset's fields in. */
+    /** The appearance with its tag's defaults and preset's fields in. */
     appearance: Appearance;
     group: Group;
     sphere: Sphere;
 };
 
-/** One kind of extra a sphere can have. */
 export type Layer = {
     /** The appearance field that turns it on. */
     field: keyof Appearance;
     validate: FieldValidator;
-    /** The extra for this body, or null if its appearance doesn't ask for one. Absent if the field is read elsewhere. */
+    /** The extra, or null if not asked for. Absent if read elsewhere. */
     build?: (context: LayerContext) => Extra | null;
     /** The keys of the maps this appearance has it load. */
     maps: (appearance: Appearance) => string[];
 };
 
-// In draw order: the patches stack in this order, and the surface map comes first.
+// Draw order: the surface map comes first, then the patches.
 export const LAYERS: readonly Layer[] = [
     {
         field: "map",
@@ -70,7 +68,7 @@ export const LAYERS: readonly Layer[] = [
         maps: ({ map }) => (map === undefined ? [] : [map]),
     },
     {
-        // Read by `createEntry`, which picks the star material and the corona sprite.
+        // Read by `createEntry` for the star material and corona sprite.
         field: "glow",
         validate: validateGlow,
         maps: () => [],
@@ -113,7 +111,7 @@ export const LAYERS: readonly Layer[] = [
     },
 ];
 
-/** Everything a body's sphere gets on top of its colour, from its `appearance`. */
+/** The extras a body's sphere gets on top of its colour. */
 export const createExtras = (
     body: Body,
     appearance: Appearance,
@@ -141,6 +139,5 @@ export const createExtras = (
     };
 };
 
-/** The keys of every map `appearance` has its layers load. */
 export const mapKeys = (appearance: Appearance): string[] =>
     LAYERS.flatMap(({ maps }) => maps(appearance));

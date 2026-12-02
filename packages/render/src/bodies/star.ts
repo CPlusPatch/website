@@ -1,12 +1,10 @@
 import { type Color, MeshBasicMaterial } from "three";
 
-// Quadratic limb darkening, I(μ) = 1 - a(1 - μ) - b(1 - μ)², per channel. Blue darkens most,
-// so the limb reddens. Stronger than the Sun's measured law (Neckel & Labs 1994), which barely
-// shows on the saturated map once encoded to sRGB.
+// Quadratic limb darkening per channel. Blue darkens most, so the limb
+// reddens. Stronger than the Sun's (Neckel & Labs 1994), so it shows.
 const LIMB_A = "vec3(0.50, 0.62, 0.75)";
 const LIMB_B = "0.3";
-// Luminance above this rolls off towards 1, so the map's brightest granules don't read as
-// white specks.
+// Luminance above this rolls off towards 1, so granules don't read as white.
 const KNEE = "0.5";
 
 /** An unlit star whose disc dims and reddens towards its limb. */

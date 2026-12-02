@@ -14,7 +14,7 @@ const IDS = new Set([
     ...Object.keys(APPEARANCE),
 ]);
 
-/** The preset of each model that has a rotation, gravity or appearance: the solar system and Kerbol bodies. */
+/** The preset of each Solar System and Kerbol body that has one. */
 export const PRESETS: Presets = Object.fromEntries(
     [...IDS].map((id) => [
         id,

@@ -19,7 +19,7 @@ import {
 type Props = {
     /** The part that holds a value the editor refused. */
     invalid: PartName | null;
-    /** Called when the parts change: with the part that was typed in, or none when all were set. */
+    /** Called when parts change, with the typed part or none if all were set. */
     onEdit: (name?: PartName) => void;
 };
 
@@ -27,7 +27,6 @@ const { invalid, onEdit }: Props = $props();
 
 const inputs: Partial<Record<PartName, HTMLInputElement>> = {};
 
-/** Puts `parts` in the inputs. */
 export const fill = (parts: DateParts) => {
     for (const name of PART_NAMES) {
         const input = inputs[name];
@@ -36,11 +35,10 @@ export const fill = (parts: DateParts) => {
     onEdit();
 };
 
-/** The parts as typed. A part that isn't a number reads as `NaN`. */
+/** The parts as typed. A non-number reads as `NaN`. */
 export const read = (): DateParts =>
     readParts((name) => inputs[name]?.value ?? "");
 
-/** Moves the focus to part `name`. */
 export const focus = (name: PartName) => inputs[name]?.focus();
 
 const step = (name: PartName, by: number) => {

@@ -5,19 +5,15 @@ import { on } from "svelte/events";
 import { menuTarget } from "./time/rate-menu.ts";
 
 type Props = {
-    /** The id of the `role="menu"` element, which the button controls. */
+    /** The `role="menu"` element the button controls. */
     id: string;
-    /** The name of the menu. */
     label: string;
     buttonClass: string;
     /** The button's name, if its content doesn't give one. */
     buttonLabel?: string;
     popupClass: string;
-    /** The id of the element that describes the menu. */
     describedby?: string;
-    /** Called when the menu opens or closes. */
     onToggle?: (open: boolean) => void;
-    /** What the button shows. */
     button: Snippet;
     /** The menu items, which are `role="menuitem*"` elements. */
     items: Snippet;
@@ -71,7 +67,7 @@ export const close = (refocus: boolean) => {
     if (refocus) buttonEl?.focus();
 };
 
-// Native listeners, as the shortcuts handler on the document would see a delegated one too late.
+// Native, not delegated: the shortcut handler would see them too late.
 const buttonKeys: Attachment<HTMLElement> = (node) =>
     on(node, "keydown", (event) => {
         if (event.key === "Escape" && expanded) {

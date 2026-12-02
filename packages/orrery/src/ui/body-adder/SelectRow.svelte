@@ -5,9 +5,7 @@ type Props = {
     name: string;
     label: string;
     value: string;
-    /** The options, as a value and a label. */
     options: [string, string][];
-    /** Called with the value the person picked. */
     onChange: (value: string) => void;
 };
 

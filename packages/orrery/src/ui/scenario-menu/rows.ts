@@ -2,7 +2,6 @@ import { dateText } from "@cpluspatch/render";
 import type { Document, Scenario } from "@cpluspatch/sim";
 import { type SavedScenario, startTime } from "../../persistence.ts";
 
-/** A saved scenario with its position in the saved list. */
 export type SavedRow = { entry: SavedScenario; index: number };
 
 /** The body count of a scenario, like "12 bodies". */
@@ -30,7 +29,6 @@ export const withSaved = (
     { savedAt, doc: { ...doc, scenario: { ...doc.scenario, name } } },
 ];
 
-/** The saved list without the entry at `index`. */
 export const withoutSaved = (
     saved: SavedScenario[],
     index: number,

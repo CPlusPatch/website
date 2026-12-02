@@ -2,11 +2,12 @@
 import { NAME_MAX } from "./fields.ts";
 
 type Props = {
-    /** The text the field starts with. */
     value: string;
-    /** The message under the field, `null` for none. `undefined` before it's first checked. */
+    /**
+     * The message under the field, `null` for none. `undefined` before it's
+     * first checked.
+     */
     error: string | null | undefined;
-    /** Called when the text changes. */
     onInput: () => void;
     input?: HTMLInputElement;
 };

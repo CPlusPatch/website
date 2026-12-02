@@ -14,7 +14,6 @@ type Props = {
     body: Body | undefined;
     parent: Body | undefined;
     mode: Mode;
-    /** Leaves the Add body form. */
     cancel: () => void;
 };
 
@@ -35,12 +34,11 @@ const title = $derived(
           : `${mode === "edit" ? "Edit" : "Burn"} ${body?.name ?? ""}`,
 );
 
-/** Moves the focus to the close button. */
 export const focusClose = () => {
     close?.focus();
 };
 
-// A native listener, as the shortcut that clears the selection would see a delegated one too late.
+// Native, not delegated: a delegated one sees Esc after the selection clears.
 const cancelOnEscape: Attachment<HTMLElement> = (node) =>
     on(node, "keydown", (event) => {
         if (event.key !== "Escape" || mode !== "add") return;
@@ -61,13 +59,13 @@ const cancelOnEscape: Attachment<HTMLElement> = (node) =>
                 >{@html body ? bodyMarker(body) : ""}</span
             ><span>{title}</span>
         </h2>
-        <!-- Under the title, so the form heads keep the kind and parent in view too. -->
+        <!-- Under the title so form heads show the kind and parent too. -->
         <p class="orrery__orbit-meta" hidden={mode !== "card"}>
             {#if body && !adding}
                 {`${styleOf(body).label} `}
                 {#if parent}
                     around
-                    <!-- Keyed, so following it re-renders the link and the focus moves on. -->
+                    <!-- Keyed, so the link re-renders and focus moves on. -->
                     {#key body.id}
                         <button
                             type="button"
@@ -106,7 +104,6 @@ const cancelOnEscape: Attachment<HTMLElement> = (node) =>
 </div>
 
 <style>
-/* The body inspector's head: a rule under it, as the headline and the scroll area follow. */
 .orrery__inspector-head--ruled {
     border-block-end: 1px solid var(--orrery-rule);
 }
@@ -161,7 +158,7 @@ const cancelOnEscape: Attachment<HTMLElement> = (node) =>
 }
 
 @media (max-width: 720px) {
-    /* Touch targets. The hit areas of small controls reach past their boxes. */
+    /* The hit areas of small controls reach past their boxes. */
     .orrery__inspector-head--ruled :global(.button--size-icon-sm) {
         /* Paints above the parent link's hit area. */
         position: relative;

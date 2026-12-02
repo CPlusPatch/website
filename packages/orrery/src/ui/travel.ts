@@ -5,13 +5,12 @@
 
 import { historyAnnouncement } from "../announce.ts";
 
-/** The undo and redo of the document store. */
 export type Edits = {
     canUndo: boolean;
     canRedo: boolean;
-    /** Returns what the edit was, or `null` if there's none or its restore failed. */
+    /** Returns the edit, or `null` if none or its restore failed. */
     undo: () => string | null;
-    /** Returns what the edit was, or `null` if there's none or its restore failed. */
+    /** Returns the edit, or `null` if none or its restore failed. */
     redo: () => string | null;
 };
 

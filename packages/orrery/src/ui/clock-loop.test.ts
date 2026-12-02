@@ -6,7 +6,6 @@ import { assertEquals } from "@std/assert";
 import { Scene } from "../state/scene.ts";
 import { startClockLoop } from "./clock-loop.ts";
 
-/** Runs `body` with a manual `requestAnimationFrame`. `step` runs the queued frame. */
 const withFrames = (
     body: (step: (now: number) => void, cancelled: number[]) => void,
 ) => {

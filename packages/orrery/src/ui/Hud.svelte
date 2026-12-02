@@ -11,11 +11,9 @@ import { onMount, untrack } from "svelte";
 type Props = {
     view: View;
     units: Units;
-    /** Picks the scale bar's target length. */
     narrow: MediaQueryList;
 };
 
-/** The scale bar's target length in px, which is shorter where the bar stacks over its label. */
 const TARGET_PX = 70;
 const TARGET_NARROW_PX = 110;
 
@@ -34,7 +32,6 @@ const CHASE_ICON = svg(
 
 const { view, units, narrow }: Props = $props();
 
-// The view doesn't change for the life of the component, so the first read is enough.
 let chase = $state.raw<ChaseState>(
     untrack(() => ({ chasing: view.chasing(), canChase: view.canChase() })),
 );
@@ -90,7 +87,6 @@ onMount(() => {
     display: flex;
 }
 
-/* The buttons share a row, with the scale under them. The sound menu comes from the page. */
 .orrery__hud-zoom {
     grid-area: 1 / 1;
 }
@@ -159,7 +155,6 @@ onMount(() => {
     }
 }
 
-/* The bar stacks over its label above 720px, and sits beside it below. */
 .orrery__hud-scale {
     display: flex;
     flex-direction: column;
@@ -168,7 +163,6 @@ onMount(() => {
     color: var(--orrery-muted);
     font: 400 var(--orrery-size-xs) / 1.2 var(--orrery-font-data);
     white-space: nowrap;
-    /* Markers and orbit lines pass behind it, so it needs its own ground. */
     background-color: var(--orrery-ground);
     box-shadow: 0 0 0 var(--space-xs) var(--orrery-ground);
     pointer-events: none;
@@ -192,7 +186,6 @@ onMount(() => {
 
     .orrery__hud-scale {
         grid-area: 3 / 2;
-        /* Its ground stays as wide as the bar and label, not the column. */
         justify-self: start;
         align-self: center;
         flex-direction: row;

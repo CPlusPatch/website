@@ -19,7 +19,6 @@ const rows = (group: Group | undefined) =>
         nested ? `> ${body.name}` : body.name,
     );
 
-/** A body on an orbit of semi-major axis `a` and eccentricity `e` around `parent`. */
 const made = (id: string, parent: string | null, a: number, e = 0): Body =>
     parent === null
         ? {

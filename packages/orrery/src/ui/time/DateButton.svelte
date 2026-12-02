@@ -4,9 +4,7 @@ import type { Attachment } from "svelte/attachments";
 
 type Props = {
     stamp: ReturnType<typeof stampParts>;
-    /** Whether the clock is live. */
     on: boolean;
-    /** The button element, for the bar's measuring, the focus and the editor. */
     button: HTMLButtonElement | undefined;
     onclick: () => void;
     /** Lets the timeline take drags that start on the button. */
@@ -43,7 +41,6 @@ const stampIso = $derived(
 )}<span class="orrery__date-digits" class:orrery__fast={stamp[name].fast} data-part={name}>{stamp[name].text}</span>{/snippet}
 
 <style>
-/* The one light block in the bar, over the playhead. */
 .orrery__date {
     position: absolute;
     z-index: 2;
@@ -59,7 +56,6 @@ const stampIso = $derived(
     background-color: var(--orrery-text);
     color: var(--orrery-tag-ink);
     cursor: pointer;
-    /* A drag on the tag scrubs the strip. */
     touch-action: none;
 
     &:focus-visible {
@@ -95,7 +91,7 @@ const stampIso = $derived(
     font-size: var(--orrery-size-label);
 }
 
-/* Digits changing faster than twice a second are faded, but legible, so the clock doesn't look off. */
+/* Digits changing faster than twice a second fade, so the clock stays calm. */
 .orrery__fast {
     color: var(--orrery-tag-fade);
 }

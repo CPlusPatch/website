@@ -39,7 +39,6 @@ export const slugId = (name: string, taken: ReadonlySet<string>): string => {
     return id;
 };
 
-/** The body for `input`, with its orbit set at time `t`. */
 export const newBody = (input: NewBodyInput, t: number): OrbitingBody => ({
     id: input.id,
     name: input.name,
@@ -59,7 +58,7 @@ export const newBody = (input: NewBodyInput, t: number): OrbitingBody => ({
     },
 });
 
-/** What removing body `id` takes with it, like `Moon goes with it.` or `Its 4 moons go with it.`, or `""` if it's alone. */
+/** What removing body `id` takes with it, or an empty string if nothing. */
 export const removalNote = (scenario: Scenario, id: string): string => {
     const below = subtreeIds(scenario, id)
         .slice(1)
@@ -76,10 +75,9 @@ export const removalNote = (scenario: Scenario, id: string): string => {
     return `Its ${below.length} ${moons ? "moons" : "bodies"} go with it.`;
 };
 
-/** A field of the Add body form that can fail. */
 export type AddField = "name" | "radius" | "mass" | "a" | "e" | "i";
 
-/** What the Add body form holds. The semi-major axis is in metres, the rest as in `NewBodyInput`. */
+/** The Add body form. `a` is in metres, the rest as `NewBodyInput`. */
 export type AddInput = {
     name: string;
     parent: Body;
@@ -88,11 +86,10 @@ export type AddInput = {
     aMetres: number;
     e: number;
     iDeg: number;
-    /** The unit the limits of the semi-major axis are shown in. */
     unit: AUnit;
 };
 
-/** The message for each field of `input` that fails. Edit's `fieldError` words the orbit's. */
+/** The error for each failing field, worded as `fieldError` in editing.ts. */
 export const addErrors = (
     input: AddInput,
     scenario: Scenario,

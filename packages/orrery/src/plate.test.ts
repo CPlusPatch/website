@@ -66,7 +66,6 @@ Deno.test("an Earth-like orbit has periapsis up and to the left of the parent", 
     assert(plate.apoapsis.x > plate.focus.x);
     assert(plate.apoapsis.y > plate.focus.y);
 
-    // Both apsides lie on one line through the parent.
     const pe = {
         x: plate.periapsis.x - plate.focus.x,
         y: plate.periapsis.y - plate.focus.y,
@@ -94,7 +93,6 @@ Deno.test("the body moves counter-clockwise on screen from periapsis", () => {
 });
 
 Deno.test("a retrograde orbit also moves counter-clockwise on screen", () => {
-    // The elements carry no sense of direction, so the same input must give the same drawing.
     const plate = plateGeometry({ ...earth, argp: 0, trueAnomaly: 0.1 });
 
     assert(
@@ -131,7 +129,6 @@ Deno.test("the heading is tangent to the ellipse", () => {
     const phi = plate.rotation * DEG * -1;
     const dx = plate.body.x - plate.centre.x;
     const dy = plate.body.y - plate.centre.y;
-    // The body's position in the ellipse's own axes, with y flipped back to maths.
     const along = dx * Math.cos(phi) - dy * Math.sin(phi);
     const across = dx * Math.sin(phi) + dy * Math.cos(phi);
     const gradient = {
@@ -170,7 +167,6 @@ Deno.test("a high eccentricity orbit fits the box and touches its edges", () => 
     const heightFits = Math.abs(bounds.bottom - bounds.top - BOX.height) < 1e-6;
     assert(widthFits || heightFits);
 
-    // The bounds are centred in the box.
     assertAlmostEquals(
         (bounds.left + bounds.right) / 2,
         BOX.x + BOX.width / 2,

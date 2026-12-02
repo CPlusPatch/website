@@ -15,37 +15,34 @@ import {
 } from "./timeline/segments.ts";
 import { piecewiseTrack } from "./timeline/track.ts";
 
-/** Every body at one time, packed into flat arrays indexed by `System.index`. */
+/** Every body at one time, in flat arrays indexed by `System.index`. */
 export type Snapshot = {
-    /** Seconds since J2000. */
     t: number;
-    /** Positions relative to the root in metres, ecliptic J2000. 3 values (x, y, z) per body. */
+    /** Metres from the root, ecliptic J2000. 3 values (x, y, z) per body. */
     r: Float64Array;
-    /** Velocities relative to the root in m/s. 3 values per body. */
+    /** m/s relative to the root. 3 values per body. */
     v: Float64Array;
-    /** Body axes as the x, y and z axis in turn, 9 values per body. NaN if the body has no rotation. */
+    /** The x, y, z body axes in turn, 9 per body. NaN with no rotation. */
     orientation: Float64Array;
 };
 
-/** A scenario compiled for repeated evaluation. */
 export type System = {
-    /** Body ids with every parent before its children. */
+    /** Body ids, every parent before its children. */
     readonly ids: readonly string[];
-    /** The position of each body id in `ids`. */
     readonly index: ReadonlyMap<string, number>;
     /** Body `id` with its preset filled in. Throws for an unknown id. */
     body(id: string): Body;
     /** The state of every body at `t`. Only the last result is cached. */
     snapshot(t: number): Snapshot;
-    /** The orbit of an orbiting body at `t`, with its perturbations applied. Throws for the root or an unknown id. */
+    /** The orbit at `t`, perturbed. Throws for the root or an unknown id. */
     elementsAt(id: string, t: number): Elements;
-    /** The stretch of orbit of an orbiting body that covers `t`. Throws for the root or an unknown id. */
+    /** The orbit segment covering `t`. Throws for the root or an unknown id. */
     segmentAt(id: string, t: number): Segment;
-    /** Whether body `id` and all its ancestors exist at `t`. Throws for an unknown id. */
+    /** Whether `id` and its ancestors exist at `t`. Throws for unknown `id`. */
     presentAt(id: string, t: number): boolean;
 };
 
-/** Compiles `doc` into a `System`, with `presets` filling what its bodies leave out. Throws if a burn of `doc` fails. */
+/** Compiles `doc`, with `presets` filling gaps. Throws if a burn fails. */
 export const compile = (doc: Document, presets: Presets): System => {
     const scenario = expandPresets(doc.scenario, presets);
     const order = sortByDepth(scenario);
@@ -155,7 +152,6 @@ export const compile = (doc: Document, presets: Presets): System => {
     };
 };
 
-/** The state of every body of `system` at `t`, by id. */
 export const statesAt = (system: System, t: number): Map<string, State> => {
     const { r, v } = system.snapshot(t);
     const states = new Map<string, State>();

@@ -4,7 +4,6 @@ import { getDocument, getView } from "../../state/context.ts";
 import { statRows } from "./stats.ts";
 
 type Props = {
-    /** The body whose stats the section lists. */
     id: string;
 };
 
@@ -41,7 +40,6 @@ const rows = $derived(statRows(bodyStats(documents.system, id, view.now())));
         font-weight: 500;
     }
 
-    /* The scroll body has its own top padding. */
     &:first-child {
         margin-block-start: 0;
     }

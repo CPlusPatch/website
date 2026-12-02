@@ -40,32 +40,28 @@ const GEO_RADII = 6.6;
 /** The LEO shell, where most of the snapshot sits, in host radii. */
 const LEO_RADII = 1.1;
 
-/** The swarm fades in as the GEO ring grows from the first diameter to the second, in px. */
+/** The GEO ring diameter in px where the swarm fades in. */
 const FADE_FROM_PX = 150;
 const FADE_TO_PX = 300;
 
-/** The diameter of a satellite's dot in CSS px. */
 const DOT_PX = 2;
 
 const OPACITY = 0.7;
 
-/** The diameter of the selected satellite's ring in CSS px. */
 const RING_PX = 10;
 
 /** A satellite is picked within this many CSS px of the pointer. */
 const PICK_PX = 6;
 
-/** The points on the selected satellite's orbit line. */
 const ORBIT_SAMPLES = 256;
 
 /**
- * The dots dim once their total area passes this share of the LEO shell's disc on screen, so they
- * don't hide the host and the markers in it. They never dim below `MIN_DENSITY`.
+ * The dots dim once their area passes this share of the LEO disc, so they
+ * don't hide the host. They never dim below `MIN_DENSITY`.
  */
 const MAX_COVER = 1;
 const MIN_DENSITY = 0.35;
 
-/** The satellites around a host. */
 export type SwarmLayer = {
     /** Sets the groups drawn. The first non-empty list starts loading the snapshot. */
     groups: (groups: readonly SatelliteGroup[]) => void;
@@ -90,12 +86,9 @@ export type SwarmLayer = {
     select: (k: number | null) => void;
     /** Labels satellite `k` with its name, or clears the label for `null`. */
     hover: (k: number | null) => void;
-    /**
-     * The world position in metres of satellite `k` at `t`, given the host's `centre`, or `null` if
-     * it isn't placed.
-     */
+    /** World position in metres of satellite `k` at `t`, or `null` if unplaced. */
     positionOf: (k: number, t: number, centre: Vec3) => Vec3 | null;
-    /** What the info panel says about satellite `k` at `t`, or `null` before the snapshot loads. */
+    /** Info-panel facts for satellite `k` at `t`, or `null` before loading. */
     facts: (k: number, t: number) => SatelliteFacts | null;
     /** Whether satellite `k` is in a group that's on and the clock is within the snapshot. */
     available: (k: number) => boolean;
@@ -214,7 +207,6 @@ type Loaded = {
     colors: BufferAttribute;
     geometry: BufferGeometry;
     material: ShaderMaterial;
-    // Where each shown satellite is on screen, in px, for picking.
     screen: Float32Array;
     ring: Points<BufferGeometry, ShaderMaterial>;
     ringColor: BufferAttribute;
@@ -255,10 +247,8 @@ export const createSwarm = (
     let selected: number | null = null;
     let hovered: number | null = null;
     let viewport = { width: 1, height: 1 };
-    // The time and satellite the orbit line was sampled for.
     let sampled: { t: number; k: number } | null = null;
     let named: number | null = null;
-    // Scratch for one satellite's position and its index.
     const local = new Float32Array(3);
     const hostPx = new Float32Array(2);
     const one = new Uint32Array(1);
@@ -275,7 +265,6 @@ export const createSwarm = (
         );
     };
 
-    // Km from the host's centre, in `local`.
     const locate = (swarm: Swarm, k: number, t: number) => {
         one[0] = k;
         swarm.positionsAt(t, one, local);

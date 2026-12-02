@@ -12,7 +12,7 @@ export type Series = {
     periodic?: number[];
 };
 
-/** An angle's constant (deg), rate (deg per Julian century) and optional quadratic (deg per century²). */
+/** An angle's constant in deg, its rate in deg per century, and an optional quadratic. */
 export type IauAngle = [number, number] | [number, number, number];
 
 export type IauRotation = {

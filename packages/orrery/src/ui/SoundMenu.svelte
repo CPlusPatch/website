@@ -10,7 +10,7 @@ type Props = {
 
 const { sound }: Props = $props();
 
-// The sound doesn't change for the life of the component, so the first read is enough.
+// The sound never changes, so the first read is enough.
 let settings = $state.raw(untrack(() => sound.settings));
 let track = $state.raw(untrack(() => sound.track));
 
@@ -57,7 +57,6 @@ onMount(() => sound.onChange(show));
     grid-area: 1 / 3;
 }
 
-/* Menu renders the button and the popup. */
 :global(.orrery__sound-button) {
     display: grid;
     place-items: center;
@@ -104,7 +103,6 @@ onMount(() => sound.onChange(show));
     background-color: var(--orrery-panel-solid);
 }
 
-/* A word in the sound menu is sans, and only the rates are figures. */
 .orrery__rate-word {
     font-family: var(--orrery-font-ui);
 }

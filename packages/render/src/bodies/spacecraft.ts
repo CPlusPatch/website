@@ -1,6 +1,7 @@
 /**
+ * Low-poly spacecraft parts and their materials.
+ *
  * @module
- * The low-poly parts, palette and materials of the spacecraft meshes.
  */
 
 import {
@@ -11,7 +12,6 @@ import {
     MeshStandardMaterial,
 } from "three";
 
-/** The materials of a mesh's parts. */
 export type Palette = Record<
     "white" | "grey" | "dark" | "gold" | "array" | "amber",
     MeshStandardMaterial
@@ -19,22 +19,18 @@ export type Palette = Record<
 
 type Axis = "x" | "y" | "z";
 
-/** A size or position along x, y and z. */
 export type Vec = [number, number, number];
 
-/** The parts of a generic spacecraft bus. */
 export type Bus = {
-    /** The bus's size along x, y and z, in m. */
     size: Vec;
-    /** The wings on the mast along y, 1 or 2. */
     wings: 1 | 2;
     wingLength: number;
     wingWidth: number;
-    /** The length of a boom along -x, in m. */
+    /** Boom length along -x, in m. */
     boom?: number;
     /** An Earth-facing antenna panel on -z, as its width and depth. */
     antenna?: [number, number];
-    /** The diameter of a high-gain dish on a stub on +x, in m. */
+    /** High-gain dish diameter on a stub on +x, in m. */
     dish?: number;
     /** A heat shield below the bus on -z. */
     shield?: { shape: "disc" | "plate"; size: number; thickness: number };
@@ -42,9 +38,8 @@ export type Bus = {
 
 const MAST = 0.6;
 
-// A fill from the camera's upper left, so unlit faces aren't black. The emissive sets its
-// strength and the albedo its colour: a flat tint made every part the same blue-grey. The
-// grey mixed in keeps dark arrays from going black.
+// A fill from the camera's upper left, so unlit faces aren't black.
+// Emissive sets its strength and albedo its colour.
 const fill = (shader: { fragmentShader: string }): void => {
     shader.fragmentShader = shader.fragmentShader.replace(
         "#include <emissivemap_fragment>",
@@ -99,7 +94,6 @@ const box = (
     return mesh;
 };
 
-// A cylinder along `axis`, `length` long.
 const cylinder = (
     group: Group,
     material: MeshStandardMaterial,
@@ -120,7 +114,6 @@ const cylinder = (
 
 // Dimensions are approximate.
 export const iss = (group: Group, m: Palette): void => {
-    // Pressurised modules from the Progress at the aft end to a visiting capsule.
     const modules: [MeshStandardMaterial, number, number][] = [
         [m.grey, 7, 1.35],
         [m.white, 13.1, 2.1],
@@ -142,7 +135,6 @@ export const iss = (group: Group, m: Palette): void => {
     box(group, m.grey, [3, 3, trussZ], [trussX, 0, trussZ / 2]);
     box(group, m.grey, [3.2, 109, 3.2], [trussX, 0, trussZ]);
 
-    // Four pairs of wings, one pair each side of the truss at two stations.
     for (const side of [-1, 1]) {
         for (const station of [34, 47]) {
             for (const end of [-1, 1]) {
@@ -150,7 +142,7 @@ export const iss = (group: Group, m: Palette): void => {
                 const cy = side * station;
                 box(group, m.amber, [35, 12, 0.2], [cx, cy, trussZ]);
 
-                // Dark seams so the wing reads as a grid of cells, not a slab.
+                // Dark seams make the wing read as cells, not a slab.
                 for (let k = -4; k <= 4; k++) {
                     box(
                         group,
@@ -190,7 +182,6 @@ export const tiangong = (group: Group, m: Palette): void => {
     cylinder(group, hull, "x", 2.1, 16.6, [0, 0, 0]);
     cylinder(group, m.grey, "x", 1.4, 3, [9.8, 0, 0]);
 
-    // The lab modules hang off the forward node, one each way.
     for (const side of [-1, 1]) {
         cylinder(group, hull, "y", 2.1, 17.9, [8.3, side * 11.05, 0]);
         box(group, m.grey, [0.4, MAST, 0.4], [8.3, side * (20 + MAST / 2), 0]);
@@ -205,13 +196,13 @@ export const tiangong = (group: Group, m: Palette): void => {
     }
 };
 
-// The Ariane 6 upper stage, 5.4 m across and 11.6 m long, with a 3U CubeSat still on its side.
+// Ariane 6 upper stage, 5.4 m by 11.6 m, with a 3U CubeSat on its side.
 export const parisat = (group: Group, m: Palette): void => {
     cylinder(group, m.white, "x", 2.7, 11.6, [0, 0, 0]);
     box(group, m.gold, [0.34, 0.1, 0.1], [4, 2.75, 0]);
 };
 
-// A shallow dish on a stub, from `base` on a face towards +axis and opening that way.
+// A shallow dish on a stub from `base`, facing +axis.
 const dish = (
     group: Group,
     m: Palette,
@@ -233,10 +224,10 @@ const dish = (
     group.add(mesh);
 };
 
-// The spin-stabilised hexagonal bus, with three wings 120 degrees apart around z.
+// A spin-stabilised hexagonal bus with three wings 120 degrees apart.
 export const juno = (group: Group, m: Palette): void => {
     const radius = 1.75;
-    // The wings meet the hexagon's flat faces, which are closer in than its corners.
+    // The wings meet the flat faces, which are closer in than the corners.
     const apothem = radius * Math.cos(Math.PI / 6);
     const height = 3.5;
     const hex = new CylinderGeometry(radius, radius, height, 6, 1);
@@ -273,7 +264,6 @@ export const bus = (group: Group, m: Palette, config: Bus): void => {
     const [bx, by, bz] = config.size;
     box(group, m.gold, config.size, [0, 0, 0]);
 
-    // One wing sits on the +y mast. Two have one each side.
     const sides = config.wings === 2 ? [-1, 1] : [1];
     for (const side of sides) {
         box(

@@ -4,10 +4,10 @@ import type { Elements } from "./kepler.ts";
 import { stateAt } from "./kepler.ts";
 import { add, cross, normalize, scale } from "./vec.ts";
 
-/** A burn in m/s along the velocity, the orbit normal and the radial direction. */
+/** A burn in m/s along the velocity, the orbit normal and the radial. */
 export type Burn = { prograde: number; normal: number; radial: number };
 
-/** Applies an instant burn at time `t` and returns the new orbit, with epoch `t`. */
+/** Applies an instant burn at time `t`. The new orbit has epoch `t`. */
 export const applyBurn = (
     el: Elements,
     mu: number,
@@ -17,7 +17,7 @@ export const applyBurn = (
     const { r, v } = stateAt(el, mu, t);
     const prograde = normalize(v);
     const normal = normalize(cross(r, v));
-    // KSP convention: this is the true radial direction only on a circular orbit.
+    // KSP convention: the true radial only on a circular orbit.
     const radial = cross(prograde, normal);
 
     const v2 = add(

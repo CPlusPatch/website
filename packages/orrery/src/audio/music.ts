@@ -5,12 +5,11 @@
 
 import { nextRound } from "./shuffle.ts";
 
-/** A track's name and who made it. */
 export type TrackInfo = { title: string; artist: string };
 
 type Music = TrackInfo & { url: string };
 
-// Literal `new URL(..., import.meta.url)` calls, so the bundler emits the files
+// Literal `new URL(..., import.meta.url)` so the bundler finds and emits the files.
 /** The tracks, in the order that the credits list them. */
 export const TRACKS: readonly Music[] = [
     {
@@ -61,13 +60,11 @@ export const TRACKS: readonly Music[] = [
 
 const VOLUME = 0.5;
 
-/** The music player. */
 export type MusicPlayer = {
     start: () => void;
     stop: () => void;
     /** The track that's playing or about to, or `null` before the first one is picked. */
     track: () => TrackInfo | null;
-    /** Sets the function called when the track changes. */
     onTrack: (callback: (track: TrackInfo | null) => void) => void;
     destroy: () => void;
 };

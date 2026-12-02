@@ -7,10 +7,10 @@ import {
     type Vec3,
 } from "@cpluspatch/orbit";
 
-/** The body-fixed axes in the ecliptic J2000 frame: `z` is the IAU north pole, `x` the prime meridian. */
+/** Body-fixed axes: `z` is the IAU north pole, `x` the prime meridian. */
 export type Orientation = { x: Vec3; y: Vec3; z: Vec3 };
 
-/** The body axes for an ICRF pole (`ra`, `dec`) and prime-meridian angle `w`, all in radians. */
+/** The body axes for an ICRF pole (`ra`, `dec`) and angle `w`, in radians. */
 export const orientationFromPole = (
     ra: number,
     dec: number,
@@ -21,7 +21,7 @@ export const orientationFromPole = (
         y: Math.cos(dec) * Math.sin(ra),
         z: Math.sin(dec),
     };
-    // The ascending node of the body's equator on the ICRF equator, at RA ra + 90°.
+    // The equator's ascending node on the ICRF equator, at RA ra + 90°.
     const node = normalize(cross({ x: 0, y: 0, z: 1 }, pole));
     const m = cross(pole, node);
     const x = add(scale(node, Math.cos(w)), scale(m, Math.sin(w)));

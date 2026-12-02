@@ -15,7 +15,6 @@ const PLAIN_SHAPES: MarkerShape[] = [
     "teardrop",
 ];
 
-/** Every shape, for building one texture of each. */
 export const SHAPES: Shape[] = [
     ...PLAIN_SHAPES,
     ...(Object.keys(ROLE_ICONS) as RoleKey[]).map(
@@ -23,14 +22,13 @@ export const SHAPES: Shape[] = [
     ),
 ];
 
-/** Each tag has its own shape and spacecraft one per role, so colour isn't the only signal. */
+/** Each tag has its own shape, so colour isn't the only signal. */
 export const shapeOf = (body: Body): Shape => {
     const { shape } = styleOf(body);
 
     return shape === "role" ? `role-${roleOf(body)}` : shape;
 };
 
-/** The on-screen size of a body's marker, in px. */
 export const markerPx = (body: Body): number => styleOf(body).markerPx;
 
 const TEXTURE_PX = 64;

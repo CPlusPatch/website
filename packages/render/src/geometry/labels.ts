@@ -1,50 +1,34 @@
-/**
- * @module
- * Where labels go on screen, so they don't cover each other, the markers or the panels.
- */
-
 import type { Box } from "./visibility.ts";
 import { MARKER_GAP_PX } from "./visibility.ts";
 
-/** The gap in px under which two labels count as touching. */
 const LABEL_GAP_PX = 4;
 
-/** A label's anchor on screen, its size in px and its rank. */
 export type LabelBox = {
     id: string;
     x: number;
     y: number;
-    /** The width of the box in px, without `offset`. */
     width: number;
     height: number;
-    /** The px from the anchor to the nearest edge of the box. */
+    /** Px from the anchor to the nearest edge of the box. */
     offset: number;
-    /** Whether the body is drawn as a sphere, so its anchor is its centre. */
+    /** Drawn as a sphere, so the anchor is its centre. */
     disc: boolean;
-    /** Where it sorts, from `labelRank`. */
     rank: number;
-    /** Whether it may also go above or below its anchor. */
     big: boolean;
-    /** The size in px of the readout block that hangs under the label, which other labels keep out of. */
+    /** The readout block under the label, which other labels keep out of. */
     readout?: { width: number; height: number };
 };
 
-/** A rectangle on screen in px, from the canvas's top left. */
 export type Rect = { left: number; top: number; right: number; bottom: number };
 
-/** A body's marker on screen, with its half-width in px. */
 export type Dot = { id: string; x: number; y: number; size: number };
 
-/** Where a label goes: beside its anchor, above or below it, or nowhere. */
 export type Placement = "right" | "left" | "above" | "below" | "hidden";
 
-/** The px between a label and its anchor. */
 export const LABEL_ANCHOR_GAP_PX = 6;
 
-/** The px an above or below label sits farther out than a side one. */
 export const LABEL_VERTICAL_GAP_PX = 8;
 
-/** A label's box on each side of its anchor. */
 const labelSpots = (
     { id, x, y, width, height, offset }: LabelBox,
     rank: number,
@@ -87,7 +71,6 @@ const labelSpots = (
     };
 };
 
-/** The box of a label that `placeLabels` put at `placement`. */
 export const labelRect = (
     label: LabelBox,
     placement: Exclude<Placement, "hidden">,
@@ -98,17 +81,8 @@ export const labelRect = (
 };
 
 /**
- * Where each label goes. The focus is placed first, then each of `pinned` (the selection,
- * then the hovered body) in order, then by rank.
- * A label tries the right of its anchor, then the left, then (if `big`) above and below.
- * It hides if none fits the viewport or avoids a higher-ranked label. It also hides when its anchor
- * is on top of an earlier label's anchor, and never covers another body's dot.
- * The focus is never hidden, and a pinned label only when it's off screen.
- * A label tries the side it last had in `previous` first, so it doesn't jump when the selection changes.
- * A side that overlaps a `blocked` rect, like a panel, isn't free.
- * A label with a `readout` also takes the block under it, so lower-ranked labels avoid that too.
- * A label in `held` changed a moment ago, so it keeps that placement while it's on screen,
- * even over another label. A fast moon would otherwise blink as it passes other labels.
+ * Places labels in rank order, focus and `pinned` first. A label that fits
+ * nowhere is hidden. A `held` label keeps its side, so it doesn't blink.
  */
 export const placeLabels = (
     labels: LabelBox[],
@@ -134,7 +108,7 @@ export const placeLabels = (
         const { id, x, y, width, offset } = label;
         const rank = priority(label);
 
-        // A sphere's anchor is its centre, which is far from its edge once it's off screen.
+        // A sphere's anchor is its centre, so it needs no edge margin.
         const margin = label.disc ? 0 : width;
         // A disc that fills the viewport has no edge to put a label on.
         const huge =
@@ -149,7 +123,7 @@ export const placeLabels = (
             y < -margin ||
             y > viewport.height + margin;
         const hold = held.get(id);
-        // From far away a moon sits on its planet, and two labels on one dot read as one body.
+        // From far away, a moon and its planet look like one body.
         const stacked =
             !pinned.includes(id) &&
             (hold === undefined || hold === "hidden") &&
@@ -211,7 +185,6 @@ export const placeLabels = (
             ? ["right", "left", "above", "below"]
             : ["right", "left"];
         const before = previous.get(id);
-        // The side it had comes first, so it doesn't jump.
         if (before && before !== "hidden" && order.includes(before)) {
             order.splice(order.indexOf(before), 1);
             order.unshift(before);

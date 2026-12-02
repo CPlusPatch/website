@@ -3,7 +3,6 @@
  * The sound cues the interface fires, and the bus that routes them to a player.
  */
 
-/** The interface sounds. */
 export type Cue =
     | "select"
     | "play"
@@ -21,7 +20,7 @@ export const CUE_GAP_MS = 150;
 /** The least time between two ticks, in ms. */
 export const TICK_GAP_MS = 60;
 
-/** Whether a cue at `now` plays, given when the last non-tick and tick cues played. */
+/** Whether a cue at `now` plays, given when the last tick and other cue played. */
 export const shouldPlay = (
     name: Cue,
     now: number,

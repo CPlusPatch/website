@@ -8,7 +8,7 @@ import type { Cue } from "./cues.ts";
 
 type Sound = { url: string; volume: number };
 
-// Literal `new URL(..., import.meta.url)` calls, so the bundler emits the files
+// Literal `new URL(..., import.meta.url)` so the bundler finds and emits the files.
 const SOUNDS: Record<Cue, Sound> = {
     select: {
         url: new URL("../assets/sounds/select.mp3", import.meta.url).href,
@@ -53,7 +53,7 @@ const STALE_AFTER_MS = 500;
 
 let warned = false;
 
-/** Reports a failure once in total, as a missing file would otherwise warn for every sound. */
+/** Warns once, since a missing file would otherwise warn for every sound. */
 const warnOnce = (message: string, error: unknown) => {
     if (warned) return;
 

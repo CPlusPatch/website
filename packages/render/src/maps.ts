@@ -1,14 +1,11 @@
 /**
+ * Surface maps, fetched when a body is first shown as a sphere.
  * @module
- * The surface maps of the bodies, fetched when a body is first shown as a sphere.
  */
 
 import { ImageLoader, NoColorSpace, SRGBColorSpace, Texture } from "three";
 
-/**
- * Keyed by the map names that built-in presets give their bodies' appearance.
- * Vite only bundles an asset whose `new URL` is a literal, so each map is spelt out.
- */
+/** Map names. Vite only bundles a literal `new URL`, so each is spelt out. */
 const MAPS: Readonly<Record<string, string>> = {
     sun: new URL("./assets/maps/sun.webp", import.meta.url).href,
     mercury: new URL("./assets/maps/mercury.webp", import.meta.url).href,
@@ -61,7 +58,6 @@ const MAPS: Readonly<Record<string, string>> = {
         .href,
 };
 
-/** Whether there's a map `id`. */
 export const hasMap = (id: string): boolean => Object.hasOwn(MAPS, id);
 
 /** The image of map `id`, or `null` when there's no such map. */
@@ -83,23 +79,22 @@ export const loadMapImage = (
 /** Maps that hold data, not colour. */
 const LINEAR = new Set(["earth-clouds"]);
 
-/** The maps of the bodies that have one. */
 export type Maps = {
-    /** Fetches the map of a body once and hands it to `onLoad`. Ignores a body with no map. */
+    /** Fetches a body's map once and hands it to `onLoad`. */
     load: (id: string, onLoad: (texture: Texture) => void) => void;
-    /** Frees map `id`, so a body added later with the same preset loads it again. */
+    /** Frees map `id`, so a later body with the same preset reloads it. */
     release: (id: string) => void;
     /** Frees every loaded map, and any that arrives later. */
     dispose: () => void;
 };
 
-/** Maps that load on demand from `images`, with `anisotropy` set on each. `onChange` hears each start and settle. */
+/** Loads maps on demand from `images`. `onChange` hears starts and settles. */
 export const createMaps = (
     images: (id: string) => Promise<HTMLImageElement> | null,
     anisotropy: number,
     onChange?: (done: number, total: number) => void,
 ): Maps => {
-    // The token of each id's current request, so a request that was released can tell it's stale.
+    // Each id's current request token, so a released request knows it's stale.
     const started = new Map<string, number>();
     const loaded = new Map<string, Texture>();
     let disposed = false;
@@ -141,7 +136,7 @@ export const createMaps = (
                     settle();
                 },
                 (error: unknown) => {
-                    // The only report of a failed optional asset, and the project has no logger.
+                    // The only report of a failed optional asset: there's no logger.
                     console.warn(`Couldn't load the map of ${id}.`, error);
                     settle();
                 },

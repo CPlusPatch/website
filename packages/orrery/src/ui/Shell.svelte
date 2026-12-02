@@ -52,20 +52,17 @@ import {
 } from "./view-bindings.ts";
 
 type Props = {
-    /** The static `.orrery` element of the page. */
     root: HTMLElement;
     opened: Opened;
     storage: SavedStorage;
-    /** Says `text` in the live region. */
     announce: (text: string) => void;
 };
 
-/** How long after mounting the loading state gives way, whatever is still loading, in ms. */
+/** Ms after mounting when loading ends, whatever is still loading. */
 const REVEAL_AFTER_MS = 8000;
 
 const { root, opened, storage, announce }: Props = $props();
 
-// The scenario doesn't change for the life of the component, so the first read is enough.
 const { scene, documentStore, viewState } = untrack(() =>
     createStores(
         opened.doc,
@@ -81,13 +78,12 @@ setStores(documentStore, viewState);
 setAnnouncer((text) => announce(text));
 
 const units = createUnits();
-// Below this width the inspector becomes a sheet.
 const narrow = matchMedia(NARROW_QUERY);
 const loading = untrack(() => createLoading(root));
-// Outlives the views, so a rebuilt one doesn't fetch the sky, maps and satellites again.
+// Outlives the views, so a rebuilt one doesn't refetch the assets.
 const assets = createAssets(loadSatellites);
 
-// Panels stay hidden until the first build succeeds, then inert until the reveal.
+// Hidden until the first build succeeds, then inert until the reveal.
 let shown = $state(false);
 let inert = $state(false);
 let unavailable = $state(false);
@@ -114,9 +110,7 @@ const showNotice = (
 ) => notices?.show(variant, text, clearAfterMs);
 
 const satelliteGroups = () => satellites?.groups() ?? readSatellites(storage);
-// The body the satellites orbit, which is the first cloud's host.
 const satelliteHost = () => scene.scenario.clouds?.[0]?.host;
-// The host the current view was built with.
 let builtHost: string | undefined;
 
 // The menu only calls `goLive` once it's open, long after the time bar is made.
@@ -140,7 +134,7 @@ const bare = untrack(() =>
     ),
 );
 
-// The view and the panels that depend on the scenario. Only the first build reports loading.
+// Only the first build reports loading.
 const build = (
     onLoading?: (done: number, total: number, fill: number) => void,
 ): View | null => {
@@ -155,7 +149,6 @@ const build = (
         built.satelliteGroups(satelliteGroups());
         built.bare(bare.is());
     } catch (error) {
-        // A throw leaves no view behind.
         viewport.destroy();
 
         throw error;
@@ -170,7 +163,6 @@ const stripHash = () => {
     history.replaceState(null, "", location.pathname + location.search);
 };
 
-// Shortcuts that open a panel's control show the interface first.
 const showInterface = () => bare.set(false);
 
 const undo = () =>
@@ -178,7 +170,6 @@ const undo = () =>
 const redo = () =>
     travel(documentStore, "redo", () => void inspector?.closeForms(), announce);
 
-// The satellite and chase events of the current view, until it's replaced.
 $effect(() => {
     const current = view;
     if (!current) return;
@@ -217,7 +208,6 @@ onMount(() => {
     const first = result.view;
 
     if (!first) {
-        // With no view the clock stood still before, and nothing shows it moving.
         clock.stop();
         loading.reveal();
         unavailable = true;
@@ -228,7 +218,7 @@ onMount(() => {
         };
     }
 
-    // Shown under the loading state, so the first frames are framed beside them.
+    // Shown under the loading state, so the first frames are framed beside it.
     shown = true;
     inert = true;
 
@@ -247,7 +237,7 @@ onMount(() => {
     const rebuild = () => {
         const built = build();
         satellites?.setAvailable(satelliteHost() !== undefined);
-        // A view built after the reveal has no loading state, so a sky that comes later fades in.
+        // A view built after the reveal has no loading state, so its sky fades in.
         if (reveal.revealed()) built?.reveal();
         else if (built) reveal.whenReady(built);
         if (!built) showNotice("destructive", "The model can't be drawn.");
@@ -283,7 +273,6 @@ onMount(() => {
         },
         rebuild,
         update: (change) => {
-            // The satellite swarm, its host's mu and the satellite menu are set once per build.
             const current = view;
             if (!current || satelliteHost() !== builtHost) {
                 rebuild();

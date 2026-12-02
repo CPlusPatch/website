@@ -1,6 +1,6 @@
 /**
+ * Meshes a body draws in place of its sphere, by `appearance.mesh.type`.
  * @module
- * The meshes a body can draw in place of its sphere, by the `type` of its `appearance.mesh`.
  */
 
 import type { Body } from "@cpluspatch/sim";
@@ -35,7 +35,7 @@ import {
 } from "../layers/fields.ts";
 
 type MeshType = {
-    /** Checks the mesh's params at `path`, which is an object with a string `type`. */
+    /** Checks the mesh params at `path`, an object with a string `type`. */
     validate: (
         path: string,
         mesh: Record<string, unknown>,
@@ -95,7 +95,6 @@ const named = (build: (group: Group, m: Palette) => void): MeshType => ({
     trueSize: () => true,
 });
 
-/** The mesh types, by the `type` of an `appearance.mesh`. */
 export const MESHES: Readonly<Record<string, MeshType>> = {
     iss: named(iss),
     hubble: named(hubble),
@@ -121,7 +120,7 @@ export const MESHES: Readonly<Record<string, MeshType>> = {
 const typeOf = (type: string): MeshType | undefined =>
     Object.hasOwn(MESHES, type) ? MESHES[type] : undefined;
 
-/** Checks an `appearance.mesh`. An unknown type is valid, since it only draws the sphere. */
+/** Checks an `appearance.mesh`. An unknown type is valid: it draws the sphere. */
 export const validateMesh: FieldValidator = (path, value, errors) => {
     if (!isObject(value)) {
         errors.push(`${path}.mesh: must be an object (got ${show(value)})`);
@@ -142,9 +141,8 @@ export const validateMesh: FieldValidator = (path, value, errors) => {
 };
 
 /**
- * A mesh of `body` in km, or null for an unknown type.
- *
- * Its x is along the track, y the orbit normal and z up. Dimensions are approximate.
+ * A mesh of `body` in km, or null for an unknown type. Dimensions are
+ * approximate.
  */
 export const createMesh = (body: Body, mesh: MeshAppearance): Group | null => {
     const type = typeOf(mesh.type);
@@ -153,7 +151,7 @@ export const createMesh = (body: Body, mesh: MeshAppearance): Group | null => {
     const parts = new Group();
     type.build(parts, palette(), mesh);
 
-    // The group's origin is the body's position, so the bounding box is centred on it.
+    // The origin is the body's position, so the box is centred on it.
     const box = new Box3().setFromObject(parts);
     parts.position.copy(box.getCenter(new Vector3()).negate());
 
@@ -168,7 +166,6 @@ export const createMesh = (body: Body, mesh: MeshAppearance): Group | null => {
     return group;
 };
 
-/** Frees the geometries and materials of a mesh. */
 export const disposeMesh = (group: Group): void => {
     group.traverse((object) => {
         if (!(object instanceof Mesh)) return;

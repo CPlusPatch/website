@@ -2,10 +2,8 @@ import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";
 
 /**
- * Moves the panel into `root`, and closes it on Escape or on Tab past `last()`.
- * The panel must cover the scene without moving the label band, and the CSS positions it
- * against the root, so it can't stay in the top bar.
- * The keys are native: a delegated handler would run after the shortcuts on the document.
+ * Moves the panel into `root`, and closes it on Escape or Tab past `last()`.
+ * Keys are native: a delegated one runs after the document's shortcuts.
  */
 export const panelHost =
     (

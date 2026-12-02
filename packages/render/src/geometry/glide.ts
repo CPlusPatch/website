@@ -1,7 +1,7 @@
 /**
+ * Camera glides: focus moves, key zooms and turns of aim, look and up.
+ *
  * @module
- * The camera's glides: a focus move, a key zoom, and the turns of the aim, look and up. Each
- * step advances them by a frame and gives the camera they leave.
  */
 
 import type { Vec3 } from "@cpluspatch/orbit";
@@ -14,7 +14,7 @@ import {
     type Pose,
 } from "./framing.ts";
 
-/** How long the shortest focus glide, and a turn on its own, takes, in seconds. */
+/** The shortest focus glide, in seconds. */
 export const FOCUS_SECONDS = 0.4;
 /** How many seconds a focus glide adds per unit of its path length. */
 export const FOCUS_SECONDS_PER_LENGTH = 0.07;
@@ -25,9 +25,9 @@ export const ZOOM_TAU_SECONDS = 0.05;
 /** A key zoom snaps to its end once the distance is within this log ratio of it. */
 export const ZOOM_SNAP = 1e-3;
 
-/** A direction that glides from `from` to a goal over `seconds`, as seconds in. */
+/** A direction gliding from `from` over `seconds`. */
 export type Turn = { from: Vec3; seconds: number; elapsed: number };
-/** A glide of the view to a moving target over `seconds`, as seconds in. */
+/** A glide of the view to a moving target over `seconds`. */
 export type Move<T> = {
     from: Pose;
     target: T;
@@ -45,7 +45,7 @@ export type LookGlide = {
     elapsed: number;
 };
 
-/** The camera's running glides. `T` is the caller's move target; the stepper only carries it. */
+/** The running glides. `T` is the caller's move target. */
 export type Glide<T> = {
     move: Move<T> | null;
     zoom: Zoom | null;
@@ -62,7 +62,7 @@ export type GlideNow = {
     direction: Vec3;
     /** The look offset, in camera distances. */
     look: Vec3;
-    /** The move target's position now, in world metres. It's needed while a move runs. */
+    /** The move target's position now, in world metres. */
     moveTo: Vec3 | null;
     /** The aim's goal, as a unit direction. */
     behind: Vec3;
@@ -70,7 +70,6 @@ export type GlideNow = {
     up: Vec3;
     /** The closest zoom, in km, as before the step: a zoom never runs alongside a move. */
     minDistance: number;
-    /** The farthest zoom, in km. */
     maxDistance: number;
     /** The tangent of half the vertical field of view. */
     tanHalfFov: number;
@@ -79,7 +78,7 @@ export type GlideNow = {
 /** The glides after a step and the camera they give. */
 export type GlideStep<T> = {
     glide: Glide<T>;
-    /** The view's origin while a move ran this step, else null so the caller follows the focus. */
+    /** The view's origin if a move ran this step, else null. */
     origin: Vec3 | null;
     distance: number;
     direction: Vec3;
@@ -90,8 +89,8 @@ export type GlideStep<T> = {
 };
 
 /**
- * How long a focus glide between two poses takes: longer for a longer path, so it keeps about the
- * same perceived speed, as van Wijk and Nuij suggest, between the shortest and longest times.
+ * A focus glide's time: longer for a longer path, at about constant perceived
+ * speed (van Wijk and Nuij), within the shortest and longest times.
  */
 export const focusSeconds = (
     from: Pose,

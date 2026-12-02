@@ -14,11 +14,9 @@ import {
 } from "./maneuvers.ts";
 
 type Props = {
-    /** The body whose events the section lists. */
     id: string;
-    /** The clock in seconds since J2000, as of the card's last refresh. */
     now: number;
-    /** Called after the last event is removed, as the section is gone then. */
+    /** Called after the last event is removed, as the section goes then. */
     onEmptied: () => void;
 };
 
@@ -163,7 +161,6 @@ const remove = async (index: number) => {
     --maneuver-node: 0.75rem;
     margin-block-start: var(--orrery-pad);
 
-    /* The scroll body has its own top padding. */
     &:first-child {
         margin-block-start: 0;
     }
@@ -175,7 +172,6 @@ const remove = async (index: number) => {
         font-weight: 500;
     }
 
-    /* A touch target on a phone. */
     @media (max-width: 720px) {
         --maneuver-row: 2.75rem;
     }
@@ -199,7 +195,6 @@ const remove = async (index: number) => {
             padding-block-end: 0;
         }
 
-        /* The line through a row, from its top to the next row's top. */
         &::before {
             content: "";
             position: absolute;
@@ -227,7 +222,6 @@ const remove = async (index: number) => {
     }
 }
 
-/* Upcoming stretches are dashed. */
 .orrery__maneuver:not([data-past])::before {
     background: repeating-linear-gradient(
         to bottom,
@@ -277,7 +271,7 @@ const remove = async (index: number) => {
     justify-content: space-between;
     column-gap: var(--space-sm);
     margin-block-start: 2px;
-    /* Lines up with the time's digits, past the button's border and padding. */
+    /* Lines up with the time's digits, past the button's padding. */
     padding-inline-start: 7px;
     font-size: var(--orrery-size-sm);
 }
@@ -362,7 +356,7 @@ const remove = async (index: number) => {
     }
 }
 
-/* Quiet until the row is hovered or focused. Touch has no hover, so it stays visible there. */
+/* Quiet until the row is hovered or focused. Touch has no hover. */
 @media (hover: hover) and (pointer: fine) {
     .orrery__maneuver .orrery__maneuver-remove {
         opacity: 0;
@@ -373,7 +367,6 @@ const remove = async (index: number) => {
     }
 }
 
-/* The clock: the one light block on the rail, like the timeline's date tag. */
 .orrery__maneuver-list > .orrery__maneuver-clock {
     --half: 0.75rem;
 

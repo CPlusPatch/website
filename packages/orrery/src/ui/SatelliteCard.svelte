@@ -42,7 +42,7 @@ let shown = $state.raw<number | null>(null);
 let facts = $state.raw<SatelliteFacts | null>(null);
 let focused = $state.raw<number | null>(null);
 let altitude = $state.raw("");
-// Stays after the card hides, as the old card's title did.
+// Kept after the card hides, so its title doesn't blank.
 let name = $state.raw("");
 
 const visible = $derived(shown !== null);
@@ -62,7 +62,7 @@ const readouts = $derived(
         : [],
 );
 
-/** Takes the selection and the focus from the view. Returns whether a satellite is selected. */
+/** Reads the selection from the view; returns whether one is selected. */
 const read = (): boolean => {
     const k = satellite.selected();
     const next = k === null ? null : satellite.facts(k);
@@ -88,7 +88,7 @@ const render = () => {
     if (!read() && hadFocus) restoreFocus();
     flushSync();
 
-    // The card re-rendered under the focus, so the next thing to do with it gets it.
+    // After a re-render, focus goes to the next thing in the card.
     if (hadFocus && !section?.contains(document.activeElement)) {
         focusButton?.focus();
     }

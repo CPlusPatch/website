@@ -4,9 +4,8 @@ import type { Body, Scenario } from "./scenario.ts";
 import { isOrbiting } from "./scenario.ts";
 
 /**
- * The state of every body relative to the root at time `t`, given `sortByDepth(scenario)`.
- * `tracks` has the track of each orbiting body by id. Without it they're prepared from `order`,
- * so its bodies must have their presets filled in.
+ * The state of every body relative to the root at `t`, given
+ * `sortByDepth(scenario)`. Without `tracks`, `order`'s presets must be filled.
  */
 export const worldStates = (
     _scenario: Scenario,

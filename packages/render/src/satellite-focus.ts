@@ -1,6 +1,7 @@
 /**
- * @module
  * The catalogue satellite that is selected or focused in the view.
+ *
+ * @module
  */
 
 import type { Vec3 } from "@cpluspatch/orbit";
@@ -12,27 +13,21 @@ import { pointFrameDistanceKm } from "./geometry/framing.ts";
 import type { SceneEvent, SceneSource } from "./source.ts";
 import type { SwarmLayer } from "./swarm.ts";
 
-/** What a listener of `View.satellite` is told about. */
 export type SatelliteEvent =
     | { type: "selection"; k: number | null }
     | { type: "focus"; k: number | null };
 
-/** The seconds either side of now that a satellite's velocity is taken over. */
 const VELOCITY_HALF_SPAN = 1;
 
-/** The pointer's id for satellite `k`, which can't clash with a body's. */
+/** The pointer id prefix of a satellite, which can't clash with a body's. */
 export const SATELLITE_PREFIX = "sat:";
 
-/** The index in a pointer id from `SATELLITE_PREFIX`, or `null` for a body's id. */
 export const satelliteIndex = (id: string): number | null =>
     id.startsWith(SATELLITE_PREFIX)
         ? Number(id.slice(SATELLITE_PREFIX.length))
         : null;
 
-/**
- * The position at `t` and the velocity over `t` plus or minus `halfSpan`, from `positionAt`.
- * `null` if any of the three positions isn't placed.
- */
+/** The position at `t` and velocity over `halfSpan` either side, or `null`. */
 export const finiteVelocity = (
     positionAt: (t: number) => Vec3 | null,
     t: number,
@@ -55,46 +50,35 @@ export const finiteVelocity = (
     };
 };
 
-/** What the satellite selection and focus take from the view. */
 export type SatelliteFocusDeps = {
     source: SceneSource;
     /** Clears the body selection. Must act before it returns. */
     onSelect: (id: string | null) => void;
-    /** Focuses a body. Must act before it returns, as `focusing` relies on it. */
+    /** Focuses a body. Must act before it returns: `focusing` relies on it. */
     onFocus: (id: string) => void;
     swarm: SwarmLayer;
-    /** The first cloud's host, or `undefined` when the scenario has no clouds. */
+    /** The first cloud's host, if the scenario has clouds. */
     host: Body | undefined;
     rig: Rig;
     camera: PerspectiveCamera;
-    /** Called after anything that can change the rig's chase. */
     notifyChase: () => void;
-    /** Called after the focused satellite changes. */
     describe: () => void;
 };
 
-/** The satellite selection and focus, which sit beside the source's own. */
 export type SatelliteFocus = {
     selected: () => number | null;
     focused: () => number | null;
-    /** Selects satellite `k`, which clears the source's selection, or clears the satellite selection for `null`. */
     select: (k: number | null) => void;
-    /** Selects satellite `k` and clears the source's selection. */
     pick: (k: number) => void;
-    /** Clears the satellite selection and leaves the source's alone. */
     clear: () => void;
-    /** Selects satellite `k` and follows it, framing its orbit. */
     focus: (k: number) => void;
     facts: (k: number) => SatelliteFacts | null;
-    /** Calls `fn` on every change. Returns a function that stops it. */
     on: (fn: (e: SatelliteEvent) => void) => () => void;
-    /** Drops a satellite that is gone, each frame. */
     check: () => void;
-    /** Takes a source selection or focus change as the user's, which ends the satellite's. */
+    /** A source selection or focus change ends the satellite's. */
     onWorld: (event: SceneEvent) => void;
 };
 
-/** The satellite selection and focus of a view. */
 export const createSatelliteFocus = ({
     source,
     onSelect,
@@ -108,10 +92,10 @@ export const createSatelliteFocus = ({
 }: SatelliteFocusDeps): SatelliteFocus => {
     let selected: number | null = null;
     let focused: number | null = null;
-    // Set while the view's own `onFocus` runs, so its event isn't taken for a user's.
+    // Set while `onFocus` runs, so its event isn't taken for a user's.
     let focusing = false;
     const listeners = new Set<(e: SatelliteEvent) => void>();
-    // Passed as Earth's position, which gives a satellite's position relative to Earth.
+    // As Earth's position, it gives positions relative to Earth.
     const earthCentre = { x: 0, y: 0, z: 0 };
     const emit = (event: SatelliteEvent) => {
         for (const fn of listeners) fn(event);
@@ -161,7 +145,7 @@ export const createSatelliteFocus = ({
         );
         notifyChase();
 
-        // Emitted even on a refocus, so its announcement follows Earth's.
+        // Emitted on a refocus too, so its announcement follows Earth's.
         focused = k;
         emit({ type: "focus", k });
         describe();
@@ -183,7 +167,7 @@ export const createSatelliteFocus = ({
             };
         },
         check: () => {
-            // A satellite leaves when its group is turned off or the clock leaves the snapshot.
+            // It leaves when its group is off or the clock leaves the snapshot.
             if (host && focused !== null && !swarm.available(focused)) {
                 onFocus(host.id);
             }

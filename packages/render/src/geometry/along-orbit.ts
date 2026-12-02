@@ -1,6 +1,7 @@
 /**
+ * Sampling along an orbit: nearest point, near layout, loop distance and trail.
+ *
  * @module
- * Sampling along an orbit: the nearest sample, the near layout, the distance along a loop and the trail.
  */
 
 import { wrapAngle } from "@cpluspatch/orbit";
@@ -29,17 +30,16 @@ export const nearestPoint = (
     return best;
 };
 
-/** An orbit closer to the camera than this fraction of its semi-major axis is drawn in the near layout. */
+/** Orbits nearer than this fraction of their size use the near layout. */
 export const NEAR_FRACTION = 0.02;
 
-/** Whether the camera, `distanceKm` from a body, is near enough to its orbit of semi-major axis `aKm`. */
+/** Whether the camera is near enough to an orbit of semi-major axis `aKm`. */
 export const orbitNear = (distanceKm: number, aKm: number): boolean =>
     distanceKm < NEAR_FRACTION * aKm;
 
 /**
- * The `count + 1` eccentric anomalies of a near layout, from `center - π` to `center + π`.
- * The offsets from `center` grow geometrically from `first` to π, so samples crowd round the body.
- * `count` is even.
+ * The `count + 1` eccentric anomalies of a near layout, from `center - π` to
+ * `center + π`, crowded near `center`. `count` is even.
  */
 export const nearAnomalies = (
     center: number,
@@ -63,9 +63,8 @@ export const nearAnomalies = (
 };
 
 /**
- * The distance along a loop at eccentric anomaly `anomaly`, from a table of its distance at each
- * of `cumulative.length - 1` anomalies spaced evenly from 0 to 2π, the last being the whole loop.
- * It keeps growing as the anomaly goes past 2π, so a pattern along the loop doesn't jump there.
+ * The distance along the loop at `anomaly`, from a table of distances at evenly
+ * spaced anomalies. It keeps growing past 2π, so a pattern doesn't jump there.
  */
 export const arcLengthAt = (
     cumulative: ArrayLike<number>,
@@ -86,7 +85,7 @@ export const arcLengthAt = (
     );
 };
 
-/** The opacity of an orbit line `back` of `count` steps behind its body, which fades along the trail. */
+/** The opacity of a trail sample `back` steps behind the body. */
 export const trailAlpha = (
     back: number,
     count: number,
@@ -106,8 +105,8 @@ export const trailBack = (
         : (sample - index + count) % count;
 
 /**
- * How many of `count` samples behind the body an anomaly `offset` radians from it is, unrounded.
- * Just ahead of the body is the trail's tail, so it stops at `count - 1` instead of wrapping to 0.
+ * Unrounded samples behind the body at anomaly `offset`. Just ahead it stops at
+ * `count - 1` rather than wrapping to 0.
  */
 export const trailBackAt = (
     offset: number,

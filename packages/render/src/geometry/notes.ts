@@ -1,32 +1,22 @@
-/**
- * @module
- * Where the notes and text blocks of a picked orbit go, clear of the line and each other.
- */
-
 import type { Rect } from "./labels.ts";
 
-/** A picked orbit shows its apsides and numbers when its semi-major axis is over this many px. */
+/** A picked orbit shows apsides and numbers over this semi-major axis in px. */
 export const READOUTS_MIN_ORBIT_PX = 120;
 
-/** The px a note's backing extends past its text on each side. */
 export const NOTE_PAD_PX = 2;
 
-/** The height of a note's box in px. */
 export const NOTE_HEIGHT_PX = 14;
 
-/** The px between a note beside an apsis and the apsis. */
 const NOTE_APSIS_GAP_PX = 9;
 
-/** The gap of the notes tried last, which clear the orbit's own line from any direction. */
+/** The gap of the notes tried last, which clear the orbit's line. */
 const NOTE_APSIS_FAR_GAP_PX = 17;
 
-/** The room in px under a picked tag that labels leave for its speed and period block. */
+/** The room under a picked tag for its speed and period block. */
 export const READOUT_BLOCK_PX = { width: 130, height: 32 };
 
-/** The px between a tag's edge and the first line of a note block. */
 const NOTE_BLOCK_GAP_PX = 9;
 
-/** The note's box when its text is `width` px wide and centred on (`x`, `y`). */
 export const noteBox = (x: number, y: number, width: number): Rect => ({
     left: x - width / 2 - NOTE_PAD_PX,
     top: y - NOTE_HEIGHT_PX / 2,
@@ -37,9 +27,8 @@ export const noteBox = (x: number, y: number, width: number): Rect => ({
 const TURNS = [0, 0.6, -0.6, 1.2, -1.2];
 
 /**
- * Where a note of text `width` px wide goes beside the point (`x`, `y`) of an orbit centred on
- * (`cx`, `cy`). It tries the outward direction, then turned each way, then inward. Then it tries
- * them again farther out, since a slanted box near the point can touch the line by itself.
+ * Spots for a note `width` px wide beside an orbit point, outward first. Far
+ * spots clear a slanted box that touches the line.
  */
 export const noteSpots = (
     x: number,
@@ -73,11 +62,7 @@ export const noteSpots = (
     ]);
 };
 
-/**
- * Where lines of text `widths` px wide stack against a tag, nearest line first: below it flush
- * left, below flush right, above flush left, above flush right. All the lines are tried at each
- * spot, then the first alone.
- */
+/** Spots for stacked lines `widths` px wide, nearest first. */
 export const blockSpots = (
     tag: Rect,
     widths: readonly number[],
@@ -106,7 +91,7 @@ export const blockSpots = (
     );
 };
 
-/** Whether the segment from (ax, ay) to (bx, by) touches the rect (Liang-Barsky). */
+/** Whether the segment (ax, ay) to (bx, by) touches the rect (Liang-Barsky). */
 const segmentTouches = (
     ax: number,
     ay: number,
@@ -144,8 +129,7 @@ const segmentTouches = (
 };
 
 /**
- * Whether a polyline of x, y pairs passes within `gap` px of `rect`.
- * A segment with a NaN end is a break in the line and is skipped.
+ * Whether a polyline passes within `gap` px of `rect`. NaN is a line break.
  */
 export const nearPolyline = (
     rect: Rect,
@@ -179,7 +163,6 @@ const overlaps = (a: Rect, b: Rect): boolean =>
     a.top < b.bottom &&
     a.bottom > b.top;
 
-/** What a note must keep clear of: the viewport, `taken` boxes and, by `gap` px, a polyline. */
 export type Clearance = {
     viewport: { width: number; height: number };
     taken: readonly Rect[];
@@ -187,7 +170,6 @@ export type Clearance = {
     gap: number;
 };
 
-/** Whether `rect` is inside the viewport, off every taken box and `gap` px from the line. */
 const isClear = (rect: Rect, { viewport, taken, line, gap }: Clearance) =>
     rect.left >= 0 &&
     rect.top >= 0 &&

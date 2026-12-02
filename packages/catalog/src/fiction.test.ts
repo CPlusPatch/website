@@ -86,7 +86,7 @@ Deno.test("Kerbin turns once in the game's 21,549.425 seconds, about the eclipti
 });
 
 Deno.test("the locked Kerbol bodies' phase and rate match their orbits exactly", () => {
-    // Each locked body and the body it faces. Duna is locked to Ike, which orbits it.
+    // Each locked body and the body it faces (Duna faces Ike).
     const partners: Record<string, string> = {
         mun: "kerbin",
         ike: "duna",

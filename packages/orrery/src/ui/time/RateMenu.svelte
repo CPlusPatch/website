@@ -8,7 +8,6 @@ import { cue } from "../../audio/cues.ts";
 import { getView } from "../../state/context.ts";
 import { menuTarget } from "./rate-menu.ts";
 
-// The fastest rate is at the top.
 const MENU_ROWS = RATES.map((preset, k) => ({ preset, k })).toReversed();
 
 const view = getView();
@@ -42,7 +41,7 @@ const pickRate = (preset: number) => {
 
 const menuItems = () => rateItems.toReversed();
 
-// Native listeners, as the shortcuts handler on the document would see a delegated one too late.
+// Native listeners: a delegated one would see the shortcut too late.
 const rateButtonKeys: Attachment<HTMLElement> = (node) =>
     on(node, "keydown", (event) => {
         if (event.key === "Escape" && menuOpen) {
@@ -179,7 +178,6 @@ onMount(() =>
         background-color: var(--orrery-panel-hover);
     }
 
-    /* The icon is raw HTML. */
     :global(svg) {
         flex: none;
         inline-size: 12px;

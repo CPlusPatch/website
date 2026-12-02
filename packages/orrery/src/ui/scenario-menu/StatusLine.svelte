@@ -5,7 +5,7 @@ type Props = {
     status: Status;
 };
 
-/** The most import errors the dialog lists. */
+/** How many invalid-file errors the dialog lists. */
 const MAX_SHOWN_ERRORS = 20;
 
 const { status }: Props = $props();

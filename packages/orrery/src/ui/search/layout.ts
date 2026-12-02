@@ -4,8 +4,8 @@ export const MARGIN = 8;
 type Edges = { left: number; top: number; right: number; bottom: number };
 
 /**
- * The panel's offset in px from the top left of the root, in the root's own space.
- * It sits under the top bar, or under the toggle without one, and stays inside the root.
+ * Offset in px from the root's top left: under the top bar or toggle,
+ * and inside the root.
  */
 export const panelOffset = (
     host: Edges,

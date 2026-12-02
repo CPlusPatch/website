@@ -8,7 +8,6 @@ export type Track = {
     stateAt(t: number): State;
 };
 
-/** A way to move an orbiting body around its parent. */
 export type Propagator = {
     readonly name: string;
     /** Whether this propagator can move `body` around `parent`. */

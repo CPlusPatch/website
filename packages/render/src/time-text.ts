@@ -15,7 +15,7 @@ export const rateText = (rate: number): string => {
 /** How close to now, in seconds, a running clock at 1 sec/s counts as live. */
 const LIVE_WITHIN_S = 1.5;
 
-/** Whether the clock shows the real time at the real rate. `nowT` is now in seconds since J2000. */
+/** Whether the clock is live: real time at the real rate. `nowT` is now. */
 export const isLive = (
     clock: Pick<Clock, "t" | "rate" | "paused">,
     nowT: number,
@@ -24,14 +24,14 @@ export const isLive = (
     clock.rate === 1 &&
     Math.abs(clock.t - nowT) < LIVE_WITHIN_S;
 
-/** Advances the clock by `dtReal` real seconds, but a clock live at `prevNowT` follows the real time. */
+/** Advances the clock by `dtReal` seconds. A live clock follows real time. */
 export const advanceClock = (
     clock: Clock,
     dtReal: number,
     prevNowT: number,
     nowT: number,
 ): void => {
-    // Slow frames are clamped, and a hidden tab stops frames, so integrating would drop out of live.
+    // A hidden tab stops frames, so integrating would drift out of live.
     if (isLive(clock, prevNowT)) clock.set(nowT);
     else clock.tick(dtReal);
 };
@@ -96,7 +96,6 @@ export const offsetText = (offsetS: number): Offset | null => {
 /** One part of the date as text, and whether it changes too fast to read. */
 export type StampPart = { text: string; fast: boolean };
 
-/** The seconds in a year, month, day, hour, minute and second. */
 const UNIT_SECONDS: Record<PartName, number> = {
     y: 31557600,
     mo: 2629800,
@@ -145,7 +144,7 @@ export const dateText = (t: number): string => {
     return `${y}-${mo}-${d}`;
 };
 
-/** The parts of a time as text, each with whether it changes faster than twice a second at `rate`. */
+/** A time's parts as text, with `fast` set for each that changes too fast. */
 export const stampParts = (
     t: number,
     rate: number,

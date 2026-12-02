@@ -678,8 +678,8 @@ Deno.test("a zero burn on a precessing body keeps its position", () => {
     assertAlmostEquals(parent.r.z + local.r.z, before.r.z, 1e-3);
 });
 
-// Applying a command validates the document, which can reorder a body's keys. Starting from
-// a validated one keeps an untouched body equal across an undo.
+// Validating can reorder a body's keys. Starting from a validated document
+// keeps an untouched body equal across an undo.
 const makeValid = (): Scene => {
     const scene = make();
     scene.load(documentOf(solarSystem), 0);
@@ -937,7 +937,7 @@ Deno.test("an undo that a listener replaces with another document returns null a
     assertEquals(scene.canRedo, false);
 });
 
-/** The solar system with a probe around the Moon, and `lifetimes` on the bodies they name. */
+/** Solar system plus a probe at the Moon, with `lifetimes` as given. */
 const mortal = (lifetimes: Record<string, Lifetime>): Scene => {
     const moon = solarSystem.bodies.find((body) => body.id === "moon");
     if (!moon?.orbit) throw new Error("The scenario has no Moon.");

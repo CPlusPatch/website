@@ -15,7 +15,6 @@ export type DateParts = {
     s: number;
 };
 
-/** The name of one of the parts of a date. */
 export type PartName = keyof DateParts;
 
 /** The parts in the order they're written. */
@@ -109,7 +108,7 @@ export const partsProblem = (
     return null;
 };
 
-/** The parts after moving `part` by `by` steps, or `null` if that leaves years -9999 to 9999 or `parts` is invalid. */
+/** Parts moved `by` steps, or `null` past years -9999 to 9999. */
 export const stepPart = (
     parts: DateParts,
     part: PartName,
@@ -135,7 +134,7 @@ export const stepPart = (
 const PASTED =
     /^(-?\d{1,4})-(\d{1,2})-(\d{1,2})(?:[T ](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?(?:\.\d+)?Z?$/;
 
-/** The parts of pasted `YYYY-MM-DD` (a year before 0 is `-YYYY`), with an optional `THH:MM` or ` HH:MM:SS`, or `null`. */
+/** Parts of pasted `YYYY-MM-DD` plus an optional time, or `null`. */
 export const parsePasted = (text: string): DateParts | null => {
     const match = PASTED.exec(text.trim());
     if (!match) return null;

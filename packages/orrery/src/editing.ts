@@ -11,7 +11,7 @@ import { A_MAX } from "@cpluspatch/sim";
 /** The shortest semi-major axis the editor allows around a parent, in metres. */
 export const aMin = (parentRadius: number): number => 1.01 * parentRadius;
 
-/** The elements with `field` set to `value` (metres or radians), keeping the mean anomaly at `t`. */
+/** Sets `field` to `value` in metres or radians, at the same mean anomaly. */
 export const editElements = (
     el: Elements,
     mu: number,
@@ -19,7 +19,7 @@ export const editElements = (
     field: Field,
     value: number,
 ): Elements => {
-    // Moving the epoch to `t` first means the body doesn't jump when a, e, i, Ω or ω change.
+    // Re-epoch first, so the body doesn't jump when a, e, i, Ω or ω change.
     const now = reepoch(el, mu, t);
 
     switch (field) {
@@ -52,7 +52,7 @@ export const passesThroughParent = (
     parentRadius: number,
 ): boolean => periapsis(el) < parentRadius;
 
-/** The elements after the edits in `changes` (metres or radians), keeping the mean anomaly at `t`. */
+/** The elements after `changes`, keeping the mean anomaly at `t`. */
 export const draftElements = (
     el: Elements,
     mu: number,
@@ -75,8 +75,8 @@ const limit = (x: number, decimals: number): string =>
     new Intl.NumberFormat("en", { maximumFractionDigits: decimals }).format(x);
 
 /**
- * Why `value` is wrong for `field`, or `null` if it's fine. `value` is in metres or radians.
- * The limits of `a` are shown in `a.unit`, and `a` is required for the `"a"` field only.
+ * Why `value` is wrong for `field`, or `null` if it's fine. Limits of `a` use
+ * `a.unit`.
  */
 export const fieldError = (
     field: Field,

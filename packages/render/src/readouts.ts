@@ -28,7 +28,6 @@ import { createMeasure } from "./measure.ts";
 import type { SceneSource } from "./source.ts";
 import type { Units } from "./units.ts";
 
-/** What the readouts need each frame. */
 export type ReadoutsFrame = {
     camera: PerspectiveCamera;
     /** The floating origin, in metres. */
@@ -41,15 +40,13 @@ export type ReadoutsFrame = {
     labels: ReadonlyMap<string, Rect>;
     /** Rects that notes keep out of. */
     blocked: readonly Rect[];
-    /** The box the selected body is drawn in, when it's drawn big. The speed and period block keeps out of it. */
+    /** The selected body's box when drawn big. The speed block avoids it. */
     footprint?: Rect;
 };
 
-/** The picked orbit's flags and notes. */
 export type SceneReadouts = {
-    /** Moves the flags and notes, or hides them when the orbit is small or `hidden` is set. */
+    /** Moves the flags and notes, or hides them when small or `hidden`. */
     update: (frame: ReadoutsFrame) => void;
-    /** Removes the flags and notes. */
     dispose: () => void;
 };
 
@@ -126,7 +123,7 @@ export const createReadouts = (
 
     const view = new Vector3();
     const base = new Vector3();
-    // The orbit's screen points as x, y pairs, closed. A point behind the camera is NaN.
+    // The orbit's screen points as closed x, y pairs. Points behind are NaN.
     const line = new Float64Array(2 * (SAMPLES + 1));
     const taken: Rect[] = [];
     const viewport = { width: 0, height: 0 };
@@ -147,7 +144,6 @@ export const createReadouts = (
         if (!next) for (const element of everything) element.hidden = true;
     };
 
-    // Writes the screen point of a point `rel` km from `base` into `line`.
     const project = (
         camera: PerspectiveCamera,
         rel: Float64Array,

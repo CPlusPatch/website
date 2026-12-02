@@ -1,6 +1,7 @@
 /**
+ * Grips on an edited orbit: the node, a point, the axes and the drag notes.
+ *
  * @module
- * The grips of an edited orbit: the node, a point on the orbit, the axes and the drag notes.
  */
 
 import { type Elements, type Vec3, wrapAngle } from "@cpluspatch/orbit";
@@ -60,9 +61,8 @@ export const pointAtAnomaly = (el: Elements, ea: number): Vec3 => {
 };
 
 /**
- * How far along an axis the pointer is, as a fraction of the axis. The pointer is (`dx`, `dy`) px
- * from the axis's start, the axis ends (`vx`, `vy`) px from it, and `aPx` is the axis's length when
- * seen square on. It's `null` when the axis points at the viewer, so the pointer can't say.
+ * How far along an axis the pointer is, as a fraction of it. `null` when the
+ * axis points at the viewer, so the pointer can't say.
  */
 export const axisPosition = (
     dx: number,
@@ -78,8 +78,8 @@ export const axisPosition = (
 };
 
 /**
- * The angle round `centre` of where the ray `origin + s * dir` meets the plane through `centre`
- * with a constant z. It's `null` when the plane is edge-on or lies behind the ray.
+ * The angle round `centre` where the ray `origin + s * dir` meets its plane, or
+ * `null` when the plane is edge-on or behind the ray.
  */
 export const planeAngle = (
     origin: Vec3,

@@ -27,7 +27,6 @@ const column = (m: number[], at: number): Vec3 => {
     return { x, y, z };
 };
 
-// Applies a column-major matrix to a vector.
 const apply = (m: number[], v: Vec3): Vec3 => {
     const a = column(m, 0);
     const b = column(m, 4);

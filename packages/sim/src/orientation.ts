@@ -6,13 +6,13 @@ import {
     spinRateAt,
 } from "./rotation/index.ts";
 
-/** The orientation of a body with `rotation` at `t` seconds since J2000, or null if it has no rotation. */
+/** A body's orientation at `t` seconds since J2000, or null without rotation. */
 export const bodyOrientation = (
     rotation: Rotation | undefined,
     t: number,
 ): Orientation | null => (rotation ? orientationAt(rotation, t) : null);
 
-/** The sidereal rotation period of a body with `rotation` in seconds at `t`, or null if it has no rotation or doesn't spin. */
+/** The sidereal rotation period in seconds, or null if the body doesn't spin. */
 export const rotationPeriod = (
     rotation: Rotation | undefined,
     t: number,
@@ -26,7 +26,7 @@ export const rotationPeriod = (
     return rate === 0 ? null : (2 * Math.PI) / rate;
 };
 
-/** The unit spin axis (angular momentum direction) of a body with `rotation` in the ecliptic J2000 frame, or null. */
+/** The unit spin axis in the ecliptic J2000 frame, or null without rotation. */
 export const spinAxis = (
     rotation: Rotation | undefined,
     t: number,

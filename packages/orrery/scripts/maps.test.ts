@@ -12,7 +12,6 @@ import {
     tintFromHex,
 } from "./maps.ts";
 
-/** A grey map `width` wide, with `rows` given top to bottom. */
 const grid = (rows: number[][]): Uint8Array => Uint8Array.from(rows.flat());
 
 Deno.test("an unimaged southern pixel takes the value of its mirrored row", () => {
@@ -179,7 +178,6 @@ Deno.test("an RGB pixel is filled from the north when the south is imaged", () =
     const height = 4;
     const pixels = new Uint8Array(width * height * 3).fill(100);
     const at = (x: number, y: number): number => (y * width + x) * 3;
-    // A dark pixel with a different value in each channel is kept, whichever channel is lit.
     pixels.set([0, 0, 200], at(39, 0));
     pixels.set([0, 8, 0], at(39, 1));
     pixels.set([9, 0, 0], at(0, 1));

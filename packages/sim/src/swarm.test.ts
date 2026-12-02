@@ -23,7 +23,8 @@ const MU = G * 5.97217e24;
 
 // WGS 84 / EGM2008, as in the catalog's Earth preset.
 const EARTH_GRAVITY = { j2: 1.08262668e-3, radius: EARTH_RADIUS };
-// Earth's J2000 pole in ecliptic axes. The sidereal rate, which puts the geosynchronous radius at about 42,164 km.
+// Earth's J2000 pole in ecliptic axes. The sidereal rate puts the
+// geosynchronous radius near 42,164 km.
 const EARTH_ROTATION = {
     type: "uniform",
     pole: { x: 0, y: Math.sin(OBLIQUITY_J2000), z: Math.cos(OBLIQUITY_J2000) },

@@ -10,7 +10,7 @@ export type PointerActions = {
 /** The px a pointer may move between down and up and still count as a click. */
 const CLICK_PX = 4;
 
-/** Selects, focuses and hovers bodies on `canvas`. Returns a function that stops it. */
+/** Selects, focuses and hovers bodies on `canvas`. Returns a stop function. */
 export const bindPointer = (
     canvas: HTMLElement,
     actions: PointerActions,

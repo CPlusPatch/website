@@ -4,7 +4,6 @@ import type { Body, Command, Document, System } from "@cpluspatch/sim";
 import { previewBurn } from "../burning.ts";
 import type { Scene } from "./scene.ts";
 
-/** The scene's document and compiled system, readable in effects and `$derived`. */
 export class DocumentStore {
     #scene: Scene;
 
@@ -20,12 +19,10 @@ export class DocumentStore {
         return this.#scene.system;
     }
 
-    /** The bodies present at the clock's time. */
     get presentBodies(): readonly Body[] {
         return this.#scene.presentBodies;
     }
 
-    /** How many scenarios have been loaded. A body edit replaces `doc` too, but doesn't count. */
     get loads(): number {
         return this.#scene.loads;
     }
@@ -38,7 +35,7 @@ export class DocumentStore {
         return this.#scene.canRedo;
     }
 
-    /** The colour of `body`, read from the system's bodies, which have their presets filled in. */
+    /** The colour of `body`, from the system's bodies (presets filled in). */
     colorOf(body: Body, parent: Body | undefined): string {
         const system = this.system;
         const expanded = (b: Body): Body =>
@@ -65,22 +62,20 @@ export class DocumentStore {
         return this.#scene.dispatch(cmd);
     }
 
-    /** The orbit body `id` would have after burning `dv` at `t`. Changes nothing. */
     previewBurn(id: string, t: number, dv: Burn): ElementsResult {
         return previewBurn(this.doc.scenario, this.system, id, t, dv);
     }
 
-    /** Restores the document before the last edit. Returns what the edit was, or `null` if there's none. */
+    /** Restores the document before the last edit. Returns it, or `null`. */
     undo(): string | null {
         return this.#scene.undo();
     }
 
-    /** Applies the edit the last undo took back. Returns what it was, or `null` if there's none. */
+    /** Applies the edit the last undo took back. Returns it, or `null`. */
     redo(): string | null {
         return this.#scene.redo();
     }
 
-    /** Replaces the whole document and sets the clock to `t`. */
     load(doc: Document, t: number): void {
         this.#scene.load(doc, t);
     }

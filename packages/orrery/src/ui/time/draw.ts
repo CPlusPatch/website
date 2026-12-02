@@ -24,7 +24,7 @@ export type Colors = {
     fontData: string;
 };
 
-/** A saved scenario's or an apsis's x range in px on the events row, the time it marks and its tip. */
+/** An x range in px on the events row, the time it marks and its tip. */
 export type Hit = {
     from: number;
     to: number;
@@ -33,48 +33,38 @@ export type Hit = {
     tip: string;
 };
 
-/** A saved scenario's start time and name. */
 export type Saved = { t: number; name: string };
 
-/** The height of the ruler and of the events row; the marker tier takes the rest of the strip. */
+/** The ruler's and the events row's height; the marker tier takes the rest. */
 const RULER = 16;
 export const EVENTS = 24;
 
-/** Where Now is on the strip, and whether the Now line is drawn there. */
 export type NowMark = { x: number; inWindow: boolean };
 
-/** What the strip shows: its size, colours, the clock, saved scenarios, the pointer and the picked body. */
 export type View = {
     width: number;
     height: number;
     ratio: number;
-    /** Phones get a narrower tick spacing, smaller marks and no window label. */
+    /** Phones get narrower tick spacing, smaller marks and no window label. */
     phone: boolean;
     colors: Colors;
     clock: { t: number };
-    /** The window's half-width in seconds and its label. */
     half: number;
     windowText: string;
-    /** The real time in seconds since J2000. */
+    /** Real time in seconds since J2000. */
     nowT: number;
     saved: Saved[];
-    /** The pointer's x on the strip, or none. */
     hover: number | null;
-    /** The picked body's readouts and name, for its apsides. */
     readout: Readouts | null;
     bodyName: string | null;
 };
 
-/** The gap in px between the lines of the hatch over time past the limits. */
 const HATCH_PX = 6;
 
-/** The width at the left of the strip that the window label takes. */
 const WINDOW_LABEL_PX = 76;
 
-/** The left edge in px of the window label and of the picked body's name. */
 const LABEL_X = 8;
 
-/** `text` cut short with an ellipsis to fit `max` px. */
 const fit = (ctx: CanvasRenderingContext2D, text: string, max: number) => {
     if (ctx.measureText(text).width <= max) return text;
 
@@ -84,7 +74,7 @@ const fit = (ctx: CanvasRenderingContext2D, text: string, max: number) => {
     return `${text.slice(0, n)}…`;
 };
 
-/** Fills `text` at `LABEL_X` in `color` on a patch of `ground`, so a line behind it stays out. */
+/** Draws `text` on a patch of `ground` so lines behind it don't show. */
 const knockout = (
     ctx: CanvasRenderingContext2D,
     text: string,
@@ -104,7 +94,7 @@ const knockout = (
     ctx.fillText(text, LABEL_X, baseline);
 };
 
-/** Draws the strip on `ctx`. Returns the boxes of the saved scenarios and apsides to hit-test, and Now's place. */
+/** Draws the strip on `ctx`. Returns the boxes to hit-test and Now's place. */
 export const drawTimeline = (
     ctx: CanvasRenderingContext2D,
     view: View,
@@ -130,7 +120,7 @@ export const drawTimeline = (
     const nowX = x(nowT);
     const inWindow = nowX >= 3 && nowX <= width - 3;
 
-    // Time past the date limits isn't valid, so it's hatched off.
+    // Time past the date limits is invalid, so it's hatched off.
     const past: [number, number][] = [
         [0, Math.min(width, x(MIN_T))],
         [Math.max(0, x(MAX_T)), width],
@@ -172,7 +162,7 @@ export const drawTimeline = (
     ctx.textAlign = "left";
 
     const windowWidth = phone ? 0 : ctx.measureText(view.windowText).width;
-    // The playhead and the Now line cross the ruler, so a label keeps 4 px off them.
+    // Keeps labels 4 px off the playhead and the Now line.
     const centre: [number, number] = [mid - 4, mid + 4];
     const barred: [number, number][] = [centre];
     if (inWindow) barred.push([nowX - 4, nowX + 4]);
@@ -224,7 +214,6 @@ export const drawTimeline = (
         x: number;
         t: number;
         labelled: boolean;
-        /** The label's left edge, or null if there's no room for it. */
         text: number | null;
         from: number;
         to: number;
@@ -283,8 +272,7 @@ export const drawTimeline = (
         if (mark.labelled) taken.push([mark.from, mark.to]);
     }
 
-    // Saved scenarios first, so a name steps aside for an apsis and not the other way round.
-    // Left to right, so a name also steps aside for the one before it.
+    // Saved scenarios first, then left to right: names step aside in turn.
     ctx.font = `500 ${fontSize}px ${c.fontUi}`;
     const flags: [number, number][] = [];
     for (const { t, name } of saved.toSorted((a, b) => a.t - b.t)) {
@@ -379,7 +367,6 @@ export const drawTimeline = (
         knockout(ctx, bodyName, ay + 4, fontSize, c.pick, c.ground);
     }
 
-    // A faint line at the pointer shows where a click would land.
     if (hover !== null && Math.abs(hover - mid) > 3) {
         const hx = Math.round(hover) + 0.5;
         ctx.globalAlpha = 0.5;

@@ -1,9 +1,4 @@
-/**
- * @module
- * The maths of a ring strip, without any three.js in it.
- */
-
-/** The strip's inner and outer edge in body radii, for edges and a radius in m. */
+/** The strip's inner and outer edge in body radii. */
 export const ringSpan = (
     inner: number,
     outer: number,
@@ -13,11 +8,11 @@ export const ringSpan = (
     outer: outer / radius,
 });
 
-/** Where a radius falls along the strip: 0 at the inner edge, 1 at the outer. */
+/** Where a radius falls along the strip: 0 inner edge, 1 outer edge. */
 export const ringU = (r: number, inner: number, outer: number): number =>
     (r - inner) / (outer - inner);
 
-/** The UVs of flat ring vertices (x, y, z triples around z): u along the strip, v in its middle. */
+/** UVs of flat ring vertices: u along, v across the middle. */
 export const ringUvs = (
     positions: ArrayLike<number>,
     inner: number,

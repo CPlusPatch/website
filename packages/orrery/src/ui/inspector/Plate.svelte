@@ -126,15 +126,12 @@ const view = $derived(plateView(data));
 </figure>
 
 <style>
-/*
- * The to-scale orbit, in two columns: the drawing, and the apsides legend with the scale bar.
- * One drawing unit is 64cqw / 224, so the bar and the legend line up with it in CSS.
- */
+/* Drawing and legend columns; one unit is 64cqw / 224 so they line up. */
 .orrery__plate {
     --plate-unit: calc(64cqw / 224);
     --plate-line: 1.125rem;
     --plate-legend: calc(4 * var(--plate-line) + var(--space-sm));
-    /* The orbit's centre in the drawing, which is the middle of the 158 unit viewBox. */
+    /* The orbit's centre: the middle of the 158 unit viewBox. */
     --plate-mid: calc(79 * var(--plate-unit));
     --plate-gap: var(--space-sm);
     position: relative;
@@ -144,11 +141,10 @@ const view = $derived(plateView(data));
     column-gap: var(--plate-gap);
     container-type: inline-size;
     margin: 0;
-    /* A wide sheet would scale the plate up with cqw, so it keeps the card's size. */
+    /* Stops a wide sheet scaling the plate up with cqw. */
     padding-inline-end: max(0px, calc(100% - var(--orrery-side-width)));
     background: var(--orrery-ground);
 
-    /* No times, so the legend is two lines shorter. */
     &.orrery__plate--still {
         --plate-legend: calc(2 * var(--plate-line) + var(--space-sm));
     }
@@ -201,7 +197,7 @@ const view = $derived(plateView(data));
     display: none;
 }
 
-/* On the bottom of the orbit, but clear of the centred legend and the plate's edge. */
+/* Below the orbit, clear of the centred legend and the plate's edge. */
 .orrery__plate-scale {
     position: absolute;
     inset-inline-start: calc(64cqw + var(--plate-gap));
@@ -235,7 +231,6 @@ const view = $derived(plateView(data));
 }
 
 @media (max-width: 720px) {
-    /* A touch target. The hit area of the small control reaches past its box. */
     .orrery__plate-scale .orrery__unit-switch {
         position: relative;
 

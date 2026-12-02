@@ -14,7 +14,6 @@ import {
 const newScene = () =>
     new Scene(documentOf(solarSystem), new Clock(0, 1, false));
 
-/** A view with the satellite and chase parts the bindings use. */
 const fakeView = (names: Record<number, string> = {}) => {
     const state = {
         selected: null as number | null,

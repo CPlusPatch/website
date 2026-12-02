@@ -8,7 +8,6 @@ import {
 } from "@cpluspatch/render";
 import type { BodyStats } from "../../body-stats.ts";
 
-/** The label and text of each stat the body has, in the order the card lists them. */
 export const statRows = (
     stats: BodyStats,
 ): [label: string, value: string][] => {

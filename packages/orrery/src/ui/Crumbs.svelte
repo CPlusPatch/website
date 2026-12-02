@@ -7,7 +7,6 @@ type Satellite = { name: string; onClick: () => void };
 type Crumb = {
     id: string;
     name: string;
-    /** The marker's SVG and colour, or none for the satellite's. */
     marker?: { svg: string; color: string };
     current: boolean;
     onClick: () => void;
@@ -46,7 +45,6 @@ const crumbs = $derived.by((): Crumb[] => {
         : bodies;
 });
 
-/** Ends the path with a followed satellite, or drops it with `null`. */
 export const setSatellite = (crumb: Satellite | null): void => {
     satellite = crumb;
 };
@@ -80,7 +78,7 @@ $effect(() => {
 });
 </script>
 
-<!-- No space between the spans: the old DOM had no text nodes here. -->
+<!-- No space between the spans, or a gap shows between the crumbs. -->
 <nav class="orrery__crumbs" aria-label="Focus" bind:this={nav}>
     <ol class="orrery__crumb-list">
         {#each crumbs as crumb (crumb.id)}
@@ -124,7 +122,6 @@ $effect(() => {
         gap: 2px;
     }
 
-    /* A mask, not a rotated border, so the glyph sits in the middle of its box. */
     li + li::before {
         content: "";
         inline-size: 6px;
@@ -146,7 +143,6 @@ $effect(() => {
     display: flex;
     align-items: center;
     gap: 6px;
-    /* As tall as the tools, which add their border outside the control height. */
     block-size: calc(var(--orrery-control) + 2px);
     padding: 0 8px;
     border: 1px solid transparent;
@@ -175,10 +171,8 @@ $effect(() => {
 }
 
 @media (max-width: 720px) {
-    /* Takes the room the tools leave, and shrinks before they wrap. */
     .orrery__crumbs {
         flex: 1 1 0;
-        /* The first crumb keeps its label, even at 320px. */
         min-inline-size: min-content;
     }
 
@@ -186,7 +180,6 @@ $effect(() => {
         flex-wrap: nowrap;
     }
 
-    /* Past the first crumb only the marker shows. */
     .orrery__crumb-list li + li .orrery__crumb-label {
         position: absolute;
         inline-size: 1px;

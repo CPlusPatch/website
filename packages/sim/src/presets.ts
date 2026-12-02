@@ -9,7 +9,6 @@ export type Preset = {
     appearance?: unknown;
 };
 
-/** The presets by name. */
 export type Presets = Readonly<Record<string, Preset>>;
 
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
@@ -25,7 +24,7 @@ const fillAppearance = (own: unknown, fromPreset: unknown): unknown => {
         : undefined;
 };
 
-/** The body with its missing components filled from its preset. Fields on the body win, and appearance merges by key. */
+/** Fills a body's missing parts from its preset. Appearance merges by key. */
 export const expandBody = (body: Body, presets: Presets): Body => {
     const preset = body.preset === undefined ? undefined : presets[body.preset];
 
@@ -46,7 +45,6 @@ export const expandBody = (body: Body, presets: Presets): Body => {
     };
 };
 
-/** The scenario with each body's missing components filled from its preset. Fields on the body win. */
 export const expandPresets = (
     scenario: Scenario,
     presets: Presets,

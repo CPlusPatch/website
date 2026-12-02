@@ -1,6 +1,6 @@
 import type { Body } from "@cpluspatch/sim";
 
-/** The bodies with each one's children right after it, siblings in the order given. */
+/** The bodies with each one's children right after it. */
 export const treeOrder = (bodies: readonly Body[]): Body[] => {
     const children = new Map<string | null, Body[]>();
 
@@ -24,10 +24,7 @@ export const treeOrder = (bodies: readonly Body[]): Body[] => {
     return order;
 };
 
-/**
- * The bodies that match `query`: name prefixes first, then other substrings.
- * A blank query lists every body in the order given.
- */
+/** The bodies matching `query`: name prefixes first, then other substrings. */
 export const found = (bodies: readonly Body[], query: string): Body[] => {
     const needle = query.trim().toLowerCase();
     if (!needle) return [...bodies];
@@ -40,7 +37,7 @@ export const found = (bodies: readonly Body[], query: string): Body[] => {
     ];
 };
 
-/** `name` split around the first match of `query`, as `[before, match, after]`. */
+/** `name` split around the first match of `query`. */
 export const marked = (
     name: string,
     query: string,

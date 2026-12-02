@@ -2,10 +2,8 @@
 import { sheetAfterDrag } from "../sheet.ts";
 
 type Props = {
-    /** Whether the sheet shows all readouts. */
     open: boolean;
     hidden: boolean;
-    /** The card, to tell whether the focus is inside it. */
     card: HTMLElement | undefined;
 };
 
@@ -51,7 +49,7 @@ const dragEnd = (event: PointerEvent) => {
         pressedAt = null;
     }}
     onclick={(event) => {
-        // A pointer tap is handled on pointerup, so only a keyboard click gets here.
+        // A tap is handled on pointerup, so only a keyboard click gets here.
         if (event.detail === 0) setSheet(!open);
     }}
 >
@@ -59,7 +57,6 @@ const dragEnd = (event: PointerEvent) => {
 </button>
 
 <style>
-/* The handle that opens and closes the card on a phone. */
 .orrery__orbit-grip {
     display: none;
 }

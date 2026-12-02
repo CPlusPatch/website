@@ -1,6 +1,6 @@
 import type { Vec3 } from "./vec.ts";
 
-/** Keplerian elements of an orbit around a parent, in SI units and radians. */
+/** Keplerian elements around a parent, in SI units and radians. */
 export type Elements = {
     /** Semi-major axis in metres, above 0. */
     a: number;
@@ -18,12 +18,10 @@ export type Elements = {
     epoch: number;
 };
 
-/** Position (m) and velocity (m/s) relative to the parent. */
 export type State = { r: Vec3; v: Vec3 };
 
 const TAU = 2 * Math.PI;
 
-/** Wraps an angle into [0, 2π). */
 export const wrapAngle = (x: number): number => {
     const wrapped = x - TAU * Math.floor(x / TAU);
 
@@ -31,25 +29,21 @@ export const wrapAngle = (x: number): number => {
     return wrapped >= TAU ? 0 : wrapped;
 };
 
-/** The mean motion in rad/s. */
 export const meanMotion = (el: Elements, mu: number): number =>
     Math.sqrt(mu / el.a ** 3);
 
-/** The orbital period in seconds. */
 export const period = (el: Elements, mu: number): number =>
     TAU / meanMotion(el, mu);
 
-/** The periapsis distance in metres. */
 export const periapsis = (el: Elements): number => el.a * (1 - el.e);
 
-/** The apoapsis distance in metres. */
 export const apoapsis = (el: Elements): number => el.a * (1 + el.e);
 
 /** The mean anomaly at time `t` (seconds since J2000), in [0, 2π). */
 export const meanAnomalyAt = (el: Elements, mu: number, t: number): number =>
     wrapAngle(el.m0 + meanMotion(el, mu) * (t - el.epoch));
 
-/** Solves Kepler's equation `M = E - e sin E` for the eccentric anomaly. */
+/** Solves `M = E - e sin E` for the eccentric anomaly. */
 export const solveKepler = (m: number, e: number): number => {
     let ea = e < 0.8 ? m : Math.PI;
 
@@ -79,7 +73,6 @@ export const trueAnomalyAt = (el: Elements, mu: number, t: number): number => {
     );
 };
 
-/** The perifocal x and y axes in the parent frame. */
 export const axes = (el: Elements): { p: Vec3; q: Vec3 } => {
     const cO = Math.cos(el.raan);
     const sO = Math.sin(el.raan);
@@ -98,7 +91,6 @@ export const axes = (el: Elements): { p: Vec3; q: Vec3 } => {
     };
 };
 
-/** The position and velocity at time `t` (seconds since J2000). */
 export const stateAt = (el: Elements, mu: number, t: number): State => {
     const n = meanMotion(el, mu);
     const ea = solveKepler(meanAnomalyAt(el, mu, t), el.e);
@@ -127,7 +119,7 @@ export const stateAt = (el: Elements, mu: number, t: number): State => {
     };
 };
 
-/** The positions at these eccentric anomalies, relative to the parent in metres, as xyz triples. */
+/** Positions in metres at these eccentric anomalies, as xyz triples. */
 export const orbitPointsAt = (
     el: Elements,
     anomalies: ArrayLike<number>,
@@ -149,14 +141,14 @@ export const orbitPointsAt = (
     return out;
 };
 
-/** `count` positions around the orbit, uniform in eccentric anomaly, as xyz triples. */
+/** `count` positions, uniform in eccentric anomaly, as xyz triples. */
 export const orbitPoints = (el: Elements, count = 256): Float64Array =>
     orbitPointsAt(
         el,
         Array.from({ length: count }, (_, k) => (TAU * k) / count),
     );
 
-/** The eccentric anomaly in (-π, π] of a point on the orbit, from its position relative to the parent. */
+/** The eccentric anomaly in (-π, π] of the point `r` on the orbit. */
 export const eccentricAnomalyOf = (el: Elements, r: Vec3): number => {
     const { p, q } = axes(el);
     const b = el.a * Math.sqrt(1 - el.e * el.e);

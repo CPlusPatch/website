@@ -11,32 +11,26 @@ import { expandBody, type Presets } from "./presets.ts";
 import { type Rotation, validateRotation } from "./rotation/index.ts";
 import { finite, isRecord, show, validatePole } from "./validate.ts";
 
-/** What a body is made of. */
 export type Mass = {
-    /** The gravitational parameter GM in m³/s², at least 0. */
+    /** GM in m³/s², at least 0. */
     mu: number;
     /** The mean radius in metres, above 0. */
     radius: number;
 };
 
-/** The orbit of a body around another. */
 export type BodyOrbit = {
-    /** The id of the body this one orbits. */
     parent: string;
-    /** The orbit around the parent in the ecliptic J2000 frame. */
+    /** In the ecliptic J2000 frame. */
     elements: Elements;
 };
 
-/** The orbit turning about a fixed pole. */
 export type Secular = { type: "secular" } & Precession;
 
-/** The orbit turning because the parent is oblate. The rates come from the parent's `gravity` and `rotation`. */
+/** Turns because the parent is oblate, at rates from its gravity. */
 export type J2 = { type: "j2" };
 
-/** A force acting on an orbit besides its parent's gravity. */
 export type Perturbation = Secular | J2;
 
-/** The shape of a body's gravity field, for the perturbations of the bodies that orbit it. */
 export type Gravity = {
     /** The oblateness coefficient, at least 0. */
     j2: number;
@@ -44,67 +38,61 @@ export type Gravity = {
     radius: number;
 };
 
-/** The seconds since J2000 between which a body exists. An absent bound is open. */
+/** Seconds since J2000 between which a body exists. A missing bound is open. */
 export type Lifetime = { from?: number; to?: number };
 
-/** One body in a scenario. */
 export type Body = {
     /** A unique slug of lowercase letters, digits and hyphens. */
     id: string;
-    /** The display name. */
     name: string;
     /** Labels only. The renderer styles bodies by them, first match first. */
     tags: string[];
     mass: Mass;
-    /** The orbit. Absent for the root, which orbits nothing. */
+    /** Absent for the root, which orbits nothing. */
     orbit?: BodyOrbit;
-    /** Applied in order. At most one of each type. Only allowed with an orbit. */
+    /** Applied in order, one of each type at most. Needs an orbit. */
     perturbations?: Perturbation[];
     /** Opaque to sim. The renderer validates it. */
     appearance?: unknown;
-    /** A preset slug. An unknown one, or none, means a plain body. */
+    /** A preset slug. An unknown or missing one means a plain body. */
     preset?: string;
-    /** How the body turns. Absent means the preset's rotation, if it has one. */
+    /** Absent means the preset's rotation, if it has one. */
     rotation?: Rotation;
-    /** The gravity field. Absent means the preset's gravity, if it has one. */
+    /** Absent means the preset's gravity, if it has one. */
     gravity?: Gravity;
     /**
-     * When the body exists, in seconds since J2000 like the timeline's `t`. Absent bounds are open.
-     * The body is present for `from <= t < to`, and a child is absent whenever its parent is.
+     * Seconds since J2000, like the timeline's `t`. Absent bounds are open.
+     * Absent whenever the parent is.
      */
     lifetime?: Lifetime;
 };
 
-/** A body that orbits another. */
 export type OrbitingBody = Body & { orbit: BodyOrbit };
 
-/** Whether `body` orbits another body. */
 export const isOrbiting = (body: Body): body is OrbitingBody =>
     body.orbit !== undefined;
 
-/** A catalogue of small bodies drawn around `host`. `source` names the catalogue, like `"celestrak-snapshot"`. */
+/**
+ * Small bodies drawn around `host`. `source` names the catalogue, like
+ * `"celestrak-snapshot"`.
+ */
 export type Cloud = { id: string; host: string; source: string };
 
-/** A set of bodies in one tree, with an optional start time. */
 export type Scenario = {
-    /** Format version. */
     version: 3;
-    /** The display name. */
     name: string;
-    /** The initial time in seconds since J2000. Absent means now. */
+    /** Seconds since J2000. Absent means now. */
     time?: number;
-    /** The small-body catalogues to draw. Absent means none. */
     clouds?: Cloud[];
-    /** The bodies, in any order. Exactly one has no orbit. */
+    /** In any order. Exactly one has no orbit. */
     bodies: Body[];
 };
 
-/** The scenario, or every reason the input isn't one. */
 export type ScenarioResult =
     | { ok: true; scenario: Scenario }
     | { ok: false; errors: string[] };
 
-// Version 1 and 2 had a kind and a role. They become tags on load.
+// Versions 1 and 2 have a kind and a role. They become tags on load.
 const ROLES: readonly string[] = [
     "station",
     "telescope",
@@ -129,29 +117,24 @@ const MAX_TAGS = 8;
 
 const HEX_COLOR = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
-/** The longest name, in characters, for a body or a scenario. */
 export const MAX_NAME = 100;
 
-/** The most bodies a scenario can have. */
 export const MAX_BODIES = 500;
 
 const ELEMENT_FIELDS = ["a", "e", "i", "raan", "argp", "m0", "epoch"] as const;
 
-/** Checks a body's `appearance` and returns the clean value. Pushes `<path>.<field>: ...` errors. */
 export type AppearanceValidator = (
     path: string,
     input: unknown,
     errors: string[],
 ) => unknown;
 
-/** Options for `validateScenario`. */
 export type ValidateOptions = {
     appearance?: AppearanceValidator;
-    /** When set, a `j2` perturbation is checked against its parent's preset-filled gravity and rotation. */
+    /** When set, `j2` is checked against its parent's preset-filled body. */
     presets?: Presets;
 };
 
-/** Checks one rule on a finite number and records the error if it fails. */
 const inRange = (
     path: string,
     value: number,
@@ -164,7 +147,7 @@ const inRange = (
     }
 };
 
-/** Checks the elements at `path` and returns the clean value, or null after pushing errors. */
+/** Returns the clean elements at `path`, or null after pushing errors. */
 export const validateElements = (
     path: string,
     input: unknown,
@@ -366,7 +349,7 @@ const validateGravity = (
     return { j2: validJ2, radius: validRadius };
 };
 
-/** Checks that each `j2` perturbation has a parent whose preset-filled body has gravity and rotation. */
+/** Each `j2` needs a parent with gravity and rotation, after presets. */
 const validateJ2Parents = (
     bodies: Body[],
     presets: Presets,
@@ -489,7 +472,7 @@ const validateTags = (
     return errors.length > before ? undefined : [...seen];
 };
 
-/** Checks `mu` and `radius`, which sit at `path` in a version 3 body and on the body before that. */
+/** Checks `mu` and `radius`: under `path` in version 3, else on the body. */
 const validateMass = (
     path: string,
     mu: unknown,
@@ -560,7 +543,7 @@ const validateLifetime = (
     };
 };
 
-/** Checks a body's own fields. Links between bodies are checked later. */
+/** Links between bodies are checked later. */
 const validateBody = (
     index: number,
     input: unknown,
@@ -654,7 +637,7 @@ const validateBody = (
         }
     }
 
-    // Version 3 nests these as `mass` and `orbit`. Older versions have them flat on the body.
+    // Version 3 nests these as `mass` and `orbit`. Older ones are flat.
     let validParent: string | null | undefined;
     let validMass: Mass | null = null;
     let root: boolean;
@@ -875,7 +858,6 @@ const validateBody = (
     };
 };
 
-/** Checks the links between bodies: one root, known parents, no cycles. */
 const validateTree = (
     inputs: unknown[],
     version: 1 | 2 | 3,
@@ -892,7 +874,6 @@ const validateTree = (
         if (!isRecord(input)) {
             parent = undefined;
         } else if (version === 3) {
-            // No orbit means root.
             parent =
                 input.orbit === undefined
                     ? null
@@ -924,7 +905,7 @@ const validateTree = (
         }
     }
 
-    // Each body is walked once: a chain stops at the first body already settled.
+    // Each body is walked once: a chain stops at the first settled body.
     const loops = new Map<string, boolean>();
 
     for (const id of parents.keys()) {
@@ -956,7 +937,7 @@ const validateTree = (
     }
 };
 
-/** Checks unknown input and returns a clean scenario with wrapped angles, or every error. */
+/** Returns the clean scenario with wrapped angles, or every error. */
 export const validateScenario = (
     input: unknown,
     options: ValidateOptions = {},
@@ -1052,7 +1033,8 @@ export const validateScenario = (
         }
     }
 
-    // Version 3 only: older files get their cloud from `hasSatellites` or the Earth id.
+    // Version 3 only: older files get their cloud from `hasSatellites` or the
+    // Earth id.
     const parsedClouds =
         validVersion === 3 && inputClouds !== undefined
             ? validateClouds(
@@ -1066,7 +1048,8 @@ export const validateScenario = (
         return { ok: false, errors };
     }
 
-    // A version 1 file had no presets, so a body's id stood for its preset and Earth's for the satellites.
+    // Version 1 had no presets: a body's id stood for its preset, Earth's for
+    // the satellites.
     const filled =
         validVersion === 1
             ? bodies.map((body) => ({
@@ -1099,7 +1082,7 @@ export const validateScenario = (
     };
 };
 
-/** The bodies with every parent before its children, breadth-first from the root. */
+/** Every parent comes before its children, breadth-first from the root. */
 export const sortByDepth = (scenario: Scenario): Body[] => {
     const children = new Map<string | null, Body[]>();
 
@@ -1112,7 +1095,7 @@ export const sortByDepth = (scenario: Scenario): Body[] => {
 
     const sorted = [...(children.get(null) ?? [])];
 
-    // The array grows while it's walked, which makes this a queue.
+    // The array grows while it's walked, so it's a queue.
     for (const body of sorted) {
         sorted.push(...(children.get(body.id) ?? []));
     }
@@ -1120,11 +1103,11 @@ export const sortByDepth = (scenario: Scenario): Body[] => {
     return sorted;
 };
 
-/** Body `id` and every body that orbits it, directly or not. */
+/** Body `id` and all its descendants. */
 export const subtreeIds = (scenario: Scenario, id: string): string[] => {
     const ids = [id];
 
-    // The array grows while it's walked, which makes this a queue.
+    // The array grows while it's walked, so it's a queue.
     for (const parent of ids) {
         for (const body of scenario.bodies) {
             if (body.orbit?.parent === parent) ids.push(body.id);

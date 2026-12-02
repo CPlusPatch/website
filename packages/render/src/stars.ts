@@ -1,11 +1,11 @@
 /**
- * @module
  * The background stars: their packed file format and how they're drawn.
+ *
+ * @module
  */
 
 import { OBLIQUITY_J2000, rotateEquatorialToEcliptic } from "@cpluspatch/orbit";
 
-/** The spectral classes the sky tints by. */
 export type SpectralClass = "O" | "B" | "A" | "F" | "G" | "K" | "M" | "other";
 
 /** A star in equatorial J2000 coordinates, in radians. */
@@ -83,14 +83,13 @@ export const starDirections = (stars: Star[]): Float32Array => {
 const clamp = (value: number, low: number, high: number): number =>
     Math.min(Math.max(value, low), high);
 
-/** The diameter of a star's point in CSS px. */
 export const starSize = (mag: number): number =>
     3 + 1.8 * Math.sqrt(clamp((6.5 - mag) / 8, 0, 1));
 
-// Bigger points spread the same light over more pixels, so the peak is scaled down.
+// Bigger points spread the light over more pixels, so the peak is lower.
 const PEAK = 0.5;
 
-/** How bright the centre of a star's point is, from 0 to 0.5. */
+/** The brightness of a star's centre, from 0 to 0.5. */
 export const starBrightness = (mag: number): number =>
     clamp(PEAK * 10 ** (-0.4 * (mag - 1)), PEAK * 0.12, PEAK);
 
@@ -113,7 +112,7 @@ export const skyUv = (direction: {
     return { u: u - Math.floor(u), v: 0.5 + dec / Math.PI };
 };
 
-/** The sRGB colour of each class, before the view mixes it toward white. */
+/** The sRGB colour of each class, before the view mixes in white. */
 export const STAR_TINTS: Record<SpectralClass, string> = {
     O: "#9bb0ff",
     B: "#aabfff",

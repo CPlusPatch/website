@@ -16,15 +16,14 @@ import {
 import type { Readouts } from "@cpluspatch/sim";
 import { type Point, plateGeometry } from "../../plate.ts";
 
-/** The SVG's size in its own units. The CSS in `Plate.svelte` scales it to the card. */
+/** The SVG's size in its own units; `Plate.svelte` scales it. */
 export const WIDTH = 224;
 export const HEIGHT = 158;
-/** Half a badge's width, and the gap it keeps to the drawing's left and right edges. */
+/** Half a badge's width, and its gap to the drawing's side edges. */
 const BADGE_HALF = 9;
 const BADGE_GAP = 12;
-/** How far a badge sits out from its apsis. */
 const BADGE_OFFSET = 16;
-// The side pad holds a badge at its offset without clamping, so it never covers its apsis.
+// Holds a badge at its offset without clamping, so it never covers its apsis.
 const SIDE_PAD = BADGE_HALF + BADGE_GAP + BADGE_OFFSET;
 const BOX = {
     x: SIDE_PAD,
@@ -34,7 +33,6 @@ const BOX = {
 };
 const SCALE_MAX_PX = 44;
 
-/** What a plate draws. */
 export type PlateData = Pick<Elements, "a" | "e" | "raan" | "argp"> &
     Pick<Readouts, "periapsisAltitude" | "apoapsisAltitude"> &
     /** Without the times, the legend shows the altitudes only. */
@@ -49,13 +47,12 @@ export type PlateData = Pick<Elements, "a" | "e" | "raan" | "argp"> &
         unit: AUnit | null;
     };
 
-/** What a plate takes from the scene rather than from the orbit. */
 export type Drawn = Pick<
     PlateData,
     "parentRadius" | "bodyColor" | "parentColor" | "unit"
 >;
 
-/** The plate of a form's draft. It has no times, as they'd be of the saved orbit. */
+/** The plate of a form's draft, which has no times. */
 export const draftPlate = (
     draft: Elements,
     mu: number,
@@ -72,7 +69,6 @@ export const draftPlate = (
     ...drawn,
 });
 
-/** The plate of a saved orbit, with the readouts' altitudes and times. */
 export const livePlate = (
     now: Pick<Elements, "a" | "e" | "raan" | "argp">,
     current: Readouts,
@@ -93,18 +89,14 @@ export const livePlate = (
 type Line = { x1: number; y1: number; x2: number; y2: number };
 type Dot = { cx: number; cy: number };
 
-/** Where an apsis and its badge are drawn. */
 type ApsisView = {
-    /** The marker's top left corner. */
     marker: { x: number; y: number };
-    /** The badge's centre. */
     badge: { x: number; y: number };
 };
 
-/** The legend row of an apsis. The time is `null` when the plate has none. */
 type LegendView = { altitude: string; time: string | null };
 
-/** The numbers and strings of a plate's SVG and legend, rounded to a tenth. */
+/** A plate's SVG and legend numbers and strings, rounded to a tenth. */
 export type PlateView = {
     orbit: Dot & { rx: number; ry: number; transform: string };
     apsides: Line;
@@ -113,15 +105,12 @@ export type PlateView = {
     periapsis: ApsisView;
     apoapsis: ApsisView;
     body: Dot & { fill: string };
-    /** The `points` of the arrow beside the body. */
     arrow: string;
     legend: { periapsis: LegendView; apoapsis: LegendView };
-    /** True when the plate has no times, which makes the legend two lines shorter. */
+    /** No times, so the legend is two lines shorter. */
     still: boolean;
     scale: { barY: number; barPx: number; text: string };
-    /** The unit the plate shows. */
     unit: AUnit;
-    /** The label of the unit switch. */
     unitLabel: string;
 };
 
@@ -133,7 +122,6 @@ const direction = (from: Point, to: Point): Point => {
     return { x: (to.x - from.x) / length, y: (to.y - from.y) / length };
 };
 
-/** Moves a badge out from its apsis along the line of apsides, inside the SVG. */
 const placeApsis = (at: Point, outward: Point): ApsisView => {
     const edge = BADGE_HALF + BADGE_GAP;
     const x = Math.min(
@@ -151,7 +139,6 @@ const placeApsis = (at: Point, outward: Point): ApsisView => {
     };
 };
 
-/** Works out what the plate draws for `input`. */
 export const plateView = (input: PlateData): PlateView => {
     const unit = listUnit(
         [input.periapsisAltitude, input.apoapsisAltitude],
@@ -171,7 +158,6 @@ export const plateView = (input: PlateData): PlateView => {
     const { centre, focus, body, heading, periapsis, apoapsis } = geometry;
     const along = direction(apoapsis, periapsis);
 
-    // A triangle just outside the ring, pointing along the heading.
     const normal = { x: -heading.y, y: heading.x };
     const point = (ahead: number, aside: number): string =>
         `${round(body.x + heading.x * ahead + normal.x * aside)},${round(body.y + heading.y * ahead + normal.y * aside)}`;

@@ -41,9 +41,9 @@ export type Cloud = {
     /** Each particle's own epoch in seconds since J2000. */
     readonly t0: Float64Array;
     /**
-     * Writes the positions of the `shown` particles at `t` (seconds since J2000) into `out`, as
-     * x, y, z in km from the host's centre in ecliptic J2000 axes. Slot `j` holds particle `shown[j]`.
-     * Returns the number of particles written, which is less than `shown.length` if `out` is short.
+     * Writes the `shown` particles' positions at `t` into `out`: x, y, z in km
+     * from the host's centre. Returns the count written, which is less than
+     * `shown.length` if `out` is short.
      */
     positionsAt(
         t: number,
@@ -51,8 +51,8 @@ export type Cloud = {
         out: Float32Array | Float64Array,
     ): number;
     /**
-     * The orbit of particle `k` at `t`, for drawing its line. It has `samples` points evenly spaced
-     * in eccentric anomaly, then the first again to close the loop: x, y, z in km, `(samples + 1) * 3` numbers.
+     * The orbit of particle `k` at `t` for drawing: `samples + 1` points in x, y,
+     * z km, the last equal to the first to close the loop.
      */
     orbitAt(k: number, t: number, samples: number): Float32Array;
 };
@@ -63,7 +63,10 @@ const ECLIPTIC_Z: Vec3 = { x: 0, y: 0, z: 1 };
 // A pole this close to the ecliptic's has no usable node.
 const MIN_NODE = 1e-12;
 
-/** The host's equatorial axes in ecliptic J2000: x on the ecliptic's ascending node on the host's equator (the vernal equinox for Earth), z on the pole. */
+/**
+ * The host's equatorial axes in ecliptic J2000: x on the ecliptic's ascending
+ * node on the host's equator (the vernal equinox for Earth), z on the pole.
+ */
 const equatorFrame = (
     rotation: Rotation | undefined,
     epoch: number,
@@ -133,7 +136,6 @@ export const prepareCloud = (catalogue: Catalogue, host: CloudHost): Cloud => {
 
     const frame = equatorFrame(host.rotation, epoch);
 
-    /** Writes particle `k` at `t` given its eccentric anomaly `ea` into `out` at `o`, in km. */
     const place = (
         k: number,
         t: number,

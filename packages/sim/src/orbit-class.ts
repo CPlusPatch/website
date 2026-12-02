@@ -11,7 +11,6 @@ export type OrbitHost = {
     rotation?: Rotation | undefined;
 };
 
-// The usual LEO ceiling.
 const LEO_CEILING = km(2000);
 
 // Near the radius where the period is one spin, so the satellite stays over one longitude.

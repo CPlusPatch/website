@@ -30,7 +30,6 @@ export type Catalogue = {
     /** The latest element epoch, in unix ms. */
     epoch: number;
     names: string[];
-    /** Indices into `SATELLITE_GROUPS`. */
     groups: Uint8Array;
     elements: Float32Array;
 };

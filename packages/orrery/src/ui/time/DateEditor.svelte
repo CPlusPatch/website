@@ -16,7 +16,7 @@ import { getDocument, getView } from "../../state/context.ts";
 import DateEntry from "./DateEntry.svelte";
 
 type Props = {
-    /** The button that toggles the editor. It gets `aria-expanded`, and the focus when the editor closes. */
+    /** The toggle button. Gets `aria-expanded`, and focus when the editor closes. */
     opener: HTMLButtonElement | undefined;
 };
 
@@ -41,7 +41,7 @@ let open = $state(false);
 let errorText = $state("");
 let invalid = $state<PartName | null>(null);
 
-// The clock holds while the editor is open. `touched` means the user ran or held it since.
+// The clock holds while open. `touched` means the user ran it since.
 let openedT = 0;
 let savedPaused = false;
 let touched = false;
@@ -81,7 +81,6 @@ const close = () => {
 // An editor that goes with the page still gives back the clock it held.
 onDestroy(close);
 
-/** Opens the editor, or closes it if it's open. */
 export const toggle = () => (open ? close() : openEditor());
 
 const submit = (event: SubmitEvent) => {
@@ -103,7 +102,7 @@ const submit = (event: SubmitEvent) => {
     close();
 };
 
-// A native listener, as the shortcut that clears the selection would see a delegated one too late.
+// A native listener: a delegated one would see the clearing shortcut too late.
 const closeOnEscape: Attachment<HTMLElement> = (node) =>
     on(node, "keydown", (event) => {
         if (event.key !== "Escape") return;

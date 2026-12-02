@@ -12,22 +12,21 @@ import {
 import { loadMapImage } from "./maps.ts";
 import { fetchSky, type SkyData } from "./sky.ts";
 
-/** Decoded assets shared by every view of a page, so a rebuilt view doesn't fetch them again. */
+/** Decoded assets shared by every view on a page. */
 export type Assets = {
-    /** The stars and the Milky Way image. `onProgress` is only heard by the call that starts the fetch. */
+    /** Stars and the Milky Way. Only the first caller gets `onProgress`. */
     sky: (onProgress?: (fraction: number) => void) => Promise<SkyData>;
     /** The image of map `id`, or null when there's no such map. */
     map: (id: string) => Promise<HTMLImageElement> | null;
-    /** The prepared satellite swarm for `host`, the body it orbits. The catalogue is loaded once. */
+    /** The satellite swarm around `host`. The catalogue loads once. */
     swarm: (host: SwarmHost) => Promise<Swarm>;
-    /** Aborts the fetches in flight. */
     dispose: () => void;
 };
 
-/** The body a swarm orbits. Its radius and spin set the orbit classes, and its gravity field and pole set the precession. */
+/** The body a swarm orbits. Its shape sets the orbit classes and precession. */
 export type SwarmHost = CloudHost;
 
-/** The functions that fetch and decode each asset except the satellites, so a test can replace them. */
+/** Fetchers for each asset but the satellites, replaceable in tests. */
 export type Loaders = {
     sky: typeof fetchSky;
     map: typeof loadMapImage;
@@ -40,7 +39,7 @@ const defaultLoaders: Loaders = {
     prepare: prepareSwarm,
 };
 
-/** The promise cached under `key`, or the one `make` starts. A rejection leaves the cache, so the next call retries. */
+/** The promise cached under `key`. A rejection uncaches it, so it retries. */
 const once = <K, V>(
     cache: Map<K, Promise<V>>,
     key: K,
@@ -58,7 +57,7 @@ const once = <K, V>(
     return promise;
 };
 
-/** Assets that load on first use. `loadSatellites` fetches and decodes the satellite catalogue, which the caller owns. */
+/** Assets that load on first use. The caller supplies `loadSatellites`. */
 export const createAssets = (
     loadSatellites: (signal: AbortSignal) => Promise<Catalogue>,
     loaders: Loaders = defaultLoaders,

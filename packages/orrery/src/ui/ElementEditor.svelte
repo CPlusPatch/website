@@ -35,15 +35,10 @@ import Warning from "./Warning.svelte";
 
 type Props = {
     id: string;
-    /** The distance unit of the semi-major axis, which its switch changes. */
     units: Units;
-    /** What the form draws in the scene: the ghost orbit and the grips. */
     scene: EditScene;
-    /** The element the Cancel and Apply row moves to. */
     footTarget: HTMLElement;
-    /** Called when the form is done, whether it changed the orbit or was cancelled. */
     done: () => void;
-    /** Called when the draft may have changed, by typing, stepping or dragging a grip. */
     onDraft: () => void;
 };
 
@@ -75,7 +70,6 @@ const unitNow = () => units.get() ?? aUnit(original.a);
 const initialUnit = unitNow();
 const initialSpecs = specs(initialUnit, original.a);
 
-/** The parent's and the body's gravitational parameters added, in m³/s². */
 export const mu = parent.mass.mu + body.mass.mu;
 
 // Only the unit switch changes it, and then the field converts in place.
@@ -102,7 +96,8 @@ for (const spec of initialSpecs)
 // A unit switch moves `starts`, and the fields only begin from these.
 const initialText = new Map(starts);
 
-// A typed semi-major axis keeps its exact size across a unit switch, or the rounding would add up.
+// A typed semi-major axis keeps its exact size across a unit switch, or the
+// rounding would add up.
 let exact: Exact | null = null;
 
 const typedOf = (input: HTMLInputElement): Typed => ({
@@ -110,7 +105,8 @@ const typedOf = (input: HTMLInputElement): Typed => ({
     number: input.valueAsNumber,
 });
 
-// Only the fields that changed, so an untouched mean anomaly keeps moving with the clock.
+// Only the fields that changed, so an untouched mean anomaly keeps moving with
+// the clock.
 const changes = () =>
     changedFields(
         initialSpecs.map((spec) => spec.field),
@@ -122,7 +118,8 @@ const changes = () =>
         { starts, exact, a: original.a, unit },
     );
 
-// `show` also puts the messages under the fields. Typing only clears the ones it fixed.
+// `show` also puts the messages under the fields. Typing only clears the ones
+// it fixed.
 const check = (show: boolean): boolean => {
     const found = new Map(
         changes().map(([field, si]) => [
@@ -153,7 +150,6 @@ let current = draft();
 // The plate keeps drawing this while the fields are invalid.
 let lastValid = current ?? original;
 
-/** The last valid draft, or the original orbit while nothing was changed. */
 export const elements = (): Elements => lastValid;
 
 const preview = () => {
@@ -205,7 +201,8 @@ onMount(() => {
         set: setFromDrag,
     });
 
-    // The units can change under the form only through the switch of this field.
+    // The units can change under the form only through the switch of this
+    // field.
     const offUnits = units.subscribe(() => {
         const next = unitNow();
         const input = inputs.a;

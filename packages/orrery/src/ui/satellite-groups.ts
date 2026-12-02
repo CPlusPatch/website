@@ -14,7 +14,6 @@ import {
     snapshotGap,
 } from "@cpluspatch/sim";
 
-/** The name of each satellite group in the menu. */
 export const LABELS: Record<SatelliteGroup, string> = {
     starlink: "Starlink",
     oneweb: "OneWeb",
@@ -33,26 +32,21 @@ export const EPOCH = unixMsToJ2000s(SNAPSHOT_EPOCH);
 /** The orbit classes, in the order the legends list them. */
 export const CLASSES: readonly OrbitClass[] = ["leo", "meo", "geo", "heo"];
 
-/** A number of satellites for each orbit class. */
 export type Counts = Record<OrbitClass, number>;
 
 const sum = (counts: Counts): number =>
     CLASSES.reduce((all, orbit) => all + counts[orbit], 0);
 
-/** The satellites in `group`. */
 export const total = (group: SatelliteGroup): number =>
     sum(GROUP_CLASSES[group]);
 
-/** The satellites in every group. */
 export const ALL: number = SATELLITE_GROUPS.reduce(
     (all, group) => all + total(group),
     0,
 );
 
-/** `count` with thousands separators. */
 export const fmt = (count: number): string => count.toLocaleString("en-GB");
 
-/** The orbit classes in `counts` that have satellites. */
 export const present = (counts: Counts): OrbitClass[] =>
     CLASSES.filter((orbit) => counts[orbit] > 0);
 
@@ -60,15 +54,12 @@ export const present = (counts: Counts): OrbitClass[] =>
 export const itemLabel = (group: SatelliteGroup): string =>
     `${LABELS[group]}, ${fmt(total(group))}`;
 
-/** What the "Shown" row counts for the groups that are on. */
 export type ShownCounts = {
     counts: Counts;
     shown: number;
-    /** The satellites that are hidden. */
     rest: number;
 };
 
-/** The satellites in `groups`, by orbit class. */
 export const shownCounts = (groups: Iterable<SatelliteGroup>): ShownCounts => {
     const counts: Counts = { leo: 0, meo: 0, geo: 0, heo: 0 };
     for (const group of groups) {
@@ -91,7 +82,6 @@ export const outsideNote = (now: number): string | null => {
     return `The clock is over ${years} ${years === 1 ? "year" : "years"} ${offset > 0 ? "after" : "before"} the snapshot.`;
 };
 
-/** The two lines under the "Shown" row. */
 export const footLines = (): string[] => [
     `Orbits from CelesTrak, ${SNAPSHOT_DATE}. Hidden more than a year before or after.`,
     `${CURATED_NAMES.slice(0, 3).join(", ")} and ${CURATED_CATALOG_NUMBERS.length - 3} others are always shown.`,

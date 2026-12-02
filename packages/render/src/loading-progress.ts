@@ -1,32 +1,22 @@
-/**
- * @module
- * The bookkeeping behind the loading bar of a view.
- */
-
 /** The files done of the files started, for the sky and the maps. */
 export type LoadingProgress = {
     /** Sets how much of the sky has arrived, from 0 to 1. */
     sky: (fraction: number) => void;
     /** Marks the sky as settled, whether it arrived or failed. */
     skyDone: () => void;
-    /** Sets the maps `done` of `total` started. */
     maps: (done: number, total: number) => void;
-    /** Marks the first frame as drawn. The maps of that frame are started by then. */
+    /** Marks the first frame as drawn. Its maps are started by then. */
     drawn: () => void;
-    /** Whether `destroy` has been called. */
     destroyed: () => boolean;
     /** Stops reports and resolves `ready`. */
     destroy: () => void;
-    /** Resolves once the first frame is drawn and the sky and every map asked for by then have settled. */
+    /** Resolves once drawn, with the sky and maps asked for by then settled. */
     ready: Promise<void>;
-    /** Reports the current state to `onLoading` and resolves `ready` if it's all done. */
+    /** Reports the state to `onLoading`, and resolves `ready` when done. */
     report: () => void;
 };
 
-/**
- * The progress of the files a view loads. `sky` is whether the sky is fetched, which counts as one file.
- * `onLoading` hears the files done of the total, and how full the bar is, from 0 to 1.
- */
+/** Tracks a view's file loads. `sky` counts as one file. */
 export const createLoadingProgress = ({
     sky,
     onLoading,

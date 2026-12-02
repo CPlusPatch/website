@@ -16,10 +16,8 @@ export const STORAGE_KEY = "orrery:v1";
 /** The `localStorage` key of the named scenarios. */
 export const SAVED_LIST_KEY = "orrery:saved:v1";
 
-/** What a share link's hash starts with. */
 export const HASH_PREFIX = "#s=";
 
-/** The `Storage` methods the saved copy needs. */
 export type SavedStorage = Pick<Storage, "getItem" | "setItem">;
 
 const OPTIONS = { appearance: validateAppearance, presets: PRESETS };
@@ -156,7 +154,6 @@ export const writeSaved = (storage: SavedStorage, doc: Document): void => {
     }
 };
 
-/** A scenario the user saved under a name. */
 export type SavedScenario = {
     /** When it was saved, in Unix ms. */
     savedAt: number;
@@ -236,10 +233,8 @@ export const hashPayload = (hash: string): string | null =>
         ? hash.slice(HASH_PREFIX.length)
         : null;
 
-/** Where the opened scenario came from. */
 export type Source = "link" | "saved" | "default";
 
-/** The scenario to open, where it came from, and what to tell the user. */
 export type Opened = {
     doc: Document;
     source: Source;

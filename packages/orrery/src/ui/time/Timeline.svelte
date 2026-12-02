@@ -21,7 +21,6 @@ import { ariaValues, keyStep, nowOffsetPx } from "./strip.ts";
 type Props = {
     storage: SavedStorage;
     phone: MediaQueryList;
-    /** Called after each draw with where the Now mark is. */
     onNow: (now: NowMark & { width: number }) => void;
 };
 
@@ -56,7 +55,7 @@ const scrubber = new Scrubber({
     },
 });
 
-/** Makes a press-and-drag on `handle` scrub like the strip. A press without a drag is a click. */
+/** Scrubs on press-and-drag, as the strip does. */
 export const grab = scrubber.grab;
 
 const readSaved = () => {
@@ -126,7 +125,7 @@ const showAria = (force: boolean, half: number) => {
     element.setAttribute("aria-valuemin", values.min);
     element.setAttribute("aria-valuemax", values.max);
     element.setAttribute("aria-valuenow", values.now);
-    // A running clock would make a focused slider announce its text over and over.
+    // A running clock would make a focused slider announce its text nonstop.
     if (!force && !view.clock.paused && document.activeElement === element) {
         return;
     }
@@ -163,7 +162,6 @@ const onKeyDown = (event: KeyboardEvent) => {
     showAria(true, windowNow().half);
 };
 
-// Native listeners, so the pointer events and the keys behave as they did before the port.
 const listen: Attachment<HTMLElement> = (node) => {
     const offs = [
         on(node, "pointerdown", (event) => scrubber.begin(event, node)),
@@ -172,7 +170,7 @@ const listen: Attachment<HTMLElement> = (node) => {
         on(node, "pointercancel", scrubber.onEnd),
         on(node, "pointerleave", scrubber.onLeave),
         on(node, "keydown", onKeyDown),
-        // The dialog says so at once. Another tab's save shows up on the next visit to the strip.
+        // Another tab's save shows up on the next hover.
         on(node, "pointerenter", readSaved),
         on(node, "focus", readSaved),
     ];
@@ -182,7 +180,6 @@ const listen: Attachment<HTMLElement> = (node) => {
     };
 };
 
-// Any change to what's drawn.
 $effect(() => {
     void documents.doc;
     void view.selected;
@@ -217,7 +214,6 @@ $effect(() => {
         ratio = Math.min(devicePixelRatio || 1, 2);
         width = canvas.clientWidth;
         height = canvas.clientHeight;
-        // Setting the size clears the canvas.
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
         dirty = true;
@@ -264,7 +260,6 @@ $effect(() => {
     touch-action: none;
     user-select: none;
 
-    /* The scrubber sets the flag class. */
     &:global(.orrery__timeline--flag) {
         cursor: pointer;
     }

@@ -1,11 +1,9 @@
 import type { Body } from "@cpluspatch/sim";
 import { firstOf, type Place, rowIds, type StepKey, step } from "./nav.ts";
 
-/** What the search box knows when a key is pressed. */
 export type KeyState = Place & {
     bodies: readonly Body[];
     query: string;
-    /** True when the right pane covers the left one. */
     narrow: boolean;
 };
 
@@ -20,7 +18,7 @@ export type KeyResult =
 
 const STEP_KEYS: readonly string[] = ["ArrowDown", "ArrowUp", "Home", "End"];
 
-/** The effect of `key` in the search box. A non-null result means the key's default is prevented. */
+/** The effect of `key`; a non-null result prevents its default. */
 export const keyResult = (
     key: string,
     shiftKey: boolean,

@@ -6,14 +6,12 @@
 import type { Body } from "@cpluspatch/sim";
 import type { Appearance } from "./appearance.ts";
 
-/** A marker drawn as a plain shape. */
 export type MarkerShape = "disc" | "ring" | "diamond" | "triangle" | "teardrop";
 
 /** What a tag does to the look and behaviour of a body. */
 export type TagStyle = {
     /** The name shown for the body, like "Dwarf planet". */
     label: string;
-    /** The title of the group the body is listed under. */
     group: string;
     /** The CSS colour when the body has neither its own nor its preset's. */
     color: string;
@@ -27,13 +25,11 @@ export type TagStyle = {
     icon: string | null;
     /** Where its label sorts: 2 first, then 1, then 0. */
     labelTier: 0 | 1 | 2;
-    /** Whether its label is always big. */
     major: boolean;
     /** Whether bare mode hides its marker. */
     iconMarker: boolean;
     /** Whether it shows an unnamed marker when its label is hidden. */
     needsLabel: boolean;
-    /** Whether its orbit line is dimmed. */
     dimOrbit: boolean;
     /** Whether it sets how far a view of its orbit's parent reaches. */
     reach: boolean;
@@ -43,7 +39,6 @@ export type TagStyle = {
     framed: boolean;
     /** Whether it's a craft: a role tag names its role, and the search rail marks it apart. */
     craft: boolean;
-    /** Whether its own children are listed under it. */
     nests: boolean;
     /** Whether its radius is real, and not only the size of its model. */
     sized: boolean;
@@ -57,7 +52,6 @@ export type TagStyle = {
     appearance: Appearance;
 };
 
-// The defaults most tags share.
 const base: TagStyle = {
     label: "",
     group: "Small bodies",

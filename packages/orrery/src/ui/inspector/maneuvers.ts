@@ -8,20 +8,17 @@ import {
 } from "@cpluspatch/sim";
 import { failureMessage } from "../../burning.ts";
 
-/** One timeline event of a body, as the card lists it. */
 export type ManeuverRow = {
     id: string;
     t: number;
-    /** The UTC date and time to the minute. */
     when: string;
     what: string;
-    /** The speed of a burn without its unit, like `1.24`. Empty for an orbit set. */
+    /** The speed of a burn, like `1.24`. Empty for an orbit set. */
     amount: string;
     /** The unit of `amount`, like `km/s`. Empty for an orbit set. */
     unit: string;
     /** The offset from the clock, like `in 3 mo 5 d`, `6 d 15 h ago` or `now`. */
     ago: string;
-    /** Whether the event is at or before the clock. */
     past: boolean;
     kind: TimelineEvent["type"];
 };
@@ -32,7 +29,6 @@ const whenText = (t: number): string => {
     return `${dateText(t)} ${h.text}:${mi.text} UTC`;
 };
 
-// Fixed lengths in seconds, largest first.
 const UNITS = [
     ["y", 365.25 * 86400],
     ["mo", 30.4375 * 86400],
@@ -41,7 +37,7 @@ const UNITS = [
     ["m", 60],
 ] as const;
 
-/** The offset from `now` to `t`: the largest unit with the next one down, floored, or `now`. */
+/** The offset from `now` to `t`: the largest unit and the next down. */
 const agoText = (t: number, now: number): string => {
     let rest = Math.abs(t - now);
     const counts = UNITS.map(([, length]) => {
@@ -61,7 +57,6 @@ const agoText = (t: number, now: number): string => {
     return t > now ? `in ${parts}` : `${parts} ago`;
 };
 
-/** A speed like `1.24 km/s` as its number and its unit. */
 const splitSpeed = (text: string): [string, string] => {
     if (text === "") return ["", ""];
 
@@ -77,7 +72,7 @@ export const firstUpcoming = (rows: readonly ManeuverRow[]): number => {
     return index === -1 ? rows.length : index;
 };
 
-/** The events of body `bodyId` in time order. `now` is the clock in seconds since J2000. */
+/** The events of body `bodyId` in time order, with offsets from `now`. */
 export const maneuverRows = (
     timeline: readonly TimelineEvent[],
     bodyId: string,
@@ -112,23 +107,17 @@ export const maneuverRows = (
             };
         });
 
-/** What a remove button's event is called in a sentence. */
 const kindText = (kind: TimelineEvent["type"]): string =>
     kind === "burn" ? "burn" : "orbit set";
 
-/** The accessible name of the button that removes `row`. */
 export const removeLabel = (row: Pick<ManeuverRow, "kind" | "when">): string =>
     `Remove ${kindText(row.kind)} at ${row.when}`;
 
-/** What a screen reader hears once `row` is removed. */
 export const removedMessage = (
     row: Pick<ManeuverRow, "kind" | "when">,
 ): string => `Removed the ${kindText(row.kind)} at ${row.when}.`;
 
-/**
- * Why `doc` is invalid without event `eventId`, or null when it's valid. The reason is the first
- * burn that fails once the event is gone.
- */
+/** Why `doc` is invalid without `eventId` (its first failing burn), or null. */
 export const rejectedRemove = (
     doc: Document,
     eventId: string,

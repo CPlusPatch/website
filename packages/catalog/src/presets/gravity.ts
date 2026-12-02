@@ -1,7 +1,7 @@
 import { EARTH_RADIUS, km } from "@cpluspatch/orbit";
 import type { Gravity } from "@cpluspatch/sim";
 
-/** The oblateness of the bodies that have satellites with J2 precession. The Sun's is ignored. */
+/** The oblateness of bodies with J2-precessing satellites. */
 export const GRAVITY: Record<string, Gravity> = {
     // WGS 84 / EGM2008.
     earth: { j2: 1.08262668e-3, radius: EARTH_RADIUS },

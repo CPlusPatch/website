@@ -26,7 +26,6 @@ type Props = {
     units: Units;
     /** Takes keyboard focus when the inspector hides while it holds it. */
     restoreFocus: (id: string) => void;
-    /** What the editors draw in the scene. */
     scene: EditScene;
 };
 
@@ -45,7 +44,7 @@ let adder = $state.raw<ReturnType<typeof BodyAdder>>();
 
 let mode = $state<Mode>("card");
 let addName = $state("");
-// On a phone the card is a sheet. It starts peeked and keeps its state across bodies.
+// On a phone the card is a sheet, and starts peeked.
 let open = $state(false);
 let live = $state.raw<Live>({
     current: null,
@@ -69,7 +68,6 @@ const adding = $derived(mode === "add");
 
 const refresh = () => {
     if (mode === "burn") burn?.refresh();
-    // A form that draws its draft in the plate.
     const form = mode === "edit" ? editor : mode === "burn" ? burn : undefined;
 
     const id = view.selected;
@@ -87,13 +85,12 @@ const focusFirst = () => {
     else head?.focusClose();
 };
 
-// Back to the card, or nothing, with the focus on the search button.
 const cancelAdd = () => {
     mode = "card";
     restoreFocus(view.selected ?? view.focus);
 };
 
-/** Shows the Add body form, with `name` in its Name field if one is given. */
+/** Opens the Add form, with `name` in its Name field. */
 export const openAdd = (name = "") => {
     if (mode === "add" && adder) {
         if (name !== "") adder.setName(name);
@@ -114,7 +111,7 @@ const closeForm = async (opener: "edit" | "burn") => {
     actions?.focusOpener(opener);
 };
 
-/** Drops an open form's draft, as undo and redo change the document it was taken from. */
+/** Drops an open form's draft, as undo and redo change its document. */
 export const closeForms = async () => {
     if (mode === "card") return;
 
@@ -137,12 +134,12 @@ export const closeForms = async () => {
 const openForm = async (next: "edit" | "burn") => {
     mode = next;
     await tick();
-    // The Burn step radios are visually hidden, so the first visible field gets the focus.
+    // The Burn radios are hidden, so focus the first visible field.
     content?.querySelector<HTMLElement>("input:not(.visually-hidden)")?.focus();
     refresh();
 };
 
-// A new selection shows the card, even if a form was open.
+// A new selection shows the card.
 $effect.pre(() => {
     void view.selected;
 
@@ -176,7 +173,7 @@ $effect(() => {
     void view.selected;
     void mode;
 
-    // The card re-rendered, so what had focus moves to the first thing a reader can pick next.
+    // After a re-render, focus moves to the next thing a reader can pick.
     if (
         hadFocus &&
         body &&
@@ -223,7 +220,7 @@ $effect(() => {
             unit={live.unit}
         />
     {/if}
-    <!-- On a phone it scrolls the plate with the body, and on a wider card it adds no box. -->
+    <!-- Scrolls with the body on a phone; no box on a wider card. -->
     <div class="orrery__inspector-scroll">
         {#if body && parent && !adding && live.plate}
             <Plate
@@ -233,7 +230,7 @@ $effect(() => {
                 data={live.plate}
             />
         {/if}
-        <!-- On a wider card it scrolls under the head, as a scrolling card left a blank band in Chromium's canvas. -->
+        <!-- Chromium leaves a blank band if the whole card scrolls. -->
         <div class="orrery__inspector-body" bind:this={content}>
             {#if card}
                 {#if mode === "add"}
@@ -300,7 +297,7 @@ $effect(() => {
 }
 
 @media (max-width: 720px) {
-    /* The plate scrolls with the body, so the sheet pins only the head and the footer. */
+    /* The plate scrolls with the body, so only the head and footer pin. */
     .orrery__inspector-scroll {
         display: flex;
         flex-direction: column;
@@ -314,7 +311,6 @@ $effect(() => {
         }
     }
 
-    /* Peeked: the grip, the head and the headline stay. */
     .orrery__inspector[data-peek] {
         :global(.orrery__orbit-meta),
         :global(.orrery__orbit-lifetime),

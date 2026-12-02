@@ -1,4 +1,4 @@
-/** A body on screen: its centre in px, its camera distance and the radius in px of its sphere or marker. */
+/** A body on screen: centre in px, camera distance and radius in px. */
 export type PickPoint = {
     id: string;
     x: number;
@@ -11,8 +11,8 @@ export type PickPoint = {
 const TIE_PX = 0.5;
 
 /**
- * The body nearest to (`x`, `y`) within `radiusPx` of its edge.
- * Bodies as near as each other go to the one closer to the camera.
+ * The body nearest (`x`, `y`) within `radiusPx` of its edge. Ties go to the
+ * body closer to the camera.
  */
 export const pickBody = (
     points: PickPoint[],
@@ -49,7 +49,6 @@ export const pickBody = (
     return best?.id ?? null;
 };
 
-/** A label's box in px, in the same space as the pointer. */
 export type LabelRect = {
     id: string;
     left: number;
@@ -70,8 +69,8 @@ export const pickLabel = (
     )?.id ?? null;
 
 /**
- * The slot of the point nearest to (`x`, `y`) within `radiusPx`, or -1. `xy` holds x, y pairs in
- * px for `count` points. A NaN x means the point is off screen. The first of equals wins.
+ * The slot of the point nearest (`x`, `y`) within `radiusPx`, or -1. `xy`
+ * holds x, y pairs. A NaN x is off screen; the first of equals wins.
  */
 export const pickNearest = (
     xy: Float32Array,

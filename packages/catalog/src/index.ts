@@ -1,6 +1,6 @@
 /**
  * @module
- * The built-in scenarios (the solar system and the fictional systems) and the satellite snapshot.
+ * The built-in scenarios and the satellite snapshot.
  */
 
 export { builtInScenarios } from "./built-in.ts";

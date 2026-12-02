@@ -1,6 +1,7 @@
 /**
+ * The frame a chase camera turns with.
+ *
  * @module
- * The frame a chase camera turns with, and where it sits in that frame.
  */
 
 import { cross, length, type Vec3 } from "@cpluspatch/orbit";
@@ -13,9 +14,8 @@ export const BEHIND_ELEVATION_RAD = (15 * Math.PI) / 180;
 const DEGENERATE = 1e-9;
 
 /**
- * The local orbital frame of a body as a column-major rotation matrix, or `null` when `r` or `v`
- * leave it undefined: no distance, no speed, or a motion straight along `r`.
- * `r` and `v` are relative to the parent. The columns are along-track, orbit normal and zenith.
+ * The orbital frame as a column-major matrix, or `null` when `r` and `v`
+ * leave it undefined. `r` and `v` are relative to the parent.
  */
 export const chaseFrame = (r: Vec3, v: Vec3): number[] | null => {
     const radius = length(r);
@@ -26,9 +26,9 @@ export const chaseFrame = (r: Vec3, v: Vec3): number[] | null => {
     return lvlhMatrix(r, v);
 };
 
-/** Where the parent's centre sits on screen when it's small: 2/3 of the way down the half-frame. */
+/** Parent centre on screen when small: 2/3 of the way down. */
 const PARENT_NDC = -2 / 3;
-/** Where the craft sits on screen when the parent is small: 1/3 of the way up. */
+/** Craft on screen when the parent is small: 1/3 of the way up. */
 const CRAFT_NDC = 1 / 3;
 
 /** The chase camera's place and aim in the frame. */
@@ -48,10 +48,9 @@ const smoothstep = (x: number): number => {
 };
 
 /**
- * The chase view for a parent of angular radius `parentAngularRadiusRad` seen from the craft.
- * While the parent's limb is at most a quarter of the FOV below the screen centre in the behind
- * view, that view stays. Over the next quarter it blends to one with the parent's centre 2/3 down
- * the half-frame and the craft 1/3 up. The parent is far, so its centre lies along nadir.
+ * The chase view for a parent of angular radius `parentAngularRadiusRad`. The
+ * behind view holds until the parent's limb nears the centre, then blends to
+ * one with the parent 2/3 down the frame and the craft 1/3 up.
  */
 export const chaseView = (
     parentAngularRadiusRad: number,
@@ -79,7 +78,7 @@ export const chaseView = (
     return { elevationRad, pitchRad, nadirOffset };
 };
 
-/** The unit direction of the chase camera in the frame: behind the body and a little above. */
+/** The chase camera's direction in the frame: behind and a little above. */
 export const behindDirection = (elevationRad = BEHIND_ELEVATION_RAD): Vec3 => ({
     x: -Math.cos(elevationRad),
     y: 0,

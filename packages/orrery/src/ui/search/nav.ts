@@ -3,20 +3,19 @@ import type { Body } from "@cpluspatch/sim";
 import { found, treeOrder } from "../../search.ts";
 import { type Group, leftPane, system } from "../../systems.ts";
 
-/** The list a row belongs to. It keeps the ids of the three lists apart. */
+/** The list a row belongs to; keeps the three lists' ids apart. */
 export type Pane = "left" | "right" | "hit";
 
-/** Where the panel is: the body whose system the right pane shows, the pane in use and its active row. */
+/** Where the panel is: the shown body, the pane in use and its active row. */
 export type Place = {
     shown: string;
     pane: "left" | "right";
     active: string | null;
 };
 
-/** The keys that move the active row. */
 export type StepKey = "ArrowDown" | "ArrowUp" | "Home" | "End";
 
-/** The keys of the hint: the symbols, what a screen reader says for them and the action. */
+/** A hint key: its symbol, what a screen reader says, and the action. */
 export type HintKey = [symbol: string, label: string, action: string];
 
 const UP_DOWN: HintKey = ["↑↓", "Up and Down", "move"];
@@ -24,7 +23,6 @@ const PICK: HintKey = ["↵", "Enter", "pick"];
 const FOCUS: HintKey = ["⇧↵", "Shift+Enter", "focus"];
 const CLOSE: HintKey = ["esc", "Escape", "close"];
 
-/** The hint while browsing the tree. */
 export const TREE_HINT: HintKey[] = [
     UP_DOWN,
     ["→", "Right", "open"],
@@ -34,10 +32,9 @@ export const TREE_HINT: HintKey[] = [
     CLOSE,
 ];
 
-/** The hint while a query lists matches. */
 export const RESULTS_HINT: HintKey[] = [UP_DOWN, PICK, FOCUS, CLOSE];
 
-/** The DOM id of a body's option, which the search box names in `aria-activedescendant`. */
+/** The DOM id of a body's option, named by `aria-activedescendant`. */
 export const optionId = (pane: Pane, id: string): string =>
     `orrery-search-${pane}-${id}`;
 
@@ -45,17 +42,16 @@ export const optionId = (pane: Pane, id: string): string =>
 export const named = (body: Body): string =>
     body.name === "Sun" ? "the Sun" : body.name;
 
-/** The ids of the rows of `groups`, top to bottom. */
 export const idsOf = (groups: Group[]): string[] =>
     groups.flatMap((group) => group.rows.map((row) => row.body.id));
 
-/** The first row of the right pane for `id`. The root has none, since the pane shows a note. */
+/** The first right-pane row for `id`; the root has none. */
 export const firstOf = (bodies: readonly Body[], id: string): string | null =>
     id === leftPane(bodies).root.id
         ? null
         : (system(bodies, id)[0]?.rows[0]?.body.id ?? null);
 
-/** The note the right pane shows for the root. `narrow` is true when the right pane covers the left one. */
+/** The root's right-pane note. `narrow` means the right pane covers the left. */
 export const rootNote = (bodies: readonly Body[], narrow: boolean): string => {
     const { root } = leftPane(bodies);
     const count = bodies.filter(
@@ -65,14 +61,11 @@ export const rootNote = (bodies: readonly Body[], narrow: boolean): string => {
     return `${count} ${count === 1 ? "body orbits" : "bodies orbit"} ${named(root)}. ${narrow ? "Go back to pick one" : "Pick one on the left"}, or type to search.`;
 };
 
-/** The ids of the options in the right pane. The root has none, since the pane shows a note. */
+/** The right-pane option ids for `id`; the root has none. */
 export const systemIds = (bodies: readonly Body[], id: string): string[] =>
     id === leftPane(bodies).root.id ? [] : idsOf(system(bodies, id));
 
-/**
- * The text of a row's range for the ids of one list. All the rows share the unit `chosen`, or
- * that of the largest distance.
- */
+/** A row's range text, in `chosen` or the largest distance's unit. */
 export const rangesFor = (
     distances: ReadonlyMap<string, number | null>,
     chosen: AUnit | null,
@@ -111,7 +104,7 @@ export const rowIds = (
         : [];
 };
 
-/** The row `key` moves to from `active`, or undefined when there are no rows. Up and Down stop at the ends. */
+/** The row `key` moves to; Up and Down stop at the ends. */
 export const step = (
     ids: readonly string[],
     active: string | null,
@@ -162,7 +155,7 @@ export const placeAtOpen = (
     return { shown, pane, active: pane === "left" ? shown : picked.id };
 };
 
-/** `place` fixed up for a scenario that changed under an open panel, with `query` in the box. */
+/** `place` fixed up for a changed scenario, with `query` in the box. */
 export const reconcile = (
     bodies: readonly Body[],
     place: Place,
@@ -196,7 +189,7 @@ export const reconcile = (
     return { shown, pane, active };
 };
 
-/** The pane after a narrow query change. Wide, the right pane needs an active row to be there at all. */
+/** The pane after a narrow query change; a wide right pane needs an active row. */
 export const widened = (place: Place): Place =>
     place.pane === "right" && place.active === null
         ? { ...place, pane: "left", active: place.shown }
@@ -210,10 +203,7 @@ export const activeOptionOf = (
 ): string =>
     active !== null && listed.includes(active) ? optionId(list, active) : "";
 
-/**
- * The id of the list the search box controls, or undefined when the list isn't a listbox.
- * A note or empty state isn't an option.
- */
+/** The list id the box controls, or undefined; a note isn't an option. */
 export const controlsOf = (
     listed: readonly string[],
     built: boolean,
@@ -228,7 +218,7 @@ export const controlsOf = (
     return listed.length > 0 ? "orrery-search-right" : undefined;
 };
 
-/** The place after a left row was clicked, or null when it stays. `narrow` is true when the right pane covers the left one. */
+/** The place after a left row click, or null to stay. */
 export const showPlace = (
     bodies: readonly Body[],
     place: Place,

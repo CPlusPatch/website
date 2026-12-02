@@ -21,7 +21,6 @@ type Props = {
     units: Units;
     /** Outlives the views, so a rebuilt one doesn't fetch its files again. */
     assets: ReturnType<typeof createAssets>;
-    /** Picks the band between the top bar and the bottom cards. */
     narrow: MediaQueryList;
     /** Whether to show that WebGL isn't there, in place of the model. */
     unavailable: boolean;
@@ -56,7 +55,6 @@ const blocked = (): Rect[] => {
         ".orrery__panel > :not([hidden])",
     )) {
         const box = card.getBoundingClientRect();
-        // Hidden cards have no box.
         if (box.width === 0 || box.height === 0) continue;
 
         rects.push({
@@ -104,16 +102,14 @@ const place: Attachment<HTMLElement> = (alert) => {
     if (notices) alert.after(notices);
 };
 
-/** Destroys the current view, if there is one. */
 export const destroy = (): void => {
     current?.destroy();
     current = null;
 };
 
 /**
- * Replaces the view with a new one, or returns `null` without WebGL.
- * It throws, with no view left, if the scenario can't be drawn.
- * This isn't reactive, as the session needs a throw from its `rebuild`.
+ * Replaces the view, or returns `null` without WebGL. Throws, with no view
+ * left, if the scenario can't be drawn. Not reactive: `rebuild` needs the throw.
  */
 export const build = (
     onLoading?: (done: number, total: number, fill: number) => void,

@@ -16,7 +16,6 @@ Deno.test("the span is in body radii, from edges and a radius in m", () => {
 });
 
 Deno.test("each vertex gets u from its distance to the axis and v in the middle", () => {
-    // Inner edge, a point 3 from the axis, outer edge.
     const uvs = ringUvs([2, 0, 0, 0, 3, 0, -4, 0, 0], 2, 4);
 
     assertEquals(Array.from(uvs), [0, 0.5, 0.5, 0.5, 1, 0.5]);

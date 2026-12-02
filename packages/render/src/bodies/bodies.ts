@@ -46,9 +46,9 @@ import { createEntry, type Entry } from "./entry.ts";
 import { CENTERS, createLabels } from "./labels.ts";
 import { markerPx, markerTexture, SHAPES, type Shape } from "./markers.ts";
 
-/** The bodies of a scene: a sphere, a marker and a label each, and the light. */
+/** The bodies of a scene. */
 export type Bodies = {
-    /** Places every body relative to `origin` at the frame's time and picks what to show. Labels keep out of `blocked`. Returns where the shown bodies are on screen. */
+    /** Places the bodies for a frame and returns where they are on screen. */
     update: (
         camera: PerspectiveCamera,
         origin: Vec3,
@@ -57,11 +57,11 @@ export type Bodies = {
         frame: Frame,
         blocked: Rect[],
     ) => PickPoint[];
-    /** The boxes the shown labels took in the last update, by body id, in px from the canvas's top left. */
+    /** The label boxes from the last update, by body id, in canvas px. */
     placed: () => ReadonlyMap<string, Rect>;
     /** The body whose shown label holds a point, in px from the canvas's top left. */
     labelAt: (x: number, y: number, canvas: DOMRect) => string | null;
-    /** The box the selected body's drawn shape took in the last update, in px from the canvas's top left. Undefined when `id` isn't selected or shows as a marker. */
+    /** The selected body's drawn box from the last update, or undefined. */
     footprint: (id: string) => Rect | undefined;
     /** Marks the label of the hovered body, or clears it. */
     hover: (id: string | null) => void;
@@ -81,13 +81,11 @@ export type Bodies = {
 
 /** How the spheres are textured. */
 export type BodyOptions = {
-    /** Whether to load the maps. */
     maps: boolean;
     /** The image of a map, or null when there's none. */
     images: Assets["map"];
-    /** The anisotropy of each map. */
     anisotropy: number;
-    /** Hears each map request and each map that settles, as done of total. */
+    /** Called as each map settles, with the count done and in total. */
     onMaps?: (done: number, total: number) => void;
 };
 
@@ -102,7 +100,6 @@ export const createBodies = (
     const sphereGeometry = new SphereGeometry(1, 128, 64);
     // Up close, as from the ISS, 128 segments show as facets on Earth's limb.
     const fineGeometry = new SphereGeometry(1, 512, 256);
-    // One texture per shape, shared by every body of that shape.
     const textures = Object.fromEntries(
         SHAPES.map((shape) => [shape, markerTexture(shape)]),
     ) as Record<Shape, CanvasTexture>;
@@ -159,7 +156,7 @@ export const createBodies = (
 
     let hoverId: string | null = null;
     let placements = new Map<string, Placement>();
-    // The children whose labels the last placement culled, by parent id, for the "+N" counts.
+    // Culled children by parent id, for the "+N" counts.
     let culled = new Map<string, string[]>();
     // When each label last changed placement, from `performance.now()`.
     const changed = new Map<string, number>();
@@ -491,7 +488,6 @@ export const createBodies = (
             const entry = entries.find(({ body: b }) => b.id === body.id);
             if (!entry) return;
 
-            // The body is replaced on each edit.
             entry.body = body;
 
             // Only a satellite's colour follows its orbit, and a mapped sphere must stay white.

@@ -5,7 +5,6 @@ import { ReactiveHeld } from "./held.svelte.ts";
 import { Scene } from "./scene.ts";
 import { ViewState } from "./view.svelte.ts";
 
-/** A `Scene` whose state lives in `$state` fields, and the stores that read it. */
 export const createStores = (
     doc: Document,
     clock: Clock,

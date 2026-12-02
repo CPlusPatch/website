@@ -5,7 +5,6 @@
         min-inline-size: 0;
     }
 
-    /* The edit form: steppers two to a row, and the hint and warning across both. */
     .orrery__form--pairs {
         /* Tighter steppers, so a in km (9 digits for Earth) fits half a row. */
         --orrery-stepper-step: 1.5rem;
@@ -13,7 +12,10 @@
 
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-sm) 0.75rem;
-        /* An error under one field would otherwise push its neighbour's stepper down. */
+        /*
+         * An error under one field would otherwise push its neighbour's stepper
+         * down.
+         */
         align-items: start;
 
         > :is(.orrery__form-hint, .orrery__warning) {
@@ -60,7 +62,10 @@
             border-color: var(--orrery-abort);
         }
 
-        /* The unit is set smaller, so centring it would lift it off the number's baseline. */
+        /*
+         * The unit is set smaller, so centring it would lift it off the
+         * number's baseline.
+         */
         &:has(.orrery__stepper-unit:not(:empty))
             > :is(input, .orrery__stepper-unit) {
             align-self: baseline;
@@ -138,7 +143,6 @@
         }
     }
 
-    /* The same width for every unit, wide enough for "m/s", so the numbers line up. */
     .orrery__stepper-unit {
         display: grid;
         flex: none;
@@ -146,13 +150,19 @@
         inline-size: calc(3ch + 0.375rem);
         padding-inline-end: 0.375rem;
         white-space: nowrap;
-        /* On the number's baseline exactly, the small unit and its underline read as low. */
+        /*
+         * On the number's baseline exactly, the small unit and its underline
+         * read as low.
+         */
         translate: 0 -0.1em;
         color: var(--orrery-muted);
         font-size: var(--orrery-size-xs);
         font-variant-numeric: tabular-nums;
 
-        /* This rule comes after panel-parts.css, so the switch's forced colour is set again here. */
+        /*
+         * This rule comes after panel-parts.css, so the switch's forced colour
+         * is set again here.
+         */
         &.orrery__unit-switch {
             @media (forced-colors: active) {
                 color: ButtonText;
@@ -208,7 +218,6 @@
         }
     }
 
-    /* Compact buttons of the dialogs: 13px, and framed and raised unless they're primary. */
     .orrery__small-button {
         gap: 0.375rem;
         block-size: var(--orrery-control);
@@ -232,7 +241,10 @@
         }
     }
 
-    /* A disabled primary drops the fill and dashes its frame, so it differs from Cancel in kind. */
+    /*
+     * A disabled primary drops the fill and dashes its frame, so it differs
+     * from Cancel in kind.
+     */
     .button.button--solid:disabled {
         border-style: dashed;
         border-color: var(--orrery-control-frame);

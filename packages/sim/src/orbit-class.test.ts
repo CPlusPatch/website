@@ -76,7 +76,6 @@ Deno.test("GEO needs a near-circular orbit within 1,000 km of the synchronous ra
     const rate = Math.abs(spinRateAt(rotation, 0));
     const sync = Math.cbrt(host.mu / rate ** 2);
 
-    // About 42,164 km for Earth.
     assert(Math.abs(sync - km(42_164)) < km(5));
     assertEquals(orbitClass(orbit(sync, 0), host), "geo");
     assertEquals(orbitClass(orbit(sync - km(1000) + 1, 0), host), "geo");

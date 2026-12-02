@@ -1,6 +1,7 @@
 /**
+ * The satellite snapshot as a swarm of points, propagated in bulk. No DOM.
+ *
  * @module
- * The satellite snapshot as a swarm of points: propagation in bulk, with no DOM.
  */
 
 import { DAY } from "@cpluspatch/orbit";
@@ -12,23 +13,21 @@ import {
 import { type OrbitClass, orbitClass } from "./orbit-class.ts";
 import { type Cloud, type CloudHost, prepareCloud } from "./propagate/cloud.ts";
 
-/** How far from the snapshot's epoch the swarm is drawn, in seconds. Drag and decay make it drift. */
+/** Seconds either side of the snapshot's epoch the swarm is drawn. */
 export const SNAPSHOT_WINDOW = 365 * DAY;
 
-/** A catalogue with everything that doesn't change over time worked out. */
 export type Swarm = Cloud & {
     /** Indices into `SATELLITE_GROUPS`. */
     groups: Uint8Array;
     classes: OrbitClass[];
     names: string[];
-    /** The host's radius in metres, which altitudes are measured from. */
+    /** Metres. Altitudes are measured from it. */
     radius: number;
 };
 
 /**
- * Prepares `catalogue` for `host`. Its radius and rotation set the orbit classes.
- * The elements are read relative to the host's equator at the catalogue's epoch.
- * Without gravity the satellites don't precess.
+ * Prepares `catalogue` for `host`, whose radius and rotation set the orbit
+ * classes. Without gravity the satellites don't precess.
  */
 export const prepareSwarm = (catalogue: Catalogue, host: CloudHost): Swarm => {
     const cloud = prepareCloud(catalogue, host);
@@ -57,8 +56,8 @@ export const prepareSwarm = (catalogue: Catalogue, host: CloudHost): Swarm => {
 };
 
 /**
- * The seconds by which `t` lies outside the window around `epoch` (both since J2000).
- * Positive after it, negative before it, 0 inside.
+ * Seconds `t` lies outside the window around `epoch`: positive after,
+ * negative before, 0 inside.
  */
 export const snapshotGap = (t: number, epoch: number): number => {
     const offset = t - epoch;
@@ -68,11 +67,9 @@ export const snapshotGap = (t: number, epoch: number): number => {
     return 0;
 };
 
-/** Whether `t` (seconds since J2000) is close enough to the snapshot's epoch to draw it. */
 export const inSnapshotWindow = (swarm: Swarm, t: number): boolean =>
     snapshotGap(t, swarm.epoch) === 0;
 
-/** The indices of the satellites in `groups`, in catalogue order. */
 export const selectShown = (
     swarm: Swarm,
     groups: ReadonlySet<SatelliteGroup>,
@@ -87,21 +84,19 @@ export const selectShown = (
     return shown.slice(0, count);
 };
 
-/** What the info panel says about a satellite. Altitudes are in km, the period in s. */
+/** What the info panel shows. Altitudes are in km, the period in s. */
 export type SatelliteFacts = {
     name: string;
     group: SatelliteGroup;
     orbitClass: OrbitClass;
-    /** Height above the equatorial radius at the time asked. */
     altitudeKm: number;
     perigeeKm: number;
     apogeeKm: number;
     periodS: number;
-    /** In radians, to the equator. */
+    /** Radians, to the equator. */
     inclination: number;
 };
 
-/** The name, group, class, heights, period and inclination of satellite `k` at `t`. */
 export const satelliteFacts = (
     swarm: Swarm,
     k: number,

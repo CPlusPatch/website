@@ -19,11 +19,10 @@ export type Prediction = {
     period: number;
 };
 
-/** Whether a burn changes nothing. */
 export const isZero = (dv: Burn): boolean =>
     dv.prograde === 0 && dv.normal === 0 && dv.radial === 0;
 
-/** `value` moved by `delta`, with 0 for a value that isn't a number, rounded to drop float noise. */
+/** `value` plus `delta`, rounded to drop float noise. Non-numbers give 0. */
 export const nudge = (value: number, delta: number): number =>
     Math.round(((Number.isNaN(value) ? 0 : value) + delta) * 1e6) / 1e6;
 
@@ -38,7 +37,6 @@ export const predict = (
     period: period(el, mu),
 });
 
-/** Whether two orbits are the same. */
 export const sameElements = (a: Elements, b: Elements): boolean =>
     a.a === b.a &&
     a.e === b.e &&
@@ -58,7 +56,7 @@ export const failureMessage = (
         ? `This burn would escape ${parent}. Escape orbits aren't supported.`
         : `This burn would leave ${body} with no orbit plane.`;
 
-/** The orbit body `id` would have after burning `dv` at `t`, or throws if it has none to burn on. */
+/** The orbit of body `id` after burning `dv` at `t`. Throws if it has no orbit. */
 export const previewBurn = (
     scenario: Scenario,
     system: System,

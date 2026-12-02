@@ -1,24 +1,15 @@
-/**
- * @module
- * The animation frame loop that advances the scene's clock.
- */
-
 import { unixMsToJ2000s } from "@cpluspatch/orbit";
 import { advanceClock } from "@cpluspatch/render";
 import type { Departure, Scene } from "../state/scene.ts";
 
-/** A running clock loop. */
 export type ClockLoop = {
-    /** Stops the loop. */
     stop: () => void;
-    /** Whether a clock step is settling the presence of the focused and selected bodies. */
     settling: () => boolean;
 };
 
 /**
- * Advances the clock of `scene` every animation frame, and calls `onDeparture` when the new time
- * leaves the lifetime of the focused or selected body.
- * Start it before the view is built, so the clock ticks before the view's draw every frame.
+ * Advances the clock of `scene` every frame. `onDeparture` runs when the time
+ * leaves the focused or selected body's lifetime.
  */
 export const startClockLoop = (
     scene: Scene,
@@ -39,7 +30,8 @@ export const startClockLoop = (
         advanceClock(scene.clock, dt, lastNowT, nowT);
         lastNowT = nowT;
 
-        // The departure is one message, so the focus and selection events stay quiet.
+        // The departure is one message, so the focus and selection events stay
+        // quiet.
         settling = true;
         let departure: Departure | null;
         try {

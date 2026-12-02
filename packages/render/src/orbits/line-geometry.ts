@@ -22,13 +22,12 @@ export const orbitPositions = (elements: Elements): Float32Array => {
     for (let k = 0; k < points.length; k++) {
         positions[k] = (points[k] ?? 0) / 1000;
     }
-    // Repeat the first point to close the loop.
     positions.set(positions.subarray(0, 3), points.length);
 
     return positions;
 };
 
-/** Writes a vertex into the segment that ends there and the one that starts there. */
+/** Writes a vertex into the segments that end and start there. */
 export const setVertex = (
     array: InterleavedBufferAttribute["data"]["array"],
     vertex: number,
@@ -92,7 +91,7 @@ export const arcLengths = (positions: Float32Array): Float64Array => {
     return out;
 };
 
-/** Writes a vertex's distance along the line into the segment that ends there and the one that starts there. */
+/** Writes a vertex's distance along the line into the segments it joins. */
 export const setDistance = (
     array: InterleavedBufferAttribute["data"]["array"],
     vertex: number,
@@ -102,5 +101,5 @@ export const setDistance = (
     if (vertex < SAMPLES) array[2 * vertex] = distance;
 };
 
-/** The dashes and gaps along a ghost line, so an orbit has this many of each. */
+/** Dashes, and as many gaps, along a ghost line. */
 export const GHOST_DASHES = 160;

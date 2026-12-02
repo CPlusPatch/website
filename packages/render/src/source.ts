@@ -2,7 +2,7 @@ import type { State } from "@cpluspatch/orbit";
 import type { Body, Scenario, Snapshot, System } from "@cpluspatch/sim";
 import type { Clock } from "./clock.ts";
 
-/** What a `SceneSource` tells its listeners. The view reads the first three; `Scene` sends all. */
+/** What a `SceneSource` tells its listeners. The view reads the first three. */
 export type SceneEvent =
     | { type: "focus"; id: string }
     | { type: "selection"; id: string | null }
@@ -11,7 +11,7 @@ export type SceneEvent =
     | { type: "bodies"; added: string[]; removed: string[] }
     | { type: "scenario" };
 
-/** The scenario, clock, focus and selection that the view draws. Orrery's `Scene` fits it. */
+/** What the view draws. Orrery's `Scene` fits it. */
 export type SceneSource = {
     readonly scenario: Scenario;
     /** The bodies with every parent before its children. */
@@ -21,8 +21,6 @@ export type SceneSource = {
     readonly focused: string;
     readonly selected: string | null;
     snapshot(): Snapshot;
-    /** The state of every body at the clock's time. */
     states(): Map<string, State>;
-    /** Calls `fn` on every change. Returns a function that stops it. */
     on(fn: (event: SceneEvent) => void): () => void;
 };

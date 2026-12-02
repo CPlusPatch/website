@@ -5,7 +5,6 @@ import Row from "./Row.svelte";
 
 type Props = {
     bodies: readonly Body[];
-    /** The bodies that match `query`. */
     hits: readonly Body[];
     query: string;
     active: string | null;
@@ -13,11 +12,9 @@ type Props = {
     /** False until the panel has been opened once, as the lists start empty. */
     built: boolean;
     searching: boolean;
-    /** True while the list holds an option. */
     listed: boolean;
     range: (id: string) => string;
     results?: HTMLElement;
-    /** Fades the foot of a scrolling list while more rows are below. */
     more: Attachment<HTMLElement>;
     onpick: (id: string, andFocus: boolean) => void;
 };

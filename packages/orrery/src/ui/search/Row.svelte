@@ -20,7 +20,6 @@ type Props = {
     chevron?: boolean;
     /** Makes the row two lines, with the match in this query in bold. */
     query?: string;
-    /** The body is the picked one. */
     picked: boolean;
     range: string;
     onrow: (event: MouseEvent) => void;
@@ -48,7 +47,7 @@ const parent = $derived(
     bodies.find((candidate) => candidate.id === body.orbit?.parent),
 );
 const [before, match, after] = $derived(marked(body.name, query ?? ""));
-// The left column is too narrow for both, and its Spacecraft heading says what they are.
+// Too narrow for both: the Spacecraft heading says what they are.
 const style = $derived(styleOf(body));
 const bodyRole = $derived(style.craft ? roleOf(body) : "other");
 const role = $derived(
@@ -73,7 +72,7 @@ const opens = $derived(
     <span class="orrery__search-name">{before}{#if match}<b>{match}</b>{/if}{after}</span>
 {/snippet}
 
-<!-- The combobox input owns the keyboard, so the row needs neither a key handler nor a tab stop. -->
+<!-- The combobox input owns the keys, so the row needs no key handler. -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_interactive_supports_focus -->
 <!-- biome-ignore lint/a11y/useFocusableInteractive: the combobox input owns focus -->
 <!-- biome-ignore lint/a11y/useKeyWithClickEvents: the combobox input owns the keyboard -->

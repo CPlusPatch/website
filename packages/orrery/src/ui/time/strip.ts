@@ -4,7 +4,6 @@ import { EVENTS, type Hit } from "./draw.ts";
 /** The drag distance in px that makes a press a scrub and not a click. */
 export const DRAG_PX = 3;
 
-/** The time after dragging the strip `dx` px from `t`. */
 export const scrubTime = (
     t: number,
     dx: number,
@@ -12,7 +11,6 @@ export const scrubTime = (
     half: number,
 ): number => clampT(t + (dx / width) * 2 * half);
 
-/** The time under `px`, with `t` in the middle of a strip `width` px wide. */
 export const hoverTime = (
     t: number,
     px: number,
@@ -20,7 +18,6 @@ export const hoverTime = (
     half: number,
 ): number => clampT(t + ((px - width / 2) / width) * 2 * half);
 
-/** How far the Now mark is from the middle of the strip, in px. */
 export const nowOffsetPx = (
     nowT: number,
     t: number,
@@ -28,7 +25,7 @@ export const nowOffsetPx = (
     half: number,
 ): number => Math.round(((nowT - t) * width) / (2 * half));
 
-/** The saved scenario or apsis mark at `px`, if the pointer is in the events row. */
+/** The saved scenario or apsis mark at `px`, if it's in the events row. */
 export const flagAt = (
     hits: Hit[],
     px: number,
@@ -40,7 +37,7 @@ export const flagAt = (
         ? hits.find(({ from, to }) => px >= from - 2 && px <= to + 2)
         : undefined;
 
-/** The tip's left edge relative to `origin`, centred on `px` and kept inside the viewport. */
+/** The tip's left edge from `origin`, centred on `px`, kept in the viewport. */
 export const tipLeft = (
     origin: number,
     px: number,
@@ -50,7 +47,7 @@ export const tipLeft = (
     Math.min(viewport - 4 - tipWidth, Math.max(4, origin + px - tipWidth / 2)) -
     origin;
 
-/** How far a key moves the clock in seconds, or undefined for a key that doesn't. */
+/** How far a key moves the clock in seconds, or undefined for other keys. */
 export const keyStep = (key: string, half: number): number | undefined => {
     const tick = half / 60;
 

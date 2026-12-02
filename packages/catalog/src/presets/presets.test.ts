@@ -4,7 +4,6 @@ import { assert, assertEquals } from "@std/assert";
 import { PRESETS } from "./index.ts";
 import { PRESET_NAMES } from "./names.ts";
 
-// The bodies that had a rotation model before rotation became data.
 const WITH_ROTATION = [
     "sun",
     "mercury",

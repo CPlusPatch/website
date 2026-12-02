@@ -4,7 +4,6 @@ import { isOrbiting, type Readouts, readouts, statesAt } from "@cpluspatch/sim";
 import type { DocumentStore } from "../../state/document.svelte.ts";
 import { draftPlate, livePlate, type PlateData } from "./plate.ts";
 
-/** What the headline and the plate show, as of the last refresh. */
 export type Live = {
     current: Readouts | null;
     unit: AUnit | null;
@@ -13,10 +12,8 @@ export type Live = {
     t: number;
 };
 
-/** An open form that draws its draft in the plate. */
 export type DraftForm = { elements(): Elements | null; mu: number };
 
-/** What the card shows of body `id` at time `t`. */
 export const liveAt = (
     documents: Pick<DocumentStore, "doc" | "system" | "colorOf">,
     id: string,
@@ -48,7 +45,7 @@ export const liveAt = (
             unit,
         };
 
-        // A form draws its draft, without the times, as they'd be of the saved orbit.
+        // A form draws its draft without times, as they'd be of the saved orbit.
         const draft = form?.elements();
         if (form && draft) {
             plate = draftPlate(draft, form.mu, t, drawn);

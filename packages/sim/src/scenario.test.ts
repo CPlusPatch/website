@@ -58,7 +58,6 @@ const secular = {
     argpRate: 2e-8,
 };
 
-/** The tiny scenario as a version 1 or 2 file wrote it, with a kind and no tags. */
 const legacy = (version: 1 | 2): Record<string, unknown> => {
     const { bodies, ...rest } = structuredClone(valid);
 
@@ -81,7 +80,6 @@ const legacyBody = (scenario: Record<string, unknown>, index: number) =>
         unknown
     >;
 
-/** Applies `change` to a clone of the tiny scenario and returns the validation errors. */
 const at = <T>(items: readonly T[], index: number): T => {
     const item = items[index];
 
@@ -1011,7 +1009,6 @@ Deno.test("sorting puts every body after its parent", () => {
     }
 });
 
-/** The tiny scenario as a version 2 file, with `precession` on the planet. */
 const withPrecession = (precession: unknown) => {
     const scenario = legacy(2);
 
@@ -1026,7 +1023,6 @@ const rates = {
     argpRate: 2e-8,
 };
 
-/** The tiny scenario with `perturbations` on the planet. */
 const withPerturbations = (perturbations: unknown): Record<string, unknown> => {
     const scenario = structuredClone(valid) as Record<string, unknown>;
 
@@ -1191,7 +1187,6 @@ const iau: Rotation = {
     ],
 };
 
-/** The tiny scenario with `rotation` on the planet. */
 const withRotation = (rotation: unknown): Record<string, unknown> => {
     const scenario = structuredClone(valid) as Record<string, unknown>;
 
@@ -1508,7 +1503,6 @@ Deno.test("a second j2 perturbation is rejected", () => {
 
 const GRAVITY = { j2: 1.08e-3, radius: 6.4e6 };
 
-/** The tiny scenario with `gravity` on the planet. */
 const withGravity = (gravity: unknown): Record<string, unknown> => {
     const scenario = structuredClone(valid) as Record<string, unknown>;
 
@@ -1566,7 +1560,6 @@ Deno.test("gravity with a bad j2 or radius is rejected", () => {
     ]);
 });
 
-/** The tiny scenario with `lifetime` on the body at `index`. */
 const withLifetime = (
     lifetime: unknown,
     index = 1,
@@ -1635,7 +1628,6 @@ Deno.test("a lifetime on the root is rejected", () => {
     ]);
 });
 
-/** The tiny scenario with a moon on a j2 perturbation around the planet. */
 const withJ2Moon = (
     planet: Record<string, unknown>,
 ): Record<string, unknown> => {

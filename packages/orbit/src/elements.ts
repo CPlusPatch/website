@@ -3,12 +3,10 @@ import { meanAnomalyAt, meanMotion, wrapAngle } from "./kepler.ts";
 import type { Vec3 } from "./vec.ts";
 import { cross, dot, length, normalize, scale, sub } from "./vec.ts";
 
-/** The elements of a state, or why there are none. */
 export type ElementsResult =
     | { ok: true; elements: Elements }
     | { ok: false; reason: "escape" | "degenerate" };
 
-/** Converts a state at time `t` to elements with that epoch. */
 export const elementsFromState = (
     r: Vec3,
     v: Vec3,
@@ -40,7 +38,7 @@ export const elementsFromState = (
     const a = -mu / (2 * energy);
     const i = Math.atan2(Math.hypot(h.x, h.y), h.z);
 
-    // The node vector is zero on an equatorial orbit, so the node is taken as +x.
+    // The node vector is zero on an equatorial orbit, so take the node as +x.
     const node = { x: -h.y, y: h.x, z: 0 };
     const equatorial = length(node) / hLen < 1e-9;
     const circular = e < 1e-9;
@@ -72,14 +70,12 @@ export const elementsFromState = (
     };
 };
 
-/** The same orbit with its epoch moved to `t`. */
 export const reepoch = (el: Elements, mu: number, t: number): Elements => ({
     ...el,
     m0: meanAnomalyAt(el, mu, t),
     epoch: t,
 });
 
-/** The next time after `t` the orbit reaches periapsis or apoapsis. */
 export const nextApsisTime = (
     el: Elements,
     mu: number,

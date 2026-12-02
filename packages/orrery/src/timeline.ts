@@ -10,7 +10,6 @@ import {
 } from "@cpluspatch/render";
 import type { Readouts } from "@cpluspatch/sim";
 
-/** What a labelled tick shows: a time with seconds, a time of day, a day, a month or a year. */
 export type TickKind = "seconds" | "time" | "day" | "month" | "year";
 
 /** The first and last time the date editor accepts, in seconds since J2000. */
@@ -28,7 +27,6 @@ const UNIX_AT_J2000 = j2000sToUnixMs(0) / 1000;
 
 const DAY = 86400;
 
-/** Steps in seconds. */
 const STEPS = [
     1,
     5,
@@ -46,13 +44,11 @@ const STEPS = [
     ...[1, 2, 5, 10, 20].map((d) => d * DAY), // days
 ];
 
-/** The step in months, tried in order. */
 const MONTH_STEPS = [1, 3, 6, 12, 24, 60, 120, 240, 600];
 
 /** The window's half-width in the live view, in seconds: 60 days. */
 const LIVE_HALF = 60 * DAY;
 
-/** Half the window in seconds: 60 ticks of the rate, and at least 60 days when live. */
 export const windowHalf = (rate: number, live: boolean): number =>
     Math.max(live ? LIVE_HALF : 0, 60 * Math.abs(rate));
 
@@ -73,10 +69,6 @@ export const windowLabel = (rate: number, live: boolean): string => {
     return `±60 ${WINDOW_UNITS[k]}`;
 };
 
-/**
- * The left edge of the Now flag in px: centred on `nowX` and kept inside the strip. Returns null if
- * the flag would overlap the date tag and `gap`, so Go live stays in its slot.
- */
 export const nowFlagLeft = (
     nowX: number,
     flagWidth: number,
@@ -96,7 +88,6 @@ export const nowFlagLeft = (
     return clash ? null : left;
 };
 
-/** `t`, kept inside the years the date editor accepts. */
 export const clampT = (t: number): number =>
     Math.min(MAX_T, Math.max(MIN_T, t));
 
@@ -104,10 +95,6 @@ export const clampT = (t: number): number =>
 const firstOfMonth = (year: number, month: number): number =>
     new Date(0).setUTCFullYear(year, month, 1) / 1000 - UNIX_AT_J2000;
 
-/**
- * The tick times in `[lo, hi]` (seconds since J2000) on the finest step that gives at most
- * `maxCount` of them. Fixed steps start at UTC midnight, longer ones on the 1st of a month.
- */
 export const ticks = (
     lo: number,
     hi: number,
@@ -169,7 +156,6 @@ const shortMonth = (mo: number): string => {
     return name.slice(0, 3);
 };
 
-/** `HH:MM:SS`, `HH:MM`, `Jan 19`, `Mar` (the year on January) or `YYYY`, in UTC. */
 export const tickLabel = (t: number, kind: TickKind): string => {
     const { y, mo, d, h, mi, s } = toParts(t);
 
@@ -181,7 +167,6 @@ export const tickLabel = (t: number, kind: TickKind): string => {
     return year(y);
 };
 
-/** The date at `t` for the hover tip and the slider's value text, to the second in a narrow window. */
 export const tipText = (t: number, half: number): string => {
     const { y, mo, d, h, mi, s } = toParts(t);
     const time = `${pad(h)}:${pad(mi)}${half < 43200 ? `:${pad(s)}` : ""}`;
@@ -189,7 +174,6 @@ export const tipText = (t: number, half: number): string => {
     return `${d} ${shortMonth(mo)} ${year(y)} ${time} UTC`;
 };
 
-/** Whether `[from, to]`, with `gap` either side, is clear of every range in `taken`. */
 export const isFree = (
     taken: [number, number][],
     from: number,
@@ -197,13 +181,8 @@ export const isFree = (
     gap: number,
 ): boolean => taken.every(([a, b]) => to + gap <= a || from - gap >= b);
 
-/** The width in px of the fade at each end of the strip, from `styles/timeline.css`. */
 export const FADE_PX = 24;
 
-/**
- * The first of the label `candidates` (left edges in px) whose `width` fits in `[min, max]` and
- * clear of every range in `taken`, or null.
- */
 export const labelLeft = (
     candidates: number[],
     width: number,
@@ -218,16 +197,13 @@ export const labelLeft = (
             isFree(taken, from, from + width, 0),
     ) ?? null;
 
-/** A periapsis or apoapsis mark on the strip, and whether it carries its label. */
 export type ApsisMark = { name: "Ap" | "Pe"; t: number; labelled: boolean };
 
 /** The spacing in px between marks that gives each a label. */
 const LABELLED_PX = 30;
 
-/** The spacing in px below which marks are thinned out. */
 const MARK_PX = 12;
 
-/** The times in `[lo, hi]` that fall on every `every`th orbit, counted from J2000. */
 const orbitTimes = (
     anchor: number,
     period: number,
@@ -235,7 +211,8 @@ const orbitTimes = (
     hi: number,
     every: number,
 ): number[] => {
-    // The phase doesn't change with the clock, so orbit k keeps its time and its place in the count.
+    // The phase doesn't change with the clock, so orbit k keeps its time and
+    // its place in the count.
     const phase = ((anchor % period) + period) % period;
     const first = Math.ceil(Math.ceil((lo - phase) / period) / every) * every;
     const out: number[] = [];
@@ -247,10 +224,6 @@ const orbitTimes = (
     return out;
 };
 
-/**
- * The apsides in `[lo, hi]` at `perSecond` px per second, or none for no orbit or an open one. Wide
- * apart they have labels, closer they're squares, and closer still only every Nth periapsis shows.
- */
 export const apsisMarks = (
     readout: Pick<
         Readouts,

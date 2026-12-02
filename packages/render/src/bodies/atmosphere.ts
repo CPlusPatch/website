@@ -15,19 +15,19 @@ import {
 import { type Atmosphere, shellFor } from "./atmospheres.ts";
 import type { Extra } from "./patches.ts";
 
-/** A tuning knob: scales the whole glow. */
+/** Scales the whole glow. */
 const STRENGTH = 1;
 
-/** A tuning knob: the power of the fade from the limb out to the shell top. */
+/** The power of the fade from the limb out to the shell top. */
 const GLOW_FALLOFF = 2.5;
 
-/** A tuning knob: how tight the rim is over the disc. */
+/** How tight the rim is over the disc. */
 const RIM_POWER = 5;
 
-/** A tuning knob: the extra glow when the Sun is behind the body. */
+/** Extra glow when the Sun is behind the body. */
 const FORWARD = 3;
 
-/** A tuning knob: the most the backlight adds, as a share of the way from the glow to 1. */
+/** The most the backlight adds, as a share of the way from the glow to 1. */
 const BACKLIT_MAX = 0.4;
 
 /** After cloud shells, which draw at 0, and before rings, at 1. */
@@ -129,8 +129,7 @@ void main() {
 `;
 
 /**
- * An atmosphere for `sphere`, drawn as a shell around it. Null for a body that has none. The
- * shell is shown once the maps are asked for, so a body without maps has no atmosphere.
+ * The shell around `sphere`, or null for a body with no atmosphere or maps.
  */
 export const atmosphereExtra = (
     model: Atmosphere | undefined,
@@ -189,7 +188,6 @@ export const atmosphereExtra = (
             uniforms.uSun.value.copy(light.position).sub(center).normalize();
         }
 
-        // In body radii, the shell's frame.
         offset.copy(camera.position).sub(center).divideScalar(sphere.scale.x);
         uniforms.uCamera.value.copy(offset);
         const inside = offset.lengthSq() < atmosphere.top ** 2;

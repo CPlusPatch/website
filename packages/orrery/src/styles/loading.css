@@ -5,7 +5,6 @@
         z-index: 5;
         inset: 0;
         display: grid;
-        /* Fixed, so the bar doesn't move as the text changes. Fits the longest stage. */
         grid-template-columns: min(16rem, 100%);
         place-content: center;
         gap: var(--space-sm);

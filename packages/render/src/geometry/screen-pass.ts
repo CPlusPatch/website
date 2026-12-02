@@ -1,9 +1,6 @@
 /**
+ * Per-update screen passes: `orbitSizes`, `layoutBodies`, `settleLabels`.
  * @module
- * What each body shows on screen in one update, as three passes: `orbitSizes` for what
- * folds, `layoutBodies` for where each body is and how it's drawn, and `settleLabels` for
- * which labels, markers and picks survive.
- * The caller restyles the labels between the first two, since the "+N" count changes their size.
  */
 
 import type { Vec3 } from "@cpluspatch/orbit";
@@ -37,32 +34,28 @@ import {
 /** The projected radius in px from which a sphere replaces the marker. */
 export const SPHERE_MIN_PX = 4;
 
-/** The projected radius in px from which a model replaces the marker, since smaller it's a few dark pixels. */
+/** The projected radius in px from which a model replaces the marker. */
 export const MODEL_MIN_PX = 12;
 
-/** The ms a label keeps a new placement, so a fast moon doesn't blink as it passes other labels. */
+/** The ms a label keeps a new placement, so a fast moon doesn't blink. */
 export const LABEL_HOLD_MS = 500;
 
-/** What a pass needs to know of a body. */
 export type ScreenBody = {
     id: string;
     parent: string | null;
     style: TagStyle;
     mu: number;
-    /** The radius in m. */
+    /** In m. */
     radius: number;
-    /** The semi-major axis in m, or null for the root. */
+    /** In m, or null for the root. */
     a: number | null;
-    /** Whether it has a model, which replaces its sphere from `MODEL_MIN_PX`. */
+    /** Whether it has a model, shown from `MODEL_MIN_PX`. */
     model: boolean;
-    /** The marker's size in px. */
     markerPx: number;
 };
 
-/** A viewport's size in px. */
 export type Viewport = { width: number; height: number };
 
-/** The disc of the selected body on screen, in px from the canvas's top left. */
 export type Disc = { id: string; x: number; y: number; radiusPx: number };
 
 const distance = (a: Vec3, b: Vec3): number => {
@@ -73,13 +66,12 @@ const distance = (a: Vec3, b: Vec3): number => {
     return Math.sqrt(dx * dx + dy * dy + dz * dz);
 };
 
-/** Whether a body is labelled big: its style says so, or it's the focus. */
 export const isMajor = (
     body: Pick<ScreenBody, "id" | "style">,
     focus: string,
 ): boolean => body.style.major || body.id === focus;
 
-/** The "+N" text of a label: empty with nothing hidden, the names when hovered, else the count. */
+/** The "+N" text of a label: empty, the names on hover, else the count. */
 export const countText = (
     hidden: readonly string[],
     names: ReadonlyMap<string, string>,
@@ -91,7 +83,7 @@ export const countText = (
           ? `+ ${hidden.map((id) => names.get(id)).join(", ")}`
           : `+${hidden.length}`;
 
-/** The placements that changed less than `LABEL_HOLD_MS` before `now`, which stay as they are. */
+/** Placements changed within `LABEL_HOLD_MS` of `now`, kept as they are. */
 export const heldPlacements = (
     placements: ReadonlyMap<string, Placement>,
     changed: ReadonlyMap<string, number>,
@@ -108,20 +100,13 @@ export const heldPlacements = (
     return held;
 };
 
-/** What the orbits' sizes on screen decide. */
 export type OrbitSizes = {
-    /** Each orbit's semi-major axis in px, by body id. */
     orbitPx: Map<string, number>;
-    /** The ids folded into each parent, by parent id. */
     folds: Map<string, string[]>;
-    /** Every folded id. */
     folded: Set<string>;
 };
 
-/**
- * The size of each orbit on screen and the bodies it folds, except those in `keep`.
- * `positions` are in km from the view's origin.
- */
+/** The size of each orbit on screen and the bodies it folds, except `keep`. */
 export const orbitSizes = (
     bodies: readonly ScreenBody[],
     positions: ReadonlyMap<string, Vec3>,
@@ -161,26 +146,20 @@ export const orbitSizes = (
     return { orbitPx, folds, folded: new Set([...folds.values()].flat()) };
 };
 
-/** Where a body is and how it's drawn. */
 export type BodyLayout = {
-    /** The distance from the camera in km. */
+    /** In km. */
     depth: number;
     radiusPx: number;
-    /** Whether it's a sphere or model, and not a marker. */
     big: boolean;
     /** Whether the sphere is so close it needs the fine geometry. */
     fine: boolean;
     /** The world diameter of the corona in km. */
     coronaDiameter: number;
-    /** The px from the label's anchor to its box. */
     offset: number;
-    /** Where it is on screen, or null behind the camera. */
     screen: { x: number; y: number } | null;
 };
 
-/** The bodies laid out, and what `settleLabels` works from. */
 export type Layout = {
-    /** The bodies in the pass, by id, in input order. */
     bodies: Map<string, BodyLayout>;
     anchors: Anchor[];
     spheres: Sphere[];
@@ -188,16 +167,14 @@ export type Layout = {
     markers: MarkerPoint[];
     dots: Dot[];
     picks: PickPoint[];
-    /** The selected body's disc, or null when it isn't drawn big or is behind the camera. */
+    /** The selected disc, or null when small or behind the camera. */
     drawn: Disc | null;
 };
 
-/** What `layoutBodies` reads. */
 export type LayoutInput = {
     bodies: readonly ScreenBody[];
-    /** Positions in km from the view's origin. Bodies without one are left out. */
+    /** Positions in km from the view's origin. Bodies without one are out. */
     positions: ReadonlyMap<string, Vec3>;
-    /** From `orbitSizes`. */
     sizes: OrbitSizes;
     /** The label's size in px by body id, measured after the restyle. */
     text: ReadonlyMap<string, { width: number; height: number }>;
@@ -208,11 +185,10 @@ export type LayoutInput = {
     selected: string | null;
     hovered: string | null;
     keep: ReadonlySet<string>;
-    /** The point on screen in px and in camera space, or null when it's behind the camera. */
+    /** The screen point in px and camera space, or null behind the camera. */
     project: (position: Vec3) => { x: number; y: number; view: Vec3 } | null;
 };
 
-/** Lays out every body that has a position and isn't folded. */
 export const layoutBodies = (input: LayoutInput): Layout => {
     const { positions, sizes, text, camera, fov, viewport, project } = input;
     const { focus, selected, hovered, keep } = input;
@@ -227,7 +203,7 @@ export const layoutBodies = (input: LayoutInput): Layout => {
         drawn: null,
     };
 
-    // The picked orbit's readouts show from the same size as `readouts.ts` uses.
+    // Readouts show from the same size as `readouts.ts`.
     const pickedPx = selected ? sizes.orbitPx.get(selected) : undefined;
     const readoutRoom =
         pickedPx !== undefined &&
@@ -247,7 +223,6 @@ export const layoutBodies = (input: LayoutInput): Layout => {
         );
         const big = radiusPx >= (body.model ? MODEL_MIN_PX : SPHERE_MIN_PX);
         const markerRadius = body.markerPx / 2;
-        // Pushes the label from the disc's or marker's centre to its edge.
         const offset =
             LABEL_ANCHOR_GAP_PX + Math.round(big ? radiusPx : markerRadius);
         const projected = project(position);
@@ -319,7 +294,6 @@ export const layoutBodies = (input: LayoutInput): Layout => {
     return layout;
 };
 
-/** What `settleLabels` reads. */
 export type SettleInput = {
     /** Every body, including those that are folded or have no position. */
     bodies: readonly ScreenBody[];
@@ -329,49 +303,35 @@ export type SettleInput = {
     selected: string | null;
     hovered: string | null;
     keep: ReadonlySet<string>;
-    /** From `orbitSizes`. */
     folded: ReadonlySet<string>;
     /** Whether bare mode hides the icon markers. */
     bare: boolean;
     /** The last update's placements, to find which changed. */
     previous: ReadonlyMap<string, Placement>;
-    /** From `heldPlacements`. */
     held: ReadonlyMap<string, Placement>;
-    /** The side each label is drawn on. */
     sides: ReadonlyMap<string, Placement>;
-    /** Rects labels keep out of. */
     blocked: readonly Rect[];
 };
 
-/** What each laid out body shows after the labels settled. */
 export type Shown = {
-    /** Whether its marker shows. */
     marker: boolean;
-    /** Whether its corona shows. */
     corona: boolean;
 };
 
-/** What the labels settling decides. */
 export type Settled = {
-    /** Every body's placement. Bodies not in it have none. */
     placements: Map<string, Placement>;
-    /** The ids whose placement differs from `previous`. */
     changed: string[];
-    /** The moons and craft whose labels are hidden, so their markers would show unnamed. */
+    /** Moons and craft with hidden labels, which would show unnamed. */
     unnamed: Set<string>;
     /** The ids of `unnamed` by parent id, for the "+N" counts. */
     culled: Map<string, string[]>;
-    /** The icon markers that bare mode hides. */
     bareHidden: Set<string>;
-    /** The boxes of the shown labels. */
     placed: Map<string, Rect>;
-    /** What shows of each body in `layout.bodies`. */
     shown: Map<string, Shown>;
-    /** The picks of the bodies that show. */
     picks: PickPoint[];
 };
 
-/** Places the labels and hides the markers and picks of bodies that are behind a sphere, covered or unnamed. */
+/** Places labels and hides markers and picks that are covered or unnamed. */
 export const settleLabels = (input: SettleInput): Settled => {
     const { bodies, layout, viewport, focus, selected, hovered, keep } = input;
     const behind = hiddenBehindSpheres(layout.anchors, layout.spheres, keep);
@@ -393,7 +353,6 @@ export const settleLabels = (input: SettleInput): Settled => {
         }
     }
 
-    // A moon or craft with no label would show as an unnamed marker.
     const unnamed = new Set<string>();
     for (const { id, style } of bodies) {
         if (

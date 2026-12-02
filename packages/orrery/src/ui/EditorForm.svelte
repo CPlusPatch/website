@@ -5,13 +5,9 @@ import type { Attachment } from "svelte/attachments";
 import { on } from "svelte/events";
 
 type Props = {
-    /** The form's id, which the Apply button in the foot submits. */
     id: string;
-    /** Puts the fields two to a row. */
     pairs?: boolean;
-    /** The element the Cancel and Apply row moves to, as its last child. */
     footTarget: HTMLElement;
-    /** The text of the submit button. */
     applyLabel?: string;
     applyDisabled?: boolean;
     /** Called on Apply, or Enter in a field. */
@@ -32,7 +28,8 @@ const {
     children,
 }: Props = $props();
 
-// Native listeners, as the shortcuts handler on the document would see a delegated one too late.
+// Native listeners, as the shortcuts handler on the document would see a
+// delegated one too late.
 const cancelOnEscape = (node: HTMLElement) =>
     on(node, "keydown", (event) => {
         if (event.key !== "Escape") return;

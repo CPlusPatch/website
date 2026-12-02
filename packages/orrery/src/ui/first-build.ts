@@ -1,21 +1,15 @@
-/**
- * @module
- * The first build of the view, which falls back to the solar system when the scenario can't be drawn.
- */
-
 import { solarSystem } from "@cpluspatch/catalog";
 import type { View } from "@cpluspatch/render";
 import { documentOf } from "@cpluspatch/sim";
 import { type Source, startTime } from "../persistence.ts";
 import type { Scene } from "../state/scene.ts";
 
-/** The view, or `null` if WebGL isn't available, and whether the solar system replaced the scenario. */
 export type FirstBuild = { view: View | null; fellBack: boolean };
 
 /**
- * Calls `build`. If it throws on a scenario other than the solar system, loads the solar system
- * and builds again, and `onFallback` gets the notice to show once that draws.
- * A throw from the second build, or from the solar system's, goes to the caller.
+ * Calls `build`. If a scenario other than the solar system throws, builds the
+ * solar system and passes `onFallback` the notice. Other throws go to the
+ * caller.
  */
 export const buildFirst = (
     scene: Pick<Scene, "scenario" | "load">,

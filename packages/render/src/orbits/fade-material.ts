@@ -3,7 +3,7 @@ import type { LineMaterial } from "three/addons/lines/LineMaterial.js";
 
 /** The uniforms that fade a line by its depth and its size on screen. */
 export type LineFade = {
-    /** The view-space z of the orbit's parent, which is negative in front of the camera. */
+    /** View-space z of the parent, negative in front of the camera. */
     parentDepth: { value: number };
     /** The farthest the orbit reaches from its parent, in scene units. */
     reach: { value: number };
@@ -15,7 +15,7 @@ export type LineFade = {
 
 const CACHE_KEY = "orbit-fade";
 
-/** Makes `material` fade toward `ground` on the far side of its orbit and with `fade`. */
+/** Makes `material` fade toward `ground` on the far side of its orbit. */
 export const fadeLineMaterial = (material: LineMaterial): LineFade => {
     const uniforms: LineFade = {
         parentDepth: { value: 0 },
@@ -54,7 +54,7 @@ export const fadeLineMaterial = (material: LineMaterial): LineFade => {
             gl_FragColor = vec4( diffuseColor.rgb, alpha );`,
             );
     };
-    // The patched materials share one program, which unpatched lines mustn't reuse.
+    // Patched materials share one program, which unpatched lines mustn't reuse.
     material.customProgramCacheKey = () => CACHE_KEY;
 
     return uniforms;

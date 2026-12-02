@@ -21,7 +21,6 @@ export type Document = {
     timeline: TimelineEvent[];
 };
 
-/** A document with `scenario` and no events. */
 export const documentOf = (scenario: Scenario): Document => ({
     scenario,
     timeline: [],

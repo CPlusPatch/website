@@ -10,7 +10,6 @@ export type BodyPatch = Partial<
     Pick<Body, "name" | "tags" | "mass" | "appearance" | "preset">
 >;
 
-/** One edit to a document. */
 export type Command =
     | { type: "add-body"; body: Body }
     /** Removes the body and every body that orbits it. */
@@ -31,7 +30,7 @@ const PATCH_KEYS = ["name", "tags", "mass", "appearance", "preset"] as const;
 
 const fail = (...errors: string[]): DocumentResult => ({ ok: false, errors });
 
-/** `doc`'s scenario with `timeline` checked against it. The scenario is already valid, so it's kept as it is. */
+/** `doc`'s scenario with `timeline` checked against it. */
 export const withTimeline = (
     scenario: Scenario,
     timeline: unknown,
@@ -44,7 +43,7 @@ export const withTimeline = (
         : fail(...events.errors);
 };
 
-/** Validates `scenario` and `timeline`, since every change has to leave a document the loader would accept. */
+/** Validates the result, so every change leaves a document the loader accepts. */
 const finish = (
     scenario: Scenario,
     timeline: unknown,

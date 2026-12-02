@@ -1,19 +1,12 @@
-/**
- * @module
- * The satellite snapshot: its packed file format and the loader for the bundled file.
- */
-
 import {
     type Catalogue,
     SATELLITE_GROUPS,
     type SatelliteGroup,
 } from "@cpluspatch/sim";
 
-/** A satellite as the encoder takes it: angles in radians, mean motion in rad/s. */
 export type CatalogueEntry = {
     name: string;
     group: SatelliteGroup;
-    /** Unix ms. */
     epoch: number;
     meanMotion: number;
     eccentricity: number;
@@ -28,7 +21,7 @@ const VERSION = 1;
 const HEADER_BYTES = 20;
 const FIELDS = 7;
 
-/** Packs `entries` in order. The same entries always give the same bytes. */
+/** Packs `entries` in order, so equal entries give equal bytes. */
 export const encodeCatalogue = (entries: CatalogueEntry[]): Uint8Array => {
     if (entries.some((entry) => entry.name.includes("\n"))) {
         throw new Error("A satellite name can't contain a newline.");
@@ -112,7 +105,7 @@ export const decodeCatalogue = (bytes: Uint8Array): Catalogue => {
     return { epoch: view.getFloat64(8, true), names, groups, elements };
 };
 
-/** Fetches and decodes the bundled satellite file. Rejects if `signal` aborts or the fetch fails. */
+/** Fetches and decodes the bundled file. Rejects if `signal` aborts. */
 export const loadSatellites = async (
     signal: AbortSignal,
 ): Promise<Catalogue> => {

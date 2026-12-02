@@ -36,7 +36,6 @@ Deno.test("dragging the apoapsis moves it and keeps the periapsis", () => {
 Deno.test("the periapsis dragged past the apoapsis swaps them", () => {
     const { a, e, swapped } = dragApsis("pe", SHAPE, 0.5 * AU, FLOOR);
 
-    // The dragged apsis is at 1.4 AU now and the other stays at 1.1 AU.
     assertAlmostEquals(a * (1 - e), AP, 1);
     assertAlmostEquals(a * (1 + e), 1.4 * AU, 1);
     assertEquals(swapped, true);

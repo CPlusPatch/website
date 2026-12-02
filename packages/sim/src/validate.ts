@@ -29,7 +29,6 @@ export const finite = (
     return false;
 };
 
-/** Checks a unit vector at `path` and returns it, or null after pushing errors. */
 export const validatePole = (
     path: string,
     pole: unknown,
@@ -59,7 +58,7 @@ export const validatePole = (
         return null;
     }
 
-    // A pole that's already unit to rounding is kept, so a saved scenario loads back unchanged.
+    // A pole that's unit to rounding is kept, so a saved file reloads as is.
     return Math.abs(len - 1) < 1e-12
         ? v
         : { x: v.x / len, y: v.y / len, z: v.z / len };

@@ -43,7 +43,6 @@ const cells = $derived<[string, string][]>([
 </div>
 
 <style>
-/* The numbers that matter most, above the scroll area. */
 .orrery__inspector-headline {
     flex: none;
     padding: var(--space-sm) var(--orrery-pad);

@@ -81,7 +81,6 @@ const satellite = (color?: string, a = 7e6): Body => ({
     ...body("sat", "spacecraft", color === undefined ? {} : { color }),
     orbit: {
         parent: "host",
-        // 7,000 km and circular: low Earth orbit.
         elements: { a, e: 0, i: 0, raan: 0, argp: 0, m0: 0, epoch: 0 },
     },
 });

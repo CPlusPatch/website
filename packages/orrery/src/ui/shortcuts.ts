@@ -5,8 +5,7 @@ import type { Scene } from "../state/scene.ts";
 
 const TEXT = "input, select, textarea, [contenteditable], dialog";
 
-/** What the shortcuts call that isn't the scene's. */
-/** What the keyboard calls the key that undo takes with Z: Cmd on Apple devices, Ctrl elsewhere. */
+/** The key that undo takes with Z: Cmd on Apple devices, Ctrl elsewhere. */
 export const MOD_KEY = /Mac|iPhone|iPad/.test(navigator.userAgent)
     ? "Cmd"
     : "Ctrl";
@@ -20,16 +19,13 @@ export type ShortcutActions = {
     focusSatellite: () => boolean;
     goLive: () => void;
     openSearch: () => void;
-    /** Turns the chase camera on, or off if it's on. */
     toggleChase: () => void;
-    /** Hides the interface, or shows it if it's hidden. */
     toggleBare: () => void;
     toggleDate: () => void;
     undo: () => void;
     redo: () => void;
 };
 
-/** The unit the card shows for the selected body, or AU when it shows none. */
 const shownUnit = (scene: Scene): AUnit => {
     const id = scene.selected;
     const current = id
@@ -40,15 +36,7 @@ const shownUnit = (scene: Scene): AUnit => {
     return current ? aUnit(current.periapsisAltitude) : "AU";
 };
 
-/**
- * Binds Space, `[`, `]`, R, L and T to the clock of `scene`, and F and Escape to its selection,
- * or to the selected satellite when no body is selected.
- * U switches the distance `units`, C chases the focus, F1 hides the interface and `/` opens the
- * search.
- * Ctrl or Cmd with Z undoes, and with Shift (or Ctrl with Y) redoes, except in a text field, which
- * keeps its own undo.
- * Escape closes the keys card first. Returns a function that unbinds them.
- */
+/** Binds the keyboard shortcuts. Returns a function that unbinds them. */
 export const bindShortcuts = (
     scene: Scene,
     units: Units,
@@ -66,7 +54,8 @@ export const bindShortcuts = (
     }: ShortcutActions,
 ): (() => void) => {
     let spaceOnButton = false;
-    // Read when focus lands, since Chromium makes a mouse-focused button :focus-visible on keydown.
+    // Read when focus lands: Chromium makes a mouse-focused button
+    // :focus-visible on keydown.
     let keyboardFocus =
         document.activeElement?.matches(":focus-visible") ?? false;
 
@@ -110,7 +99,6 @@ export const bindShortcuts = (
         const element = target instanceof Element ? target : null;
 
         if (element?.closest(TEXT)) return;
-        // A keyboard-focused button clicks on Space. After a mouse click it doesn't get the key.
         const button = element?.closest("button") ?? null;
         if (event.key === " " && button && keyboardFocus) return;
 
@@ -121,8 +109,7 @@ export const bindShortcuts = (
         };
 
         if (event.key === "Escape") {
-            // Esc closes an open menu first. Manual popovers, like the
-            // scanlines layer, stay open and don't count.
+            // Esc closes an open menu first. Manual popovers don't count.
             if (
                 document.querySelector(
                     '[popover]:not([popover="manual"]):popover-open',

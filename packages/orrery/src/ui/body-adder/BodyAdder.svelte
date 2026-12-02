@@ -30,13 +30,9 @@ import OrbitFields from "./OrbitFields.svelte";
 import SelectRow from "./SelectRow.svelte";
 
 type Props = {
-    /** The distance unit of the semi-major axis, which its switch changes. */
     units: Units;
-    /** The text the Name field starts with. */
     name: string;
-    /** The element the Cancel and Add row moves to. */
     footTarget: HTMLElement;
-    /** Called when the form is cancelled. */
     done: () => void;
 };
 
@@ -72,7 +68,8 @@ let attempted = false;
 // A default follows the parent until the person sets it.
 let kindTouched = false;
 let aTouched = false;
-// A typed semi-major axis keeps its exact size across a unit switch, or the rounding would add up.
+// A typed semi-major axis keeps its exact size across a unit switch, or the
+// rounding would add up.
 let exact: ExactA | null = null;
 
 let nameInput = $state<HTMLInputElement>();
@@ -143,7 +140,6 @@ const showUnit = (next: AUnit) => {
         exact = { metres, text: typed };
     }
 
-    // The limits in the message are in the old unit.
     live();
 };
 
@@ -161,7 +157,8 @@ const onParent = (value: string) => {
     live();
 };
 
-// The units can change under the form through the switch of this field, or a shortcut.
+// The units can change under the form through the switch of this field, or a
+// shortcut.
 onMount(() =>
     units.subscribe(() => {
         const next = unitFor(parentOf());
@@ -169,13 +166,11 @@ onMount(() =>
     }),
 );
 
-/** Puts `next` in the Name field. */
 export const setName = (next: string) => {
     if (nameInput) nameInput.value = next.slice(0, NAME_MAX);
     live();
 };
 
-/** Moves the focus to the Name field. */
 export const focus = () => nameInput?.focus();
 
 const submit = () => {
@@ -195,7 +190,8 @@ const submit = () => {
     const { scenario } = documents.doc;
     const body = newBody(
         {
-            // Built-in ids stay reserved, since maps and spin are keyed on them.
+            // Built-in ids stay reserved, since maps and spin are keyed on
+            // them.
             id: slugId(
                 trimmed,
                 new Set(
@@ -215,7 +211,8 @@ const submit = () => {
         },
         view.now(),
     );
-    // Selecting the new body replaces the form with its card, so the root is found first.
+    // Selecting the new body replaces the form with its card, so the root is
+    // found first.
     const orrery = nameInput?.closest<HTMLElement>(".orrery");
 
     const result = documents.dispatch({ type: "add-body", body });

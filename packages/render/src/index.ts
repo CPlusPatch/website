@@ -1,6 +1,6 @@
 /**
+ * The three.js scene of the Orrery, and helpers it shares with the UI.
  * @module
- * The three.js scene of the Orrery, and the text and DOM helpers it shares with the UI.
  */
 
 export {

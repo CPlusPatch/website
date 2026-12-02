@@ -22,7 +22,7 @@ const announce = (text: string) => {
     if (live) live.textContent = text;
 };
 
-// The region is there from the start, so it finds the page's `.orrery` and starts the Orrery.
+// Starts the Orrery on the page's `.orrery` node.
 const start: Attachment<HTMLElement> = (node) => {
     const root = node.closest<HTMLElement>(".orrery");
     if (!root) throw new Error("The Orrery needs a .orrery element.");

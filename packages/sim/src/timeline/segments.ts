@@ -6,7 +6,7 @@ import { elementsAt, type Precession } from "../precession.ts";
 import type { Body, OrbitingBody } from "../scenario.ts";
 import { isOrbiting } from "../scenario.ts";
 
-/** One stretch of a body's orbit, covering `from <= t < to`. */
+/** A stretch of orbit covering `from <= t < to`. */
 export type Segment = {
     /** Seconds since J2000. `-Infinity` for the first segment. */
     from: number;
@@ -14,7 +14,6 @@ export type Segment = {
     to: number;
     /** The orbit at its epoch, before `precessions` turn it. */
     elements: Elements;
-    /** The perturbations resolved for `elements`, in order. */
     precessions: readonly Precession[];
 };
 
@@ -23,7 +22,7 @@ export const BURN_FAILURES = {
     degenerate: "the burn would leave no orbit to describe",
 };
 
-/** The burn that can't be applied: which one, on which body, and why. */
+/** The burn that can't be applied: which, on which body, and why. */
 export type BurnFailure = {
     bodyId: string;
     eventId: string;
@@ -36,8 +35,8 @@ type BodySegments =
     | { ok: false; error: string; failure: BurnFailure };
 
 /**
- * The result of `segmentsByBody`: the segments of every orbiting body, or one error per body that
- * can't be burnt or has an event outside its lifetime. Only the burns that fail have a failure.
+ * Segments of every orbiting body, or one failure per body whose burn fails or
+ * whose event falls outside its lifetime.
  */
 export type SegmentsResult =
     | { ok: true; segments: Map<string, Segment[]> }
@@ -59,7 +58,7 @@ const segmentOf = (
     ),
 });
 
-/** `events` are all for `body`, in time order. `body` and `parent` have their presets filled in. */
+/** `events` are for `body`, in time order. Both need presets filled in. */
 const bodySegments = (
     body: OrbitingBody,
     parent: Body,
@@ -105,9 +104,8 @@ const bodySegments = (
 };
 
 /**
- * The segments of every orbiting body of `bodies` by id: its base orbit, then the result of each
- * of its events in time order. The bodies have their presets filled in. Events for other bodies
- * are ignored.
+ * Segments of each orbiting body by id: its base orbit, then each event's
+ * result in time order. Presets must be filled in.
  */
 export const segmentsByBody = (
     bodies: readonly Body[],
@@ -141,7 +139,7 @@ export const segmentsByBody = (
             from: -Infinity,
             to: Infinity,
         };
-        // Only the first event outside the lifetime is reported, and the burns aren't run.
+        // Only the first event outside the lifetime is reported. No burns run.
         const absent = events.find(
             (event) => event.t < life.from || event.t >= life.to,
         );
@@ -170,7 +168,7 @@ export const segmentsByBody = (
         : { ok: true, segments };
 };
 
-/** The index in `segments` of the one that covers `t`. `segments` start at `-Infinity` and are in order. */
+/** The index of the segment covering `t`. `segments` start at `-Infinity`. */
 export const segmentIndex = (
     segments: readonly Segment[],
     t: number,
@@ -182,6 +180,5 @@ export const segmentIndex = (
     return 0;
 };
 
-/** The segment of `segments` that covers `t`. */
 export const segmentIn = (segments: readonly Segment[], t: number): Segment =>
     segments[segmentIndex(segments, t)] as Segment;

@@ -22,7 +22,7 @@ const viewport = { width: 800, height: 600 };
 const fov = Math.PI / 2;
 const camera = { x: 0, y: 0, z: 0 };
 
-// Every km of depth and every km across is one px, so a sphere shows as radius / depth * 300 px.
+// A sphere shows as radius / depth * 300 px.
 const project = (position: Vec3) =>
     position.z >= 0
         ? null
@@ -119,7 +119,6 @@ Deno.test("a body without a position gets no layout, and the root has no orbit s
 });
 
 Deno.test("a sphere shows from 4 px, and a model from 12 px", () => {
-    // 1 km at 1000 km shows as 0.3 px, so 20 km is 6 px and 50 km is 15 px.
     const six = { radius: 2e4 };
     const fifteen = { radius: 5e4 };
     const bodies = [
@@ -191,7 +190,6 @@ Deno.test("a label is built only when the orbit is big enough or the body is kep
         bodies.map(({ id }) => [id, at(0, 0)]),
     );
 
-    // 1000 km at 1000 km shows as 300 px, so shrink it with the depth.
     const near = run(bodies, positions, { selected: "kept" });
     const farAway = run(
         bodies,

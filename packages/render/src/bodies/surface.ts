@@ -1,7 +1,6 @@
 import type { Sphere } from "../layers/index.ts";
 import type { Extra } from "./patches.ts";
 
-/** The surface map on `sphere`, once it loads. */
 export const surfaceExtra = (
     map: string,
     glow: boolean,

@@ -2,7 +2,7 @@ import type { SatelliteEvent, SceneEvent } from "@cpluspatch/render";
 import type { Body } from "@cpluspatch/sim";
 import type { Departure } from "./state/scene.ts";
 
-/** What a screen reader says for a selection or focus change, or `null` for any other event. */
+/** What a screen reader says on a selection or focus change, else `null`. */
 export const announcement = (
     event: SceneEvent,
     bodies: readonly Pick<Body, "id" | "name">[],
@@ -20,7 +20,7 @@ export const announcement = (
     return null;
 };
 
-/** What a screen reader says when the clock leaves the lifetime of the focused or selected body. */
+/** What's said when the clock leaves the focused or selected body's lifetime. */
 export const presenceAnnouncement = (
     departure: Departure,
     bodies: readonly Pick<Body, "id" | "name">[],
@@ -40,7 +40,6 @@ export const presenceAnnouncement = (
     return `${gone} at this date.${focus}${departure.deselected ? " Selection cleared." : ""}`;
 };
 
-/** What a screen reader says when the camera starts or stops chasing `name`. */
 export const chaseAnnouncement = (chasing: boolean, name: string): string =>
     chasing ? `Chasing ${name}.` : `Orbiting ${name}.`;
 
@@ -55,8 +54,8 @@ export const bareAnnouncement = (bare: boolean): string =>
         : "Interface shown.";
 
 /**
- * What a screen reader says for a satellite change, or `null` when the scene's event says it.
- * `name` is the satellite's, or `null` when it's gone.
+ * What a screen reader says for a satellite change, or `null` when the
+ * scene's event says it. `name` is `null` once it's gone.
  */
 export const satelliteAnnouncement = (
     event: SatelliteEvent,
@@ -71,7 +70,7 @@ export const satelliteAnnouncement = (
     return event.k === null ? null : `Focused on ${name ?? "satellite"}.`;
 };
 
-/** What a screen reader says after undo or redo, with the `label` of the edit or `null` if there was none. */
+/** What a screen reader says after undo or redo, naming the edit's `label`. */
 export const historyAnnouncement = (
     kind: "undo" | "redo",
     label: string | null,

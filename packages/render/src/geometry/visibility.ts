@@ -1,14 +1,9 @@
-/**
- * @module
- * Which orbits, labels and markers show, by their size and place on screen.
- */
-
 import type { Vec3 } from "@cpluspatch/orbit";
 
 /** The gap in px under which a marker hides behind a larger body's. */
 export const MARKER_GAP_PX = 6;
 
-/** The size on screen, in px, of a sphere seen from `distance`, in the same unit as `radius`. */
+/** Screen size in px of a sphere at `distance`, in `radius`'s unit. */
 export const projectedRadiusPx = (
     radius: number,
     distance: number,
@@ -20,10 +15,10 @@ export const projectedRadiusPx = (
 /** A star's corona reaches this many star radii from its centre. */
 export const CORONA_RADII = 3;
 
-/** The corona's diameter on screen never drops under this many px, so a far star still glows. */
+/** Smallest on-screen corona diameter in px, so a far star still glows. */
 export const CORONA_MIN_PX = 30;
 
-/** The world diameter of a star's corona seen from `distance`, in the same unit as `radius`. */
+/** World diameter of a star's corona at `distance`, in `radius`'s unit. */
 export const coronaDiameter = (
     radius: number,
     distance: number,
@@ -38,27 +33,22 @@ export const coronaDiameter = (
             Math.tan(fovRad / 2),
     );
 
-/** An orbit whose semi-major axis shows under this many px is left out, as its parent's rings. */
+/** Orbits under this many px are left out for the parent's rings. */
 export const ORBIT_MIN_PX = 16;
 
-/** A body whose orbit shows under this many px has no label, unless it's picked or hovered. */
+/** Under this orbit size in px a label hides, unless picked or hovered. */
 export const LABEL_MIN_ORBIT_PX = 28;
 
-/** An orbit whose semi-major axis shows over this many times the viewport's longer side is left out. */
+/** Orbits over this many viewports' longer side are left out. */
 export const ORBIT_MAX_VIEWPORTS = 4;
 
-/** An orbit whose semi-major axis shows this many px or more is drawn at full strength. */
+/** From this orbit size in px, an orbit is drawn at full strength. */
 export const ORBIT_FULL_PX = 2 * ORBIT_MIN_PX;
 
-/** An orbit starts to fade out over this many times the viewport's longer side. */
+/** Orbits start to fade past this many viewports' longer side. */
 export const ORBIT_FADE_VIEWPORTS = 2;
 
-/**
- * How much of an orbit with a semi-major axis of `aPx` shows in a viewport of this size, from 0 to 1.
- * It fades in from `ORBIT_MIN_PX` to `ORBIT_FULL_PX` and out from `ORBIT_FADE_VIEWPORTS` to
- * `ORBIT_MAX_VIEWPORTS` viewports. A `picked` orbit never fades out, since an eccentric one can
- * pass close by.
- */
+/** Share of an orbit of `aPx` px shown, 0 to 1. Picked orbits don't fade. */
 export const orbitFade = (
     aPx: number,
     width: number,
@@ -84,7 +74,7 @@ export const orbitFade = (
     return small * big;
 };
 
-/** Whether an orbit with a semi-major axis of `aPx` is drawn in a viewport of this size. */
+/** Whether an orbit of `aPx` px is drawn in this viewport. */
 export const orbitShown = (
     aPx: number,
     width: number,
@@ -92,19 +82,16 @@ export const orbitShown = (
     picked = false,
 ): boolean => orbitFade(aPx, width, height, picked) > 0;
 
-/** Whether the label of a body with an orbit of `aPx` shows. Bodies with no orbit always show. */
+/** Whether a body's label shows at orbit size `aPx`. No orbit always shows. */
 export const labelShownForOrbit = (
     aPx: number | undefined,
     keep: boolean,
 ): boolean => keep || aPx === undefined || aPx >= LABEL_MIN_ORBIT_PX;
 
-/** An orbit's body and parent, and the px its semi-major axis shows as. */
+/** An orbit's body, parent and on-screen size in px. */
 export type OrbitPx = { id: string; parent: string; aPx: number };
 
-/**
- * The bodies folded into their parents, by parent id, in input order.
- * An orbit under `ORBIT_MIN_PX` folds, unless its body is in `keep`.
- */
+/** Bodies folded into their parents, by parent id. */
 export const foldOrbits = (
     orbits: readonly OrbitPx[],
     keep: ReadonlySet<string>,
@@ -120,10 +107,7 @@ export const foldOrbits = (
     return folded;
 };
 
-/**
- * The ids of `culled` bodies by parent id, in input order, left out when folded.
- * A parent's "+N" counts these with its folded bodies.
- */
+/** Culled ids by parent id, left out when folded. */
 export const culledByParent = (
     bodies: readonly { id: string; parent: string | null }[],
     culled: ReadonlySet<string>,
@@ -146,7 +130,7 @@ export const labelRank = (tier: number, mu: number): number => {
     return tier + Math.log10(1 + mu) / 100;
 };
 
-/** A rectangle in px that belongs to a body, for hiding the lower-ranked body's. */
+/** A px rectangle of a body, used to hide lower-ranked bodies. */
 export type Box = {
     id: string;
     left: number;
@@ -156,7 +140,7 @@ export type Box = {
     rank: number;
 };
 
-/** The ids of boxes within `gap` of a higher-ranked box, except those in `keep`. */
+/** Ids of boxes within `gap` of a higher-ranked box, except `keep`. */
 const hiddenByLarger = (
     boxes: Box[],
     keep: ReadonlySet<string>,
@@ -184,7 +168,7 @@ const hiddenByLarger = (
 /** A body's marker centre on screen and its radius in metres. */
 export type MarkerPoint = { id: string; x: number; y: number; radius: number };
 
-/** The ids of markers close to a larger body's marker, except those in `keep`. */
+/** Ids of markers close to a larger body's marker, except `keep`. */
 export const hiddenMarkers = (
     markers: MarkerPoint[],
     keep: ReadonlySet<string>,
@@ -202,15 +186,13 @@ export const hiddenMarkers = (
         MARKER_GAP_PX,
     );
 
-/** A point in camera space, with the same unit as the radii it's tested against. */
 export type Anchor = { id: string; pos: Vec3 };
 
-/** A sphere in camera space. */
 export type Sphere = Anchor & { radius: number };
 
 /**
- * The ids of anchors that a nearer sphere hides from the camera, except those in `keep`.
- * This works in 3D, since a big sphere near the camera doesn't project to a circle.
+ * Ids of anchors a nearer sphere hides from the camera, except `keep`. Works
+ * in 3D: a big sphere doesn't project to a circle.
  */
 export const hiddenBehindSpheres = (
     anchors: Anchor[],
@@ -226,7 +208,6 @@ export const hiddenBehindSpheres = (
         const behind = spheres.some((sphere) => {
             const { x, y, z } = sphere.pos;
             const centre = Math.hypot(x, y, z);
-            // The centre's distance along the ray to the anchor.
             const along = (x * pos.x + y * pos.y + z * pos.z) / distance;
 
             return (

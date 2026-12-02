@@ -194,7 +194,7 @@ const scenario: Scenario = {
     ],
 };
 
-// The circular speed here is about 29.5 km/s, and escape needs about 41.7 km/s.
+// Circular speed here is 29.5 km/s, and escape 41.7 km/s.
 const retrograde = burn("slow", "sat", 1000, -20000);
 const prograde = burn("fast", "sat", 2000, 20000);
 
