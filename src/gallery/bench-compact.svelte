@@ -291,7 +291,8 @@ const close = (event: Event) =>
 /* As an option list's label above its rows. */
 .bench-compact__heading {
     padding-block: var(--space-xs);
-    font: var(--type-meta);
+    font: var(--type-caption);
+    font-weight: 500;
     color: var(--color-text-muted);
 }
 </style>
