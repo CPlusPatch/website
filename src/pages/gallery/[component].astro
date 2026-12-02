@@ -81,8 +81,6 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
     title={component.title}
     description={component.description ??
         `Stories for the ${component.title} component.`}
-    current={component.id}
-    bare
 >
     <Bench
         client:load
@@ -103,7 +101,7 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
         {groups}
     >
         <Fragment slot="menu">
-            <GalleryMenu current={component.id} iconOnly />
+            <GalleryMenu current={component.id} />
         </Fragment>
         <Fragment slot="actions">
             <SchemeSwitch />

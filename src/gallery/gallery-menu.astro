@@ -4,36 +4,27 @@ import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.astro";
 import GalleryNav from "./gallery-nav.astro";
 
 /**
- * The Components menu: a link to each component, in a dropdown. For where
- * there's no room for the sidebar, or none. Its id is the page's only one.
+ * The Components menu: a link to each component, in a dropdown opened by a
+ * small chevron button, for beside a title. Its id is the page's only one.
  */
 type Props = {
     /** Id of the component whose page this is. */
     current?: string;
-    /** Passed on to the dropdown, for the page to show and hide it. */
-    class?: string;
-    /** A small chevron button, for beside a title. Without it the button says "Components". */
-    iconOnly?: boolean;
 };
 
-const { current, class: className, iconOnly } = Astro.props;
-const trigger = iconOnly
-    ? ({
-          hideLabel: true,
-          icon: "lucide:chevron-down",
-          variant: "ghost",
-          size: "sm",
-          triggerTitle: "All components",
-          class: "gallery-menu--icon",
-      } as const)
-    : ({
-          icon: "lucide:menu",
-          collapseBelow: "30rem",
-          class: className,
-      } as const);
+const { current } = Astro.props;
 ---
 
-<Dropdown id="gallery-menu" label="Components" {...trigger}>
+<Dropdown
+    id="gallery-menu"
+    label="Components"
+    hideLabel
+    icon="lucide:chevron-down"
+    variant="ghost"
+    size="sm"
+    triggerTitle="All components"
+    class="gallery-menu--icon"
+>
     <SidebarNav label="Components">
         <GalleryNav {current} />
     </SidebarNav>

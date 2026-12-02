@@ -4,13 +4,13 @@ import SidebarLink from "@cpluspatch/ui/sections/sidebar/sidebar-link.astro";
 import { categories, storyCount } from "./components.ts";
 
 /**
- * A link to each component's page, by category, with its story count. Used
- * in both the wide sidebar and the narrow bar menu.
+ * A link to each component's page, by category, with its story count, for
+ * the bench's Components menu.
  */
-interface Props {
+type Props = {
     /** The component whose page this is. */
     current?: string;
-}
+};
 
 const { current } = Astro.props;
 ---
