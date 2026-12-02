@@ -1,0 +1,112 @@
+---
+import Alert from "@cpluspatch/ui/ui/alert/alert.astro";
+import Button from "@cpluspatch/ui/ui/button/button.astro";
+import Input from "@cpluspatch/ui/ui/input/input.astro";
+import Textarea from "@cpluspatch/ui/ui/textarea/textarea.astro";
+import { Icon } from "astro-icon/components";
+
+/**
+ * The inbox's composer: a form that sends a note to the topic. The script in
+ * <Inbox> binds it; this part never connects to anything.
+ */
+type Props = {
+    /** The ntfy topic's URL, which notes are sent to. */
+    topic: string;
+    /** Shows the form without waiting for the script, as it does once bound. */
+    ready?: boolean;
+    /** The heading's id, which names the panel. */
+    titleId?: string;
+};
+
+const { topic, ready = false, titleId = "inbox-compose" } = Astro.props;
+---
+
+<section class="inbox-compose panel stack" aria-labelledby={titleId}>
+    <h3 id={titleId} class="text-subheading">Leave a note</h3>
+    {/* Hidden until the script runs, as sending needs it. */}
+    <form
+        class="inbox-compose__form stack"
+        data-topic={topic}
+        data-inbox-form
+        hidden={!ready}
+    >
+        <Input
+            name="author"
+            label="Author"
+            placeholder="Author"
+            autocomplete="nickname"
+            maxlength={64}
+        />
+        <Textarea
+            name="message"
+            label="Message"
+            placeholder="Hello I am nigerian prince and I have a lot of money to give you"
+            rows={5}
+            maxRows={10}
+            maxlength={1000}
+            required
+        />
+        <div class="inbox-compose__actions cluster">
+            <Button type="submit">
+                <Icon name="lucide:send" aria-hidden="true" />
+                Send
+            </Button>
+            <span class="inbox-compose__hint text-meta">
+                <span data-inbox-count>0</span>/1000 · Ctrl+Enter to send
+            </span>
+        </div>
+        <Alert
+            variant="success"
+            icon="lucide:check"
+            live="polite"
+            hidden
+            data-inbox-ok
+        >
+            Sent!
+        </Alert>
+        <Alert
+            variant="destructive"
+            icon="lucide:triangle-alert"
+            live="assertive"
+            hidden
+            data-inbox-error
+        >
+            <span data-inbox-reason></span>
+        </Alert>
+    </form>
+    <noscript>
+        <p class="inbox-compose__noscript">
+            Sending messages needs JavaScript.
+        </p>
+    </noscript>
+</section>
+
+<style>
+.inbox-compose {
+    min-inline-size: 0;
+    padding: var(--space-md);
+}
+
+/* The form fills its panel and the message field fills the form, so a
+   taller feed alongside leaves no empty space under the composer. */
+.inbox-compose__form {
+    --stack-gap: var(--space-sm);
+
+    flex: 1;
+
+    :global(.textarea) {
+        flex: 1;
+    }
+}
+
+.inbox-compose__actions {
+    --cluster-gap: var(--space-sm) var(--space-md);
+}
+
+/* Full text colour: muted is under 4.5:1 on a raised panel in several
+   dark themes. Size and the mono face keep these secondary. */
+.inbox-compose__hint,
+.inbox-compose__noscript {
+    color: var(--color-text);
+}
+</style>
