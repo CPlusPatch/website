@@ -111,7 +111,7 @@ const pick = (next: Pick) => {
     z-index: 1;
     margin-block-start: calc(-1 * var(--space-sm));
     padding-block: var(--space-sm) var(--space-xs);
-    background-color: var(--color-bg);
+    background-color: var(--color-surface);
 }
 
 .bench-list__none {

@@ -395,6 +395,7 @@ onMount(() => {
 
 .bench__list {
     padding: var(--space-sm);
+    background-color: var(--color-surface);
 }
 
 .bench__inspector {
@@ -457,6 +458,10 @@ onMount(() => {
         border-block: var(--border-width) solid var(--border-color);
         /* The page scrolls, so the ruler doesn't stick. */
         --bench-ruler-position: relative;
+    }
+
+    .bench__panel:not(.bench__panel--sheet) .bench__list {
+        background-color: transparent;
     }
 
     .bench__panel:not(.bench__panel--sheet) .bench__list,

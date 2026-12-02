@@ -114,14 +114,14 @@ ul {
 }
 
 .bench-section__link {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: var(--control-height-md);
     padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-md);
     color: var(--color-text-muted);
     text-decoration: none;
     overflow-wrap: anywhere;
     border-inline-start: 2px solid transparent;
-    /* WCAG 2.2 minimum target size. */
-    min-height: 1.5rem;
 
     /* Replaces the global link hover's highlighter fill. */
     @media (hover: hover) {
@@ -140,12 +140,8 @@ ul {
     &[aria-current] {
         color: var(--color-text);
         font-weight: 500;
-        background-color: var(--color-bg-alt);
+        background-color: var(--color-surface-raised);
         border-inline-start-color: var(--color-primary);
-    }
-
-    @media (pointer: coarse) {
-        min-height: var(--control-height-sm);
     }
 
     /* Forced colours would paint every link's spare border. */
