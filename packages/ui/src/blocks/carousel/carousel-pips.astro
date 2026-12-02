@@ -2,13 +2,11 @@
 import Progress from "../../ui/progress/progress.astro";
 
 /**
- * The carousel's row of slide markers, one bar per slide, filled by pips.ts
- * from the template. Also autoplay's timer: while rotating, the current
- * pip's bar fills over the interval (see autoplay.ts).
+ * The row of slide markers, one bar per slide, filled by pips.ts. It is also
+ * autoplay's timer: the current bar fills over the interval.
  *
- * Pips keep a usable size rather than shrinking to fit; past what fits, the
- * row scrolls to follow the current one, and the counter beside it says
- * where that is in the whole.
+ * Pips keep their size and the row scrolls past what fits, so the current one
+ * stays in view.
  */
 ---
 

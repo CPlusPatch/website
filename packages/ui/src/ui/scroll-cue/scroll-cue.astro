@@ -3,8 +3,8 @@ import type { HTMLAttributes } from "astro/types";
 import Icon from "../icon/icon.astro";
 
 /**
- * A small link at the foot of a tall section, pointing on to the next one.
- * The arrow nudges downwards, except under reduced motion.
+ * A link at the foot of a tall section to the next one. The arrow nudges
+ * unless reduced motion is on.
  */
 interface Props extends HTMLAttributes<"a"> {
     /** Where it leads, usually the next section's #id. */

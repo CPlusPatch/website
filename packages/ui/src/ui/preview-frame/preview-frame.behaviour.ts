@@ -1,22 +1,7 @@
 /**
- * <PreviewFrame>: a box whose width the reader sets, by dragging its right
- * edge or with the range input above it, in rem.
- *
- * Root: `.preview-frame`, with `data-min` (rem), `data-value` (rem or
- * "fill"), `data-widths` (the snap widths as JSON, `{ name, rem }[]`) and
- * optionally `data-storage-key`. Inside it:
- *
- * - `.preview-frame__range`, the `<input type="range">` for the width
- * - `.preview-frame__readout`, which gets the width as text
- * - `.ruler__tick[data-at]`, one per snap width: hidden while its width is
- *   out of range
- * - `.preview-frame__body`, holding `.preview-frame__content` and
- *   `.preview-frame__edge`, the drag target
- *
- * The range's max is the body's width, kept current. At max the frame
- * fills the body and follows it. The root gets `data-ready`, which the CSS
- * waits for to show the controls. Changes are the range's own `input` and
- * `change` events, fired on it for the edge and the keys too.
+ * <PreviewFrame>: a box whose width the reader sets. Root: `.preview-frame`,
+ * with `data-min`, `data-value`, `data-widths` and `data-storage-key`.
+ * Parts: `__range`, `__readout`, `__body`, `__content` and `__edge`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
@@ -40,7 +25,7 @@ const read = (key: string): string | null => {
     try {
         return sessionStorage.getItem(key);
     } catch {
-        // Storage can be blocked (private mode): the width is just not kept.
+        // Storage can be blocked (private mode): the width isn't kept.
         return null;
     }
 };
@@ -49,7 +34,7 @@ const write = (key: string, value: string) => {
     try {
         sessionStorage.setItem(key, value);
     } catch {
-        // Same as read(): losing the saved width is harmless.
+        // Losing the saved width is harmless.
     }
 };
 
@@ -67,8 +52,7 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
     const storageKey = root.dataset.storageKey;
     const saved = storageKey ? parseWidth(read(storageKey)) : undefined;
 
-    // What the reader chose: "fill" follows the body, a width is kept even
-    // when the body is briefly narrower than it.
+    // "fill" follows the body; a width is kept when the body is narrower.
     let chosen: number | "fill" =
         saved ?? parseWidth(root.dataset.value) ?? "fill";
     let max = min;
@@ -142,7 +126,6 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
         { signal },
     );
 
-    // The range snaps while its thumb is held. The edge does too (below).
     range.addEventListener(
         "pointerdown",
         () => {

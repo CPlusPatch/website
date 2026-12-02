@@ -1,8 +1,8 @@
 import type { Program } from "../terminal.ts";
 
 /**
- * Scales the picture down to the terminal's width, if it is wider, from now
- * on: a stopped video's last frame stays, and keeps fitting.
+ * Scales the picture down to the terminal's width, from now on, so a stopped
+ * video's last frame keeps fitting.
  */
 const fitWidth = (output: HTMLElement) =>
     new ResizeObserver(() => {
@@ -12,11 +12,8 @@ const fitWidth = (output: HTMLElement) =>
     }).observe(output);
 
 /**
- * Plays a video made by packages/flipbook in a terminal's output: a <video>
- * the size of the picture decodes and streams it, sound and all, and each
- * frame is copied onto a grid of ▀ characters, two pixels each, the top and
- * bottom colours drawn by CSS (see .terminal__pixel), so they are square
- * whatever the font. Nothing is fetched until it runs.
+ * Plays a video made by packages/flipbook in a terminal's output, as ▀
+ * characters with the colours drawn by CSS (`.terminal__pixel`).
  */
 export const playVideo =
     (url: string, title: string): Program =>
@@ -43,7 +40,6 @@ export const playVideo =
         const listening = new AbortController();
         const { signal } = listening;
 
-        /** A ▀ for every two rows, a line per pair. */
         const build = () => {
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
@@ -135,7 +131,6 @@ export const playVideo =
             listening.abort();
             cancelAnimationFrame(raf);
             video.pause();
-            // Stops the download too, not just the playback.
             video.removeAttribute("src");
             video.load();
         };

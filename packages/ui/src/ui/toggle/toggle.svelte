@@ -5,7 +5,7 @@ import { toggleClasses } from "./toggle.ts";
 
 /**
  * A switch built on a native checkbox, so it works and submits without JS.
- * Visible text, if any, is the children and sits after the switch.
+ * Visible text goes in the children, after the switch.
  */
 interface Props extends HTMLLabelAttributes {
     /**

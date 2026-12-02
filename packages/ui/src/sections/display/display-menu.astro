@@ -9,16 +9,11 @@ import Toggle from "../../ui/toggle/toggle.astro";
 import DisplayRow from "./display-row.astro";
 
 /**
- * The page-wide display settings, in a dropdown: theme, the overrides in
- * styles/overrides.ts (light or dark, spacing, radius, font size), and
- * effects. None of it needs JS -- each control is read through :has()
- * wherever it lives, so it works while the panel is closed, and the browser
- * restores it on reload. With JS, the choices carry over to other pages (see
- * display-menu.behaviour.ts), and controls with a key get an Alt+Shift
- * shortcut.
+ * The page-wide display settings in a dropdown: theme, overrides, effects.
+ * Each control reads through :has(), so it works without JS. With JS the
+ * choices carry across pages (display-menu.behaviour.ts).
  *
- * Anything in the default slot goes between the look and the effects, for
- * settings of the page's own: use DisplayRow, so they line up.
+ * The default slot goes between the look and the effects, as DisplayRow rows.
  */
 export interface DisplayEffect {
     /** Names the effect's hook, `data-<name>-toggle`, and its saved choice. */
@@ -29,10 +24,7 @@ export interface DisplayEffect {
     checked?: boolean;
     /** Hide the switch where the effect can't show, on touch. */
     fine?: boolean;
-    /**
-     * Leave the switch out of the menu's sight. It is still there: its choice
-     * is kept, and its key still works.
-     */
+    /** Out of the menu's sight, but its choice and key still work. */
     hidden?: boolean;
 }
 

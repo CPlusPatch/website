@@ -1,7 +1,6 @@
 /**
- * Every theme, in the order the Display menu lists them. Each value other
- * than "default" needs a matching stylesheet in this folder, imported by
- * index.css, which switches on while its option is checked.
+ * Every theme, in Display menu order. Each value but "default" needs a
+ * stylesheet in this folder, imported by themes.css.
  */
 export const THEMES = [
     { value: "default", label: "Default" },

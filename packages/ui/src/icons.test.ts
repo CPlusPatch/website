@@ -19,8 +19,7 @@ Deno.test("isIconName only accepts the built-in icons", () => {
     assert(!isIconName("toString"));
 });
 
-// The Astro adapter falls back to astro-icon for a name that isn't built in,
-// which would hide a missing one. Pin every literal icon the components use.
+// Astro falls back to astro-icon for unknown names, hiding a typo.
 Deno.test("every lucide icon the Astro components name is built in", async () => {
     const used = new Set<string>();
     const walk = async (dir: URL) => {

@@ -14,7 +14,7 @@
         padding: var(--space-xs);
         scrollbar-width: thin;
         scrollbar-color: var(--color-border-strong) transparent;
-        /* Its children don't set its width, so it scrolls rather than widening a grid track. */
+        /* Scrolls rather than widening a grid track. */
         contain: inline-size;
 
         /* Vertical ones already have a width per size. */
@@ -27,9 +27,8 @@
         }
 
         /*
-         * Stacked, not a strip: a card sliced by the edge looks broken in a
-         * timeline. The padding is room for a focus ring; the cards still
-         * start at the text.
+         * Stacked, not a strip: a card cut by the edge looks broken. Padding
+         * leaves room for the focus ring.
          */
         &.attachment-group--stacked {
             flex-direction: column;

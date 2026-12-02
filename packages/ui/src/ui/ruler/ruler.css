@@ -8,9 +8,8 @@
 
 @layer ui.components {
     /*
-     * A scale: a line with a numbered mark at each tick. The marks sit at
-     * their `--at` in rem from the left edge, a physical measure that doesn't
-     * mirror. A parent can start the line later with --ruler-start.
+     * Marks sit at `--at` rem from the left edge, so they don't mirror. A
+     * parent can start the line later with --ruler-start.
      */
     .ruler {
         --ruler-mark: 0.5rem;
@@ -49,7 +48,6 @@
                 display: none;
             }
 
-            /* The mark, across the line. */
             &::before {
                 content: "";
                 width: var(--border-width);

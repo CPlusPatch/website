@@ -18,27 +18,19 @@ import {
 export type { ComboboxOption };
 
 /**
- * A text field with a list of options to pick from, which narrows as you
- * type. Only an option can be the value: leaving the field puts the last
- * pick back. The input holds the option's value, so it submits with a form.
- * A pick fires a bubbling `comboboxchange` event on the root, with the value
- * in `detail.value`. Pressing Ctrl+K or Meta+K (for `shortcut="k"`) anywhere
- * in the page focuses the input and opens the list. A hint shows the keys while
- * the field is idle.
- *
- * Without JS it's a plain text field, with no hint.
+ * A text field with a filtered list. Only an option can be the value. A pick
+ * fires a bubbling `comboboxchange` event with `detail.value`.
  */
 interface Props extends Omit<HTMLAttributes<"div">, "id"> {
     name: string;
-    /** Accessible name. Comboboxes have no visible label of their own. */
+    /** Accessible name; there's no visible label. */
     label: string;
     options: ComboboxOption[];
-    /** The picked option's value. */
     value?: string;
     placeholder?: string;
-    /** Prefix of the listbox and option ids. Unique in the page; made from `name` if left out. */
+    /** Id prefix of the listbox and options. Made from `name` if left out. */
     id?: string;
-    /** The key that takes the focus with Ctrl or Meta, such as `k`. The first visible combobox on a key gets it. */
+    /** With Ctrl or Meta, focuses the first visible combobox on this key. */
     shortcut?: string;
 }
 

@@ -4,13 +4,11 @@ import Icon from "../../ui/icon/icon.astro";
 
 /**
  * Content behind a warning, in a native <details> so it opens without JS.
- * The summary is one line: an icon, the warning and a small control. The
- * default slot is what opens below it.
+ * The default slot is what opens below the summary.
  */
 interface Props extends HTMLAttributes<"details"> {
     /** The warning, shown while the content is hidden. */
     cw: string;
-    /** Start open. */
     open?: boolean;
     showLabel?: string;
     hideLabel?: string;

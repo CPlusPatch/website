@@ -10,26 +10,18 @@ import {
 } from "./preview-frame.ts";
 
 /**
- * A box whose width the reader sets, for trying content at other widths.
- * The children are the content. The width is set by dragging the box's
- * right edge or with the ruler above it, a range input that also takes the
- * keyboard (arrows, PageUp and PageDown). A drag snaps to the named `widths`.
- *
- * Without JS the controls stay hidden and the content fills the width.
- * The props are read once, when the behaviour starts.
+ * A box whose width the reader sets, to try content at other widths. Drag
+ * its right edge or use the ruler. Without JS the content fills the width.
  */
 interface Props extends HTMLAttributes<HTMLDivElement> {
-    /** Named widths in rem: marked on the ruler, and a drag lands on them. */
+    /** Named widths in rem, marked on the ruler and snapped to. */
     widths?: PreviewWidth[];
-    /** The narrowest width, in rem. */
     min?: number;
     /** The starting width in rem, or "fill" for the container's. */
     value?: number | "fill";
-    /** The ruler's accessible name. */
     label?: string;
     /** Keeps the width for the tab's session under this sessionStorage key. */
     storageKey?: string;
-    /** Shows the width as text beside the ruler. */
     readout?: boolean;
     children?: Snippet;
 }

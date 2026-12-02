@@ -1,7 +1,7 @@
 <script lang="ts">
 import type { HTMLInputAttributes } from "svelte/elements";
 
-/** The single-line text types. Others (checkbox, range, file...) have components or looks of their own. */
+/** The single-line text types. Other types have their own components. */
 type InputType =
     | "text"
     | "email"
@@ -11,14 +11,9 @@ type InputType =
     | "url"
     | "number";
 
-/**
- * A single-line text field. Validation is native: `required`, `pattern`,
- * `type="email"` and friends mark it invalid via :user-invalid, so only after
- * the visitor has edited it or tried to submit. Set `aria-invalid` for errors
- * found elsewhere (on the server, say).
- */
+/** A single-line text field. Set `aria-invalid` for errors found elsewhere. */
 interface Props extends Omit<HTMLInputAttributes, "type"> {
-    /** Accessible name. Inputs have no visible label of their own. */
+    /** Accessible name; there's no visible label. */
     label: string;
     type?: InputType;
 }

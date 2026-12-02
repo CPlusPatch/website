@@ -2,13 +2,12 @@ import { type ClassValue, cx } from "../../lib/classes.ts";
 
 export interface SwatchOption {
     value: string;
-    /** The accessible name, and the tooltip. A labelled picker shows it beside the swatch. */
+    /** The accessible name, and the tooltip. */
     label: string;
-    /** Any CSS colour. */
     color: string;
-    /** Adds an inner chip, which makes the swatch a two-colour one (a theme). */
+    /** An inner chip, making the swatch two-colour. */
     accent?: string;
-    /** Attributes for the swatch (its label, or in a labelled picker its chip), like a `data-theme-preview` that gives it a theme's tokens. */
+    /** Attributes for the swatch, such as `data-theme-preview`. */
     attributes?: Record<string, string>;
 }
 
@@ -23,6 +22,6 @@ export const swatchPickerClasses = (
 export const swatchClasses = (option: SwatchOption): string[] =>
     cx("swatch-picker__option", option.accent && "swatch-picker__option--duo");
 
-/** The colours go through custom properties, so the stylesheet can use them for the ring and chip. */
+/** Colours go through custom properties for the stylesheet. */
 export const swatchStyle = (option: SwatchOption): string =>
     `--swatch-color: ${option.color}${option.accent ? `; --swatch-accent: ${option.accent}` : ""}`;

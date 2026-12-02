@@ -1,21 +1,14 @@
 ---
 /**
  * A terminal: finished commands with their output, and a prompt line.
- *
- * With `interactive`, the prompt takes input, but what the commands are is
- * the page's business, so the component ships no script: the page binds it
- * with `initTerminals(document, { run })` from
- * `@cpluspatch/ui/desktop/terminal/terminal.behaviour.ts`. Without that it stays a
- * read-only log. `playVideo` in `desktop/terminal/programs/video.ts` is a ready
- * made program for `run` to return.
+ * With `interactive` the page binds it with `initTerminals(document, { run })`
+ * (terminal.behaviour.ts), else it's a read-only log.
  */
 
 interface Props {
     /** Commands already run, shown above the prompt (and seeding the history). */
     entries?: { command: string; output: string }[];
-    /** What stands before the cursor, such as `user@host:~$ `. */
     prompt?: string;
-    /** Whether the prompt takes input. */
     interactive?: boolean;
 }
 const { entries = [], prompt = "$ ", interactive = false } = Astro.props;

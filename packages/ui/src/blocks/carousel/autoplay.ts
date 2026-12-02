@@ -3,11 +3,8 @@ import { setPaused } from "../../ui/pause-button/pause-button.behaviour.ts";
 import type { Track } from "./track.ts";
 
 /**
- * Rotation for a carousel with `autoplay`, by the rules in its Props.
- *
- * Its state is all attributes on `root`, so the CSS can show it:
- * data-paused is stopped (the PauseButton's own state, which it toggles),
- * and data-held is held by hover or a hidden tab.
+ * Rotation for an autoplaying carousel. State lives in `root` attributes:
+ * data-paused (the PauseButton's) and data-held (hover or a hidden tab).
  */
 export const bindAutoplay = (
     root: HTMLElement,
@@ -67,9 +64,8 @@ export const bindAutoplay = (
     // over the carousel.
     pause.addEventListener("click", () => hold(false), { signal });
 
-    // The current pip's progress bar is the timer: it fills over the
-    // interval and advances when full, so pausing or holding the bar
-    // (both CSS) pauses the timer with it, and they never drift apart.
+    // The current pip's progress bar is the timer, so pausing or holding the
+    // bar pauses the timer too.
     timer.addEventListener(
         "animationend",
         () => {

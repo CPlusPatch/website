@@ -8,11 +8,8 @@
 
 @layer ui.components {
     /*
-     * What a window manager (desktop/window-manager/window-manager.behaviour.ts) adds to a desktop
-     * of <Window>s: each one floats at a spot of its own, over the others.
-     * The behaviour sets --window-x and --window-y, a z-index, and a size
-     * once the window has been fitted or resized. Without it the windows
-     * stay in the flow of the page.
+     * Floats each window at a spot of its own. Without the behaviour they stay
+     * in the page flow.
      */
     .window-manager--on {
         /* Keep in step with `min` in DEFAULT_CASCADE (window-layout.ts). */
@@ -20,10 +17,8 @@
         /* The gap to the desk's edges. Keep in step with `origin` in DEFAULT_CASCADE. */
         --window-margin: 1.5rem;
         --window-min-height: 10rem;
-        /* Black reads on the dark desk only when it's strong. */
         --window-shadow: 0 var(--space-sm) var(--space-lg)
             light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.7));
-        /* The windows behind the active one: closer to the desk, so less lift. */
         --window-shadow-inactive: 0 2px 8px
             light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
         --window-shadow-lifted: 0 var(--space-md) var(--space-xl)
@@ -34,7 +29,6 @@
         overflow: clip;
         isolation: isolate;
 
-        /* Shown when every window is closed and focus is on the desk. */
         &:focus-visible {
             outline-offset: -2px;
         }
@@ -64,11 +58,8 @@
             }
 
             /*
-             * Windows have the desk's own background, so the border tells them
-             * apart from it and from each other. In dark, --color-border-strong
-             * is only 3.0:1 on the desk in the default theme, so the muted
-             * text colour (4.5:1 or more in every theme) takes its place.
-             * The active window keeps its own border.
+             * Muted text, not --color-border-strong: that's only 3.0:1 on the
+             * dark desk in the default theme.
              */
             &.window--framed:not(.window--active) {
                 border-color: light-dark(
@@ -79,8 +70,7 @@
 
             /*
              * Not told apart by colour alone: a lighter shadow, no heavy line
-             * under the bar (see window.css) and a muted title and icon. The
-             * muted colour is 4.5:1 or more on the window in every theme.
+             * under the bar, and a muted title and icon.
              */
             &.window--framed:not(.window--active) {
                 box-shadow: var(--window-shadow-inactive);

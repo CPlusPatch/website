@@ -1,14 +1,7 @@
 /**
- * <SearchField>: a search input that takes focus on a shortcut key and
- * clears on Escape.
- *
- * Root: `.search-field`, holding an `input` whose `aria-keyshortcuts` is the
- * key that focuses it, from anywhere in the page but another field. With
- * several fields on that key, the first one that's visible takes it (a page
- * can render one list twice and hide one). Escape in a field with a value
- * empties it and fires a bubbling `input` event, so listeners refilter; in an
- * empty field it does nothing, so it reaches a dialog around it. The root gets
- * `data-ready`, which the CSS waits for before it shows the shortcut hint.
+ * <SearchField>: a search input that takes focus on a shortcut key and clears
+ * on Escape. Root: `.search-field`, holding an `input`. Escape in an empty
+ * field does nothing, so it reaches a dialog. The root gets `data-ready`.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { isFirstVisible } from "../../lib/shortcuts.ts";

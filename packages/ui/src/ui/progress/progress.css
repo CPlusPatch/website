@@ -8,10 +8,7 @@
 
 @layer ui.components {
     /*
-     * Registered, so it can be animated and transitioned. Inherited, for the
-     * ::before fill. The transition is on the value rather than the fill's
-     * scale: an animation of the value overrides it, where a transition on
-     * scale would restart on every frame of one.
+     * Registered to animate into ::before. Transition the value, not scale.
      */
     @property --progress-value {
         syntax: "<number>";

@@ -11,7 +11,6 @@
         --button-color: var(--tone);
         --button-color-hover: var(--tone-hover);
 
-        /* What the states below change. A solid button at rest is the default. */
         --button-fg: var(--color-on-accent);
         --button-bg: var(--button-color);
         --button-border: var(--button-color);
@@ -49,7 +48,6 @@
             --button-bg: transparent;
         }
 
-        /* A neutral label is muted, so its edge needs more than the tone. */
         &.button--outline.tone-neutral {
             --button-border: var(--color-border-strong);
         }
@@ -61,7 +59,6 @@
             --button-border: transparent;
         }
 
-        /* Sizes change only the label's size (see typography.css). */
         &.button--size-sm {
             min-height: var(--control-height-sm);
             padding: var(--space-xs) var(--space-sm);
@@ -89,13 +86,12 @@
         }
 
         &.button--size-icon-lg {
-            /* Matches size-lg, so the two line up in a row. */
             width: max(2.5rem, var(--control-height-lg));
             min-height: max(2.5rem, var(--control-height-lg));
             font-size: var(--font-size-base);
         }
 
-        /* Text in a sentence: no box, so the focus ring sits evenly around it. */
+        /* No box, so the focus ring sits evenly around the text. */
         &.button--link {
             min-height: 0;
             padding: 0;
@@ -109,10 +105,7 @@
             }
         }
 
-        /*
-         * Hover. A bordered button never gets a tint as well: outline changes
-         * its edge and label, ghost (which has no edge) gets the tint.
-         */
+        /* A bordered button gets no tint on hover: outline changes its edge. */
         @media (hover: hover) {
             &:where(
                     :not(:disabled, [aria-disabled="true"], [aria-busy="true"])
@@ -145,17 +138,13 @@
             }
         }
 
-        /* Pressed: outline fills in, ghost gets a deeper tint. */
         &.button--outline[aria-pressed="true"] {
             --button-fg: var(--color-on-accent);
             --button-bg: var(--button-color);
             --button-border: var(--button-color);
         }
 
-        /*
-         * The darker label and the bar tell it apart from a hovered neighbour's
-         * tint. The bar is a shadow, so it never reads as a border.
-         */
+        /* The darker label and shadow bar tell it from a hovered tint. */
         &.button--ghost[aria-pressed="true"] {
             --button-fg: var(--button-color-hover);
             box-shadow: inset 0 -2px 0 var(--button-color);
@@ -186,11 +175,7 @@
             }
         }
 
-        /*
-         * A toggle holding two icons shows the first while not pressed and the
-         * second while pressed, like play and pause. The icons come from the
-         * caller's slot, so they are matched by position.
-         */
+        /* A toggle's two icons are matched by position: first off, second on. */
         &[aria-pressed] > :nth-child(2),
         &[aria-pressed="true"] > :first-child:not(:only-child) {
             display: none;
@@ -206,16 +191,12 @@
             translate: 0 1px;
         }
 
-        /* A button is a flat, muted version of itself; the label alone says why. */
         &:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
             --button-fg: var(--color-border-strong);
             cursor: not-allowed;
 
-            /*
-             * Opaque, so nothing behind the button shows through. The fill keeps
-             * the button's shape in dark mode, where --color-bg-alt doesn't, so
-             * the label steps up to stay readable on it.
-             */
+            /* Opaque, so nothing shows through. The label steps up in dark to
+             * stay readable on it. */
             &.button--solid,
             &:not(.button--outline, .button--ghost, .button--link) {
                 --button-fg: var(--color-text-muted);
@@ -234,7 +215,6 @@
                 --button-border: transparent;
             }
 
-            /* A pressed toggle stays visibly on while disabled. */
             &:is(.button--outline, .button--ghost)[aria-pressed="true"] {
                 --button-bg: var(--color-bg-alt);
                 --button-border: var(--color-bg-alt);
@@ -245,15 +225,12 @@
             }
         }
 
-        /* A disabled link can't be followed. A button has no href, so it keeps its cursor. */
+        /* A button has no href, so it keeps its cursor. */
         &:is(a)[aria-disabled="true"] {
             pointer-events: none;
         }
 
-        /*
-         * Busy keeps the content so the width holds, hides it, and draws a
-         * spinner over it in the label's colour.
-         */
+        /* Busy hides the content but keeps it, so the width holds. */
         &[aria-busy="true"] {
             position: relative;
             color: transparent;
@@ -281,7 +258,6 @@
                 }
             }
 
-            /* Forced colours would repaint the transparent label over the spinner. */
             @media (forced-colors: active) {
                 forced-color-adjust: none;
                 background-color: ButtonFace;

@@ -3,7 +3,7 @@ import type { Snippet } from "svelte";
 import type { HTMLAttributes } from "svelte/elements";
 import { bottomSheetBodyClasses } from "./bottom-sheet.ts";
 
-/** The scrolling part of a <BottomSheet>: its children, after the header. */
+/** The scrolling part of a `<BottomSheet>`, after the header. */
 interface Props extends HTMLAttributes<HTMLDivElement> {
     children?: Snippet;
 }

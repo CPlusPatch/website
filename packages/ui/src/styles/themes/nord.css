@@ -7,22 +7,9 @@
     ui.utilities;
 
 /*
- * Nord: an arctic, north-bluish palette, by Arctic Ice Studio.
- *
- * Dark is Polar Night under Snow Storm text; light is Snow Storm under
- * Polar Night text. Primary is Frost, the rest are Aurora.
- *
- * Hand-written from the scheme's published colours, not generated from
- * palette.config.ts. The accent tier is the scheme's own colours verbatim.
- * Anything used as text (muted text, and the role tier, which is also a
- * fill under --color-on-accent) keeps the scheme's colour where it already
- * clears 4.5:1 against --color-bg, and otherwise has only its OKLCH lightness
- * moved until it does; borders likewise for 2.2:1 and 3:1. Hovers are the
- * role one step further from the background.
- *
- * Applied by `data-theme="nord"` on <html>, or while a [data-theme-select]
- * has it selected (the Display menu). Colour only: shape, motion and type are
- * the defaults from tokens.css.
+ * Nord: Polar Night in dark, Snow Storm in light. Hand-written from the
+ * scheme's colours. Text keeps its value if it clears 4.5:1, else only
+ * lightness moves.
  */
 
 @layer ui.themes {

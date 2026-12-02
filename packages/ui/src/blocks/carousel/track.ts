@@ -1,7 +1,6 @@
 /**
- * The carousel's scrolling: a scroll-snapping track of equal-width slides,
- * moved by `goTo` or natively (swipe, trackpad, keys), with one current
- * slide derived from wherever it is. The controls only build on this.
+ * The carousel's scrolling: a snapping track of equal-width slides, moved by
+ * `goTo` or natively. The controls only build on this.
  */
 
 import { motion } from "../../lib/motion.ts";
@@ -17,8 +16,7 @@ export interface Track {
 }
 
 /**
- * Binds the track. Everything it adds (listeners, observer, the slides'
- * roles and `inert`, the track's tab stop) is undone when `signal` aborts.
+ * Binds the track. Everything it adds is undone when `signal` aborts.
  */
 export const bindTrack = (track: HTMLElement, signal: AbortSignal): Track => {
     const slides = Array.from(track.children) as HTMLElement[];
@@ -79,9 +77,7 @@ export const bindTrack = (track: HTMLElement, signal: AbortSignal): Track => {
         });
     };
 
-    // Arrow keys, Home and End move a whole slide. Native key scrolling
-    // nudges by a fixed amount and leaves mandatory snapping to sort it out,
-    // which is unreliable at either end.
+    // Arrow keys move a whole slide: native key scrolling snaps unreliably.
     track.addEventListener(
         "keydown",
         (event) => {

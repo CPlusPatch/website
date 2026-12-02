@@ -9,18 +9,13 @@ import {
 } from "./swatch-picker.ts";
 
 /**
- * A row of colour swatches, as plain radios in a fieldset, so it submits
- * with a form and can drive CSS through :has() without JS. Give each picker
- * its own `name`. An option with an `accent` is drawn as a two-colour swatch.
- * With `labelled`, the swatches are a grid of rows, each showing its option's
- * name beside the swatch.
+ * A row of colour swatches, as plain radios in a fieldset. Give each picker
+ * its own `name`. With `labelled`, each swatch is a row with its name.
  */
 interface Props extends Omit<HTMLFieldsetAttributes, "name"> {
     name: string;
-    /** Accessible name for the group. */
     label: string;
     options: SwatchOption[];
-    /** The initially checked option, if any. */
     value?: string;
     /** Show each option's name beside its swatch, in a grid. */
     labelled?: boolean;

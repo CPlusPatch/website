@@ -6,19 +6,7 @@
     ui.components,
     ui.utilities;
 
-/*
- * Ocean: an example second theme.
- *
- * The first block is the colour tokens. Like the default, they are generated
- * from palette.config.ts (see `themes` there) by `deno run theme` -- do not
- * edit them by hand. Colour only: its rounded corners and fonts are now the
- * Soft style (styles/soft.css), which goes with any theme.
- *
- * Applied by `data-theme="ocean"` on <html>, or -- without any JS -- while
- * a [data-theme-select] has "ocean" selected (the Display menu). Every token
- * is a light-dark() pair, so it follows color-scheme, and the menu's Mode,
- * like the default does.
- */
+/* Generated from palette.config.ts by `deno run theme`; don't edit. */
 
 @layer ui.themes {
     :root[data-theme="ocean"],

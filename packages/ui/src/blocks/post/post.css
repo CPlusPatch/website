@@ -8,16 +8,14 @@
 
 @layer ui.components {
     /*
-     * A grid, so the avatar column runs the height of the post: a thread
-     * draws its rail down it (see post-thread.css). A featured post moves
-     * its body under the author, across both columns.
+     * A grid: the avatar column runs the full height, for a thread's rail.
+     * A featured post moves its body under the author, across both columns.
      */
     .post {
         --post-avatar: 2.5rem;
         --post-pad: var(--space-md);
         --post-gap: var(--space-sm);
 
-        /* The frame of a quote. */
         --post-embed-pad: var(--space-sm) var(--space-md);
         --post-embed-bg: transparent;
         --post-embed-bg-hover: var(--color-bg-alt);
@@ -71,7 +69,6 @@
             align-items: center;
         }
 
-        /* Drawn only by a thread. */
         .post__rail {
             display: none;
         }
@@ -136,7 +133,6 @@
             font-variant-numeric: tabular-nums;
             color: var(--color-text-muted);
 
-            /* Beside the time, the post's visibility icon. */
             > svg {
                 align-self: center;
             }
@@ -222,9 +218,8 @@
         }
 
         /*
-         * On a phone the avatar column is the first thing to give: a
-         * smaller picture and a tighter gap return room to the text, and
-         * the actions with it.
+         * On a phone the avatar column gives up room first, for the text and
+         * the actions.
          */
         @media (max-width: 30rem) {
             --post-avatar: 2rem;

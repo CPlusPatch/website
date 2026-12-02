@@ -7,11 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * One plain line, an icon, the warning and a small control. It stays
-     * when it is open, so the reader can close it again; the content
-     * follows below.
-     */
+    /* One plain line; it stays when open, so the reader can close it again. */
     .post-cw {
         display: flex;
         flex-direction: column;

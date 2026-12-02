@@ -7,15 +7,8 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * Fixed to the bottom edge, and sized by its height: a snap changes the
-     * panel, not just where it sits, so the body's last line is reachable at
-     * every snap. The peek height is measured by the behaviour into
-     * --bottom-sheet-peek, on the parent, so the page can pad itself by it.
-     * Set --bottom-sheet-top to move the full snap's top gap. Set
-     * --bottom-sheet-viewport to 100% where a transform or contain: layout
-     * ancestor is the sheet's box, as in the gallery.
-     */
+    /* Sized by height, so the body's last line is reachable at every snap.
+     * For a transform or contain ancestor, set --bottom-sheet-viewport: 100%. */
     .bottom-sheet {
         --bottom-sheet-duration: 400ms;
 
@@ -36,14 +29,14 @@
         transition: height var(--bottom-sheet-duration)
             cubic-bezier(0.2, 0, 0, 1);
 
-        /* Closing is quicker than opening: the sheet is getting out of the way. */
+        /* Closing is quicker: the sheet is getting out of the way. */
         &[data-snap="peek"][data-ready] {
             --bottom-sheet-duration: 250ms;
 
             height: var(--bottom-sheet-peek);
         }
 
-        /* Without script the peek can't be measured or opened, so the body shows at half. */
+        /* Without script the peek can't be measured: the body shows at half. */
         &[data-snap="peek"]:not([data-ready]),
         &[data-snap="half"] {
             height: calc(var(--bottom-sheet-viewport, 100dvh) / 2);
@@ -59,7 +52,7 @@
             );
         }
 
-        /* The drag sets the height inline and must not lag behind the pointer. */
+        /* The drag sets the height inline and mustn't lag the pointer. */
         &[data-dragging] {
             transition: none;
             cursor: grabbing;
@@ -76,10 +69,9 @@
             }
         }
 
-        /* The header: whatever sits between the handle and the body. */
         > :not(.bottom-sheet__handle, .bottom-sheet__body) {
             flex: none;
-            /* Vertical pans belong to the drag, horizontal ones to a scrolling tab row. */
+            /* Vertical pans belong to the drag, horizontal to a tab row. */
             touch-action: pan-x;
             user-select: none;
         }
@@ -90,7 +82,6 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            /* The pill is small, the touch target isn't. */
             min-height: 2.75rem;
             padding: 0;
             color: var(--color-text-muted);
@@ -100,12 +91,11 @@
             touch-action: none;
             user-select: none;
 
-            /* Shown by the script, which it needs. */
             &[hidden] {
                 display: none;
             }
 
-            /* The ring is inside the button, which the sheet's overflow would clip. */
+            /* The sheet's overflow would clip a ring outside the button. */
             &:focus-visible {
                 outline-offset: calc(var(--focus-ring-width) * -1);
             }
@@ -122,16 +112,15 @@
             min-height: 0;
             overflow-y: auto;
             overscroll-behavior: contain;
-            /* Scrolled text would otherwise run into the header. */
+            /* Scrolled text would run into the header. */
             border-top: var(--border-width) solid var(--color-border);
 
-            /* Inside, as the sheet's overflow clips anything outside. */
             &:focus-visible {
                 outline-offset: calc(var(--focus-ring-width) * -1);
             }
         }
 
-        /* Hidden once the sheet has shrunk to the peek, so tab can't reach it. */
+        /* Hidden at peek so tab can't reach it. */
         &[data-snap="peek"][data-ready]:not([data-dragging])
             .bottom-sheet__body {
             visibility: hidden;

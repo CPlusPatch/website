@@ -5,13 +5,8 @@ import { initSearchField } from "./search-field.behaviour.ts";
 import { searchFieldClasses } from "./search-field.ts";
 
 /**
- * A search input, with a hint for the key that focuses it. Pressing
- * `shortcut` anywhere in the page but another field focuses the input, and
- * Escape clears it, firing a bubbling `input` event. The hint shows while the
- * field is empty and idle. `class` goes on the root, the rest on the input.
- * Bind `value`.
- *
- * Without JS it's a plain search field, with no hint.
+ * A search input. `shortcut` focuses it from anywhere but another field, and
+ * Escape clears it. Bind `value`.
  */
 interface Props extends Omit<HTMLInputAttributes, "type"> {
     /** Accessible name, and the placeholder unless `placeholder` is set. */

@@ -7,7 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /* The bar's border runs under the tabs and the actions; the selected tab's underline sits on it. */
+    /* The selected tab's underline sits on the bar's border. */
     .tab-list {
         display: flex;
         align-items: stretch;
@@ -59,7 +59,7 @@
                 outline-offset: -2px;
             }
 
-            /* Lines the first label up with the panel below; its ring moves out so it clears the text. */
+            /* Aligns the first label with the panel; the ring moves out. */
             &:first-child {
                 padding-inline-start: 0;
 

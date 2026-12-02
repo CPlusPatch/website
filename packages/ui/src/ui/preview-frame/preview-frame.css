@@ -7,17 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * The controls need script, so they stay hidden until it sets data-ready.
-     * The ruler's line is the range's track: the range is invisible except
-     * for its thumb, which shows only on keyboard focus. The range covers the
-     * line and its marks, and the numbers sit below it, so the focus ring
-     * never crosses them.
-     * The range's thumb centre sits on the frame's right edge at every value:
-     * the input runs from min minus half a thumb to the body's right edge plus
-     * half a thumb, as a thumb's travel is the input's width less one thumb.
-     * The edge is in the root's right padding, so a full-width frame has room.
-     */
+    /* Hidden until data-ready. The thumb's centre sits on the frame's edge. */
     .preview-frame {
         --preview-frame-min: 20;
         --preview-frame-thumb: 0.75rem;
@@ -31,10 +21,9 @@
         flex-direction: column;
         width: 100%;
         min-width: 0;
-        /* A tick wider than the body is hidden a frame late, so it mustn't widen the page. */
+        /* A wide tick is clipped, so it can't widen the page. */
         overflow-x: clip;
 
-        /* Coarse pointers: more to grab, without a bigger thumb. */
         @media (pointer: coarse) {
             --preview-frame-edge: 1.5rem;
         }
@@ -44,7 +33,6 @@
             position: relative;
             flex: none;
             min-height: var(--preview-frame-thumb-height);
-            /* Puts the ruler's line level with the middle of the range. */
             padding-block-start: calc(
                 (
                     var(--preview-frame-thumb-height) -
@@ -54,10 +42,6 @@
             );
             margin-block-end: var(--space-xs);
 
-            /*
-             * The range's ring, drawn here since the range reaches half a
-             * thumb past the ruler's end, and a ring on it would too.
-             */
             &:has(.preview-frame__range:focus-visible)::after {
                 content: "";
                 position: absolute;
@@ -76,7 +60,6 @@
             }
         }
 
-        /* The line runs the frame's full width. The numbers start under the range. */
         .preview-frame__scale {
             --ruler-mark: var(--preview-frame-mark);
             --ruler-gap: calc(
@@ -90,7 +73,6 @@
             /* Over the range, which stays the pointer's. */
             pointer-events: none;
 
-            /* Every tick out of reach: just the line. */
             &:not(:has(.ruler__tick:not([hidden]))) {
                 block-size: var(--ruler-mark);
             }
@@ -145,7 +127,6 @@
                 background: transparent;
             }
 
-            /* The ring is the ruler's (above). */
             &:focus-visible {
                 outline: none;
             }
@@ -159,7 +140,6 @@
             }
         }
 
-        /* On the line, which it breaks, left of the range's start. */
         .preview-frame__readout {
             position: absolute;
             z-index: 1;
@@ -189,7 +169,6 @@
             min-width: 0;
         }
 
-        /* A grab strip just outside the frame, with its line and grip. */
         .preview-frame__edge {
             display: none;
             position: absolute;
@@ -209,7 +188,6 @@
                 background: var(--color-border-strong);
             }
 
-            /* The grip, astride the line so it reads as the frame's own handle. */
             &::after {
                 content: "";
                 position: absolute;

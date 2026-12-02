@@ -1,20 +1,9 @@
 /**
- * <BottomSheet>: a panel on the bottom edge of the viewport that drags or
- * steps between three heights, `peek`, `half` and `full`.
+ * <BottomSheet>. Root `.bottom-sheet` with `data-snap` and `data-ready`, the
+ * handle `.bottom-sheet__handle` and body `.bottom-sheet__body`.
  *
- * Root: `.bottom-sheet` with `data-snap`. Inside it, in order:
- *
- * - `.bottom-sheet__handle`, the button that toggles and takes the keys
- * - the header: anything else before the body. It's always visible, and
- *   drags the sheet like the handle does
- * - `.bottom-sheet__body`, the part that scrolls
- *
- * The peek height is everything above the body. The behaviour keeps it in
- * `--bottom-sheet-peek` on the root's parent, so the root and the page
- * content beside it can both read it: pad the content by that much.
- * The root gets `data-ready`, which the CSS waits for to size the peek.
- * A change of snap fires a bubbling `bottomsheetchange` event on the root,
- * with the snap in `detail.snap`. Set it with `setSnap`.
+ * Sets `--bottom-sheet-peek` on the root's parent. Fires `bottomsheetchange`
+ * with `detail.snap` on the root.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
@@ -37,7 +26,6 @@ import {
 
 const PEEK_VAR = "--bottom-sheet-peek";
 
-/** The snap a sheet closed from, which its handle opens to again. */
 const lastOpen = new WeakMap<HTMLElement, Snap>();
 
 let bodies = 0;
@@ -45,7 +33,6 @@ let bodies = 0;
 const snapOf = (root: HTMLElement): Snap =>
     isSnap(root.dataset.snap) ? root.dataset.snap : "peek";
 
-/** Moves a sheet to `snap`, and fires `bottomsheetchange` if that is a change. */
 export const setSnap = (root: HTMLElement, snap: Snap) => {
     const from = snapOf(root);
     if (from === snap) return;
@@ -93,7 +80,7 @@ const bottomSheet = behaviour(".bottom-sheet", (root, signal) => {
     };
 
     measure();
-    // Without the transition, or a peek sheet would shrink from its no-JS half height on load.
+    // Without the transition, a peek sheet would shrink from its no-JS half.
     root.style.transition = "none";
     root.toggleAttribute("data-ready", true);
     root.getBoundingClientRect();
@@ -121,7 +108,7 @@ const bottomSheet = behaviour(".bottom-sheet", (root, signal) => {
         { signal },
     );
 
-    // The height of each snap, read by trying each: only right while data-dragging turns the transition off.
+    // Each snap's height is read by trying it; only right while dragging.
     const measureHeights = (): Record<Snap, number> => {
         const snap = snapOf(root);
         const heights = {} as Record<Snap, number>;
@@ -139,7 +126,6 @@ const bottomSheet = behaviour(".bottom-sheet", (root, signal) => {
         from: Snap;
         startY: number;
         samples: Sample[];
-        /** Set once the press has moved far enough to be a drag. */
         live?: {
             origin: number;
             height: number;
@@ -165,7 +151,7 @@ const bottomSheet = behaviour(".bottom-sheet", (root, signal) => {
         { signal },
     );
 
-    // On the document: a fast move can leave the sheet before the drag starts and captures.
+    // On the document: a fast move can leave the sheet before capture.
     document.addEventListener(
         "pointermove",
         (event) => {

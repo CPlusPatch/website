@@ -8,22 +8,17 @@ import Icon from "../../ui/icon/icon.astro";
 import Slider from "../../ui/slider/slider.astro";
 
 /**
- * A <video> player in the style of <AudioPlayer>. Without JS it is the
- * browser's own player; the script swaps in a play toggle, seek bar, time,
- * volume, captions and fullscreen, plus keyboard shortcuts while focus is
- * inside it: K play, J/L back/forward 10s, M mute, C captions, F fullscreen.
+ * A <video> player in the style of <AudioPlayer>. Keys: K play, J/L skip 10s,
+ * M mute, C captions, F fullscreen.
  */
 interface Props extends HTMLAttributes<"figure"> {
     /** One URL, or several formats in order of preference. */
     src: string | { src: string; type: string }[];
-    /**
-     * Also sets the aspect ratio, unless `ratio` is given. An imported
-     * image is optimised; a URL or `ImageSource` is used as it is.
-     */
+    /** Also sets the aspect ratio unless `ratio` is given. */
     poster?: ImageMetadata | ImageSource;
     /** As a CSS `aspect-ratio`. Defaults to the poster's, or 16 / 9. */
     ratio?: string;
-    /** Shown under the player, and its accessible name. */
+    /** Shown under the player, and the accessible name. */
     title?: string;
     /** The `default` one (or else the first) is what the CC button toggles. */
     tracks?: {
@@ -50,7 +45,6 @@ const {
 } = Astro.props;
 
 const sources = typeof src === "string" ? [{ src, type: undefined }] : src;
-// ImageMetadata is the one with a `format`.
 const posterUrl =
     poster &&
     (typeof poster === "object" && "format" in poster
@@ -83,10 +77,6 @@ const posterUrl =
             >
         ))}
     </video>
-    {/*
-     * Each toggle holds two icons: the first while not pressed, the
-     * second while pressed.
-     */}
     <div class="media-player__controls" hidden>
         <Button
             class="media-player__toggle"

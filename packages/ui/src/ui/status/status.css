@@ -24,10 +24,7 @@
                 color: var(--tone);
             }
 
-            /*
-             * A copy of the light that grows and fades. Scale and opacity, not a
-             * spreading box-shadow, so the endless loop never repaints.
-             */
+            /* Scale and opacity: that loop would repaint with box-shadow. */
             &.status__light--pulse::after {
                 content: "";
                 position: absolute;

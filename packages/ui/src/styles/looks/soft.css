@@ -6,12 +6,7 @@
     ui.components,
     ui.utilities;
 
-/*
- * Soft: rounded corners, a little bounce, and rounded type to match.
- *
- * Nunito and Fira Code are registered in astro.config.mjs and rendered by the
- * layout without preload, so the files only download while this style is on.
- */
+/* Nunito and Fira Code are registered without preload. */
 
 @layer ui.themes {
     :root:is(
@@ -19,7 +14,7 @@
         :has(input[name="style"][value="soft"]:checked)
     ) {
         --radius: 0.625rem;
-        /* Overshoots slightly, so moves and presses land with a little bounce. */
+        /* Overshoot gives presses a little bounce. */
         --transition: 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 
         --font-base: var(--font-nunito, system-ui, sans-serif);
@@ -30,7 +25,7 @@
         --leading-poster: 1.05;
         --tracking-display: -0.02em;
 
-        /* This selector outranks tokens.css's :root, so repeat its motion opt-out. */
+        /* Outranks tokens.css's :root, so repeat the motion opt-out. */
         @media (prefers-reduced-motion: reduce) {
             --transition: 0s;
         }

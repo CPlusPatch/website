@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* A row of tiles that share its width. Disabled tiles dim themselves (tile.css). */
     .tile-picker {
         --tile-height: 2.5rem;
 
@@ -30,7 +29,7 @@
             gap: var(--space-xs);
         }
 
-        /* One frame, like a segmented control, for previews too small to need a card. */
+        /* One frame, for previews too small for a card. */
         &.tile-picker--joined {
             --tile-inner-radius: calc(var(--radius) - var(--border-width));
 
@@ -46,7 +45,6 @@
                 border-radius: var(--tile-inner-radius);
             }
 
-            /* The pick is one layer under the tiles that slides to the checked one. */
             @supports (anchor-scope: all) {
                 anchor-scope: --tile-pick;
 

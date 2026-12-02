@@ -3,10 +3,7 @@ import type { HTMLAttributes } from "svelte/elements";
 import Button from "../button/button.svelte";
 import Icon from "../icon/icon.svelte";
 
-/**
- * The title of a popover, with a button that closes it beside it. Dropdown
- * and CornerWindow draw theirs with this.
- */
+/** The title of a popover, with a button beside it that closes it. */
 interface Props extends HTMLAttributes<HTMLDivElement> {
     /** Id of the popover the close button closes. */
     target: string;
@@ -14,7 +11,6 @@ interface Props extends HTMLAttributes<HTMLDivElement> {
     title: string;
     /** Set on the title, for a popover that `aria-labelledby` points at. */
     titleId?: string;
-    /** The close button takes focus when the popover opens. */
     autofocus?: boolean;
 }
 

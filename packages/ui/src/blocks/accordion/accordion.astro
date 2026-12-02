@@ -3,8 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import type { Tone } from "../../lib/tone.ts";
 
 /**
- * A stack of <AccordionItem>s in one frame. Give the items the same `name`
- * to have only one open at a time.
+ * A stack of <AccordionItem>s. Give them the same `name` to open one at a time.
  */
 interface Props extends HTMLAttributes<"div"> {
     tone?: Tone;

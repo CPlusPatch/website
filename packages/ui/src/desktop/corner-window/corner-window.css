@@ -10,7 +10,6 @@
     .corner-window {
         --corner-window-gap: var(--space-md);
 
-        /* Over the button, from its corner (styles/floating.css). */
         --floating-block: block-start;
 
         &.corner-window--end {
@@ -46,7 +45,6 @@
             }
         }
 
-        /* The icon turns into a close cross while the window is open. */
         .corner-window__close {
             display: none;
         }
@@ -73,7 +71,6 @@
         @media (width >= 40rem) and (height >= 32rem) {
             .corner-window__panel {
                 width: 24rem;
-                /* Clear of the button and the viewport's edges. */
                 max-height: min(
                     36rem,
                     100dvh -
@@ -115,7 +112,6 @@
             border-bottom: var(--border-width) solid var(--color-border);
         }
 
-        /* Its content may cap itself and scroll within; otherwise this scrolls. */
         .corner-window__body {
             display: flex;
             flex: 1 1 auto;

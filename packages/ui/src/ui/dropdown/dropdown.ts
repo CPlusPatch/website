@@ -24,7 +24,7 @@ export const dropdownClasses = ({
         className,
     );
 
-/** The classes of a <Dropdown>'s label: screen readers only with `hideLabel`. */
+/** The label's classes. `hideLabel` leaves it to screen readers. */
 export const dropdownLabelClasses = (hideLabel?: boolean): string[] =>
     cx("dropdown__label", hideLabel && "visually-hidden");
 

@@ -19,7 +19,6 @@
             max-width: 30rem;
             justify-self: center;
 
-            /* Slotted, so the role comes by token rather than class. */
             p {
                 color: var(--color-text);
                 font: var(--type-lead);

@@ -5,20 +5,14 @@ import { type TabItem, tabId, tabListClasses, tabPanelId } from "./tab-list.ts";
 export type { TabItem };
 
 /**
- * A bar of tabs that choose which panel shows. The default slot is for
- * actions at the right end of the bar, outside the tablist. Each tab
- * controls a <TabPanel> that has this `id` as its `tabs` and the tab's
- * value as its `value`, wherever it is in the page.
- *
- * Without JS the tabs stay hidden, so only the selected panel shows.
+ * A bar of tabs that choose which panel shows. The default slot holds actions
+ * at the right end. Each <TabPanel> takes this `id` as its `tabs`.
  */
 interface Props extends Omit<HTMLAttributes<"div">, "id"> {
     /** Prefix of the tab and panel ids. Unique in the page. */
     id: string;
-    /** Accessible name of the tablist. */
     label: string;
     items: TabItem[];
-    /** The selected tab. Defaults to the first. */
     value?: string;
 }
 

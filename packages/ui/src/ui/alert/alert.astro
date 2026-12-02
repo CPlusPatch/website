@@ -8,10 +8,7 @@ export type { AlertVariant };
 interface Props extends HTMLAttributes<"div"> {
     icon?: string;
     variant?: AlertVariant;
-    /**
-     * Announce the alert to assistive tech when it appears. Use "assertive"
-     * only for content that must interrupt (like an error on submit).
-     */
+    /** "assertive" is only for content that must interrupt, like an error. */
     live?: "off" | "polite" | "assertive";
 }
 

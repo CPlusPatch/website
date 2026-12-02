@@ -3,14 +3,13 @@ import Button from "../button/button.astro";
 import Icon from "../icon/icon.astro";
 
 /**
- * Pause/play control for moving content (WCAG 2.2.2). On click it toggles
- * `data-paused` on the closest ancestor matching `target`; the animated
- * component styles its own paused state from that attribute.
+ * Pause/play for moving content (WCAG 2.2.2). Toggles `data-paused` on the
+ * closest ancestor matching `target`.
  */
 interface Props {
     /** Selector for the ancestor to pause, e.g. ".marquee". */
     target: string;
-    /** Names what it pauses; stays the same while pressed, as aria-pressed says paused. */
+    /** Names what it pauses. Stays fixed; `aria-pressed` says the state. */
     label?: string;
     class?: string;
 }

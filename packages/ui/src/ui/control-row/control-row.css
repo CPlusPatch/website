@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* A label and its readout on one line, the control under them. */
     .control-row {
         display: flex;
         flex-direction: column;
@@ -39,7 +38,7 @@
             text-align: end;
         }
 
-        /* Only the control dims: the header stays readable. A disabled control dims itself. */
+        /* Dims the control only; the header stays readable. */
         &.control-row--disabled .control-row__control:not(:has(:disabled)) {
             opacity: 0.5;
         }

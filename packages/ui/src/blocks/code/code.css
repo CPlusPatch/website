@@ -8,9 +8,8 @@
 
 @layer ui.components {
     /*
-     * Colours come from the theme's variables and their palette defaults (see
-     * code-theme.ts). Shiki's markup is inserted as raw HTML, so it has no
-     * component classes beyond .code__pre: styles reach it by selector.
+     * Colours come from the theme's variables (see code-theme.ts). Shiki's
+     * markup has no classes beyond .code__pre, so styles reach it by selector.
      */
     .code {
         width: 100%;
@@ -33,7 +32,7 @@
             align-items: center;
             gap: var(--space-sm);
             min-height: var(--control-height-md);
-            /* None on the right: the copy button fills that corner, edge to edge. */
+            /* None on the right: the copy button fills that corner. */
             padding-inline: var(--space-md) 0;
             border-bottom: var(--border-width) solid var(--border-color);
         }

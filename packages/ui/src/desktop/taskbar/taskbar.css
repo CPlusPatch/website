@@ -8,8 +8,8 @@
 
 @layer ui.components {
     /*
-     * A bar of a launcher, the window buttons a window manager fills in, and
-     * a tray. Until a script adds .taskbar--on, it's only its tray.
+     * A launcher, the window buttons a window manager fills in, and a tray.
+     * Until .taskbar--on, only the tray shows.
      */
     .taskbar {
         /* The active rule's 3px and 2px more, so a ring clears the rule. */
@@ -33,7 +33,7 @@
         .taskbar__windows {
             /*
              * A fade's width: a 44px button and the gap after it, so part of a
-             * button's icon or label is always under it.
+             * button is always under it.
              */
             --scroll-fade: calc(var(--space-lg) + var(--space-md));
             --reel-gap: var(--space-xs);
@@ -67,7 +67,6 @@
             }
         }
 
-        /* Visually hidden, as it's still part of the button's name. */
         .taskbar__state {
             position: absolute;
             width: 1px;
@@ -81,11 +80,9 @@
             position: relative;
             flex: 1;
             min-width: 0;
-            /* A 44px hit area. */
             min-block-size: 2.75rem;
             padding-inline: var(--space-sm);
             font: var(--type-ui);
-            /* The label fills the button, so a centred button would centre it. */
             text-align: start;
             color: var(--color-text);
             background: none;
@@ -109,10 +106,8 @@
             }
 
             /*
-             * The window on top: a rule under it and a heavier label, so it
-             * isn't colour alone. The rule is a bar, not a shadow, so it stays
-             * straight under round corners. Forced colours drop the bar, and a
-             * border takes its place there.
+             * The rule is a bar, not a shadow, so it stays straight under round
+             * corners. Forced colours drop it for a border.
              */
             &[aria-current="true"] {
                 font-weight: 700;
@@ -135,10 +130,7 @@
                 }
             }
 
-            /*
-             * A hidden window: quieter and in italics, so it isn't colour
-             * alone. The muted colour is 4.5:1 or more in every theme.
-             */
+            /* Quieter and in italics, so it isn't colour alone. */
             &.taskbar__item--minimised {
                 font-style: italic;
                 color: var(--color-text-muted);
@@ -169,7 +161,8 @@
             }
 
             /*
-             * After the minimised rule, so a focused minimised button keeps the ring.
+             * After the minimised rule, so a focused minimised button keeps the
+             * ring.
              */
             &:focus-visible {
                 outline: var(--focus-ring-width) solid var(--focus-ring-color);
@@ -179,7 +172,7 @@
 
         /*
          * Under 5.5rem a label is cut to a letter or two, so the icon stands
-         * for it. The label stays in the name, and the button's title shows it.
+         * for it.
          */
         @container (width < 5.5rem) {
             .taskbar__item {
@@ -212,7 +205,6 @@
             background-color: var(--color-bg);
             border-top: var(--border-width) solid var(--color-border-strong);
 
-            /* Full height, so a tray item can stretch like the window buttons. */
             .taskbar__tray {
                 flex: none;
                 align-self: stretch;
@@ -221,15 +213,8 @@
             }
 
             /*
-             * A menu opens above its button, with its bottom --space-xs over
-             * the bar's top edge. The button is centred in the bar, under its
-             * border, so the gap is measured from that edge. Under
-             * position-area, 100% is the room from the viewport's top to the
-             * button's top, which is already above the bar. A tall panel
-             * gives up that gap and --space-md, so it stops --space-md below
-             * the viewport's top. A dropdown's panel opens below its button
-             * and flips above it, taking its margin along, so the gap is on
-             * its other side.
+             * Opens above its button with its bottom --space-xs over the bar's
+             * top edge. A tall panel stops --space-md below the viewport's top.
              */
             @supports (position-area: top) {
                 --taskbar-menu-gap: calc(

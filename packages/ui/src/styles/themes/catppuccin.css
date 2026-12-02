@@ -7,22 +7,8 @@
     ui.utilities;
 
 /*
- * Catppuccin: soothing pastels.
- *
- * Light is Latte, dark is Mocha. Primary is mauve, secondary blue,
- * warning peach.
- *
- * Hand-written from the scheme's published colours, not generated from
- * palette.config.ts. The accent tier is the scheme's own colours verbatim.
- * Anything used as text (muted text, and the role tier, which is also a
- * fill under --color-on-accent) keeps the scheme's colour where it already
- * clears 4.5:1 against --color-bg, and otherwise has only its OKLCH lightness
- * moved until it does; borders likewise for 2.2:1 and 3:1. Hovers are the
- * role one step further from the background.
- *
- * Applied by `data-theme="catppuccin"` on <html>, or while a
- * [data-theme-select] has it selected (the Display menu). Colour only: shape,
- * motion and type are the defaults from tokens.css.
+ * Catppuccin: Latte in light, Mocha in dark. Hand-written from the scheme's
+ * colours. Text keeps its value if it clears 4.5:1, else only lightness moves.
  */
 
 @layer ui.themes {

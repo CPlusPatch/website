@@ -1,30 +1,16 @@
 /**
- * What every behaviour is built from. A behaviour binds the script half of
- * a component to markup that already exists, whoever rendered it, and
- * undoes itself on request:
+ * Binds a script to markup that already exists, and undoes it on request.
  *
- *     const { init, initAll } = behaviour(".carousel", (root, signal) => {
+ *     behaviour(".carousel", (root, signal) => {
  *         root.addEventListener("click", ..., { signal });
  *         return () => { ...undo what listeners can't... };
  *     });
  *
- * `setup` gets the root and an AbortSignal that is aborted on cleanup, to
- * pass as `{ signal }` to every listener (document ones included). It may
- * return a function for the rest: observers, timers, DOM it added.
- *
- * - `init(root)` binds one root and returns its cleanup. Calling it again
- *   on a root that is already bound is a no-op that returns the same
- *   cleanup, so it is safe to run on every render. Cleanup is one-shot,
- *   after which the root can be bound again.
- * - A behaviour that takes options gets them as the third argument of
- *   `setup`, and as the last argument of `init` and `initAll`. Options only
- *   count the first time a root is bound.
- * - `initAll(scope)` binds every root inside `scope` (and `scope` itself if
- *   it is one) and returns one cleanup for all of them.
+ * `init(root)` binds once and returns its cleanup. `initAll(scope)` binds
+ * every match in `scope`. Options count only the first time a root is bound.
  */
 
 export interface Behaviour<E extends HTMLElement, O> {
-    /** The CSS selector of the markup this binds to. */
     selector: string;
     init: (root: E, options?: O) => () => void;
     initAll: (scope?: ParentNode, options?: O) => () => void;
@@ -54,8 +40,7 @@ export const behaviour = <E extends HTMLElement = HTMLElement, O = never>(
             teardown?.();
             bound.delete(root);
         };
-        // Set first, so a setup that re-enters (calls init on its own root)
-        // finds itself bound
+        // Set first, so a setup that calls init on its own root finds it bound
         bound.set(root, cleanup);
         try {
             teardown = setup(root, controller.signal, options);

@@ -120,8 +120,8 @@
         }
 
         /*
-         * A phone's text column has little room, so the buttons draw tight,
-         * but a finger needs more: the target reaches past what is drawn.
+         * Tight for a phone's narrow text column, but a finger needs the target
+         * to reach past what is drawn.
          */
         @media (max-width: 24rem) {
             &::after {

@@ -2,19 +2,18 @@
 import Icon from "../../ui/icon/icon.astro";
 
 /**
- * A site's closing section: tagline, social links, copyright, and two slots
- * for whatever else it wants to show off.
+ * The closing section: tagline, socials, copyright and two optional slots.
  *
- * Slots (each is left out of the markup when empty):
- *   branding -- after the friends: the site's own badge, say. Anything.
- *   friends  -- `<li>`s, laid out as a wall of small badges.
+ * Slots (left out of the markup when empty):
+ *   branding: after the friends, anything.
+ *   friends: `<li>`s, laid out as a wall of small badges.
  */
 interface Props {
     copyright: {
         license: string;
         holder: string;
     };
-    /** Each line (split at `\n`) gets a line of its own, and may wrap. */
+    /** Split at `\n`, each line on its own. */
     tagline?: string;
     socials?: {
         name: string;
@@ -109,7 +108,7 @@ const year = new Date().getFullYear();
             </div>
         )}
 
-        {/* One string: Astro would drop the line break between "under" and the licence. */}
+        {/* One string, or Astro drops the break after "under". */}
         <p class="footer__copyright">
             {`© ${copyright.holder} ${year}. Licensed under ${copyright.license}.`}
         </p>

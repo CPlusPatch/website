@@ -1,8 +1,6 @@
 /*
- * Every style: shape, motion and type, picked apart from the theme's colours.
- * Each one switches on by itself (data-style on <html>, or the Display menu's
- * Style option), so importing the lot is safe. Poster, the default, is
- * tokens.css itself. Fonts a style names only download while it's on.
+ * Every style. Each switches on by itself, so importing all is safe. Poster,
+ * the default, is tokens.css.
  */
 @layer ui.preflight,
     ui.tokens,

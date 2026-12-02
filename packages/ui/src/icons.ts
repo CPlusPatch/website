@@ -1,12 +1,7 @@
 /**
- * The icons that components draw themselves (a dropdown's chevron, a media
- * player's play button, a navbar's menu), as the inner markup of a 24x24 SVG.
- * Every adapter renders the same markup, so the library needs no icon
- * package: `iconSvg` returns a whole element.
- *
- * Icons the caller picks (a button's, a status's) are not here. Those are
- * content: a slot or child in the framework-neutral contract, and an `icon`
- * name in the Astro adapter, which renders it with astro-icon.
+ * Icons that components draw themselves, as the inner markup of a 24x24
+ * SVG. Adapters render the same markup, so no icon package is needed.
+ * Icons the caller picks are content and are not listed here.
  *
  * The artwork is from Lucide (https://lucide.dev), ISC licensed:
  *
@@ -90,9 +85,8 @@ export interface IconSvgOptions {
 }
 
 /**
- * A built-in icon as an `<svg>` string, sized to the text around it
- * (1em) and coloured by `currentColor`. `data-icon` carries the Lucide name,
- * which stylesheets can hook (`[data-icon]`).
+ * A built-in icon as an `<svg>` string, sized to the text (1em) and coloured
+ * by `currentColor`. `data-icon` carries the Lucide name.
  */
 export const iconSvg = (
     name: IconName,

@@ -23,10 +23,8 @@ interface Props extends HTMLAttributes<"header"> {
 }
 
 /*
- * The `actions` slot is for controls rather than links, like a settings
- * dropdown. They sit after the final link, and stay in the top row beside
- * the menu button on a narrow screen (give a dropdown collapseBelow="52rem"
- * to make it icon-only there).
+ * The `actions` slot is for controls, not links. They stay in the top row
+ * on a narrow screen (a dropdown with collapseBelow="52rem" goes icon-only).
  */
 const hasActions = Astro.slots.has("actions");
 

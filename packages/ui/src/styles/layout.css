@@ -7,11 +7,8 @@
     ui.utilities;
 
 /*
- * Layout primitives: classes that place their children, and nothing else.
- *
- * Each has its own custom properties, registered without an initial value
- * and without inheriting, so a primitive inside another never picks up the
- * outer one's setting.
+ * Layout primitives. Their custom properties are registered without an initial
+ * value or inheritance, so a nested primitive never picks up the outer one's.
  */
 
 @layer ui.layout {
@@ -55,7 +52,7 @@
         inherits: false;
     }
 
-    /* Registered, so the fade lengths can animate. */
+    /* Registered so the fade lengths can animate. */
     @property --scroll-fade-start {
         syntax: "<length>";
         inherits: false;
@@ -88,14 +85,12 @@
         }
     }
 
-    /* Children in a column, a gap apart. */
     .stack {
         display: flex;
         flex-direction: column;
         gap: var(--stack-gap, var(--space-md));
     }
 
-    /* Children in a row that wraps. */
     .cluster {
         display: flex;
         flex-wrap: wrap;
@@ -104,7 +99,7 @@
         gap: var(--cluster-gap, var(--space-sm));
     }
 
-    /* One row that never wraps: children keep their size, .bar__fill takes the rest. */
+    /* A row that never wraps; .bar__fill takes the rest. */
     .bar {
         display: flex;
         align-items: center;
@@ -127,7 +122,6 @@
         white-space: nowrap;
     }
 
-    /* As many columns as fit, each at least --grid-min wide. */
     .grid {
         display: grid;
         grid-template-columns: repeat(
@@ -137,17 +131,13 @@
         gap: var(--grid-gap, var(--space-md));
     }
 
-    /* One row that scrolls sideways, snapping to each child. */
     .reel {
         display: flex;
         gap: var(--reel-gap, var(--space-sm));
         /* Proximity: mandatory pulls focus scrolling back to the first child. */
         scroll-snap-type: inline proximity;
 
-        /*
-         * Snapping undoes the scroll that reveals a focused child (the last snap
-         * points are clamped), and the fade hides its focus ring at the edge.
-         */
+        /* No snapping or fade: they undo the scroll to a focused child. */
         &:has(:focus-visible) {
             --scroll-fade: 0px;
 
@@ -160,11 +150,9 @@
         }
     }
 
-    /* Scrolls on one axis and fades the edge that hides content. */
     :is(.reel, .scroll-fade) {
         overflow-x: auto;
         overscroll-behavior-inline: contain;
-        /* Scrolled-to content lands clear of the fade. */
         scroll-padding-inline: var(--scroll-fade, var(--space-md));
     }
 
@@ -174,18 +162,11 @@
         scroll-padding-block: var(--scroll-fade, var(--space-md));
     }
 
-    /*
-     * The fade follows the scroll, so it isn't motion. Without overflow
-     * there's no timeline, so both fades stay 0.
-     */
+    /* A scroll timeline is not motion. Without overflow both fades stay 0. */
     @supports (animation-timeline: scroll()) {
         :is(.reel, .scroll-fade, .scroll-fade--block) {
             animation-name: scroll-fade-start, scroll-fade-end;
-            /*
-             * Longhands, with the duration `auto`: the minifier turns the
-             * shorthand into a duration of 0s, which ends the animations
-             * before they start.
-             */
+            /* Longhands, so the minifier can't turn an auto duration into 0s. */
             animation-duration: auto;
             animation-timing-function: linear;
             animation-fill-mode: both;

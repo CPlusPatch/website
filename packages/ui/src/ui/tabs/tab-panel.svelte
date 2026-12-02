@@ -5,13 +5,11 @@ import { tabId, tabPanelId } from "./tab-list.ts";
 import { tabPanelClasses } from "./tab-panel.ts";
 
 /**
- * The content of one tab of a <TabList>. Shown only while `selected`: bind
- * the list's `value` and pass `selected={value === "x"}`.
+ * The content of one tab of a <TabList>. Shown only while `selected`.
  */
 interface Props extends HTMLAttributes<HTMLDivElement> {
     /** The `id` of the <TabList> that controls this panel. */
     tabs: string;
-    /** The value of its tab. */
     value: string;
     selected?: boolean;
     children?: Snippet;

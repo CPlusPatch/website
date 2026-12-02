@@ -20,14 +20,14 @@
             min-width: 0;
         }
 
-        /* Keep in step with the same query in sidebar.astro. */
+        /* Keep in step with the same query in sidebar.css. */
         @container sidebar-layout (width >= 56rem) {
             .sidebar-layout__grid {
                 grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
                 align-items: start;
             }
 
-            /* Full height, so the sidebar has room to stick within it. */
+            /* Full height gives the sidebar room to stick. */
             .sidebar-layout__aside {
                 align-self: stretch;
             }

@@ -8,20 +8,10 @@ import { codeTheme } from "./shiki-theme.ts";
 type AstroCodeProps = ComponentProps<typeof AstroCode>;
 
 /**
- * Syntax-highlighted code, from Astro's <Code> (Shiki, at build time, so it
- * ships no highlighter). Coloured from the palette through code-theme.ts,
- * so it follows light, dark and every theme; recolour a block by setting
- * Shiki's --code-* variables (--code-token-keyword and so on) on it.
+ * Syntax-highlighted code, highlighted by Shiki at build time. Recolour a
+ * block with Shiki's --code-* variables.
  *
- * Highlighting is this adapter's job: a framework-neutral block is the same
- * markup with already-highlighted HTML (or a plain `<pre class="code__pre">
- * <code>`) where Shiki's output goes. Put such HTML in the default slot to
- * skip Shiki here.
- *
- * A block has a header with an optional title (a file name, say), the
- * language, and a copy button that a few lines of script reveal: without JS
- * there is no button rather than a dead one. `inline` renders a bare <code>
- * for use within a sentence instead.
+ * The default slot takes already-highlighted HTML, to skip Shiki.
  */
 interface Props {
     code: string;

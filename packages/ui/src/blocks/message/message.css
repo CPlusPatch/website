@@ -8,10 +8,8 @@
 
 @layer ui.components {
     /*
-     * A grid, so the avatar sits level with the bottom of the bubble rather
-     * than the footer, and the header and footer line up with the bubble. A
-     * ghost message has no bubble to line up with, so it is laid out like a
-     * feed instead: the avatar at the top, beside the name.
+     * A grid, so the avatar lines up with the bubble. Ghosts have no bubble,
+     * so their avatar sits beside the name.
      */
     .message {
         display: grid;
@@ -85,9 +83,8 @@
         }
 
         /*
-         * With no frame to sit under, the outer icons line up with the text
-         * rather than their buttons' edges: an icon-sm button is
-         * control-height-sm square around a 1.2em icon (see Button).
+         * No frame to sit under: the outer icons line up with the text, not
+         * the buttons' edges.
          */
         &.message--ghost .message__footer {
             --message-icon-inset: calc(

@@ -1,10 +1,7 @@
 /**
- * <SegmentedControl>: marks which way a pick moved, so the CSS can stretch
- * the accent bar toward the new option.
- *
- * Root: `.segmented-control`, a fieldset of radios. A change sets `data-direction`
- * on it to `forward` (the new option is later in the row) or `back`. On
- * bind, an overflowing control scrolls its checked option into view.
+ * <SegmentedControl>: sets `data-direction` (`forward` or `back`) on the root
+ * when a pick moves, so the CSS can stretch the accent bar toward it.
+ * Root: `.segmented-control`. On bind, scrolls the checked option into view.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { pickDirection } from "./segmented-control.ts";

@@ -2,16 +2,12 @@
 import type { HTMLAttributes } from "astro/types";
 
 /**
- * The navigation itself: <SidebarGroup>s of <SidebarLink>s, with a scroll
- * spy. <Sidebar> wraps it in a collapsible frame; use it bare to put the
- * same links somewhere else, such as in a <Dropdown>.
+ * <SidebarGroup>s of <SidebarLink>s with a scroll spy. Use it bare, or in a
+ * <Sidebar>.
  *
- * Scrolls on its own once something caps its height, with the edges fading
- * where there is more to see. Links with a `section` light up while that
- * section is being read (the script below); without JS they are plain links.
+ * Without JS the links are plain links.
  */
 interface Props extends HTMLAttributes<"nav"> {
-    /** Names the navigation for screen readers. */
     label: string;
 }
 

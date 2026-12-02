@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* Two to four pictures share one frame, as on any timeline. */
     .media-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;

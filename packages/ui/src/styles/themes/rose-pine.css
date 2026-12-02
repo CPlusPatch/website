@@ -7,22 +7,10 @@
     ui.utilities;
 
 /*
- * Rosé Pine: all natural pine, faux fur and a bit of soho vibes.
+ * Rosé Pine. Light is Dawn, dark is the main variant.
  *
- * Light is Dawn, dark is the main variant. Primary is iris, secondary
- * foam, destructive love, warning gold, success pine.
- *
- * Hand-written from the scheme's published colours, not generated from
- * palette.config.ts. The accent tier is the scheme's own colours verbatim.
- * Anything used as text (muted text, and the role tier, which is also a
- * fill under --color-on-accent) keeps the scheme's colour where it already
- * clears 4.5:1 against --color-bg, and otherwise has only its OKLCH lightness
- * moved until it does; borders likewise for 2.2:1 and 3:1. Hovers are the
- * role one step further from the background.
- *
- * Applied by `data-theme="rose-pine"` on <html>, or while a [data-theme-select]
- * has it selected (the Display menu). Colour only: shape, motion and type are
- * the defaults from tokens.css.
+ * Hand-written, not generated. Text and role tones shift in lightness
+ * until they clear 4.5:1 on --color-bg. Borders aim for 2.2:1 and 3:1.
  */
 
 @layer ui.themes {

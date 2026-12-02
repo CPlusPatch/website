@@ -7,7 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /* The look is .field in utilities.css; this is only the single-line geometry. */
+    /* Look from .field in utilities.css; this sets the geometry. */
     .input {
         height: var(--control-height-md);
         padding: var(--space-xs) var(--space-sm);

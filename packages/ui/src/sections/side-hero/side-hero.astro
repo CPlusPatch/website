@@ -4,15 +4,10 @@ import type { ImageSource } from "../../lib/image.ts";
 import Image from "../../ui/image/image.astro";
 
 interface Props extends HTMLAttributes<"div"> {
-    /** Which side the image sits on. */
     side?: "left" | "right";
     image: {
         src: ImageMetadata | ImageSource;
-        /**
-         * Omit only for purely decorative imagery -- it renders alt="", which
-         * tells a screen reader to skip the image rather than read its
-         * filename.
-         */
+        /** Omit only for decorative imagery: it renders alt="". */
         alt?: string;
     };
 }

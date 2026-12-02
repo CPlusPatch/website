@@ -8,13 +8,10 @@ import {
 } from "./tile-picker.ts";
 
 /**
- * A row of tiles that share its width, for choosing by look. Its
- * children are <Tile>s, which are plain radios, so it submits with a form
- * and can drive CSS through :has() without JS. Give each picker's tiles
- * the same `name`, and each picker its own.
+ * A row of tiles that share its width, for choosing by look. Its children are
+ * <Tile>s, plain radios. Give each picker's tiles the same `name`.
  */
 interface Props extends HTMLFieldsetAttributes {
-    /** Accessible name for the group. */
     label: string;
     size?: TilePickerSize;
     /** `joined` puts small previews in one frame; `cards` gives big ones room. */

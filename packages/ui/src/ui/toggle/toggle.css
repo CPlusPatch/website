@@ -110,8 +110,8 @@
         }
 
         /*
-         * Forced colours drop background colours, which would erase the knob, so
-         * spell the states out with system colours.
+         * Forced colours drop backgrounds, which would erase the knob. Use
+         * system colours instead.
          */
         @media (forced-colors: active) {
             .toggle__slider {

@@ -7,10 +7,7 @@
     ui.utilities;
 
 @layer ui.base {
-    /*
-     * Bare headings take their roles from the type scale below, so a heading
-     * reads the same whether it is set by its tag, a class or a token.
-     */
+    /* Bare headings take their roles from the type scale below. */
     h1,
     h2,
     h3,
@@ -73,41 +70,25 @@
         font-size: var(--font-size-code);
     }
 
-    /*
-     * Text styles: the type scale as named roles, defined once here and used
-     * everywhere. Each is a `font` shorthand (weight, size / leading, family),
-     * so a component applies one with `font: var(--type-label)` -- including to
-     * slotted content it can't put a class on -- and markup with the matching
-     * .text-* class below.
-     *
-     * The one sanctioned tweak: a control may change only font-size, to another
-     * --font-size-* token, to follow its own size option (see Button).
-     *
-     * Declared on :root, where the themes set --font-base and --font-mono, so a
-     * theme's fonts flow through.
-     */
+    /* Text styles, each a `font` shorthand so slotted content can take one.
+     * A control may change only font-size, to a --font-size-* token. */
     :root {
-        /* Big numbers and page-opening lines. */
         --type-display:
             800 var(--font-size-4xl) / var(--leading-display) var(--font-base);
-        /* Page openers, in the display face: the hero's greeting, a page's name. */
         --type-poster:
             var(--weight-display)
             calc(var(--font-size-6xl) * var(--display-scale)) /
             var(--leading-poster) var(--font-display);
-        /* Section titles on a page, in the display face. */
         --type-section:
             var(--weight-display)
             calc(var(--font-size-5xl) * var(--display-scale)) /
             var(--leading-poster) var(--font-display);
-        /* A site's name in its header, in the display face at a fixed size. */
         --type-wordmark:
             var(--weight-display) var(--font-size-2xl) / var(--leading-poster)
             var(--font-display);
-        /* Section and hero headings in running content. */
         --type-headline:
             700 var(--font-size-3xl) / var(--leading-tight) var(--font-base);
-        /* Page titles; steps down towards xl on small screens. */
+        /* Steps down towards xl on small screens. */
         --type-title:
             800
             clamp(var(--font-size-xl), 0.75rem + 2.5vw, var(--font-size-2xl)) /
@@ -116,41 +97,29 @@
             700 var(--font-size-xl) / var(--leading-tight) var(--font-base);
         --type-subheading:
             600 var(--font-size-lg) / var(--leading-snug) var(--font-base);
-        /* Intro copy under a heading. */
         --type-lead:
             400 var(--font-size-lg) / var(--leading-normal) var(--font-base);
-        /* Running text: the page default (see body in layouts/base.astro). */
         --type-body:
             400 var(--font-size-base) / var(--line-height) var(--font-base);
-        /* Body-sized but emphasised: summaries, names. */
         --type-body-strong:
             600 var(--font-size-base) / var(--leading-snug) var(--font-base);
-        /* Small prose that may wrap: descriptions, captions, hints. */
         --type-body-sm:
             400 var(--font-size-sm) / var(--leading-normal) var(--font-base);
-        /* Interface labels: buttons, group and panel titles, badges. */
         --type-label:
             600 var(--font-size-sm) / var(--leading-snug) var(--font-base);
-        /* Single-line interface text: menu items, fields, options. */
         --type-ui:
             400 var(--font-size-sm) / var(--leading-snug) var(--font-base);
-        /* The smallest prose, such as hints under a control. */
         --type-caption:
             400 var(--font-size-xs) / var(--leading-snug) var(--font-base);
-        /* Secondary detail: counts, paths, readouts. Use with a muted colour. */
+        /* Counts, paths, readouts. Use with a muted colour. */
         --type-meta:
             400 var(--font-size-xs) / var(--leading-snug) var(--font-mono);
-        /* Code and terminal output. */
         --type-code:
             400 var(--font-size-code-block) / var(--leading-code)
             var(--font-mono);
     }
 
-    /*
-     * Heading tracking, in one place for every heading role, whether it comes
-     * from the tag or a class (a `font` value can't carry it). Tighter the
-     * bigger the type; subheadings are near body size and keep the default.
-     */
+    /* Heading tracking in one place, since a `font` value can't carry it. */
     h1,
     .text-display {
         letter-spacing: var(--tracking-display);
@@ -173,7 +142,6 @@
         letter-spacing: normal;
     }
 
-    /* The roles as classes, for markup. */
     .text-poster {
         margin-bottom: var(--space-lg);
         font: var(--type-poster);
@@ -238,7 +206,6 @@
         font: var(--type-code);
     }
 
-    /* Lead copy as it usually appears: muted, with room around it. */
     .lead {
         max-inline-size: var(--measure);
         font: var(--type-lead);

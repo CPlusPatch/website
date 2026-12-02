@@ -22,7 +22,6 @@
             border: 0;
         }
 
-        /* Ruled off from what's above, like a section of the panel. */
         .display-menu__effects {
             padding-top: var(--space-md);
             border-top: var(--border-width) solid var(--border-color);
@@ -49,9 +48,7 @@
             color: var(--color-text-muted);
         }
 
-        /*
-         * Key hints, here and in each DisplayRow. They sit on Kbd's root.
-         */
+        /* Key hints here and in DisplayRow. They sit on Kbd's root. */
         .display-key {
             display: none;
         }

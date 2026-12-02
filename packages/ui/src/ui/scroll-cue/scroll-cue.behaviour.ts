@@ -1,8 +1,6 @@
 /**
- * <ScrollCue>: marks the cue `data-offscreen` while it is out of view, so
- * its CSS can pause the arrow's nudging there (see markOffscreen).
- *
- * Root: `.scroll-cue`.
+ * <ScrollCue>: sets `data-offscreen` on the cue while it's out of view, so
+ * its CSS can pause the nudge. Root: `.scroll-cue`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";

@@ -7,7 +7,7 @@ import Slider from "../../ui/slider/slider.astro";
 
 /**
  * An <audio> player in the site's style. Without JS it is the browser's own
- * player; the script swaps in a play toggle, a seek bar and the time.
+ * player.
  */
 interface Props extends HTMLAttributes<"figure"> {
     src: string;
@@ -15,8 +15,7 @@ interface Props extends HTMLAttributes<"figure"> {
     title?: string;
     tone?: Tone;
     /**
-     * Its own bordered panel. Turn off inside something that already frames
-     * it, like a CornerWindow.
+     * Its own bordered panel. Turn off inside a frame, like a CornerWindow.
      */
     framed?: boolean;
 }

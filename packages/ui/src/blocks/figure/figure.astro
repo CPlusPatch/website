@@ -4,19 +4,13 @@ import type { ImageSource } from "../../lib/image.ts";
 import type { Tone } from "../../lib/tone.ts";
 import Image from "../../ui/image/image.astro";
 
-/**
- * An image with an optional caption, in the frame of <MediaPlayer>. The
- * caption goes in the default slot, so it can hold links and emphasis.
- */
+/** An image with a caption in the default slot, framed like <MediaPlayer>. */
 interface Props extends HTMLAttributes<"figure"> {
     src: ImageMetadata | ImageSource;
     alt: string;
-    /** As a CSS `aspect-ratio`, cropping to fit. Defaults to the image's own. */
+    /** A CSS `aspect-ratio`, cropping to fit. Defaults to the image's own. */
     ratio?: string;
-    /**
-     * How wide the figure is shown, as an `<img sizes>` value, so the
-     * browser picks the right file. Defaults to the full container width.
-     */
+    /** An `<img sizes>` value. Defaults to the full container width. */
     sizes?: string;
     tone?: Tone;
 }
@@ -31,8 +25,7 @@ const {
     ...rest
 } = Astro.props;
 
-// Rendered rather than checked with `slots.has`, which is also true for a
-// slot that renders to nothing, like `{caption}` with no caption.
+// Not `slots.has`, which is true for a slot that renders to nothing.
 const caption = (await Astro.slots.render("default")).trim();
 ---
 

@@ -1,10 +1,7 @@
 /**
- * <DisplayMenu>: keeps the menu's choices across pages (see bindDisplayMenu
- * below) and gives controls with a `data-shortcut` an Alt+Shift
- * key (see bindShortcuts in lib/shortcuts.ts).
- *
- * Root: `.display-menu`. Controls to keep are `[data-persist]` wrappers
- * around inputs; theme pickers are `[data-theme-select]`.
+ * <DisplayMenu>: keeps the choices across pages and binds `data-shortcut`
+ * keys. Root `.display-menu`. Controls to keep are `[data-persist]` wrappers;
+ * theme pickers are `[data-theme-select]`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
@@ -13,12 +10,8 @@ import { THEMES } from "../../styles/themes/index.ts";
 import { STORAGE_KEY } from "./display-menu.ts";
 
 /*
- * The choices (theme, overrides and effects) are kept across pages in
- * localStorage. Without JS the browser's own form restoration keeps them
- * instead, though only on the page they were made on.
- *
- * Browser only: the pure parts (STORAGE_KEY, and the head script that applies
- * the saved choices before first paint) are in display-menu.ts.
+ * Kept in localStorage. Without JS the browser's form restoration keeps them,
+ * on the same page only. The pure parts are in display-menu.ts.
  */
 
 /** A radio group's checked value, or a switch's state, by input name. */
@@ -46,10 +39,8 @@ const saveChoice = (name: string, value: string | boolean) => {
 };
 
 /*
- * Show the saved choices on the controls, which then apply them. The first
- * time, this takes over from the head script: what it painted onto <html>
- * as data-<name>, or what <html> was given, moves onto the radio group of
- * that name.
+ * Shows the saved choices on the controls. The first time, it takes over the
+ * data-<name> attributes the head script painted onto <html>.
  */
 const restore = (inputs: HTMLInputElement[]) => {
     const root = document.documentElement;
@@ -80,7 +71,7 @@ export const bindDisplayMenu = (menu: HTMLElement): (() => void) => {
     const controller = new AbortController();
     const { signal } = controller;
     restore(inputs);
-    // Back to a page kept whole in the cache, as it was before a later change
+    // A page restored from the back-forward cache keeps stale inputs.
     window.addEventListener("pageshow", (e) => e.persisted && restore(inputs), {
         signal,
     });
@@ -111,9 +102,8 @@ export const currentTheme = (): string =>
     picker()?.value ?? document.documentElement.dataset.theme ?? "default";
 
 /**
- * Switches theme through the menu, as if picked there, or through <html> on
- * a page without one. Returns the theme, or undefined if there's no such
- * theme.
+ * Switches theme through the menu, or on <html> without one. Returns the
+ * theme, or undefined if there's none.
  */
 export const setTheme = (name: string) => {
     const theme = THEMES.find(({ value }) => value === name);

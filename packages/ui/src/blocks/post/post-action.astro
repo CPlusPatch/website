@@ -4,19 +4,14 @@ import Icon from "../../ui/icon/icon.astro";
 import { formatCount, postActionClasses } from "./post.ts";
 
 /**
- * One action under a post (reply, boost, favourite, share) with its count.
- * With `href` it is a link, so it works without JS (to reply or favourite
- * on the post's home server, say); without, a <button> for a script to wire.
+ * One action under a post, with its count. With `href` it's a link that works
+ * without JS; without, a <button> for a script to wire.
  *
- * `pressed` means the reader has done this. A <button> says so with
- * aria-pressed; a link cannot, so give it a label that names the next step
- * ("Unfavourite") when it is pressed. Actions never take a colour of their
- * own: a pressed one turns to the full text colour, with `filled` a filled
- * icon, and otherwise a heavier stroke.
+ * A link can't say `pressed`, so label it with the next step ("Unfavourite").
+ * Actions take no colour of their own.
  */
 type Props = Omit<HTMLAttributes<"button">, "type"> &
     Omit<HTMLAttributes<"a">, "type"> & {
-        /** The icon, such as `lucide:heart`. */
         icon: string;
         /** What it does. Visually hidden: the icon and count are shown. */
         label: string;
@@ -24,12 +19,8 @@ type Props = Omit<HTMLAttributes<"button">, "type"> &
         count?: number;
         /** The reader has done this. Leave unset for an action that is not a toggle. */
         pressed?: boolean;
-        /** Fill the icon while pressed. */
         filled?: boolean;
-        /**
-         * A utility (bookmark, share) rather than a reaction: it sits at the
-         * row's end, apart from the counted ones.
-         */
+        /** A utility (bookmark, share), at the row's end, apart from counts. */
         end?: boolean;
         disabled?: boolean;
     };

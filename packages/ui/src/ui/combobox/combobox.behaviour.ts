@@ -1,28 +1,6 @@
 /**
- * <Combobox>: an editable combobox with list autocomplete (the ARIA
- * Authoring Practices pattern of that name).
- *
- * Root: `.combobox`, holding `input[role=combobox]`, an optional
- * `.combobox__icon`, `.combobox__chevron`, `[role=listbox]` with one
- * `[role=option]` per option (its `data-value` is the value), and
- * `.combobox__empty`, a status that says "No matches".
- * Typing filters the options. Only an option can be the value: leaving the
- * field puts the last pick back. A pick fires a bubbling `comboboxchange`
- * event on the root, with the value in `detail.value`. The root gets
- * `data-ready`, which the CSS waits for before it shows the chevron and the
- * shortcut hint. The listbox is a manual popover that floats by the field,
- * shown and hidden here. CSS anchor positioning places it; where the browser
- * lacks that, the script does.
- *
- * With `data-shortcut="k"` on the input, Ctrl+K or Meta+K anywhere in the page,
- * fields too, focuses it and opens the list. With several comboboxes on that
- * key, the first one that's visible takes it. An optional `.combobox__hint`
- * shows the keys, and says `⌘K` instead of `Ctrl K` on Apple devices.
- *
- * With `data-icon="manual"` on the root, `.combobox__icon` is left to the
- * caller. It's read on each pick, not at bind time, so it counts even when
- * another script bound the root first. The pick is read from
- * `aria-selected`, so a caller can change it from outside.
+ * <Combobox> behaviour, on the root `.combobox`. Hooks: `data-ready` on the
+ * root, `data-shortcut="k"` on the input and `data-icon="manual"` on the root.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { isApple, isFirstVisible } from "../../lib/shortcuts.ts";
@@ -35,15 +13,13 @@ import {
     startIndex,
 } from "./combobox.ts";
 
-/** Whether the browser can place the list by the field in CSS. */
 const hasAnchorPositioning = (): boolean =>
     typeof CSS !== "undefined" && CSS.supports("position-area: bottom");
 
-// --space-xs and --space-md in px: only used where the CSS can't place the list.
+// --space-xs and --space-md in px, for when CSS can't place the list.
 const GAP = 4;
 const MARGIN = 16;
 
-/** Places the open list by the field, for a browser without `position-area`. */
 const placeByField = (field: HTMLElement, list: HTMLElement): void => {
     // Fixed at the corner first, so the list measures at its natural size.
     list.style.margin = "0";
@@ -68,10 +44,7 @@ const placeByField = (field: HTMLElement, list: HTMLElement): void => {
     list.style.left = `${left}px`;
 };
 
-/**
- * Calls `open` on the shortcut, after focusing `input`, if `input` is the first
- * visible one on that key. Fields don't stop it, since Ctrl+K isn't typing.
- */
+/** Focuses `input` on the shortcut, if it's first visible for that key. */
 const onShortcut = (
     input: HTMLInputElement,
     key: string,
@@ -123,7 +96,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     const render = (scroll = true) => {
         const expanded = open && shown.length > 0;
 
-        // Svelte can remove the list before the teardown runs, and a removed popover throws.
+        // Svelte can remove the list before teardown; a removed popover throws.
         if (listbox.isConnected) listbox.togglePopover(expanded);
         if (expanded && !anchored) placeByField(input, listbox);
         input.setAttribute("aria-expanded", String(expanded));
@@ -158,7 +131,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
         render();
     };
 
-    /** The field's icon is a copy of the picked option's, so it needs no icon lookup. */
+    /** Copies the picked option's icon, so no lookup is needed. */
     const showIcon = (choice: (typeof choices)[number] | undefined) => {
         root.querySelector(".combobox__icon")?.remove();
 
@@ -257,7 +230,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
         { signal },
     );
 
-    // A pointermove, not a hover: the list scrolling under a still pointer mustn't steal the active option.
+    // Pointermove, not hover: a scrolling list mustn't steal the active option.
     listbox.addEventListener(
         "pointermove",
         (event) => {
@@ -307,7 +280,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     );
 
     if (!anchored) {
-        // The list is fixed, so it follows the field when the page moves under it.
+        // Fixed list: follow the field when the page moves under it.
         const replace = (event: Event) => {
             if (open && shown.length > 0 && event.target !== listbox) {
                 placeByField(input, listbox);
@@ -331,7 +304,7 @@ const combobox = behaviour<HTMLElement>(".combobox", (root, signal) => {
     root.toggleAttribute("data-ready", true);
 
     return () => {
-        // Back to the server markup, so a re-bind (Svelte, on new options) starts closed.
+        // Server markup again, so a re-bind (Svelte) starts closed.
         open = false;
         active = -1;
         shown = choices;

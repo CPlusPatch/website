@@ -7,22 +7,11 @@
     ui.utilities;
 
 /*
- * Tokyo Night: the lights of downtown Tokyo at night, by enkia.
+ * Tokyo Night, by enkia. Light is Day, dark is Night with Storm's background
+ * for surfaces.
  *
- * Light is Day, dark is Night (with Storm's background for surfaces).
- * Primary is blue, secondary magenta, warning yellow.
- *
- * Hand-written from the scheme's published colours, not generated from
- * palette.config.ts. The accent tier is the scheme's own colours verbatim.
- * Anything used as text (muted text, and the role tier, which is also a
- * fill under --color-on-accent) keeps the scheme's colour where it already
- * clears 4.5:1 against --color-bg, and otherwise has only its OKLCH lightness
- * moved until it does; borders likewise for 2.2:1 and 3:1. Hovers are the
- * role one step further from the background.
- *
- * Applied by `data-theme="tokyo-night"` on <html>, or while a
- * [data-theme-select] has it selected (the Display menu). Colour only: shape,
- * motion and type are the defaults from tokens.css.
+ * Hand-written, not generated. Text tones shift in lightness until they
+ * clear 4.5:1 on --color-bg. Borders aim for 2.2:1 and 3:1.
  */
 
 @layer ui.themes {

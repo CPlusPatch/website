@@ -10,10 +10,7 @@
     .dropdown {
         display: inline-block;
 
-        /*
-         * Button lifts its icons by 0.05em (margin-bottom: 0.1em), which leaves
-         * the chevron visibly high beside the label; centre them here instead.
-         */
+        /* Button lifts icons 0.05em; this centres the chevron to match. */
         .dropdown__trigger svg {
             margin-bottom: 0;
         }
@@ -24,7 +21,6 @@
             transition: rotate var(--transition);
         }
 
-        /* Icon and chevron only: close together, as the label's gap is gone. */
         &.dropdown--hide-label {
             .dropdown__trigger {
                 gap: var(--space-xs);
@@ -41,19 +37,18 @@
             rotate: 180deg;
         }
 
-        /* Icon only: the same rules at each width, as a query can't take a var(). */
+        /* Icon only. Repeated per width: a query can't take a var(). */
         @container (max-width: 30rem) {
             &.dropdown--collapse-30rem {
                 .dropdown__chevron {
                     display: none;
                 }
 
-                /* As compact as an icon button. */
                 .dropdown__trigger {
                     padding-inline: var(--space-sm);
                 }
 
-                /* Visually hidden, as it's still the button's name. */
+                /* Visually hidden; it's still the button's name. */
                 .dropdown__label {
                     position: absolute;
                     width: 1px;
@@ -71,12 +66,11 @@
                     display: none;
                 }
 
-                /* As compact as an icon button. */
                 .dropdown__trigger {
                     padding-inline: var(--space-sm);
                 }
 
-                /* Visually hidden, as it's still the button's name. */
+                /* Visually hidden; it's still the button's name. */
                 .dropdown__label {
                     position: absolute;
                     width: 1px;
@@ -98,7 +92,7 @@
                 gap: var(--space-md);
             }
 
-            /* The side it lines up with; styles/floating.css flips it when there's no room. */
+            /* The side it lines up with; floating.css flips it without room. */
             &.dropdown__panel--align-end {
                 --floating-inline: span-inline-start;
             }

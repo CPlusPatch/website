@@ -16,20 +16,16 @@
 
         .stat__value {
             color: var(--tone);
-            /* Larger than display type: the number is the whole point */
             font-size: clamp(2.5rem, 3vw + 1.5rem, 4rem);
             letter-spacing: -0.03em;
-            /* Equal-width digits, so the number doesn't jitter as it counts */
             font-variant-numeric: tabular-nums;
 
-            /* Flex rather than inline, so the template's whitespace doesn't put a
-            space between the number and its prefix or suffix */
+            /* Flex, so template whitespace doesn't space the prefix and suffix */
             .stat__display {
                 display: flex;
                 align-items: baseline;
                 white-space: nowrap;
 
-                /* Relative to the number it sits beside, not a role of its own. */
                 .stat__affix {
                     font-size: 0.6em;
                     font-weight: 700;
@@ -45,8 +41,7 @@
             color: var(--color-text-muted);
         }
 
-        /* Set in a sentence, at the sentence's size: only its colour and figures
-        set it apart */
+        /* Sentence size: only its colour and figures set it apart */
         &.stat--inline {
             display: inline;
             width: auto;

@@ -1,13 +1,7 @@
 /**
- * A `.sheet`: a dialog or popover that is a bottom sheet on a narrow or
- * short screen (utilities.css). A drag down on its grip or header closes it.
- *
- * Root: `.sheet`, a `<dialog>` or a `[popover]`. Its first child is the
- * grip, `.sheet__grip`, and the element right after it is the header. A press
- * on either can start a drag.
- *
- * While a drag is live the root has `data-dragging`, an inline `translate`
- * and `--sheet-drag` (0 to 1, the share of its height it has moved).
+ * Closes a `.sheet` (a dialog or `[popover]`) on a drag down from its grip
+ * or header. Root `.sheet`; `data-dragging` and `--sheet-drag` (0 to 1) mark
+ * a live drag.
  */
 
 import { behaviour } from "./behaviour.ts";
@@ -61,7 +55,7 @@ const sheet = behaviour(".sheet", (root, signal) => {
         { signal },
     );
 
-    // On the document: a fast move can leave the sheet before the drag starts and captures.
+    // On the document: a fast move can leave the sheet before it captures.
     document.addEventListener(
         "pointermove",
         (event) => {
@@ -73,7 +67,7 @@ const sheet = behaviour(".sheet", (root, signal) => {
                 // Captured only now, so a tap still clicks the button under it.
                 root.setPointerCapture(event.pointerId);
                 root.toggleAttribute("data-dragging", true);
-                // From the press, so the sheet stays under the finger past the threshold.
+                // From the press, so it doesn't jump at the threshold.
                 drag.live = {
                     origin: drag.startY,
                     height: root.getBoundingClientRect().height,
@@ -112,13 +106,13 @@ const sheet = behaviour(".sheet", (root, signal) => {
                 upwardSpeed(samples, event.timeStamp),
             );
         if (closes) {
-            // The close transition runs only once the drag's `transition: none` is gone.
+            // Close transitions only once the drag's `transition: none` is gone.
             root.removeAttribute("data-dragging");
             root.getBoundingClientRect();
             if (root instanceof HTMLDialogElement) root.close();
             else root.hidePopover();
         }
-        // Same frame as the close or the snap back, so the transition starts from the drag's offset.
+        // Same frame as close or snap back, so the transition starts from here.
         clear();
     };
     document.addEventListener("pointerup", end, { signal });

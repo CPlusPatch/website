@@ -2,9 +2,8 @@ import { motion } from "../../lib/motion.ts";
 import type { Track } from "./track.ts";
 
 /**
- * Fills a <CarouselPips> row with one pip per slide, from its template.
- * Built here rather than in the markup: the slide count is only known once
- * the slot has rendered, and without JS they would do nothing.
+ * Fills a <CarouselPips> row with one pip per slide. It runs in script, since
+ * the slide count is known only once the slot renders.
  */
 export const bindPips = (
     row: HTMLElement,

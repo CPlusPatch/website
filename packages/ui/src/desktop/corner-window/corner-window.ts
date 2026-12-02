@@ -9,7 +9,6 @@ export interface CornerWindowOptions {
     class?: ClassValue;
 }
 
-/** The classes of a <CornerWindow>. */
 export const cornerWindowClasses = ({
     corner = "end",
     inline = false,

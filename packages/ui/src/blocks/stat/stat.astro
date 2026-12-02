@@ -3,22 +3,17 @@ import type { HTMLAttributes } from "astro/types";
 import type { Tone } from "../../lib/tone.ts";
 
 /**
- * A big number with a label under it. With JS it counts up from zero the
- * first time it scrolls into view; without, it just shows the number.
- *
- * With `inline`, it is just the number, as a span set in the surrounding
- * text: the sentence around it is its label.
+ * A big number and its label. With JS it counts up on first scroll into
+ * view. `inline` makes a span for running text, where the sentence is the
+ * label.
  */
 interface Props extends HTMLAttributes<"div"> {
     value: number;
     /** Required unless `inline`. */
     label?: string;
     inline?: boolean;
-    /** Shown before the number, like a currency sign. */
     prefix?: string;
-    /** Shown after the number, like a unit or `%`. */
     suffix?: string;
-    /** Decimal places shown. Defaults to as many as `value` has. */
     decimals?: number;
     tone?: Tone;
 }
@@ -35,14 +30,12 @@ const {
     ...rest
 } = Astro.props;
 
-// Passed to the script too, so the count formats its numbers the same way
+// Also passed to the script, so both format numbers the same way
 const locale = Astro.currentLocale ?? "en";
 const formatted = new Intl.NumberFormat(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
 }).format(value);
-// Inline, the root and the value are spans set in a sentence, without the
-// panel or the label
 const Root = inline ? "span" : "div";
 const Value = inline ? "span" : "p";
 ---
@@ -57,8 +50,7 @@ const Value = inline ? "span" : "p";
     {...rest}
 >
     <Value class:list={["stat__value", !inline && "text-display"]}>
-        {/* The count is hidden from screen readers, which would otherwise read
-            whatever number it was at; they get the final one below. */}
+        {/* Hidden so screen readers skip the count mid-animation. */}
         <span class="stat__display" aria-hidden="true">
             {prefix && <span class="stat__affix">{prefix}</span>}
             <span

@@ -20,28 +20,20 @@ import {
 export type { ComboboxOption };
 
 /**
- * A text field with a list of options to pick from, which narrows as you
- * type. Only an option can be the value: leaving the field puts the last
- * pick back. The input holds the option's value, so it submits with a form.
- * Bind `value`; `onchange` is called with the new value when an option is
- * picked. Pressing Ctrl+K or Meta+K (for `shortcut="k"`) anywhere in the page
- * focuses the input and opens the list. A hint shows the keys while the field
- * is idle.
- *
- * Without JS it's a plain text field, with no hint.
+ * A text field with a filtered list. Only an option can be the value. Bind
+ * `value`; `onchange` gets the new value on a pick.
  */
 interface Props
     extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "onchange"> {
     name: string;
-    /** Accessible name. Comboboxes have no visible label of their own. */
+    /** Accessible name; there's no visible label. */
     label: string;
     options: ComboboxOption[];
-    /** The picked option's value. */
     value?: string;
     placeholder?: string;
-    /** Prefix of the listbox and option ids. Unique in the page; made from `name` if left out. */
+    /** Id prefix of the listbox and options. Made from `name` if left out. */
     id?: string;
-    /** The key that takes the focus with Ctrl or Meta, such as `k`. The first visible combobox on a key gets it. */
+    /** With Ctrl or Meta, focuses the first visible combobox on this key. */
     shortcut?: string;
     onchange?: (value: string) => void;
 }
@@ -67,7 +59,7 @@ const prefix = $derived(comboboxPrefix(id, name));
 const anchor = $derived(comboboxAnchor(prefix));
 const picked = $derived(options.find((option) => option.value === value));
 
-// Reads `options` too, since the behaviour takes its options from the DOM when it binds.
+// Reads `options` too: the behaviour takes them from the DOM when it binds.
 $effect(() => {
     if (!root || !options) return;
 

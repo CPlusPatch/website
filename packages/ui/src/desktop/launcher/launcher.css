@@ -10,7 +10,6 @@
     .launcher {
         display: inline-block;
 
-        /* A 44px hit area around the 28px button. */
         .launcher__trigger {
             position: relative;
 
@@ -35,7 +34,6 @@
         .launcher__panel {
             width: min(16rem, 100vw - 2 * var(--space-md));
             padding: var(--space-sm);
-            /* Above the button, as it's meant for the bottom of the screen. */
             --floating-block: block-start;
         }
 
@@ -51,7 +49,6 @@
             display: flex;
             align-items: center;
             gap: var(--space-sm);
-            /* A 44px hit area. */
             min-block-size: 2.75rem;
             padding-inline: var(--space-sm);
             font: var(--type-ui);

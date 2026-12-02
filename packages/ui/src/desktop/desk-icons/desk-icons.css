@@ -47,10 +47,8 @@
             color: var(--color-text);
             text-align: center;
             text-decoration: none;
-            /* The tile's corners, outside its padding, so the ring follows them. */
             border-radius: calc(var(--radius) + var(--space-xs));
 
-            /* The tile shows hover, not the global link hover's fill. */
             @media (hover: hover) {
                 &:hover {
                     color: var(--color-text);
@@ -74,9 +72,8 @@
             }
 
             /*
-             * On the link's edge, so it doesn't reach into the icon above (the
-             * gap is 4px). The column's padding leaves room for it, as the
-             * column scrolls and would clip it.
+             * On the link's edge, clear of the icon above. The column's padding
+             * leaves room, as it scrolls and would clip it.
              */
             &:focus-visible {
                 outline: var(--focus-ring-width) solid var(--focus-ring-color);
@@ -101,15 +98,14 @@
     }
 
     /*
-     * On a desk: a column at the right edge, under every window. On a desk
-     * too short for it, the column scrolls rather than run off the edge.
+     * On a desk: a column at the right edge, under every window, scrolling when
+     * the desk is too short.
      */
     .window-manager--on > .desk-icons {
         position: absolute;
         inset: var(--window-margin) var(--window-margin) auto auto;
         /* Room for the focus ring (2px wide, on the link's edge) inside the scroll area. */
         padding: var(--space-xs);
-        /* So the links stay where the margin puts them. */
         margin: calc(-1 * var(--space-xs));
         max-block-size: calc(100% - 2 * var(--window-margin));
         overflow-y: auto;

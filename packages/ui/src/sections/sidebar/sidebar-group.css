@@ -7,10 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * A heading over its links, which hang off a hairline guide lined up under
-     * the heading's icon (or its first letter, without one).
-     */
+    /* Links hang off a hairline guide under the heading's icon. */
     .sidebar-group {
         --sidebar-icon: 0.875rem;
 

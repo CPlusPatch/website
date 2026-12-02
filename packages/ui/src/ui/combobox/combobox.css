@@ -7,12 +7,10 @@
     ui.utilities;
 
 @layer ui.components {
-    /* The field's look is .field in utilities.css; this adds the list around it. */
     .combobox {
         position: relative;
         min-width: 0;
 
-        /* The geometry of .input, with room for the icon and the chevron. */
         .combobox__input {
             height: var(--control-height-md);
             padding-block: var(--space-xs);
@@ -43,7 +41,7 @@
             color: var(--color-text);
         }
 
-        /* A pointer toggles the list, which needs script; the input is the keyboard's way in. */
+        /* The chevron needs script; the input is the keyboard's way in. */
         .combobox__chevron {
             inset-inline-end: 0;
             inline-size: calc(var(--space-md) + 1.25rem);
@@ -62,7 +60,7 @@
             }
         }
 
-        /* Sits left of the chevron. `.kbd` so it outranks kbd.css, which loads after this file. */
+        /* `.kbd` so it outranks kbd.css, which loads after this file. */
         .combobox__hint.kbd {
             position: absolute;
             inset-block: 0;
@@ -71,20 +69,19 @@
             margin-block: auto;
             pointer-events: none;
 
-            /* A hint, so quieter than the text typed in the field. */
             font-size: var(--font-size-xs);
             color: var(--color-text-muted);
             background-color: transparent;
             border-color: var(--color-border);
         }
 
-        /* The key only works with the script, and the hint is only for an idle field. */
+        /* The key needs script, and the hint shows on an idle field only. */
         &:not([data-ready]) .combobox__hint,
         &:focus-within .combobox__hint {
             display: none;
         }
 
-        /* The list gets its surface from .floating; the status isn't floating, so it draws its own. */
+        /* The status isn't floating, so it draws its own surface. */
         .combobox__empty {
             color: var(--color-text);
             background-color: var(--color-surface-raised);
@@ -102,10 +99,8 @@
             list-style: none;
 
             /*
-             * Floating (styles/floating.css) by its own field: the markup names
-             * the anchor, one per combobox. At least as wide as the field, and
-             * wider to fit its rows, up to a cap. Without anchor positioning,
-             * the script places it and sets the field's width as the minimum.
+             * At least as wide as the field. Without anchor positioning the
+             * script sets the minimum width.
              */
             inline-size: max-content;
             max-inline-size: min(22rem, calc(100vw - 2 * var(--space-md)));
@@ -115,7 +110,7 @@
             }
         }
 
-        /* Always in the page for screen readers to catch the text arriving; blank, it has no box. */
+        /* Always in the page, so screen readers catch the text arriving. */
         .combobox__empty {
             position: absolute;
             inset-inline: 0;
@@ -151,7 +146,6 @@
                 display: none;
             }
 
-            /* The pick's check. Every row keeps its slot, so the values line up. */
             &::after {
                 content: "";
                 flex: none;
@@ -172,7 +166,6 @@
                 }
             }
 
-            /* The pointer sets it too, so one row is lit. */
             &[data-active] {
                 background-color: var(--hover-fill);
             }

@@ -1,10 +1,6 @@
 /*
- * Every global stylesheet, in cascade order: reset first, then tokens and
- * themes (later themes override the default), styles, then the shared
- * classes.
- *
- * Opt out of the reset by importing the parts you want instead
- * (styles/tokens.css, styles/themes.css, ...); components.css is separate.
+ * Every global stylesheet, in cascade order. To skip the reset, import the
+ * parts you want instead; components.css is separate.
  */
 @layer ui.preflight,
     ui.tokens,

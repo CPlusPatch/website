@@ -10,7 +10,6 @@
     .figure {
         width: 100%;
         margin: 0;
-        /* Clip the image to the panel's corners when --radius is set */
         overflow: hidden;
 
         img {

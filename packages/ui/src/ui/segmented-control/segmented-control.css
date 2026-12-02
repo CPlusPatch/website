@@ -34,7 +34,7 @@
         min-width: 0;
         margin: 0;
 
-        /* The padding shows the border colour. The edge is a strip on the bottom, so it runs the full width. */
+        /* The padding shows the border colour. The edge runs full width. */
         padding: var(--border-width) var(--border-width) 0;
         background:
             linear-gradient(var(--segmented-control-edge) 0 0) bottom / 100%
@@ -48,7 +48,6 @@
             --segmented-control-height: var(--control-height-sm);
         }
 
-        /* A neutral pick, for controls that sit among many (inspectors, menus). */
         &.segmented-control--subtle {
             --segmented-control-bar: var(--color-text);
             --segmented-control-bar-size: 2px;
@@ -73,13 +72,13 @@
             display: grid;
             flex: 1 1 auto;
             grid-auto-flow: column;
-            /* Equal columns the width of the widest label. min-width would hide the label from 1fr's minimum. */
+            /* 1fr keeps the columns equal; min-width would hide the label. */
             grid-auto-columns: minmax(max-content, 1fr);
             min-width: 0;
             scrollbar-width: none;
             border-radius: var(--segmented-control-inner-radius);
 
-            /* No background: the fade shows the fieldset's surface, and its edge stays unmasked. */
+            /* No background: the fade shows the fieldset's surface. */
             padding-block-end: var(--segmented-control-edge-size);
         }
 
@@ -91,7 +90,6 @@
             gap: var(--space-xs);
             min-width: var(--segmented-control-height);
 
-            /* The top border and the edge are outside the options. */
             height: calc(
                 var(--segmented-control-height) -
                 var(--border-width) -
@@ -161,12 +159,10 @@
             translate: 0 1px;
         }
 
-        /* The small size changes only the label's size (see typography.css). */
         &.segmented-control--size-sm .segmented-control__option {
             padding-inline: var(--space-xs);
             font-size: var(--font-size-xs);
 
-            /* Text needs more room than an icon, which min-width already centres. */
             &:has(.segmented-control__text) {
                 padding-inline: var(--space-sm);
             }
@@ -182,7 +178,6 @@
             white-space: nowrap;
         }
 
-        /* The bar is one layer over the options that travels to the checked one. */
         @supports (anchor-scope: all) {
             .segmented-control__options {
                 anchor-scope: --segmented-control-pick;
@@ -204,7 +199,7 @@
                 box-shadow: none;
             }
 
-            /* The edge that leads the move goes first, so the bar stretches then catches up. */
+            /* The leading edge moves first, then the bar catches up. */
             @media (prefers-reduced-motion: no-preference) {
                 .segmented-control__options::after {
                     transition:

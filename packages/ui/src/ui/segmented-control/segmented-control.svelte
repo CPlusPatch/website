@@ -11,19 +11,17 @@ import {
 } from "./segmented-control.ts";
 
 /**
- * A row of mutually exclusive options, as plain radios in a fieldset, so it
- * submits with a form and can drive CSS through :has() without JS. Give
- * each control its own `name`.
+ * A row of mutually exclusive radio options, in a fieldset. Give each control
+ * its own `name`.
  */
 interface Props extends Omit<HTMLFieldsetAttributes, "name"> {
     name: string;
     /** Accessible name for the group. */
     label: string;
     options: SegmentedOption[];
-    /** The initially checked option, if any. */
     value?: string;
     size?: SegmentedSize;
-    /** `subtle` marks the checked option with a thin neutral bar, not the accent. */
+    /** `subtle` draws the checked option's bar in a neutral tone. */
     variant?: SegmentedVariant;
     /** Stretch to the container, the options sharing the width. */
     fill?: boolean;

@@ -1,27 +1,18 @@
-/** The top level, which live cells take. */
 const ALIVE = 4;
 
-/** Generations kept to spot a board that has settled into a loop. */
+/** Generations kept to spot a loop. */
 const MEMORY = 12;
 
-/** Generations over which the activity is averaged to spot a calm board. */
+/** Generations the activity is averaged over. */
 const WINDOW = 20;
 
-/** Cells changing a generation, on average, below which a board is calm. */
+/** Average cells changing per generation, below which a board is calm. */
 const CALM = 30;
 
-/**
- * Cells that differ from the one above them, below which a board has gone
- * flat. On a board only 7 rows tall, soups tend to collapse into full-height
- * bars that drift sideways, which is one-dimensional and dull to watch.
- */
+/** Below this many cells differing from the row above, a board is flat. */
 const FLAT = 40;
 
-/**
- * A soup for a 52 by 7 board, picked from thousands for how long it stays
- * lively: about 200 generations (40 seconds at the heatmap's pace) before it
- * calms, where most soups settle in under 50.
- */
+/** A 52 by 7 soup picked to stay lively for about 200 generations. */
 const SEED = [
     ".......OOOOO.OO...O.O...OO.O.O.O...OO..O.O.OO..O....",
     "OOOO...O..O.O.O....OO....OOO.O...OO.O..OO...O.OO...O",
@@ -33,14 +24,9 @@ const SEED = [
 ];
 
 /**
- * Conway's Game of Life on a heatmap's cells, on a board that wraps at its
- * edges. Live cells take the top level; dead ones fade a level each
- * generation, leaving trails. It starts from `start`'s levels, but with SEED
- * alive if the board is the size it was found for, else its busiest cells.
- * When it dies out or settles into a short loop, it starts again from a
- * random soup. So does a board that has calmed, or gone flat.
- *
- * Returns a function that steps it on and returns the levels to show.
+ * Game of Life on a wrapping board. Starts from SEED if it fits, else from
+ * `start`'s busiest cells. Restarts from a random soup when it dies, loops,
+ * calms or goes flat. Returns a function that steps it and gives the levels.
  */
 export const life = (
     columns: number,
@@ -55,7 +41,6 @@ export const life = (
         );
     }
     const seen: string[] = [];
-    /** Cells changed in each recent generation. */
     const changes: number[] = [];
 
     const generation = () => {

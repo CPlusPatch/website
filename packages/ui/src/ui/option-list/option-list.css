@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* A menu-like list of radios, with no frame of its own: it sits in a panel. */
     .option-list {
         display: flex;
         flex-direction: column;
@@ -52,7 +51,6 @@
             display: flex;
             flex: none;
 
-            /* No preview given. */
             &:empty {
                 display: none;
             }

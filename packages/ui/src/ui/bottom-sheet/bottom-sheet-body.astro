@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { bottomSheetBodyClasses } from "./bottom-sheet.ts";
 
-/** The scrolling part of a <BottomSheet>: its default slot, after the header. */
+/** The scrolling part of a `<BottomSheet>`, after the header. */
 type Props = HTMLAttributes<"div">;
 
 const { class: className, ...rest } = Astro.props;

@@ -8,10 +8,8 @@ export type BubbleVariant = "solid" | "tinted" | "outline" | "ghost";
 export type BubbleTone = Tone | "neutral";
 
 /**
- * The surface a message's content sits on. Sized to its content up to 80%
- * of the row, except `ghost`, which is unframed and spans it, for
- * feed-style threads like a team chat. Usable on its own; <Message> wraps
- * one for you.
+ * The surface a message's content sits on. Sized to its content up to 80% of
+ * the row, except `ghost`, which spans it for feed-style threads.
  */
 interface Props extends HTMLAttributes<"div"> {
     variant?: BubbleVariant;

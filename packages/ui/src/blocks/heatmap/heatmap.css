@@ -13,9 +13,7 @@
             var(--color-text-muted) 15%,
             transparent
         );
-        /* Tighter as the page narrows. */
         --heatmap-gap: clamp(1px, 0.25cqi, 3px);
-        /* The sizes a cell can take; set them on the heatmap to change them. */
         --heatmap-cell: 1.25rem;
         --heatmap-cell-min: 0.625rem;
         /* Shared by the cells and the month labels, so the two line up. */
@@ -27,16 +25,11 @@
         display: flex;
         flex-direction: column;
         gap: var(--space-sm);
-        /* As wide as its cells at full size, or narrower, shrinking them. */
         width: fit-content;
         max-width: 100%;
         margin: 0;
 
-        /*
-         * Past its smallest cells, it scrolls sideways, starting from the end as
-         * GitHub's does, so the latest weeks show first: right-to-left only to
-         * start there, with the content itself left-to-right.
-         */
+        /* rtl starts the scroll at the end, so the latest weeks show first. */
         .heatmap__scroll {
             overflow-x: auto;
             direction: rtl;
@@ -48,7 +41,6 @@
             display: grid;
             justify-content: start;
             gap: var(--space-xs) var(--space-sm);
-            /* Never narrower than its smallest cells, so it overflows to scroll. */
             min-width: min-content;
         }
 
@@ -66,7 +58,6 @@
             gap: var(--heatmap-gap);
         }
 
-        /* Each name starts at its first week and spans three. */
         .heatmap__months {
             grid-area: months;
             display: grid;
@@ -75,7 +66,6 @@
             white-space: nowrap;
         }
 
-        /* A row each, the same heights as the cells'. */
         .heatmap__days {
             grid-area: days;
             display: grid;
@@ -85,12 +75,11 @@
             line-height: 1;
         }
 
-        /* Steps of the tone over the empty shade, as a commit graph has them. */
         .heatmap__cell {
             aspect-ratio: 1;
             background-color: var(--heatmap-empty);
             border-radius: min(var(--radius), 2px);
-            /* A hairline, so empty cells still read on any surface. */
+            /* So empty cells still read on any surface. */
             outline: 1px solid
                 color-mix(in oklab, var(--color-text) 6%, transparent);
             outline-offset: -1px;
@@ -148,7 +137,6 @@
                 inline-size: 0.75rem;
             }
 
-            /* Clear of the words either side. */
             & > :first-child {
                 margin-inline-start: var(--space-xs);
             }

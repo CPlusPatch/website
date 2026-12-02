@@ -1,18 +1,12 @@
 /**
- * <SidebarNav>'s scroll spy. A link with data-section gets
- * aria-current="location" while its section is the one being read: the last
- * whose top has passed a line a third of the way down the viewport, or, once
- * scrolled to the bottom, the last one in view (short final sections never
- * reach the line). Links the page marked aria-current="page" are left alone.
- *
- * Root: `.sidebar-nav`. Its `a[data-section="<id>"]` links point at sections
- * of the page by id.
+ * Scroll spy for `.sidebar-nav`: sets aria-current="location" on the
+ * `a[data-section]` link of the section being read.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 
 const LINE = 1 / 3;
 
-/** The nearest box the link scrolls within, short of the page itself. */
+/** The nearest scroll box around the link, excluding the page. */
 const scrollerOf = (link: HTMLElement) => {
     for (
         let el = link.parentElement;
@@ -27,7 +21,7 @@ const scrollerOf = (link: HTMLElement) => {
     return null;
 };
 
-/** Scrolls the nav (or whatever it sits in), never the page, to show the link. */
+/** Scrolls the nav, never the page, to show the link. */
 const reveal = (link: HTMLElement) => {
     const scroller = scrollerOf(link);
     if (!scroller) return;

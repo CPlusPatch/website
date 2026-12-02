@@ -7,16 +7,11 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * Surface, border and tone come from <Card>. This file only lays out the
-     * header, body and links. `.card` is repeated to outrank Card's own padding.
-     */
+    /* `.card` is repeated to outrank Card's own padding. */
     .media-card.card {
         align-items: stretch;
-        /* Header, body and links butt together; the body spaces its own content. */
         gap: 0;
         padding: 0;
-        /* Clip the header image to the card's corners when --radius is set. */
         overflow: hidden;
 
         .media-card__header {
@@ -28,7 +23,6 @@
             border-bottom: var(--border-width) solid var(--border-color);
         }
 
-        /* Set like Card's own content: small text, a hair under the title. */
         .media-card__body {
             display: flex;
             flex-direction: column;
@@ -56,7 +50,7 @@
             list-style: none;
             border-top: var(--border-width) solid var(--border-color);
 
-            /* Ghost buttons have no visible edge, so line the first label up with the card text. */
+            /* Ghost buttons have no edge, so align the label with the text. */
             li:first-child {
                 margin-inline-start: calc(-1 * (var(--space-sm) + 1px));
             }

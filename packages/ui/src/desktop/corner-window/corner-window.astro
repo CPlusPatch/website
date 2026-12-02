@@ -12,25 +12,14 @@ import {
 } from "./corner-window.ts";
 
 /**
- * A button pinned to a corner of the viewport that opens a window of
- * anything in the default slot: a chat, a form, a note. Built on the native
- * popover attribute like Dropdown, so it opens, closes on Esc or an outside
- * click, and returns focus without JS.
- *
- * On a wide screen the window floats over the page above its button. On a
- * narrow or short one it slides up from the bottom as a sheet (`.sheet` in
- * utilities.css). Its close button takes focus when it opens.
+ * A corner button that opens a native popover window of the default slot. On a
+ * narrow or short screen it's a `.sheet`.
  */
 interface Props extends HTMLAttributes<"div"> {
-    /** Unique on the page: ties the button to its window (which gets this id). */
     id: string;
-    /** Names the button for screen readers, and heads the window unless `title` does. */
     label: string;
-    /** Heading inside the window, with a close button beside it. */
     title?: string;
-    /** Shown on the button while the window is closed. */
     icon?: string;
-    /** Which bottom corner the button sits in. */
     corner?: CornerWindowCorner;
     /** In the flow rather than pinned to the viewport, as in the gallery. */
     inline?: boolean;

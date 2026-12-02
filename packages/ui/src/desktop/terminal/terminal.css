@@ -17,11 +17,9 @@
         overflow: auto;
         padding: var(--space-md);
         font: var(--type-code);
-        /* The characters as typed, as in Code: != shouldn't read as ≠. */
         font-variant-ligatures: none;
         transition: border-color var(--transition);
 
-        /* The input has no outline of its own, so the whole frame shows focus. */
         &:focus-within {
             border-color: var(--color-primary);
         }
@@ -47,9 +45,8 @@
                 white-space: pre;
 
                 /*
-                 * A picture, from video.ts: a ▀ a cell, two square pixels
-                 * tall, both halves painted here rather than by the glyph,
-                 * whose shape depends on the fallback font that draws it.
+                 * A ▀ a cell, both halves painted here since the glyph's shape
+                 * depends on the fallback font.
                  */
                 &.terminal__screen {
                     line-height: 0;

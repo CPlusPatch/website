@@ -11,24 +11,21 @@ import MessageTyping from "./message-typing.astro";
 export type MessageAlign = "start" | "end";
 
 /**
- * One message in a conversation: who sent it, the bubble, and a footer for
- * status or actions. `align="end"` is for the reader's own messages, and
- * defaults to a solid bubble; `start` defaults to a neutral outline.
+ * One message: sender, bubble and a footer for status or actions. The default
+ * slot is the message. `align="end"` is the reader's own side, solid by
+ * default; `start` is a neutral outline.
  *
- * The default slot is the message. The `footer` slot takes actions after
- * any `status`: `size="icon-sm"` buttons, each with an aria-label.
- * Conversation-level semantics, such as role="log", belong on the
- * surrounding container.
+ * The `footer` slot takes `size="icon-sm"` buttons, each with an aria-label.
+ * Put conversation semantics, like role="log", on the container.
  */
 interface Props extends HTMLAttributes<"div"> {
     align?: MessageAlign;
-    /** Sender name, shown above the bubble and the source of the avatar's initials. */
+    /** Sender name, shown above the bubble and used for initials. */
     author?: string;
-    /** Show an avatar: `true` for the author's initials, or their picture. Needs `author`. */
+    /** Avatar: `true` for initials, or a picture. Needs `author`. */
     avatar?: boolean | ImageMetadata | ImageSource;
     /** When it was sent, as shown ("09:41"). */
     time?: string;
-    /** The same moment, machine-readable, for the <time> element. */
     datetime?: string;
     variant?: BubbleVariant;
     tone?: BubbleTone;

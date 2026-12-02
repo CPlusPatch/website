@@ -1,10 +1,7 @@
 /**
- * <Stat>: counts its number up from zero the first time it scrolls fully
- * into view, unless it sits inline or the reader prefers reduced motion.
- *
- * Root: `.stat`. Its `.stat__count` holds the text to animate and carries
- * `data-value` (the number), `data-decimals` and `data-locale` (for
- * Intl.NumberFormat).
+ * <Stat>: counts up on first full view, unless inline or reduced motion.
+ * Root `.stat`. `.stat__count` takes `data-value`, `data-decimals` and
+ * `data-locale`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
@@ -12,7 +9,6 @@ import { reducedMotion } from "../../lib/motion.ts";
 
 const DURATION = 1500;
 
-// Fast start, slow finish, so the last digits settle rather than stop dead
 const easeOut = (t: number) => 1 - (1 - t) ** 4;
 
 const formatter = (el: HTMLElement) =>
@@ -22,8 +18,8 @@ const formatter = (el: HTMLElement) =>
     });
 
 const stat = behaviour(".stat", (root) => {
-    // Inline, the number is a word in a sentence, which shouldn't change
-    // under the reader (or read "0k" until it scrolls fully into view)
+    // An inline number sits in a sentence, so it mustn't change under the
+    // reader (or read "0k" until it scrolls in)
     if (reducedMotion() || root.classList.contains("stat--inline")) return;
     const el = root.querySelector<HTMLElement>(".stat__count");
     if (!el) return;
@@ -33,8 +29,7 @@ const stat = behaviour(".stat", (root) => {
     let frame = 0;
 
     const count = () => {
-        // Updating the existing text node's data, rather than replacing it
-        // with textContent, avoids a relayout of the whole stat every frame
+        // Setting the text node's data avoids a whole-stat relayout every frame
         const text = el.firstChild as Text;
         let start: number | undefined;
         const step = (now: number) => {
@@ -57,8 +52,7 @@ const stat = behaviour(".stat", (root) => {
         { threshold: 1 },
     );
 
-    // Zeroed now rather than when it scrolls in, or stats already on
-    // screen would flash their final number first
+    // Zero it now, or stats already on screen would flash their final number
     el.textContent = format.format(0);
     observer.observe(el);
 

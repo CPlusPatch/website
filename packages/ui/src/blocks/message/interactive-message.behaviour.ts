@@ -6,32 +6,22 @@ import type {
 } from "./interactive-message.ts";
 
 /**
- * <InteractiveMessage>: plays a dialogue tree as a chat. The tree and the
- * markup it clones come from the component, rendered on the server.
+ * <InteractiveMessage>: plays a dialogue tree as a chat.
  *
- * Root: `[data-interactive-message]`. Parts inside it, by
- * `data-dialogue-<part>`: `log` (the messages; what is in it at the start is
- * the opening), `options` (the reader's buttons, hidden until script runs),
- * `restart` (hidden once there are options) and `tree` (a JSON
- * <script type="application/json"> holding a DialogueNode), plus
- * `template[data-dialogue-template="group|message|typing|reply|option"]`,
- * the latter four with a `[data-dialogue-text]` element for the text.
+ * Root: `[data-interactive-message]`. Parts by `data-dialogue-<part>`: `log`,
+ * `options` (hidden until script runs), `restart` (hidden while there are
+ * options) and `tree` (a JSON <script>). Templates are
+ * `template[data-dialogue-template="group|message|typing|reply|option"]`, the
+ * last four with a `[data-dialogue-text]` element.
  *
- * Actions are looked up by name in the registry (see defineDialogueActions),
- * or in the `actions` option, which takes their place for that dialogue.
+ * The `actions` option replaces the registry for that dialogue.
  */
 
 type Undo = () => void;
 
 const registry = new Map<string, DialogueAction>();
 
-/**
- * Defines actions for every dialogue on the page, from a page <script>:
- *
- *     defineDialogueActions({ confetti: () => { ... } });
- *
- * Names are shared by all of them. Defining one again replaces it.
- */
+/** Defines actions by name for every dialogue on the page. */
 export const defineDialogueActions = (
     defined: Record<string, DialogueAction>,
 ) => {
@@ -54,24 +44,18 @@ const sleep = (ms: number, signal: AbortSignal) =>
         );
     });
 
-/** A beat before the other side starts typing. */
 const PAUSE = 400;
 
-/** How long a message takes to "type": longer for longer ones, within reason. */
+/** How long a message takes to "type", capped. */
 const typingTime = (text: string) => Math.min(1800, 500 + text.length * 20);
 
 export interface InteractiveMessageOptions {
-    /** Actions to run by name instead of the ones defineDialogueActions made. */
     actions?: Record<string, DialogueAction>;
 }
 
 /**
- * Plays an <InteractiveMessage>'s dialogue tree. The markup comes from the
- * component's templates, which are real Messages and Buttons rendered on the
- * server, so the script only clones them and fills in text.
- *
- * Cleanup stops the conversation where it is (a reply in flight is dropped),
- * undoes the actions it ran, and puts the log back to the server's opening.
+ * Plays a dialogue tree by cloning its templates. Teardown undoes the actions
+ * it ran and restores the server's opening.
  */
 const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
     "[data-interactive-message]",
@@ -103,8 +87,7 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
             if (slot) slot.textContent = text;
             return element;
         };
-        // Keeps the latest message in view. A no-op unless something caps the
-        // log's height; smooth, unless motion is reduced, by its CSS.
+        // A no-op unless something caps the log's height.
         const follow = () => {
             log.scrollTop = log.scrollHeight;
         };
@@ -114,11 +97,9 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
             follow();
         };
 
-        // The server rendered the opening; a restart rewinds to it. Restarting
-        // is only offered once a branch has ended, so never mid-reply.
+        // The server rendered the opening; a restart rewinds to it.
         const opening = log.childElementCount;
 
-        // What the actions run so far left to undo, for a restart.
         const undos: Undo[] = [];
         /** Runs a named action. One that fails or is missing is skipped. */
         const run = async (name: string | undefined) => {
@@ -131,7 +112,7 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
             try {
                 const undo = await action({ root });
                 if (typeof undo !== "function") return;
-                // Torn down while it ran: undo it now, as nothing else will
+                // Torn down while it ran: nothing else will undo it.
                 if (signal.aborted) (undo as Undo)();
                 else undos.push(undo as Undo);
             } catch (error) {
@@ -141,9 +122,7 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
 
         const pick = async (option: DialogueOption) => {
             // Keep focus in the component while the options are away. The next
-            // ones are laid out already, hidden, so the row is the height it
-            // will be (see the CSS) rather than the height of the ones just
-            // used, which left a gap, or a jolt, while the other side typed.
+            // ones are laid out hidden, so the row holds its height (see CSS).
             const focused = root.contains(document.activeElement);
             options.dataset.waiting = "";
             if (focused) options.focus();
@@ -177,7 +156,7 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
             offer(next?.options ?? [], focused);
         };
 
-        /** Last first, as each undoes what came before it. */
+        // Last first, as each undoes what came before it.
         const rewind = () => {
             for (const undo of undos.splice(0).reverse()) undo();
             while (log.childElementCount > opening)
@@ -202,7 +181,6 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
                 return button;
             });
 
-        /** Fills in the reader's options; their buttons animate in by CSS. */
         const render = (choices: DialogueOption[]) => {
             const buttons = buttonsFor(choices);
             options.replaceChildren(...buttons);
@@ -210,20 +188,16 @@ const interactiveMessage = behaviour<HTMLElement, InteractiveMessageOptions>(
             return buttons;
         };
 
-        /** After a turn: the next options, or a way to start over once there are none. */
         const offer = (choices: DialogueOption[], focus: boolean) => {
             const buttons = render(choices);
             restart.hidden = buttons.length > 0;
             if (focus) (buttons[0] ?? restart).focus({ preventScroll: true });
-            // A new row of options can change the log's height.
             follow();
             options.scrollIntoView({ block: "nearest" });
         };
 
-        // A capped log will scroll, so its scrollbar's room is kept from the
-        // start, rather than squeezing the conversation when it first appears.
-        // (A set height reads back in pixels whether capped or not, so only the
-        // documented max-block-size counts.)
+        // Reserve the scrollbar's room up front if the log will scroll. Only
+        // max-block-size counts: a set height reads back in pixels either way.
         root.toggleAttribute(
             "data-capped",
             getComputedStyle(root).maxBlockSize !== "none",

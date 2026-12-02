@@ -1,8 +1,6 @@
 /*
- * Every component stylesheet. Each one is also importable on its own as
- * @cpluspatch/ui/<tier>/<name>/<name>.css. Components that style another's
- * parts (dropdown over button, navbar over dropdown) come after it; within
- * the ui.components layer, equal specificity is decided by this order.
+ * Every component stylesheet. Components that style another's parts come
+ * after it: within ui.components, equal specificity is decided by order.
  */
 @layer ui.preflight,
     ui.tokens,
@@ -54,7 +52,7 @@
 @import "./blocks/accordion/accordion.css";
 @import "./blocks/attachment/attachment-media.css";
 @import "./blocks/attachment/attachment.css";
-/* After attachment.css: a stacked group's width beats the size widths it ties with. */
+/* After attachment.css, so a stacked group's width wins ties. */
 @import "./blocks/attachment/attachment-group.css";
 @import "./blocks/carousel/carousel-item.css";
 @import "./blocks/carousel/carousel-pips.css";

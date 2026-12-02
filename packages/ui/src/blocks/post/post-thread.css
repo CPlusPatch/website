@@ -7,11 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * The posts share one frame, so each loses its own, and a rail joins
-     * their avatars. It leaves the avatar from just below it, runs through
-     * the post's padding, and the next post's stub meets it from above.
-     */
+    /* A rail joins the avatars, through each post's padding. */
     .post-thread {
         --post-rail: color-mix(
             in oklab,

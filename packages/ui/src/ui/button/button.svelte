@@ -13,22 +13,17 @@ import {
 } from "./button.ts";
 
 /**
- * Renders an <a> when `as="a"` or an `href` is given, otherwise a <button>.
- * `variant` only changes how it looks, so a `link`-variant button is still
- * a <button>.
+ * Renders an <a> when `as="a"` or an `href` is given, else a <button>.
+ * `variant` only changes the look, so a `link` button is still a <button>.
  */
 type Props = Omit<HTMLButtonAttributes, "type"> &
     Omit<HTMLAnchorAttributes, "type"> & {
-        /** Force the element. Defaults to "a" when `href` is set, else "button". */
         as?: "button" | "a";
         type?: "button" | "submit" | "reset";
         variant?: ButtonVariant;
         tone?: ButtonTone;
         size?: ButtonSize;
-        /**
-         * Shows a spinner in place of the content, at the same size. Sets
-         * aria-busy and aria-disabled; the caller still ignores clicks while it is set.
-         */
+        /** A spinner replaces the content, and the caller ignores clicks. */
         busy?: boolean;
         children?: Snippet;
     };

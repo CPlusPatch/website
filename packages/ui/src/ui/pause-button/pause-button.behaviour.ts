@@ -1,20 +1,12 @@
 /**
- * <PauseButton>: pause/play for moving content (WCAG 2.2.2).
- *
- * Root: `[data-pause-target]`, the button. Its value is a selector for the
- * ancestor to pause. Clicking toggles `aria-pressed` on the button and
- * `data-paused` on that ancestor, and the animated component styles its own
- * paused state from that attribute.
+ * <PauseButton> behaviour. Root `[data-pause-target]` is the button; its value
+ * is the ancestor's selector. The ancestor gets `data-paused`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
 import { reducedMotion } from "../../lib/motion.ts";
 
-/**
- * Presses a <PauseButton> or releases it, and pauses or resumes its target
- * to match, as clicking it does. For scripts that pause on the reader's
- * behalf, like under reduced motion.
- */
+/** Presses or releases a <PauseButton> and pauses its target to match. */
 export const setPaused = (button: HTMLElement, paused: boolean) => {
     button.setAttribute("aria-pressed", String(paused));
     button
@@ -34,16 +26,8 @@ export const initPauseButton = pauseButton.init;
 export const initPauseButtons = pauseButton.initAll;
 
 /**
- * Calls `tick` every `interval` milliseconds while `root` is on screen and
- * not paused by its <PauseButton>, and marks it `data-running` meanwhile.
- * Animations under way in it pause and resume with it.
- * Moving content needs a way to stop it, so this also shows `control`, the
- * button's hidden wrapper, and presses the button under reduced motion,
- * unless `pauseForReducedMotion` is false, for content that updates without
- * moving.
- *
- * Returns a function that stops all of that: the ticking, the observers and
- * the markers, and hides `control` again.
+ * Calls `tick` every `interval` ms while `root` is on screen and not paused.
+ * Sets `data-running`. Under reduced motion it presses the button first.
  */
 export const playWhileVisible = (
     root: HTMLElement,

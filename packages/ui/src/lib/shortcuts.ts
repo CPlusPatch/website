@@ -1,15 +1,8 @@
 /*
- * Alt+Shift keyboard shortcuts for form controls. Give an element
- * `data-shortcut="S"` and Alt+Shift+S clicks the inputs inside it: a switch
- * flips, and a radio group moves on to its next option. Inside a
- * [data-fine] element, a shortcut only works with a fine pointer, as the
- * control is hidden otherwise. Browser only, but importing it does nothing:
- * the one document listener is added by the first bindShortcuts() and
- * removed with the last cleanup.
- *
- * Also helpers for components with their own shortcut: isApple() says which
- * modifier names to show, and isFirstVisible() picks the one input that
- * takes a shortcut that several share.
+ * Alt+Shift shortcuts for form controls. `data-shortcut="S"` on an element
+ * makes Alt+Shift+S click its inputs: a switch flips, a radio group moves on.
+ * Importing does nothing; bindShortcuts() adds the listener. isApple() and
+ * isFirstVisible() help components with a shortcut of their own.
  */
 
 // By physical key: on a Mac, Option+Shift+S types a symbol, not "S"
@@ -40,9 +33,8 @@ const onKeydown = (e: KeyboardEvent) => {
 };
 
 /**
- * Registers every [data-shortcut] in the scope, and marks the scope with
- * [data-shortcuts], so it can show their key hints. Returns a function that
- * undoes both.
+ * Registers the [data-shortcut] controls in `scope` and marks it
+ * [data-shortcuts] for key hints. Returns the undo.
  */
 export const bindShortcuts = (scope: HTMLElement): (() => void) => {
     const added: [code: string, control: HTMLElement][] = [];
@@ -83,9 +75,8 @@ export const isApple = (): boolean => {
 };
 
 /**
- * Whether `input` is the one that takes its shortcut: the first of the inputs
- * matching `selector` with the same `aria-keyshortcuts` that's visible (a page
- * can render one list twice and hide one).
+ * Whether `input` is the first visible match for `selector` with its
+ * `aria-keyshortcuts`. A page can render one list twice and hide one.
  */
 export const isFirstVisible = (
     input: HTMLInputElement,

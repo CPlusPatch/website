@@ -30,11 +30,8 @@
             flex-direction: column;
             min-width: 0;
 
-            /*
-             * Slotted, so the roles come by token rather than class. Compact: a
-             * body-sized title over small text, a hair apart. The title is a
-             * label, not a heading role, so it drops heading tracking.
-             */
+            /* Slotted, so roles come by token. The title is a label, not a
+             * heading, so it drops heading tracking. */
             h3 {
                 margin-bottom: var(--space-xs);
                 font: var(--type-body-strong);

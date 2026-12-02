@@ -4,13 +4,10 @@ import type { HTMLFieldsetAttributes } from "svelte/elements";
 import { optionListClasses } from "./option-list.ts";
 
 /**
- * A menu-like list of choices, for a panel: <OptionItem> rows with a small
- * visible label above them and no frame. The rows are plain radios, so it
- * submits with a form, and the arrow keys move the pick. Give each list's
- * rows the same `name`, and each list its own.
+ * A frameless list of <OptionItem> rows under a small label. The rows are
+ * plain radios, so it submits with a form. Each list needs its own `name`.
  */
 interface Props extends HTMLFieldsetAttributes {
-    /** The group's name, shown above the rows. */
     label: string;
     disabled?: boolean;
     children?: Snippet;

@@ -1,14 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-/**
- * One entry in a <SidebarGroup>. The label goes in the default slot.
- * Give it a `section` and it lights up while that element is the one being
- * read (see the script in Sidebar).
- */
+/** One entry in a <SidebarGroup>. Lights up while its `section` is read. */
 interface Props extends HTMLAttributes<"a"> {
     href: string;
-    /** Marks the link as the current page. */
     current?: boolean;
     /** Id of the element on this page the link tracks while scrolling. */
     section?: string;

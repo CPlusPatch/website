@@ -8,25 +8,18 @@ import {
 } from "./preview-frame.ts";
 
 /**
- * A box whose width the reader sets, for trying content at other widths.
- * The default slot is the content. The width is set by dragging the box's
- * right edge or with the ruler above it, a range input that also takes the
- * keyboard (arrows, PageUp and PageDown). A drag snaps to the named `widths`.
- *
- * Without JS the controls stay hidden and the content fills the width.
+ * A box the reader resizes to try content at other widths. The default slot is
+ * the content.
  */
 interface Props extends HTMLAttributes<"div"> {
     /** Named widths in rem: marked on the ruler, and a drag lands on them. */
     widths?: PreviewWidth[];
-    /** The narrowest width, in rem. */
     min?: number;
     /** The starting width in rem, or "fill" for the container's. */
     value?: number | "fill";
-    /** The ruler's accessible name. */
     label?: string;
-    /** Keeps the width for the tab's session under this sessionStorage key. */
+    /** Keeps the width for the session under this sessionStorage key. */
     storageKey?: string;
-    /** Shows the width as text beside the ruler. */
     readout?: boolean;
 }
 

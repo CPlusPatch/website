@@ -2,19 +2,13 @@
 import type { HTMLAttributes } from "astro/types";
 
 /**
- * A bar of three parts: a `start` slot for a launcher, a list of window
- * buttons, and a `tray` slot. A window manager fills the list (see
- * `data-window-list` in desktop/window-manager/window-manager.behaviour.ts). Anything in the
- * default slot goes in the list as `<li>`s, for a bar drawn without one.
- *
- * Until a script adds `taskbar--on`, the start part and the list are
- * hidden, and the bar is only its tray. Whatever the page needs without
- * JS goes there.
+ * A `start` slot, a window list and a `tray` slot. A window manager fills the
+ * list (`data-window-list`).
+ * Until a script adds `taskbar--on`, only the tray shows, so put what the page
+ * needs without JS there.
  */
 interface Props extends HTMLAttributes<"header"> {
-    /** The window list's id, so a window manager can find it. */
     id: string;
-    /** Names the window list. */
     label?: string;
 }
 

@@ -5,22 +5,16 @@ import Icon from "../../ui/icon/icon.astro";
 import { FRAMED_BODY_CLASSES, windowClasses } from "./window.ts";
 
 /**
- * One app's window. Without a window manager it is a plain titled section
- * of the page; `framed` gives it the window chrome: a border, a ruled bar
- * and a shadow. Its heading has `tabindex="-1"` so a window manager can move
- * focus to it.
+ * One app's window: a plain titled section, or with `framed` the window chrome.
+ * Its heading has `tabindex="-1"` so a window manager can focus it.
  */
 interface Props extends HTMLAttributes<"section"> {
-    /** Unique on the page. Used as the section's id; the heading is `<id>-title`. */
+    /** The section's id. The heading is `<id>-title`. */
     id: string;
     title: string;
-    /** The icon on the app's tile and taskbar button. */
     icon: string;
-    /** Shown dimmed after the title, like a path. */
     path?: string;
-    /** The chrome a window manager shows, in the flow of the page. */
     framed?: boolean;
-    /** Open when a window manager starts. */
     open?: boolean;
     /** The title's heading level, so it nests under the page's headings. */
     level?: 2 | 3 | 4 | 5 | 6;
@@ -39,8 +33,8 @@ const {
 } = Astro.props;
 
 const Heading = `h${level}` as const;
-// A focusable body needs a name: the path, not the title, which would double
-// the section's own name.
+// The path names the focusable body, not the title, which would double the
+// section's name.
 const bodyName =
     framed && path
         ? { role: "group" as const, "aria-labelledby": `${id}-path` }

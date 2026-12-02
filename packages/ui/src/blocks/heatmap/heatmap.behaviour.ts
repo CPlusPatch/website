@@ -1,23 +1,16 @@
 /**
- * <Heatmap> with `life`: plays the Game of Life on its cells.
- *
- * Root: `.heatmap[data-life]`. Needs the `--columns` custom property on the
- * root, `.heatmap__grid > .heatmap__cell` cells carrying `data-level`, and
- * optionally a `[data-heatmap-pause]` wrapper (hidden until script runs)
- * around a <PauseButton>.
+ * <Heatmap> with `life`. Root: `.heatmap[data-life]`. Needs `--columns` on the
+ * root, `.heatmap__grid > .heatmap__cell` cells with `data-level`, and an
+ * optional `[data-heatmap-pause]` wrapper (hidden until script runs) around a
+ * <PauseButton>.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { playWhileVisible } from "../../ui/pause-button/pause-button.behaviour.ts";
 import { life } from "./life.ts";
 
-/** Generations a second: slow enough to follow a glider. */
+/** Generations a second, slow enough to follow a glider. */
 const FPS = 5;
 
-/**
- * Plays the Game of Life on a <Heatmap>'s cells, a generation at a time
- * while it is in view and not paused. Only the cells that change are
- * touched. Cleanup stops it and puts the cells back as they were rendered.
- */
 const heatmap = behaviour(".heatmap[data-life]", (root) => {
     const cells = [
         ...root.querySelectorAll<HTMLElement>(

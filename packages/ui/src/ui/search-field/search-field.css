@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* The field's look is .field in utilities.css, its geometry .input; this adds the hint. */
     .search-field {
         position: relative;
         min-width: 0;
@@ -17,7 +16,6 @@
             appearance: none;
         }
 
-        /* Room for the hint, so the text never runs under it. */
         &:has(> .search-field__hint) .search-field__input {
             padding-inline-end: calc(var(--space-sm) * 2 + 1.5rem);
         }
@@ -30,7 +28,6 @@
             margin-block: auto;
             pointer-events: none;
 
-            /* A hint, so quieter than the text typed in the field. */
             font-size: var(--font-size-xs);
             color: var(--color-text-muted);
             background-color: transparent;

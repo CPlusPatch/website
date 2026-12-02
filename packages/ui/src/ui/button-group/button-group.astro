@@ -1,12 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-/**
- * Fuses adjacent <Button>s into one segmented control: shared borders, and
- * only the outer corners keep the radius.
- */
+/** Fuses adjacent <Button>s into one segmented control. */
 interface Props extends HTMLAttributes<"div"> {
-    /** Names the group for screen readers. */
     label: string;
 }
 

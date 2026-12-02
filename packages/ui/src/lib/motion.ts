@@ -3,7 +3,6 @@
  * this is for motion that scripts start, like autoplay and scrolling.
  */
 
-/** Whether the reader has asked for less motion. */
 export const reducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -14,11 +13,10 @@ export const motion = (): ScrollBehavior =>
 let offscreen: IntersectionObserver | undefined;
 
 /**
- * Marks each element `data-offscreen` while it is out of view, so its CSS
- * can pause looping animations there. WebKit keeps running them off screen,
- * and scrolling anywhere on the page gets slower for it.
+ * Marks each element `data-offscreen` while out of view, so CSS can pause its
+ * loops. WebKit keeps running them off screen and slows scrolling.
  *
- * Returns a function that stops watching them and clears the mark.
+ * Returns a function that stops watching and clears the mark.
  */
 export const markOffscreen = (elements: Iterable<Element>): (() => void) => {
     offscreen ??= new IntersectionObserver((entries) => {

@@ -8,24 +8,16 @@ import Message from "./message.astro";
 import MessageGroup from "./message-group.astro";
 
 /**
- * A conversation the reader steers: the other side opens with `tree`'s
- * messages, the reader picks one of its options, the other side types its
- * answer, and so on down the tree. Once a branch runs out of options, the
- * reader can start over.
- *
- * Without JS the opening still shows, and the options never appear rather
- * than doing nothing. Caps on its height (max-block-size) scroll the
- * conversation, keeping the options in view below it.
+ * A conversation the reader steers through `tree`'s options. Without JS,
+ * only the opening shows.
  */
 interface Props extends HTMLAttributes<"div"> {
     tree: DialogueNode;
-    /** The other side's name. */
     author: string;
-    /** Their avatar: `true` for initials, or their picture. */
+    /** `true` for initials, or their picture. */
     avatar?: boolean | ImageMetadata | ImageSource;
-    /** The reader's name, shown over their replies. Usually left out. */
+    /** The reader's name, shown over their replies. */
     reader?: string;
-    /** Names the conversation for screen readers. */
     label?: string;
 }
 
@@ -65,7 +57,6 @@ const json = JSON.stringify(tree).replaceAll("<", "\\u003c");
     </div>
 
     <div class="interactive-message__footer">
-        {/* Filled by the script; focused while the other side answers. */}
         {/* biome-ignore lint/a11y/useSemanticElements: <fieldset> brings default box styling that would need undoing, as in ButtonGroup */}
         <div
             class="interactive-message__options"

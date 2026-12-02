@@ -8,9 +8,8 @@ export interface SegmentedOption {
     value: string;
     label: string;
     icon?: string;
-    /** Shows the label beside the icon. Without it an icon stands alone, and the label is its title. */
+    /** Shows the label beside the icon. Without it, the label is the title. */
     showLabel?: boolean;
-    /** Can't be picked. The others still can. */
     disabled?: boolean;
 }
 
@@ -37,7 +36,7 @@ export const segmentedClasses = ({
         className,
     );
 
-/** Which way the pick moved, or nothing when there was no earlier pick or it didn't move. */
+/** Which way a pick moved, or undefined if it didn't move. */
 export const pickDirection = (
     from: number,
     to: number,

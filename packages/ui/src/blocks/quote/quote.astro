@@ -4,25 +4,18 @@ import type { ImageSource } from "../../lib/image.ts";
 import Avatar from "../../ui/avatar/avatar.astro";
 
 /**
- * A pull quote with its attribution. The quote goes in the default slot.
- *
- * The root is a <figure> rather than the <blockquote> itself, because
- * attribution is not part of the quoted text and belongs in a <figcaption>
- * beside it.
+ * A pull quote, the quote in the default slot. The attribution is a
+ * <figcaption>, not quoted text.
  */
 interface Props extends HTMLAttributes<"figure"> {
     author: {
         name: string;
-        /** Role, affiliation, or anything else shown under the name. */
+        /** Role or affiliation, shown under the name. */
         title?: string;
         avatar?: ImageMetadata | ImageSource;
     };
-    /** URL of the quote's source, for the blockquote's `cite` attribute. */
     cite?: string;
-    /**
-     * Lead a wall of quotes: larger type, and the byline beside the quote
-     * rather than under it once there is room.
-     */
+    /** Lead a wall of quotes: larger type, byline beside the quote when wide. */
     featured?: boolean;
 }
 

@@ -6,25 +6,11 @@
     ui.components,
     ui.utilities;
 
-/*
- * Shared primitives used across components.
- *
- * These live in global CSS rather than in one component's stylesheet so that
- * card, alert and anything else added later share one implementation of the
- * surface instead of each re-deriving it.
- *
- * Almost all of it is in ui.base, below ui.components: components build on
- * these classes and override them freely. Only .visually-hidden, which must
- * win wherever it is put, is in ui.utilities.
- */
+/* Shared primitives. Only .visually-hidden is in ui.utilities, so it wins. */
 
 @layer ui.base {
-    /*
-     * Tones. One set of hooks for every toneable component: --tone is the text and
-     * fill colour, --tone-hover its hover step, --tone-accent the decorative one.
-     * Declared here as classes (not pre-composed) so they resolve on the element
-     * that consumes them -- see the note on border and shadow in tokens.css.
-     */
+    /* Tones: --tone is the text and fill colour, --tone-hover its hover step.
+     * Classes, not pre-composed, so they resolve on the consuming element. */
     .tone-primary {
         --tone: var(--color-primary);
         --tone-hover: var(--color-primary-hover);
@@ -55,19 +41,13 @@
         --tone-accent: var(--color-success-accent);
     }
 
-    /* Not a brand colour: for chrome that should not compete with content. */
     .tone-neutral {
         --tone: var(--color-text-muted);
         --tone-hover: var(--color-text);
         --tone-accent: var(--color-border-strong);
     }
 
-    /*
-     * A bordered surface. Card and alert are both this plus their own content
-     * layout. --border-color recolours the frame. The tones that say something
-     * (destructive, warning, success) add a coloured top rule, in
-     * --panel-accent; brand and neutral tones leave the frame plain.
-     */
+    /* A bordered surface for card and alert. --border-color recolours it. */
     .panel {
         background-color: var(--color-surface-raised);
         border: var(--border-width) solid var(--border-color);
@@ -80,12 +60,8 @@
         }
     }
 
-    /*
-     * A text-entry well, shared by Input and Textarea. Sunk slightly below the
-     * surface at rest; focus thickens the border to the accent. --field-accent
-     * recolours the border and caret, --field-tint the text selection (both turn
-     * destructive when invalid).
-     */
+    /* A text-entry well for Input and Textarea. Its tints turn destructive
+     * when invalid. */
     .field {
         --field-accent: var(--color-primary);
         --field-tint: var(--color-primary-accent);
@@ -122,24 +98,16 @@
             border-color: var(--color-text-muted);
         }
 
-        /*
-         * The ring is a second border drawn inside the first, so focus reads as
-         * one 2px edge rather than a border with an outline floating outside it.
-         * The transparent outline is for forced colours, which drop box-shadow
-         * and paint it in instead.
-         */
+        /* A second inner border, so focus reads as one 2px edge. The
+         * transparent outline is for forced colours, which drop box-shadow. */
         &:focus {
             --field-ring: inset 0 0 0 1px var(--field-accent);
             border-color: var(--field-accent);
             outline: 2px solid transparent;
         }
 
-        /*
-         * Only once touched, so an untouched required field is not red on load.
-         * Primary and destructive can be close in hue, so the red alone would not
-         * tell an invalid field from a focused one: the tint marks invalid, the
-         * 2px ring marks focus, and the two combine.
-         */
+        /* Only once touched, so a required field isn't red on load. The tint
+         * marks invalid, the ring marks focus, and they combine. */
         &:user-invalid,
         &[aria-invalid="true"] {
             --field-accent: var(--color-destructive);
@@ -172,11 +140,7 @@
             cursor: not-allowed;
         }
 
-        /*
-         * Forced colours repaint the border in a system colour, which would hide
-         * the invalid state, so mark it with a heavier one (dashed is taken by
-         * readonly).
-         */
+        /* Forced colours would hide the invalid border; dashed is readonly's. */
         @media (forced-colors: active) {
             &:user-invalid,
             &[aria-invalid="true"] {
@@ -185,20 +149,8 @@
         }
     }
 
-    /*
-     * A bottom sheet. On a narrow or short screen, a popover or modal dialog
-     * with this class slides up from the bottom edge, over a dimmed page that
-     * holds still; outside it, the class does nothing. A component using it
-     * keeps its own box styles to the opposite query, (width >= 40rem) and
-     * (height >= 32rem), so the two never meet.
-     *
-     * It sizes to its content, up to a gap at the top that leaves the page in
-     * view; the content scrolls within. It fills a phone's width, and stops at
-     * 40rem on a short screen that is wide, like a phone on its side.
-     *
-     * A column flex box whose first child is the grip, `.sheet__grip`, which
-     * sheet.behaviour.ts lets a drag down close. It lasts only on a sheet.
-     */
+    /* A popover or modal dialog that slides up on a narrow or short screen.
+     * Its first child, `.sheet__grip`, is what a drag grabs. */
     .sheet__grip {
         display: none;
     }
@@ -210,7 +162,6 @@
                 var(--space-xl) -
                 env(safe-area-inset-top)
             );
-            /* What the grip takes from the top, for a sheet that sizes its content to fit. */
             --sheet-grip-height: calc(
                 var(--space-md) +
                 0.25rem +
@@ -231,7 +182,7 @@
             border-top: var(--border-width) solid var(--color-border-strong);
             border-radius: var(--radius) var(--radius) 0 0;
             overscroll-behavior: contain;
-            /* Closing: the transition takes the duration of the state it goes to. */
+            /* Closing takes the duration of the state it goes to. */
             transition:
                 translate 250ms cubic-bezier(0.2, 0, 0, 1),
                 display 250ms allow-discrete,
@@ -263,7 +214,7 @@
 
             &:popover-open::backdrop,
             &[open]::backdrop {
-                /* A drag sets --sheet-drag, how far down the sheet is of its height. */
+                /* --sheet-drag is how far down the sheet is, as a fraction. */
                 opacity: calc(1 - var(--sheet-drag, 0));
                 transition:
                     opacity 400ms cubic-bezier(0.2, 0, 0, 1),
@@ -279,7 +230,7 @@
                 opacity: 0;
             }
 
-            /* The drag sets the offset inline and must not lag behind the pointer. */
+            /* The drag sets the offset inline and mustn't lag the pointer. */
             &[data-dragging] {
                 &,
                 &::backdrop {
@@ -294,14 +245,13 @@
                 }
             }
 
-            /* Wide but short: it has side edges to draw. */
             @media (width >= 40rem) {
                 border: var(--border-width) solid var(--color-border-strong);
                 border-bottom: 0;
             }
         }
 
-        /* Vertical pans on the grip and the header belong to the drag. */
+        /* Vertical pans on the grip and header belong to the drag. */
         .sheet > .sheet__grip {
             display: block;
             flex: none;
@@ -330,7 +280,6 @@
         }
     }
 
-    /* The bar on a sheet's top edge, coloured by its parent. */
     .grip {
         width: 2.25rem;
         height: 0.25rem;
@@ -338,12 +287,8 @@
         border-radius: 0.125rem;
     }
 
-    /*
-     * A page-wide overlay that top-layer.ts has made a popover, so it can
-     * draw over other popovers. Undoes the popover's default box (border,
-     * padding, Canvas background, centring); each overlay's own enabled styles
-     * outrank this and draw over the reset.
-     */
+    /* A popover by top-layer.ts. Resets its default box; each overlay's own
+     * styles draw over the reset. */
     .fx-top-layer:popover-open {
         inset: 0;
         width: auto;
@@ -357,10 +302,7 @@
         pointer-events: none;
     }
 
-    /*
-     * A soft wash of the accent behind a section's centrepiece. --wash-at places
-     * it, as a radial-gradient position.
-     */
+    /* A soft accent wash behind a centrepiece. --wash-at is its position. */
     .wash {
         position: relative;
 
@@ -379,9 +321,7 @@
     }
 }
 
-/* A true utility: the last word on the element it is put on. */
 @layer ui.utilities {
-    /* Visually hidden, still announced by screen readers. */
     .visually-hidden {
         position: absolute;
         width: 1px;

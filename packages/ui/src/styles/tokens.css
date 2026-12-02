@@ -6,36 +6,22 @@
     ui.components,
     ui.utilities;
 
-/*
- * Design tokens: type, spacing, shape and motion.
- *
- * Colours live in themes/default.css (generated). Other themes in themes/
- * may override any of the tokens below as well.
- */
+/* Design tokens: type, spacing, shape and motion. Colours are in themes/. */
 
 @layer ui.tokens {
     :root {
         color-scheme: light dark;
 
-        /* Typography */
         --font-base: var(--font-inter, system-ui, sans-serif);
         --font-mono: var(--font-jetbrains-mono, ui-monospace, monospace);
-        /* Condensed, for page and section titles only: set big, it gives the
-        pages their voice, where body text stays plain. */
+        /* Condensed, for page and section titles only. */
         --font-display: var(--font-big-shoulders, var(--font-base));
-        /* The display face's weight, and its sizes' scale: a wider face than
-        the condensed default sets smaller (see styles/). */
+        /* A wider display face sets smaller (see styles/). */
         --weight-display: 800;
         --display-scale: 1;
-        /* A section title's longest line, in its own face's ch. */
         --title-measure: 24ch;
-        /*
-         * The type scale. Body text is 16px, the floor for comfortable reading
-         * on screen (Butterick puts the web range at 15-25px), and interface
-         * text one step under it at 14px. Headings climb by roughly a major
-         * third, and the two biggest scale with the viewport between a phone
-         * and a desktop; neither ever drops below the step under it.
-         */
+        /* Headings climb by about a major third. The two biggest scale with
+         * the viewport. */
         --font-size-xs: 0.75rem;
         --font-size-sm: 0.875rem;
         --font-size-base: 1rem;
@@ -44,96 +30,65 @@
         --font-size-2xl: 1.5rem;
         --font-size-3xl: clamp(1.5rem, 1rem + 1.6vw, 2rem);
         --font-size-4xl: clamp(2.25rem, 1.25rem + 3.6vw, 3.25rem);
-        /* Titles in the condensed display face, which sets small for its size. */
         --font-size-5xl: clamp(2.5rem, 1.25rem + 4.5vw, 4.25rem);
         --font-size-6xl: clamp(3rem, 1.5rem + 5vw, 5rem);
-        /* Inline code, relative to the text around it. */
         --font-size-code: 0.9em;
-        /* Blocks of code and terminal output: dense, so a wide line still fits a phone. */
+        /* Dense, so a wide line still fits a phone. */
         --font-size-code-block: 0.8125rem;
 
-        /*
-         * Leading. Body copy sits at 1.5, just over Butterick's 120-145% to
-         * suit Inter's tall x-height; headings tighten as they grow, since
-         * the gaps between big lines read larger than they measure.
-         */
+        /* Body leading is just over 120-145% for Inter's tall x-height. */
         --leading-display: 1.05;
         --leading-poster: 0.95;
         --leading-tight: 1.15;
         --leading-snug: 1.3;
-        /* Small multi-line text: a touch tighter than body copy. */
         --leading-normal: 1.45;
         --leading-code: 1.5;
         --leading-body: 1.5;
         --line-height: var(--leading-body);
 
-        /*
-         * Tracking for headings. Inter's optical size axis (font-optical-sizing:
-         * auto on body) already tightens the big sizes, so these only nudge it.
-         */
+        /* Inter's optical sizing already tightens big sizes, so only nudge. */
         --tracking-display: -0.015em;
         --tracking-tight: -0.01em;
         --tracking-snug: -0.005em;
-        /* All caps and small labels need opening up (5-12% for caps). */
         --tracking-caps: 0.08em;
 
-        /* The longest comfortable line of prose: 45-90 characters. */
+        /* 45-90 characters. */
         --measure: 65ch;
 
-        /* Spacing scale */
         --space-xs: 0.25rem;
         --space-sm: 0.5rem;
         --space-md: 1rem;
         --space-md-lg: 1.5rem;
         --space-lg: 2rem;
         --space-xl: 4rem;
-        /*
-         * The space above and below a page section: 3rem on a phone to 5rem
-         * on a desktop, so the gaps between sections always outweigh the gaps
-         * inside them.
-         */
+        /* Gaps between sections outweigh the gaps inside them. */
         --space-section: clamp(3rem, 1.5rem + 5cqi, 5rem);
 
-        /*
-         * Interactive control heights. They grow under a coarse pointer (see
-         * below) so every button, select and nav link stays a comfortable touch
-         * target without each component carrying its own media query.
-         */
         --control-height-sm: 1.75rem;
         --control-height-md: 2rem;
         --control-height-lg: 2.25rem;
 
-        /* Layout */
         --container-width: 70rem;
         --header-height: 3.5rem;
 
-        /* Stacking order of the page-level overlays */
-        --z-backdrop: -1; /* Behind content, above body's background */
+        --z-backdrop: -1;
         --z-sticky: 40; /* Sticky page chrome, under the fx overlays */
         --z-scanlines: 60;
         --z-destructor: 80;
         --z-skip-link: 200;
 
-        /*
-         * The border is exposed as parts, not a pre-composed shorthand. A var()
-         * inside a custom property resolves on the element that declares it,
-         * so a `--border: ... var(--border-color)` here would bake in :root's
-         * colour and ignore every component-level override. Compose it at the
-         * point of use; --border-color is the overridable hook.
-         */
+        /* Parts, not a shorthand: a composed border would ignore component
+         * overrides. */
         --radius: 0;
         --border-width: 1px;
         --border-color: var(--color-border);
         --focus-ring-width: 2px;
         --focus-ring-color: var(--color-primary);
-        /* The shadow of a floating panel: the corner window, a framed window. */
         --shadow-overlay: 0 var(--space-sm) var(--space-lg) rgb(0 0 0 / 0.2);
-        /* Behind a modal or sheet; darker in dark, where 0.4 barely dims. */
+        /* Darker in dark, where 0.4 barely dims. */
         --color-backdrop: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.7));
         --transition: 120ms ease-out;
-        /* A hover fill for items on a plain surface: lighter in dark, darker in light. */
         --hover-fill: color-mix(in oklab, var(--color-text) 10%, transparent);
-        /* The fill of a picked option, under its primary border: a tile, a segment. */
         --pick-fill: color-mix(in oklab, var(--color-primary) 15%, transparent);
     }
 
@@ -149,7 +104,7 @@
         }
     }
 
-    /* 44px is the usual minimum touch target; sm sits a little under it on purpose. */
+    /* 44px is the touch target minimum; sm sits under it on purpose. */
     @media (pointer: coarse) {
         :root {
             --control-height-sm: 2.5rem;

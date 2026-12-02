@@ -10,11 +10,7 @@
     .marquee {
         position: relative;
 
-        /*
-         * Hidden until the marquee is hovered or focused, but always reachable:
-         * focus-within reveals it for keyboard users, and touch screens (no hover)
-         * keep it visible.
-         */
+        /* Hidden until hover or focus-within; always shown without hover. */
         .marquee__pause {
             position: absolute;
             top: var(--space-xs);
@@ -74,12 +70,7 @@
             }
         }
 
-        /*
-         * Paused by a PauseButton on the marquee itself, or on an ancestor (Logos
-         * pauses every lane at once), and while off screen. Kept after the
-         * [data-reverse] rule, which has equal specificity and would otherwise
-         * reset the play state.
-         */
+        /* Equal specificity to [data-reverse]: keep this rule after it. */
         &[data-paused] .marquee__track,
         /* biome-ignore lint/style/noDescendingSpecificity: deliberately after the [data-reverse] rule, see above */
             [data-paused]

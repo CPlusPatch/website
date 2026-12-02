@@ -5,9 +5,8 @@ export const searchFieldClasses = (className?: ClassValue): string[] =>
     cx("search-field", className);
 
 /**
- * Whether a keydown is the shortcut, pressed outside a field and with no
- * command modifier. Not a held key, a key mid-composition (an IME's "/"
- * is text) or one another handler already took.
+ * Whether a keydown is the shortcut: not in a field, no modifier, not held,
+ * and not mid-composition.
  */
 export const opensField = (
     event: Pick<

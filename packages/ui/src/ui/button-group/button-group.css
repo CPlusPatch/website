@@ -13,7 +13,6 @@
         & > .button {
             border-radius: 0;
 
-            /* Overlap by one border so neighbours share a single line. */
             &:not(:first-child) {
                 margin-inline-start: calc(var(--border-width) * -1);
             }

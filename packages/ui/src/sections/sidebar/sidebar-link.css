@@ -7,17 +7,13 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * A row on its group's guide. Hover marks its segment of the guide; the
-     * current link marks it in the accent and goes full strength. No fill, so
-     * the sidebar stays quiet beside the content.
-     */
+    /* Hover and the current link mark their segment of the group's guide. */
     .sidebar-link {
         .sidebar-link__anchor {
-            /* Sit on the guide, so the marker replaces that stretch of it. */
+            /* Sits on the guide, so the marker replaces that stretch. */
             margin-left: calc(var(--border-width) * -1);
             padding: var(--space-xs) var(--space-md);
-            /* WCAG 2.2's minimum target size, as the rows touch. */
+            /* WCAG 2.2 minimum target size. */
             min-height: 1.5rem;
             color: var(--color-text-muted);
             text-decoration: none;
@@ -50,10 +46,7 @@
                 min-height: var(--control-height-sm);
             }
 
-            /*
-             * Forced colours paint every link's spare border, which would mark
-             * them all; draw the markers in system colours instead.
-             */
+            /* Forced colours would mark every link's spare border. */
             @media (forced-colors: active) {
                 forced-color-adjust: none;
                 color: LinkText;

@@ -12,7 +12,7 @@ export interface BadgeOptions {
     class?: ClassValue;
 }
 
-/** The classes of a <Badge>. */
+/** The classes of a `<Badge>`. */
 export const badgeClasses = ({
     variant = "solid",
     tone = "primary",

@@ -8,12 +8,7 @@
 
 @layer ui.components {
     .display-row {
-        /*
-         * The label with the key at the end of its line, then the control
-         * under it, the row's width. Beside the label, the widest controls
-         * don't fit the menu in any style, so every row stacks alike. Without
-         * a label (a switch names itself), the control takes its place.
-         */
+        /* Stacked: the widest controls don't fit beside a label in any style. */
         display: grid;
         grid-template:
             "label key" auto
@@ -39,10 +34,7 @@
             grid-area: key;
         }
 
-        /*
-         * A segmented control fills the row, its options sharing the width,
-         * so the longest still fit a small phone in a wide face.
-         */
+        /* Full width, so the longest option still fits a narrow phone. */
         > .segmented-control {
             justify-self: stretch;
 

@@ -1,7 +1,5 @@
 /**
- * The window manager's parts that need no DOM: types, constants, the stack
- * of open windows and the maths for the arrow keys and the window list's
- * wheel.
+ * The window manager's parts that need no DOM.
  *
  * @module
  */
@@ -14,26 +12,22 @@ import {
     type Size,
 } from "./window-layout.ts";
 
-/** A window the manager runs, with its parts and what it changed on them. */
 export type Managed = {
     id: string;
     el: HTMLElement;
     title: HTMLElement | null;
     body: HTMLElement | null;
     close: HTMLElement | null;
-    /** What was there before, to put back on cleanup. */
     was: {
         framed: boolean;
         hidden: boolean;
         bodyTabindex: boolean;
         bodyRole: boolean;
         bodyLabel: boolean;
-        /** The title's `aria-describedby`, or null if it had none. */
         titleDescribedby: string | null;
     };
 };
 
-/** A direction on the desk: each of x and y is -1, 0 or 1. */
 export type Arrow = { x: number; y: number };
 
 /** The id a hash or `#href` names, or "" if it isn't valid percent-encoding. */
@@ -45,15 +39,12 @@ export const idOf = (hash: string): string => {
     }
 };
 
-/** How far an arrow key moves or resizes a window, in pixels, and with Shift. */
 export const KEY_STEP = 16;
 export const KEY_STEP_SHIFT = 64;
 
-/** The description a screen reader gives each window's title. */
 export const KEY_HINT =
     "Arrow keys move the window, with Shift further. Control and the arrow keys resize it. Escape closes it.";
 
-/** The direction of each arrow key. */
 export const ARROWS: Record<string, Arrow | undefined> = {
     ArrowLeft: { x: -1, y: 0 },
     ArrowRight: { x: 1, y: 0 },
@@ -61,7 +52,6 @@ export const ARROWS: Record<string, Arrow | undefined> = {
     ArrowDown: { x: 0, y: 1 },
 };
 
-/** The fields that keep Escape for themselves. */
 export const EDITABLE = "input, textarea, select, [contenteditable]";
 
 /** Where an arrow key puts a window: moved, or with Ctrl resized, within the desk. */
@@ -92,7 +82,6 @@ export const keyRect = (
           );
 };
 
-/** Whether two rects differ in place or size. */
 export const changed = (from: Rect, to: Rect): boolean =>
     from.x !== to.x ||
     from.y !== to.y ||
@@ -103,10 +92,8 @@ export const changed = (from: Rect, to: Rect): boolean =>
 const DOM_DELTA_LINE = 1;
 const DOM_DELTA_PAGE = 2;
 
-/** The pixels a line of wheel delta scrolls by. */
 const LINE_PX = 16;
 
-/** The parts of a `WheelEvent` that `wheelDelta` reads. */
 export type WheelInput = {
     deltaX: number;
     deltaY: number;
@@ -114,7 +101,6 @@ export type WheelInput = {
     ctrlKey: boolean;
 };
 
-/** The parts of the scrolling list that `wheelDelta` reads. */
 export type ScrollBox = {
     scrollLeft: number;
     scrollWidth: number;
@@ -122,9 +108,8 @@ export type ScrollBox = {
 };
 
 /**
- * The pixels a wheel turns a horizontal list by, or 0 to leave the event
- * alone: a zoom, a sideways wheel, a list with no room, or one already at
- * the end it's scrolling toward, so the page isn't trapped.
+ * The pixels a wheel turns a horizontal list by, or 0 to leave the event alone
+ * so the page isn't trapped.
  */
 export const wheelDelta = (wheel: WheelInput, box: ScrollBox): number => {
     if (wheel.ctrlKey || wheel.deltaX !== 0 || wheel.deltaY === 0) return 0;
@@ -144,21 +129,15 @@ export const wheelDelta = (wheel: WheelInput, box: ScrollBox): number => {
     return atEnd ? 0 : delta;
 };
 
-/**
- * The windows from bottom to top, by id. The last one is on top and has
- * focus.
- */
+/** The windows by id from bottom to top. The last is on top and has focus. */
 export type Stack = readonly string[];
 
-/** The stack with `id` brought to the top, opening it if it wasn't open. */
 export const raise = (stack: Stack, id: string): Stack => [
     ...stack.filter((w) => w !== id),
     id,
 ];
 
-/** The stack without `id`. */
 export const remove = (stack: Stack, id: string): Stack =>
     stack.filter((w) => w !== id);
 
-/** The window on top, which gets focus after another closes. */
 export const top = (stack: Stack): string | undefined => stack.at(-1);

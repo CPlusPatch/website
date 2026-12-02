@@ -10,14 +10,12 @@ export const previewFrameClasses = ({
     class: className,
 }: PreviewFrameOptions = {}): string[] => cx("preview-frame", className);
 
-/** A <PreviewFrame>'s snap widths as ruler ticks, labelled with the rem number. */
+/** Ruler ticks for the snap widths. */
 export const previewFrameTicks = (widths: PreviewWidth[]): RulerTick[] =>
     widths.map(({ rem }) => ({ at: rem, label: String(rem) }));
 
-// The maths of a frame's width: snapping, stepping and the text that says it.
-// All widths are in rem.
+// Widths are in rem.
 
-/** A named width the ruler marks and a drag lands on. */
 export interface PreviewWidth {
     name: string;
     rem: number;
@@ -29,7 +27,6 @@ export const WIDTH_SNAP_RANGE = 0.5;
 /** A width this close to the container's means the frame fills it. */
 export const WIDTH_FILL_RANGE = 0.25;
 
-/** What an arrow key moves by. */
 export const WIDTH_KEY_STEP = 1;
 
 /** Closer than this, two widths are the same one. */
@@ -44,7 +41,7 @@ export const clampWidth = (value: number, min: number, max: number): number =>
 export const isFillWidth = (value: number, max: number): boolean =>
     value >= max - WIDTH_FILL_RANGE;
 
-/** The nearest snap width within WIDTH_SNAP_RANGE of `value` (and in range), else `value`. */
+/** The snap width nearest `value` within WIDTH_SNAP_RANGE, else `value`. */
 export const snapWidth = (
     value: number,
     widths: PreviewWidth[],
@@ -66,7 +63,7 @@ export const snapWidth = (
     return best;
 };
 
-/** The previous or next stop for PageDown and PageUp: a snap width, or min and fill past the ends. */
+/** The previous or next stop for PageUp and PageDown. */
 export const pageWidth = (
     value: number,
     direction: 1 | -1,
@@ -85,10 +82,7 @@ export const pageWidth = (
         : (stops.findLast((stop) => stop < value - SAME) ?? min);
 };
 
-/**
- * The width a key moves to, or undefined for a key that doesn't move it.
- * Home and End aren't handled: a range input does those itself.
- */
+/** The width a key moves to, or undefined: a range input does Home and End. */
 export const keyWidth = (
     key: string,
     value: number,
@@ -113,7 +107,6 @@ export const keyWidth = (
 // One decimal, so a fill just under a snap width doesn't read as on it.
 const format = (rem: number): string => `${Math.round(rem * 10) / 10} rem`;
 
-/** `32 rem, Phone` on a snap width, `Fill, 61 rem` at the container's, else `27.4 rem`. */
 export const widthText = (
     value: number,
     widths: PreviewWidth[],
@@ -125,7 +118,7 @@ export const widthText = (
     return named ? `${format(value)}, ${named.name}` : format(value);
 };
 
-/** A saved or authored width: a number of rem, or "fill". Anything else is undefined. */
+/** A saved or authored width in rem, or "fill". Anything else is undefined. */
 export const parseWidth = (
     text: string | null | undefined,
 ): number | "fill" | undefined => {
@@ -136,9 +129,6 @@ export const parseWidth = (
     return Number.isFinite(rem) && rem > 0 ? rem : undefined;
 };
 
-/**
- * A width as parseWidth() reads it back, to the readout's one decimal: a
- * dragged width is a float like 27.4000015258789.
- */
+/** Rounds a dragged width, a float like 27.4000015, to one decimal. */
 export const storedWidth = (width: number | "fill"): string =>
     width === "fill" ? width : String(Math.round(width * 10) / 10);

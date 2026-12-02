@@ -1,12 +1,10 @@
 /**
- * <Carousel>: a scroll-snapping track with previous/next buttons, a row of
- * pips, a slide counter and optional autoplay.
+ * <Carousel>: a snapping track with prev/next, pips, a counter and autoplay.
  *
- * Root: `.carousel`. Parts inside it, found by `data-carousel-<part>`:
- * `track` (required, its children are the slides), `footer` (required,
- * hidden until script runs), and optionally `prev`, `next`, `pips` (with a
- * `template[data-carousel-pip]` holding one pip button), `index`, `total`
- * and `status` (a live region). A `.carousel__pause` button and
+ * Root: `.carousel`. Parts, found by `data-carousel-<part>`: `track` (required,
+ * the slides), `footer` (required, hidden until script runs), and optional
+ * `prev`, `next`, `pips` (with a `template[data-carousel-pip]`), `index`,
+ * `total` and `status` (a live region). A `.carousel__pause` button and
  * `data-autoplay="<seconds>"` on the root turn rotation on.
  */
 import { behaviour } from "../../lib/behaviour.ts";

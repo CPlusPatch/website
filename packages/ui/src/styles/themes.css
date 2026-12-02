@@ -1,8 +1,6 @@
 /*
- * Every theme. Each one switches on by itself (data-theme on <html>, or the
- * checked option of a [data-theme-select]), so importing the lot is safe.
- * Later themes override the default; to ship only some, import
- * themes/default.css plus the ones you want.
+ * Every theme. Each switches on by itself, so importing all is safe. To ship
+ * some, import themes/default.css plus those.
  */
 @layer ui.preflight,
     ui.tokens,

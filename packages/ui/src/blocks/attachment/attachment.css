@@ -64,9 +64,8 @@
         }
 
         /*
-         * The stretched link: its ::after covers the card, so the whole card
-         * opens the file (and hovering anywhere on it hovers the link). Actions
-         * sit above it and stay clickable.
+         * The stretched link covers the card, so the whole card opens the file.
+         * Actions sit above it and stay clickable.
          */
         a.attachment__title {
             text-decoration: none;
@@ -109,7 +108,6 @@
             gap: var(--space-xs);
         }
 
-        /* A hairline along the bottom edge. */
         .attachment__progress {
             position: absolute;
             inset: auto 0 0;
@@ -123,8 +121,8 @@
         }
 
         /*
-         * Uploading or processing: the name shimmers. With reduced motion it
-         * holds still, muted, and the description carries the state.
+         * Uploading or processing: the name shimmers. Reduced motion holds it
+         * still and muted; the description carries the state.
          */
         &[aria-busy="true"] .attachment__title {
             color: transparent;
@@ -177,7 +175,6 @@
             }
         }
 
-        /* Vertical: the preview fills the top, the name and actions sit below. */
         &.attachment--vertical {
             --attachment-width: 10rem;
             grid-template-columns: minmax(0, 1fr) auto;

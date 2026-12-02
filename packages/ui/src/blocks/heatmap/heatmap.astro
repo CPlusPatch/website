@@ -4,24 +4,15 @@ import type { Tone } from "../../lib/tone.ts";
 import PauseButton from "../../ui/pause-button/pause-button.astro";
 
 /**
- * A grid of small squares shaded by level, like a year of commits: from 0
- * (none) to 4 (most), in steps of its tone, over a Less–More key. Anything
- * in the default slot sits beside the key, like a total.
- *
- * With `until`, it is laid out as a calendar like GitHub's: seven rows,
- * Sunday to Saturday, and a column per week, the last holding `until`, with
- * the months above and every other weekday beside.
- *
- * With `life`, it plays Conway's Game of Life on its cells once scrolled
- * into view, with a button to pause it. It starts paused under reduced
- * motion, and shows `values` without JS.
+ * A grid of squares shaded 0 (none) to 4 (most). The default slot sits beside
+ * the key. `until` makes a GitHub-style calendar; `life` plays Conway's Game
+ * of Life once in view, paused under reduced motion.
  */
 interface Props extends HTMLAttributes<"figure"> {
     columns: number;
     rows: number;
     /** Each cell's level, row by row, from 0 to 4. Missing cells are 0. */
     values?: number[];
-    /** Names the heatmap for screen readers. */
     label: string;
     /** The last day shown, as a calendar. Takes 7 rows. */
     until?: Date;
@@ -58,7 +49,6 @@ const weekday = new Intl.DateTimeFormat(locale, {
 
 const months = (() => {
     if (!until) return [];
-    // The Sunday that starts each column's week.
     const last =
         Date.UTC(
             until.getUTCFullYear(),
@@ -76,8 +66,7 @@ const months = (() => {
             ? []
             : [{ column, name: month.format(week) }];
     });
-    // As GitHub does, drop a month with too few weeks shown to fit its name. A
-    // name spans 3 weeks, so its box is as wide as its text.
+    // Like GitHub, drop a month too short to fit its name (3 weeks wide).
     return starts.filter(
         (start, i) => (starts[i + 1]?.column ?? columns) - start.column >= 3,
     );
@@ -125,7 +114,6 @@ const days = Array.from({ length: 7 }, (_, day) =>
     </div>
     <figcaption class="heatmap__footer text-meta">
         <slot />
-        {/* Shown by the script, once there is something to pause. */}
         {life && (
             <span hidden data-heatmap-pause>
                 <PauseButton target=".heatmap" label="Pause animation" />

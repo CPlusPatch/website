@@ -3,9 +3,8 @@ import type { HTMLAttributes } from "astro/types";
 import { type RulerTick, rulerClasses, rulerTickStyle } from "./ruler.ts";
 
 /**
- * A horizontal scale: a line with a numbered mark at each tick. It's
- * decorative (`aria-hidden`), as it repeats the value of a control. Marks
- * past its width are cut off.
+ * A horizontal scale with a numbered mark at each tick. Decorative
+ * (`aria-hidden`): it repeats a control's value.
  */
 interface Props extends HTMLAttributes<"div"> {
     /** The marks: `at` in rem from the left edge, and the text under it. */

@@ -3,8 +3,8 @@ import type { HTMLAttributes } from "astro/types";
 import { formatCount } from "./post.ts";
 
 /**
- * The counts under a featured post: "12 boosts · 48 favourites". Whole
- * numbers, where an action shows "1.2K". An item with no count is left out.
+ * The counts under a featured post, as whole numbers. Items with no count
+ * are left out.
  */
 interface Props extends HTMLAttributes<"ul"> {
     items: { label: string; count: number }[];

@@ -7,7 +7,6 @@
     ui.utilities;
 
 @layer ui.components {
-    /* A card on its own or in a <TilePicker> row. */
     .tile {
         --tile-fill: var(--color-surface);
 
@@ -29,7 +28,6 @@
             color var(--transition),
             background-color var(--transition);
 
-        /* A caption under the specimen needs a little more room. */
         &:has(.tile__caption) {
             gap: var(--space-xs);
             padding-block: var(--space-sm);
@@ -69,7 +67,7 @@
             opacity: 0.5;
         }
 
-        /* The preview is what's being picked, so it stays at full contrast; the caption dims. */
+        /* The preview keeps full contrast; the caption dims. */
         .tile__preview {
             display: flex;
             color: var(--color-text);

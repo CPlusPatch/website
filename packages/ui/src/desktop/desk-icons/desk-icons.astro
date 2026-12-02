@@ -4,13 +4,11 @@ import Icon from "../../ui/icon/icon.astro";
 import type { LauncherItem } from "../launcher/launcher.ts";
 
 /**
- * A column of links, each an icon on a square tile above its label, like the
- * icons on a desktop. On a window manager's desk (`.window-manager--on`) it
- * stays at the right edge, under the windows.
+ * A column of icon links like a desktop's. On a window manager's desk it stays
+ * at the right edge, under the windows.
  */
 interface Props extends HTMLAttributes<"nav"> {
     items: LauncherItem[];
-    /** Names the navigation. */
     label?: string;
 }
 

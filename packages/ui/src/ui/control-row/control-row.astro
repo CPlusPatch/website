@@ -3,26 +3,20 @@ import type { HTMLAttributes } from "astro/types";
 import { controlRowClasses, controlRowLabelClasses } from "./control-row.ts";
 
 /**
- * A setting in an inspector: the label at the start of a line and a readout
- * at its end, the control (the default slot) below. It adds no behaviour:
- * point `for` at the control's id, or use `labelId` for the control's
- * `aria-labelledby`.
+ * A setting: label and readout on a line, the control (the default slot)
+ * below. Point `for` at the control's id, or use `labelId`.
  */
 interface Props extends HTMLAttributes<"div"> {
     label: string;
-    /** The control's current value, as text. */
     value?: string;
     /** Shown in place of `value`, in the muted colour. */
     note?: string;
-    /** Id of the note, for the control's `aria-describedby`. */
     noteId?: string;
     /** The id of the control. The label is then a <label>, else a <span>. */
     for?: string;
-    /** Id of the label <span>, for the control's `aria-labelledby`. */
     labelId?: string;
     /** Dims the control, not the header. Disable the control itself too. */
     disabled?: boolean;
-    /** Sets the label in the mono face, for names from code like a prop. */
     mono?: boolean;
 }
 

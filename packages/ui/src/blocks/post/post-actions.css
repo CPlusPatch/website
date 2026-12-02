@@ -7,11 +7,7 @@
     ui.utilities;
 
 @layer ui.components {
-    /*
-     * The reactions (reply, boost, favourite) come first, then the
-     * utilities (bookmark, share), marked `end`, at the other end of the
-     * row.
-     */
+    /* Reactions come first; the `end` utilities sit at the row's other end. */
     .post-actions {
         --post-action-pad: var(--space-xs);
         --post-action-gap: var(--space-sm);
@@ -21,7 +17,6 @@
         gap: var(--post-action-gap);
         inline-size: 100%;
 
-        /* A phone's text column has little room: tighter buttons. */
         @media (max-width: 24rem) {
             --post-action-pad: calc(var(--space-xs) / 2);
             --post-action-gap: var(--space-xs);
@@ -29,8 +24,8 @@
     }
 
     /*
-     * Inside a post the row reaches back by the cells' padding, so the first
-     * icon and the last line up with the text edges above, not the buttons'.
+     * Inside a post, the row reaches back by the cells' padding, so the edge
+     * icons line up with the text.
      */
     .post .post-actions {
         margin-inline: calc(-1 * var(--post-action-pad));

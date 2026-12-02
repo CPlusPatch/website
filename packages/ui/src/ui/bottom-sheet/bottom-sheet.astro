@@ -3,24 +3,14 @@ import type { HTMLAttributes } from "astro/types";
 import { bottomSheetClasses, isOpen, type Snap } from "./bottom-sheet.ts";
 
 /**
- * A panel fixed to the bottom edge of the viewport, with three heights
- * (`peek`, `half` and `full`) that a drag on the handle or the header, or the
- * keys on the handle, move between. It isn't modal: the page behind stays
- * usable.
+ * A panel fixed to the bottom edge, at `peek`, `half` or `full`. Drag the
+ * handle or header, or use keys on the handle. Not modal.
  *
- * The default slot holds, in order, the header and a <BottomSheetBody>. The
- * header is always visible and is where tabs or a title go. The body scrolls.
- * The peek is the handle plus the header: the script sets its height in
- * `--bottom-sheet-peek` on the sheet's parent, so the page content beside the
- * sheet can pad itself by it. Set `snap` from a script with `setSnap` (in
- * bottom-sheet.behaviour.ts) and listen for `bottomsheetchange`.
- *
- * Without JS the handle is hidden, and a sheet at `peek` shows at `half`.
+ * Default slot: the header (always visible), then a `<BottomSheetBody>`.
+ * Without JS, `peek` shows at `half`.
  */
 interface Props extends HTMLAttributes<"div"> {
-    /** The height it starts at. */
     snap?: Snap;
-    /** The handle's accessible name. */
     label?: string;
 }
 

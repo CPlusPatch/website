@@ -1,36 +1,29 @@
 /**
- * The window manager's list of open windows, one button each. See the
- * manager's module doc for what a click does.
+ * The window manager's list of open windows, one button each.
  *
  * @module
  */
 
 import { type Managed, wheelDelta } from "./window-manager.ts";
 
-/** What the window list reads from and calls on the manager. */
 export type WindowListDeps = {
     managed: ReadonlyMap<string, Managed>;
-    /** The id of the top window, if any. */
     top: () => string | undefined;
     minimise: (id: string) => void;
     show: (id: string, visible: boolean) => void;
     dropStaleHash: () => void;
 };
 
-/** What the list shows: the open windows, in the order they were opened. */
 export type WindowListView = {
     opened: readonly string[];
     minimised: ReadonlySet<string>;
     active: string | undefined;
 };
 
-/** A bound window list. */
 export type WindowList = {
-    /** Brings the list in step with the windows. */
     render: (view: WindowListView) => void;
 };
 
-/** Fills `list` with a button per open window, until `signal` aborts. */
 export const bindWindowList = (
     list: HTMLElement,
     deps: WindowListDeps,
@@ -42,7 +35,6 @@ export const bindWindowList = (
         { button: HTMLElement; state: HTMLElement }
     >();
 
-    /** Makes a window's button: its icon, its title, and a note for when it's minimised. */
     const makeItem = (id: string) => {
         const win = deps.managed.get(id);
         if (!win) return;
@@ -77,7 +69,6 @@ export const bindWindowList = (
         list.append(li);
     };
 
-    /** A crowded list scrolls: keeps the top window's button in view. */
     const keepInView = (button: HTMLElement) => {
         if (list.scrollWidth > list.clientWidth) {
             button.scrollIntoView({ block: "nearest", inline: "nearest" });
@@ -125,7 +116,6 @@ export const bindWindowList = (
                 event.target.closest<HTMLElement>("button")?.dataset.window;
             if (!id || !items.has(id)) return;
 
-            // A click with no pointer, from a key, keeps the focus ring.
             const visible = event.detail === 0;
             if (id === deps.top()) {
                 deps.minimise(id);
@@ -138,8 +128,8 @@ export const bindWindowList = (
         { signal },
     );
 
-    // The browser only scrolls a focused button in once it's hidden entirely,
-    // so this also scrolls one that's partly under an edge fade.
+    // The browser only scrolls a focused button in once it's fully hidden, so
+    // this also catches one under an edge fade.
     list.addEventListener(
         "focusin",
         (event) => {
@@ -154,8 +144,6 @@ export const bindWindowList = (
         { signal },
     );
 
-    // A wheel turns vertical scrolling into horizontal, as the list has no
-    // vertical scroll of its own.
     list.addEventListener(
         "wheel",
         (event) => {

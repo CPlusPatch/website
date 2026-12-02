@@ -8,26 +8,18 @@ import PostCw from "./post-cw.astro";
 export type { PostVariant };
 
 /**
- * One post on a microblog, in the manner of Mastodon or Twitter: who wrote
- * it, when, the text, and what was attached or quoted.
+ * One post on a microblog: author, time, text, and what was attached or quoted.
  *
- * The default slot is the text. The other slots, all optional:
- * - `context`: <PostContext> lines above the author ("Alice boosted").
- * - `media`: pictures or <Attachment>s, after the text. Pass
- *   `<AttachmentGroup stacked>` for a group, or `<MediaGrid>` for two to
- *   four pictures.
- * - `quote`: a <PostQuote>, after the media.
- * - `meta`: a small icon with a hidden label beside the time, such as the
- *   post's visibility.
- * - `stats`: a <PostStats>, for a featured post.
- * - `actions`: a <PostActions> row.
+ * The default slot is the text. Optional slots: `context` (<PostContext> lines
+ * above the author), `media` (pictures, <Attachment>s or a <MediaGrid>),
+ * `quote` (<PostQuote>), `meta` (a small icon with a hidden label beside the
+ * time), `stats` (<PostStats>, for a featured post) and `actions`
+ * (<PostActions>).
  *
- * Wrap consecutive posts in <PostThread> to join them with a rail. A
- * `cw` (content warning) puts the text, media and quote behind a native
- * <details>, so it opens without JS.
+ * Wrap consecutive posts in <PostThread> to join them with a rail. `cw` hides
+ * the text, media and quote behind a native <details>.
  */
 interface Props extends HTMLAttributes<"article"> {
-    /** The author's display name. */
     author: string;
     /** Their address ("@greg@heffley.example"), quieter than the name. */
     handle?: string;
@@ -37,7 +29,6 @@ interface Props extends HTMLAttributes<"article"> {
     profileHref?: string;
     /** When it was posted, as shown ("2h"). A featured post shows it in full. */
     time?: string;
-    /** The same moment, machine-readable, for the <time> element. */
     datetime?: string;
     /** The post's own address. Makes the time a link to it. */
     href?: string;
@@ -70,8 +61,7 @@ const {
     ...rest
 } = Astro.props;
 
-// Rendered rather than checked with `slots.has`, which is also true for a
-// slot that renders to nothing. A slot that was not passed renders as undefined.
+// Renders the slot: `slots.has` is also true for one that renders nothing.
 const slot = async (name: string) =>
     ((await Astro.slots.render(name)) ?? "").trim();
 const [context, media, quote, meta, stats, actions, body] = await Promise.all(

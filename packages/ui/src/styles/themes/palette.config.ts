@@ -1,44 +1,24 @@
 /**
- * Palette config for the theme stylesheets in this directory.
- *
- *   deno run theme          write the tokens into each theme's stylesheet
- *                           and print a contrast audit
- *   deno run theme:check    fail if a stylesheet is out of date or a
- *                           contrast check fails (CI-safe)
- *
- * The palette is not a set of hand-picked colours; it is a *ladder*. Every
- * role (primary, destructive, ...) sits at the same OKLCH lightness and
- * differs only in hue. That is what makes contrast a property of the system
- * rather than something to re-audit per colour, and it is what lets a single
- * --color-on-accent work as the foreground for every filled surface.
- *
- * Editing the colour tokens by hand breaks that guarantee silently. Change
- * this file instead and re-run. The generator only touches --color-*
- * declarations between the palette:start and palette:end markers, rewriting
- * values in place so the stylesheets' comments survive. The engine itself
- * lives in packages/palette.
+ * Palette config for the theme stylesheets. Don't edit --color-* by hand:
+ * `deno run theme` rewrites them from this file.
  */
 
 import { definePalette, type Theme } from "@cpluspatch/palette";
 import type { Tone } from "../../lib/tone.ts";
 
-/** Hue angles in OKLCH degrees. Inherited from the original hand-picked brand. */
 const HUES: Theme<Tone>["hues"] = {
-    primary: 3.8, // pink
-    secondary: 303.7, // violet
-    destructive: 35, // red (was 27.3: read as a second pink next to primary in dark)
-    // Burnt orange. Amber can't exist at the role tier's L 0.48: hue 70 read as
-    // brown, and 84 and 91.9 before it as olive.
+    primary: 3.8,
+    secondary: 303.7,
+    destructive: 35, // 27.3 reads as a second pink next to primary in dark
+    // Burnt orange. Hue 70 reads brown and 84 or 91.9 olive at L 0.48.
     warning: 58,
-    success: 150, // green
+    success: 150,
 };
 
 export default definePalette<Tone>({
     /**
-     * Lightness per tier, per scheme (see `Tier` for what each tier is for).
-     *
-     * Raising `role.light` or lowering `role.dark` is the single knob that
-     * trades vividness for contrast. The audit fails when you went too far.
+     * Lightness per tier and scheme. Raising `role.light` or lowering
+     * `role.dark` trades vividness for contrast.
      */
     tiers: {
         role: { light: 0.48, dark: 0.76 },
@@ -47,16 +27,8 @@ export default definePalette<Tone>({
     },
 
     /**
-     * Taking the full in-gamut chroma makes hues that have lots of headroom
-     * (violet) scream next to hues that have none (yellow at L=0.45), so back
-     * off to a fraction of the maximum and cap the outliers. The result is a
-     * palette that reads as one family.
-     *
-     * Hover is the exception and takes the full in-gamut chroma. At the hover
-     * lightness (0.84 dark) there is very little chroma headroom, and backing
-     * off further turns a pink button near-white on hover.
-     *
-     * The cap was 0.19, which made dark success read as neon.
+     * Role and accent take a capped share of chroma, or violet screams beside
+     * yellow. Hover takes all of it: its lightness leaves little headroom.
      */
     chroma: {
         ratio: { role: 0.9, hover: 1, accent: 0.85 },
@@ -75,17 +47,7 @@ export default definePalette<Tone>({
             name: "default",
             file: "default.css",
             hues: HUES,
-            /**
-             * Neutrals are specified directly rather than derived -- they are
-             * tuned by eye for a warm paper light scheme and a warm charcoal
-             * dark scheme. Warm, because the green-grey they replaced fought
-             * the pink primary. All of them share hue 70, so text and borders
-             * don't lean rose against the paper.
-             *
-             * The dark backgrounds keep C at 0.004: at low lightness even
-             * 0.005 reads as a colour cast rather than as warmth. Dark bg
-             * sits above near-black so pastel text glows less.
-             */
+            /** Tuned by eye. Dark backgrounds keep C at 0.004: 0.005 reads as a cast. */
             neutrals: {
                 bg: { light: [0.972, 0.006, 70], dark: [0.18, 0.004, 70] },
                 "bg-alt": {
@@ -96,8 +58,6 @@ export default definePalette<Tone>({
                     light: [0.988, 0.004, 70],
                     dark: [0.24, 0.004, 70],
                 },
-                // One step above surface, for panels that sit on a surface
-                // (cards in a surface-coloured container, terminals in cards).
                 "surface-raised": {
                     light: [1, 0, 0],
                     dark: [0.275, 0.004, 70],
@@ -112,14 +72,8 @@ export default definePalette<Tone>({
                 },
             },
             /**
-             * Borders are solved for a contrast ratio against --color-bg
-             * rather than for a lightness, because the ratio is the thing
-             * that matters.
-             *
-             * 2.0 is deliberately under the 3:1 of WCAG 1.4.11: --color-border
-             * only ever outlines surfaces already distinguished by their
-             * background. Anything where the border itself carries the
-             * affordance (form controls) uses --color-border-strong at 3.0.
+             * 2.0 is under WCAG 1.4.11's 3:1 because --color-border only
+             * outlines surfaces already set apart by background.
              */
             borders: {
                 border: { ratio: 2.0, chroma: 0.01, hue: 70 },
@@ -127,9 +81,7 @@ export default definePalette<Tone>({
             },
         },
         {
-            // An example second theme: blue and teal on navy-tinted neutrals.
-            // Unlike the default, the dark backgrounds are tinted -- here the
-            // cast is the point.
+            // An example second theme with tinted dark backgrounds.
             name: "ocean",
             file: "ocean.css",
             hues: { ...HUES, primary: 250, secondary: 195 },

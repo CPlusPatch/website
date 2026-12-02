@@ -5,16 +5,12 @@ import Icon from "../../ui/icon/icon.astro";
 import type { LauncherItem } from "./launcher.ts";
 
 /**
- * A button that opens a menu of links, on the native popover attribute, so
- * it opens, closes on Esc or an outside click, and returns focus without JS.
- * The menu opens above the button, as it's meant for the bottom of the
- * screen. Choosing a link closes it (a line of script).
+ * A button that opens a menu of links on the native popover, above the button.
+ * Choosing a link closes it.
  */
 interface Props extends HTMLAttributes<"div"> {
-    /** Unique on the page: ties the button to its menu (which gets this id). */
     id: string;
     items: LauncherItem[];
-    /** The button's text, and the menu's name. */
     label?: string;
 }
 

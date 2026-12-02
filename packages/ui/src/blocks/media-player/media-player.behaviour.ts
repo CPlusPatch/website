@@ -1,12 +1,9 @@
 /**
- * <MediaPlayer>: swaps the browser's controls for ours (see bindTransport in
- * lib/media.ts), and adds volume, captions, fullscreen and keyboard
- * shortcuts (K play, M mute, C captions, F fullscreen, J and L skip 10s).
+ * <MediaPlayer>: swaps the browser's controls for ours and adds shortcuts.
  *
- * Root: `.media-player`, containing the <video> (with optional <track>s) and
- * `.media-player__<part>` elements: `controls` (hidden until script runs),
- * `toggle`, `seek`, `time`, `mute`, `volume`, `fullscreen` and optionally
- * `captions`.
+ * Root: `.media-player` with the <video> and `.media-player__<part>` elements:
+ * `controls` (hidden until script runs), `toggle`, `seek`, `time`, `mute`,
+ * `volume`, `fullscreen` and optionally `captions`.
  */
 
 import { behaviour } from "../../lib/behaviour.ts";
@@ -43,8 +40,7 @@ const mediaPlayer = behaviour(".media-player", (root, signal) => {
         time,
     });
 
-    // Clicking the picture plays it, and focuses it (but not by Tab) so the
-    // shortcuts work after
+    // Focusable by click only, so the shortcuts work after clicking to play.
     const tabindex = video.getAttribute("tabindex");
     video.tabIndex = -1;
     video.addEventListener("click", () => toggle.click(), { signal });
@@ -130,7 +126,6 @@ const mediaPlayer = behaviour(".media-player", (root, signal) => {
             },
         );
     } else {
-        // Nothing to do it with
         const { parentNode, nextSibling } = fullscreen;
         fullscreen.remove();
         restoreFullscreen = () =>

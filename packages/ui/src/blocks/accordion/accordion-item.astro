@@ -3,8 +3,7 @@ import type { HTMLAttributes } from "astro/types";
 import Icon from "../../ui/icon/icon.astro";
 
 /**
- * One collapsible section of an <Accordion>, as a native <details>, so it
- * opens without JS. Items sharing a `name` close each other, also natively.
+ * One section of an <Accordion>, a native <details>. Same `name` closes others.
  */
 interface Props extends HTMLAttributes<"details"> {
     /** The always-visible heading that toggles the item. */

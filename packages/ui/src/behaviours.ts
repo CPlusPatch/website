@@ -1,13 +1,10 @@
 /**
  * Every behaviour, and `initAll` to run them all. Prefer importing the ones
- * you use from `@cpluspatch/ui/<tier>/<name>/<name>.behaviour.ts`: `initAll` pulls every
- * behaviour into the page, which is for apps that render components from
- * anywhere (and for testing), not for pages that use two of them.
+ * you use from `<name>.behaviour.ts`. `initAll` is for apps that render from
+ * anywhere, and for tests.
  *
  * Each `initX(root)` binds one element and returns a function that undoes it;
- * each `initXs(scope)` binds every match inside `scope` and returns one
- * function for all of them. Binding twice is a no-op. The JSDoc at the top of
- * each module says what markup it expects.
+ * each `initXs(scope)` binds every match in `scope`. Binding twice is a no-op.
  */
 import { initAudioPlayers } from "./blocks/audio-player/audio-player.behaviour.ts";
 import { initCarousels } from "./blocks/carousel/carousel.behaviour.ts";
@@ -133,11 +130,9 @@ export {
 } from "./ui/tabs/tabs.behaviour.ts";
 
 /**
- * Binds every behaviour that needs nothing but markup, to what is inside
- * `scope`, and returns a function that undoes them all. Not the terminal,
- * which needs a `run` option: call `initTerminals(scope, { run })`. Nor the
- * window manager, which lays out a whole desktop: a page opts in with
- * `initWindowManager(desk)`.
+ * Binds every behaviour that needs only markup, inside `scope`. Not the
+ * terminal, which needs a `run` option, or the window manager, which has its
+ * own `initWindowManager`.
  */
 export const initAll = (scope: ParentNode = document): (() => void) => {
     const cleanups = [

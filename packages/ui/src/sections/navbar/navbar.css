@@ -32,7 +32,7 @@
             min-height: var(--header-height);
         }
 
-        /* The site's name in the display face, like the page's headings. */
+        /* Display face, like the page's headings. */
         .navbar__brand {
             color: var(--color-text);
             font: var(--type-wordmark);
@@ -64,9 +64,8 @@
         }
 
         /*
-         * The links follow the name, plain text rather than accent, as tall
-         * as the bar, so the current page's marker can sit on its lower edge.
-         * Links are rendered by Button, so they are styled here by class.
+         * Plain text, as tall as the bar, so the current page's marker sits on
+         * its lower edge. Button renders the links, so they are styled by class.
          */
         .navbar__nav {
             display: flex;
@@ -84,7 +83,7 @@
                 border: var(--border-width) solid transparent;
                 text-decoration: none;
 
-                /* Inside the link, which runs from the bar's top to its border. */
+                /* Inside the link, from the bar's top to its border. */
                 &:focus-visible {
                     outline-offset: calc(-2px - var(--border-width));
                 }
@@ -208,9 +207,8 @@
             }
 
             /*
-             * Collapsed state animates grid-template-rows 0fr -> 1fr, which is the
-             * only way to transition to an intrinsic height without JS. visibility
-             * keeps the hidden links out of the tab order once the row has closed.
+             * grid-template-rows 0fr to 1fr animates to an intrinsic height.
+             * visibility keeps closed links out of the tab order.
              */
             .navbar__menu {
                 display: grid;

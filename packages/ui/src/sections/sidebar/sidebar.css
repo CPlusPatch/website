@@ -49,16 +49,7 @@
             border-top: var(--border-width) solid var(--border-color);
         }
 
-        /*
-         * Beside the content: always open and sticky, on the same surface as the
-         * panels it sits next to, with a gap below so it never touches the
-         * bottom of the viewport. The nav scrolls inside the frame, so its
-         * fading edges leave the border whole. Keep the query in step with
-         * sidebar-layout.astro. Only for the sidebar in the layout's own slot,
-         * not one nested in its content. Gated on ::details-content, as without
-         * it a closed <details> cannot be shown, and hiding the toggle would
-         * hide the whole menu.
-         */
+        /* Needs ::details-content, or hiding the toggle would hide the menu. */
         @supports selector(::details-content) {
             @container sidebar-layout (width >= 56rem) {
                 .sidebar-layout__aside > & {
@@ -73,7 +64,6 @@
                         display: none;
                     }
 
-                    /* No toggle above it, so no rule either. */
                     .sidebar__nav {
                         max-height: calc(
                             100dvh -

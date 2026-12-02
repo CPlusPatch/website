@@ -5,12 +5,10 @@ import Icon from "../icon/icon.svelte";
 import { optionItemClasses } from "../option-list/option-list.ts";
 
 /**
- * One row of an <OptionList>: a radio, a `label` and a check that shows
- * when it's picked. The children are an optional preview before the label,
- * hidden from assistive tech since it's only a picture.
+ * One row of an <OptionList>: a radio, a `label` and a check when picked.
+ * The children are an optional preview, hidden from assistive tech.
  */
 interface Props extends HTMLLabelAttributes {
-    /** Which radio group it belongs to. */
     name: string;
     value: string;
     checked?: boolean;

@@ -7,25 +7,21 @@ import Icon from "../../ui/icon/icon.astro";
 import Image from "../../ui/image/image.astro";
 
 /**
- * A <Card> with a title, an optional full-bleed header image, and a row of
- * labelled icon links -- for projects, posts, or anything else worth showcasing. The
- * description goes in the default slot.
+ * A <Card> with an optional full-bleed header image and a row of icon links.
+ * The default slot is the description.
  */
 type Props = ComponentProps<typeof Card> & {
     title: string;
     links?: {
         href: string;
         icon: string;
-        /** Shown beside the icon, and the link's accessible name. */
+        /** Shown beside the icon, and the accessible name. */
         label: string;
     }[];
     header?: {
         src: ImageMetadata | ImageSource;
         alt: string;
-        /**
-         * How wide the card is shown, as an `<img sizes>` value, so the
-         * browser picks the right file. Defaults to a card in a grid.
-         */
+        /** An `<img sizes>` value. Defaults to a card in a grid. */
         sizes?: string;
     };
 };

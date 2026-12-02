@@ -4,14 +4,11 @@ import type { HTMLLabelAttributes } from "svelte/elements";
 import { tileClasses, tileTitle } from "./tile.ts";
 
 /**
- * One choice in a <TilePicker>: a radio drawn as its preview (the children)
- * and an optional `caption` under it. The caption, when there is one, is
- * the accessible name. Without it, `label` is, as hidden text. `label` is
- * also the tooltip, unless it matches the caption. The preview is hidden
- * from assistive tech, since it's only a picture.
+ * One choice in a <TilePicker>: a radio drawn as its preview (the children),
+ * with an optional `caption`. The caption, else `label`, is the accessible
+ * name. `label` is the tooltip unless it matches the caption.
  */
 interface Props extends HTMLLabelAttributes {
-    /** Which radio group it belongs to. */
     name: string;
     value: string;
     checked?: boolean;

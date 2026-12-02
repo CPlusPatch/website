@@ -30,14 +30,12 @@ Deno.test("the first window opens at the origin", () => {
     assertEquals(place(size, desktop, []), { x: 24, y: 24, ...size });
 });
 
-// A window that leaves no free room: the whole desktop but the margins.
 const full = { x: 24, y: 24, width: 952, height: 552 };
 
 Deno.test("a window goes into free room below a short window", () => {
     const short = { x: 24, y: 24, width: 400, height: 200 };
     const open = [short, { x: 448, y: 24, width: 528, height: 552 }];
 
-    // Right of the short one is taken, so it goes below it, a margin away.
     assertEquals(place(size, desktop, open), {
         x: 24,
         y: 248,
@@ -98,8 +96,8 @@ Deno.test("with no free room a window opens over the others and leaves the windo
 Deno.test("a cascade spot is taken over a grid spot that covers a little less", () => {
     const behind = { x: 56, y: 56, width: 300, height: 300 };
 
-    // The grid spot at (312, 248) covers 4% of `behind` on top of `full`. The
-    // cascade spot at (248, 248) covers 7% of it, but cascade spots go first.
+    // The grid spot covers 4% of `behind`, the cascade spot 7%, but cascade
+    // spots go first.
     assertEquals(place(size, desktop, [full, behind]), {
         ...size,
         x: 248,
@@ -110,8 +108,6 @@ Deno.test("a cascade spot is taken over a grid spot that covers a little less", 
 Deno.test("over a window that covers the desktop, a tall window opens at its cascade spot at full height, not shrunk at a far spot", () => {
     const tall = { width: 400, height: 900 };
 
-    // 600 - 56 - 24 = 520 tall. The spot at y 216 would cover as much, but
-    // leaves only 360.
     assertEquals(place(tall, desktop, [full]), {
         x: 56,
         y: 56,
@@ -122,10 +118,8 @@ Deno.test("over a window that covers the desktop, a tall window opens at its cas
 
 Deno.test("a window still leaves every title bar showing when a spot that hides one covers less", () => {
     const left = { x: 24, y: 24, width: 452, height: 552 };
-    // Its bar, 200 to 232, shows 96px or more only from a window that ends
-    // 96px short of its right edge, or starts below it. The spot at (536, 24)
-    // covers little of it but hides the bar. It's too low for a window to
-    // shrink to stop short of its top.
+    // The spot at (536, 24) covers little of it but hides its bar, and it's too
+    // low to shrink short of its top.
     const narrow = { x: 500, y: 200, width: 200, height: 376 };
 
     const rect = place(size, desktop, [left, narrow]);
@@ -141,7 +135,6 @@ Deno.test("free room with a spot that needs a small shrink is taken before cover
     const open = [{ x: 24, y: 24, width: 400, height: 300 }];
     const wide = { width: 600, height: 300 };
 
-    // 1000 - 448 - 24 = 528 wide is left at the right of it, a shrink of 12%.
     assertEquals(place(wide, desktop, open), {
         x: 448,
         y: 24,
@@ -154,9 +147,8 @@ Deno.test("a window shrunk to clear the window it was opened from wins over cove
     const opener = { x: 400, y: 40, width: 576, height: 536 };
     const left = { x: 24, y: 24, width: 200, height: 200 };
 
-    // From x 56, off `left`, it would end 56px into the opener. Shrunk to
-    // 400 - 24 - 56 = 320 wide it stops a gap short, and loses 20% of its
-    // area. The cascade off the opener covers it, which counts four times.
+    // Shrunk to 320 wide it stops a gap short and loses 20% of its area. The
+    // cascade off the opener covers it, at four times the cost.
     assertEquals(place(size, desktop, [left, opener], undefined, 1), {
         x: 56,
         y: 56,
@@ -168,9 +160,8 @@ Deno.test("a window shrunk to clear the window it was opened from wins over cove
 Deno.test("a window leaves the left of the title bar of the window it was opened from uncovered", () => {
     const opener = { x: 72, y: 280, width: 904, height: 296 };
 
-    // At x 56 it would hide the opener's icon and title, and still leave
-    // more than a grip at the right of its bar. At (184, 56) it would graze
-    // the opener by 76px.
+    // At x 56 it would hide the opener's icon and title. At (184, 56) it would
+    // graze the opener by 76px.
     const rect = place(size, desktop, [full, opener], undefined, 1);
 
     assertEquals(rect, { ...size, x: 184, y: 184 });
@@ -181,9 +172,8 @@ Deno.test("spots of nearly equal cost go to the cascade off the top window", () 
     const top = { x: 200, y: 200, width: 128, height: 128 };
     const wide = { width: 640, height: 300 };
 
-    // The spot a step from it covers 4.8% of the window on top of the window
-    // under it, a grip's overlap of the top one. Another spot covers only the
-    // window under it, but this one lines up first.
+    // Another spot covers only the window under it, but this one lines up
+    // first.
     assertEquals(place(wide, desktop, [full, top]), {
         ...wide,
         x: 232,
@@ -196,8 +186,6 @@ Deno.test("a window that stops short of another beats one that grazes it by less
     const right = { x: 600, y: 24, width: 376, height: 552 };
     const wide = { width: 560, height: 500 };
 
-    // From (56, 56) it would end 16px into `right`. Shrunk to 600 - 24 - 56
-    // = 520 wide it stops a gap short.
     assertEquals(place(wide, desktop, [left, right]), {
         x: 56,
         y: 56,
@@ -210,8 +198,6 @@ Deno.test("the grid is used when no cascade spot has the room", () => {
     const low = { x: 400, y: 200, width: 576, height: 376 };
     const wide = { width: 700, height: 300 };
 
-    // A step off `low` leaves 544px at the right, short of the 600 a window
-    // this wide gets at least.
     assertEquals(place(wide, desktop, [low]), { x: 24, y: 24, ...wide });
 });
 
@@ -219,7 +205,6 @@ Deno.test("a window isn't cut short to cover a little less", () => {
     const tall = { width: 400, height: 900 };
     const row = { x: 24, y: 24, width: 952, height: 300 };
 
-    // At y 216 it would be 360 tall and cover 30% of its area, not 52%.
     assertEquals(place(tall, desktop, [row]), {
         x: 56,
         y: 56,
@@ -232,7 +217,6 @@ Deno.test("a window never overlaps another while there is room for it", () => {
     const small = { width: 300, height: 200 };
     const open: Rect[] = [];
 
-    // Two rows of three fit on the desktop, with the margins between.
     for (let n = 0; n < 6; n++) {
         const rect = place(small, desktop, open);
 
@@ -254,9 +238,8 @@ Deno.test("a window skips a cascade spot another window's corner is near, so it 
     const open = [full, { x: 88, y: 88, width: 300, height: 300 }];
     const top = { x: 56, y: 56, width: 300, height: 300 };
 
-    // (88, 88) is out, and so is every spot within 16px of an edge of the
-    // others. Of the rest, this is the first cascade spot that covers the
-    // least, give or take the tolerance.
+    // Spots within 16px of another window's edge are out. This is the first
+    // cascade spot that covers the least, within the tolerance.
     assertEquals(place(size, desktop, [...open, top]), {
         ...size,
         x: 248,
@@ -267,7 +250,6 @@ Deno.test("a window skips a cascade spot another window's corner is near, so it 
 Deno.test("a window too tall for the room at its spot shrinks and keeps a margin at the far edges", () => {
     const tall = { width: 400, height: 900 };
 
-    // 600 - 24 - 24 = 552 tall at the origin, 520 at the next spot
     assertEquals(place(tall, desktop, []), {
         x: 24,
         y: 24,
@@ -293,7 +275,6 @@ Deno.test("a window too wide for the room at its spot shrinks and keeps a margin
 
 Deno.test("a window with no room down the cascade starts a new column at the top, clear of the others' edges", () => {
     const tall = { width: 400, height: 900 };
-    // Spot 13 has 552 - 13 * 32 = 136 tall, under what a window needs
     const open = Array.from({ length: 13 }, (_, n) => ({
         x: 24 + 32 * n,
         y: 24 + 32 * n,
@@ -310,7 +291,6 @@ Deno.test("a window with no room down the cascade starts a new column at the top
 });
 
 Deno.test("a window is never placed smaller than the minimum, or bigger than the desktop", () => {
-    // 300 - 24 - 24 = 252 wide and 152 tall are left, under 256 by 160
     assertEquals(place(size, { width: 300, height: 200 }, []), {
         x: 24,
         y: 24,
@@ -342,12 +322,9 @@ Deno.test("two windows that fit sit side by side with the gap, from the margin",
     const a = { width: 400, height: 300 };
     const b = { width: 500, height: 900 };
 
-    // 952 of room, 924 used: the 28 spare go to the right. From bottom to
-    // top, so `b` is on top, and on the left.
+    // 28 spare go to the right. `b` is on top, so it's on the left.
     assertEquals(arrange([a, b], desktop), [
-        // 24 + 500 + 24 gap
         { x: 548, y: 24, ...a },
-        // 600 - 24 - 24 = 552 tall
         { x: 24, y: 24, width: 500, height: 552 },
     ]);
 });
@@ -377,7 +354,6 @@ Deno.test("windows that can't fit in a row even at the minimum overlap evenly, s
     const wide = { width: 500, height: 300 };
     const small = { width: 900, height: 600 };
 
-    // 4 * 256 + 3 * 24 is over the 852 of room
     const rects = arrange([wide, wide, wide, wide], small);
 
     assertEquals(
@@ -465,7 +441,6 @@ Deno.test("a window inside the desktop isn't moved", () => {
 });
 
 Deno.test("a dragged window can't pass the left or top edge, and keeps a grip of its width at the others", () => {
-    // Room for the focus ring: FOCUS_RING from the left and top edges
     assertEquals(clamp({ x: -900, y: -40, ...size }, desktop), {
         x: FOCUS_RING,
         y: FOCUS_RING,
@@ -533,7 +508,6 @@ Deno.test("a window that fits the desktop is moved fully back into view, with th
     const rect = { x: 624, y: 300, width: 576, height: 200 };
     const small = { width: 800, height: 600 };
 
-    // 800 - 576 - 24 = 200 across; 600 - 200 - 24 = 376 down, so y stays
     assertEquals(reveal(rect, small), { ...rect, x: 200 });
     assertEquals(reveal({ ...rect, x: -300, y: -50 }, small), {
         ...rect,
@@ -569,7 +543,6 @@ Deno.test("a window too big for the margins is shrunk to fit inside them, down t
         ),
         { x: 200, y: 24, width: 500, height: 659 },
     );
-    // Not below the minimum, even where that leaves no room for a margin
     assertEquals(
         reveal(
             { x: 10, y: 10, width: 900, height: 900 },
@@ -591,10 +564,8 @@ Deno.test("revealing the rect a window is meant to have gives it back after the 
     assertEquals(reveal(meant, { width: 1280, height: 739 }, cascade), meant);
 });
 
-// The opening windows are README and Terminal, then each next app in turn.
 const naturalHeights = [691, 379, 372, 663, 255, 779, 651, 264];
 
-/** Opens eight windows in turn, the first two as `arrange` sets them. */
 const openEight = (desk: Size, cascade: Cascade) => {
     const width = Math.round(Math.min(Math.max(0.4 * desk.width, 576), 832));
     const sizes = naturalHeights.map((height) => ({ width, height }));
@@ -602,12 +573,10 @@ const openEight = (desk: Size, cascade: Cascade) => {
     assertExists(readme);
     assertExists(terminal);
 
-    // README is on top, so Terminal goes first.
     const open = arrange([terminal, readme], desk, cascade);
     const placed = [...open];
 
     for (const natural of later) {
-        // The top window is the last one.
         placed.push(place(natural, desk, placed, cascade));
     }
 
@@ -652,11 +621,9 @@ for (const desk of deskSizes) {
             const size = sizes[i];
             assertExists(size);
 
-            // A window can be shrunk by a quarter to line up or to fit.
             assertEquals(
                 rect.width >=
                     Math.ceil(0.75 * Math.min(size.width, 0.6 * desk.width)) ||
-                    // The pair is narrowed to fit side by side.
                     i < 2,
                 true,
                 `window ${i} is ${rect.width} wide`,
@@ -786,7 +753,6 @@ Deno.test("windows of one width are narrowed to one width, with the spare pixel 
         rects.map((r) => r.width),
         [356, 356],
     );
-    // The top window is the last, and on the left
     const [first, second] = rects;
     assertExists(first);
     assertExists(second);

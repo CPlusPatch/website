@@ -7,23 +7,8 @@
     ui.utilities;
 
 /*
- * Dracula: a dark theme, with Alucard as its light side.
- *
- * Dark is Dracula on its background/darker/lighter ramp; light is Alucard.
- * Primary is purple, secondary pink, warning orange.
- *
- * Hand-written from the scheme's published colours, not generated from
- * palette.config.ts. The accent tier is the scheme's own colours verbatim.
- * Anything used as text (muted text, and the role tier, which is also a
- * fill under --color-on-accent) keeps the scheme's colour where it already
- * clears 4.5:1 against every surface text sits on (--color-bg, -bg-alt,
- * -surface and -surface-raised), and otherwise has only its OKLCH lightness
- * moved until it does; borders likewise for 2.2:1 and 3:1 against
- * --color-bg. Hovers are the role one step further from the background.
- *
- * Applied by `data-theme="dracula"` on <html>, or while a [data-theme-select]
- * has it selected (the Display menu). Colour only: shape, motion and type are
- * the defaults from tokens.css.
+ * Dracula: Dracula in dark, Alucard in light. Hand-written from the scheme's
+ * colours. Text keeps its value if it clears 4.5:1, else only lightness moves.
  */
 
 @layer ui.themes {

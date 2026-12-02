@@ -1,12 +1,6 @@
 /**
- * An image the components can show: a URL, or a URL with the size it
- * decodes to (as bundlers and Astro hand out for an imported file).
- * `srcset` is for a source that has already been optimised into sizes.
- *
- * The components do not resize or convert anything. In Astro, the adapter
- * runs an `ImageMetadata` through `astro:assets` (which is assignable to the
- * object form here); in Vue and Svelte, optimising is the caller's job, and
- * a pre-built `srcset` is how to hand the result in.
+ * An image: a URL, or a URL with its decoded size. The components never
+ * resize or convert; a pre-built `srcset` is how to pass optimised sizes.
  */
 export type ImageSource =
     | string
@@ -26,7 +20,6 @@ export const imageAttributes = (source: ImageSource): ImageAttributes => {
     return { src, width, height, ...(srcset ? { srcset } : {}) };
 };
 
-/** Just the URL. */
 export const imageUrl = (source: ImageSource): string =>
     typeof source === "string" ? source : source.src;
 

@@ -12,10 +12,7 @@
         column-gap: var(--space-md);
     }
 
-    /*
-     * Its items are slotted. `.masonry` is repeated to outrank an item's own
-     * margin reset, like Quote's.
-     */
+    /* `.masonry` is repeated to outrank a slotted item's margin reset. */
     .masonry.masonry > * {
         break-inside: avoid;
         margin-bottom: var(--space-md);

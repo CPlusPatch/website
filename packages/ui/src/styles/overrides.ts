@@ -1,18 +1,15 @@
 /**
- * The style, and overrides for the colour scheme, spacing, radius and font
- * size, picked in the Display menu. Each control is a radio group read
- * through :has(), like the theme picker; the first option is the default and
- * sets nothing, so the style's own values apply. The options and the CSS are
- * built from one list.
+ * The Display menu's style and overrides (scheme, spacing, radius, font size).
+ * Each is a radio group read through :has(); the first option sets nothing.
  */
 
 import { STYLES } from "./looks/index.ts";
 
 interface Override {
-    /** Radio group name, and the choice's name when saved. */
+    /** Radio group name and saved choice name. */
     name: string;
     label: string;
-    /** A letter, pressed with Alt+Shift to move on to the next option. */
+    /** Pressed with Alt+Shift to cycle options. */
     key?: string;
     options: {
         value: string;
@@ -24,7 +21,7 @@ interface Override {
 
 const rem = (n: number) => `${+n.toFixed(4)}rem`;
 
-/** The base values from tokens.css, scaled; the clamped sizes scale each bound. */
+/** The tokens.css base values, scaled; clamped sizes scale each bound. */
 const scale = (factor: number) => ({
     spacing: {
         "--space-xs": rem(0.25 * factor),
@@ -65,11 +62,7 @@ export const OVERRIDES: Override[] = [
             },
         ],
     },
-    /*
-     * The style's CSS is its own stylesheet (styles/looks/), as it holds
-     * fonts and media queries, so its options declare nothing here: this
-     * gives it the menu's control, the saved choice and data-style.
-     */
+    /* The CSS is in styles/looks/; this adds the control. */
     {
         name: "style",
         label: "Style",
@@ -133,15 +126,8 @@ export const overrideOptions = (
     override.options.map(({ value, label }) => ({ value, label }));
 
 /**
- * `html:root` and :has() give a specificity above a theme's own
- * `html:has([data-theme-select] ...)` block, so an override wins whichever
- * theme is selected. Component-level declarations still win, as intended.
- *
- * Each also applies by `data-<name>` on <html>, as the head script sets it
- * from a choice saved on another page (see layouts/base.astro). :is() takes
- * the :has() form's specificity for both, so either beats any theme.
- *
- * Inlined by the layout, so flat rather than nested.
+ * `html:root` and :has() outrank a theme's `html:has([data-theme-select] ...)`.
+ * :is() gives the `data-<name>` form, from a saved choice, the same weight.
  */
 export const OVERRIDES_CSS = OVERRIDES.flatMap(({ name, options }) =>
     options.flatMap(({ value, declarations }) =>

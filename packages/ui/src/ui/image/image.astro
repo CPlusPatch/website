@@ -4,12 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import { type ImageSource, imageAttributes } from "../../lib/image.ts";
 
 /**
- * An `<img>`, optimised when it can be. Given an imported image (Astro's
- * `ImageMetadata`) it is Astro's <Image>, so `widths` and `sizes` make a
- * srcset of resized files. Given a plain `ImageSource` (a URL, or a URL with
- * its size), it is a plain `<img>`: `widths` does nothing, as there is no
- * file to resize. This is the only place the adapter touches `astro:assets`
- * for pictures.
+ * An `<img>`, optimised when it can be. A plain `ImageSource` ignores `widths`.
  */
 interface Props
     extends Omit<HTMLAttributes<"img">, "src" | "width" | "height"> {
@@ -17,12 +12,8 @@ interface Props
     height?: number;
     src: ImageMetadata | ImageSource;
     alt: string | null;
-    /** Widths to resize to, for an imported image. */
     widths?: number[];
-    /**
-     * Pixel densities of `width` to resize to, for an imported image. Takes
-     * the place of `widths`.
-     */
+    /** Pixel densities of `width` to resize to. Takes the place of `widths`. */
     densities?: number[];
 }
 

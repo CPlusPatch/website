@@ -6,13 +6,7 @@
     ui.components,
     ui.utilities;
 
-/*
- * Print: a page set in a serif, with square corners, hairline rules and
- * slow fades rather than moves.
- *
- * Source Serif 4 is registered in astro.config.mjs and rendered by the
- * layout without preload, so it only downloads while this style is on.
- */
+/* Source Serif 4 is registered without preload, so it loads when used. */
 
 @layer ui.themes {
     :root:is(
@@ -30,8 +24,7 @@
         --display-scale: 0.85;
         --leading-poster: 1.05;
         --tracking-display: -0.01em;
-        /* A serif's lower x-height reads well with a little more lead, in body
-        text and in leads alike. */
+        /* A serif's low x-height reads better with a little more lead. */
         --leading-body: 1.55;
         --leading-normal: 1.5;
 

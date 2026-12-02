@@ -3,7 +3,6 @@ import type { Tone } from "../../lib/tone.ts";
 
 export interface CardOptions {
     tone?: Tone;
-    /** A coloured rule along the top edge, in the tone's accent. Off by default. */
     rule?: boolean;
     class?: ClassValue;
 }

@@ -5,12 +5,8 @@ import Avatar from "../../ui/avatar/avatar.astro";
 import Icon from "../../ui/icon/icon.astro";
 
 /**
- * A post embedded in another: its author, on one line, and a few lines of
- * its text. With `href`, the author's name is a link stretched over the
- * whole embed, so nothing else inside may be interactive.
- *
- * Mark a deleted, private or blocked post `unavailable`; the default slot
- * then holds the explanation ("This post is unavailable") instead of text.
+ * A post embedded in another. With `href`, the name links over the whole
+ * embed, so nothing inside may be interactive.
  */
 interface Props extends HTMLAttributes<"div"> {
     author?: string;
@@ -18,7 +14,6 @@ interface Props extends HTMLAttributes<"div"> {
     avatar?: ImageMetadata | ImageSource;
     time?: string;
     datetime?: string;
-    /** The quoted post's address. */
     href?: string;
     unavailable?: boolean;
 }

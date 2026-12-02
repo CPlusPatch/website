@@ -8,22 +8,19 @@
 
 @layer ui.components {
     /*
-     * The plain view: a column of sections, each under a title bar of its
-     * icon, its name and a dim path, ruled off from what it holds.
+     * The plain view: a column of sections, each under a title bar, ruled off
+     * from what it holds.
      */
     .window {
         --window-width: 36rem;
         --window-icon-size: 1rem;
-        /* The title's type. The bar sets it too, so `lh` is the title's line. */
         --window-title: var(--type-heading);
-        /* The icon's outer box, to centre it on the title's first line. */
         --window-icon-box: calc(
             var(--window-icon-size) +
             2 *
             (var(--space-xs) + var(--border-width))
         );
 
-        /* Fill the parent, even one that sizes to its content. */
         inline-size: 100%;
         padding-block: var(--space-lg);
         scroll-margin-top: var(--space-md);
@@ -69,7 +66,6 @@
             margin: 0;
             font: var(--window-title);
 
-            /* Focus is only moved here by a window manager, not by Tab. */
             &:focus:not(:focus-visible) {
                 outline: none;
             }
@@ -85,7 +81,6 @@
         .window__body {
             container-type: inline-size;
 
-            /* Every window starts the same distance under its bar. */
             > :first-child {
                 margin-top: 0;
             }
@@ -94,7 +89,6 @@
         /* The chrome a window manager shows: a raised panel like the corner window. */
         &.window--framed {
             --window-title: var(--type-label);
-            /* A bare icon, so its box is its size. */
             --window-icon-box: var(--window-icon-size);
 
             display: flex;
@@ -104,9 +98,8 @@
             overflow: hidden;
             color: var(--color-text);
             /*
-             * The page's own background, not a raised surface: muted text
-             * falls under 4.5:1 on raised surfaces in several dark themes.
-             * The border, shadow and bar carry the lift.
+             * The page's own background: muted text falls under 4.5:1 on raised
+             * surfaces in several dark themes.
              */
             background-color: var(--color-bg);
             border: var(--border-width) solid var(--color-border-strong);
@@ -114,8 +107,8 @@
             box-shadow: var(--shadow-overlay);
 
             /*
-             * Outside the frame, so it differs in shape from the active
-             * window's flush outline and shows in every theme.
+             * Outside the frame, so its shape differs from the active window's
+             * flush outline.
              */
             &:has(> .window__body:focus-visible) {
                 outline: var(--focus-ring-width) solid var(--focus-ring-color);
@@ -131,15 +124,13 @@
                 flex: none;
                 align-items: center;
                 margin: 0;
-                /* Less at the end, so the close button sits in the corner. */
                 padding: var(--space-xs) var(--space-xs) var(--space-xs)
                     var(--space-md);
                 border-bottom: var(--border-width) solid var(--color-border);
 
                 /*
-                 * The ring goes round the bar, not the word, so it isn't cut
-                 * off. It sits 2px in from the frame, so the bar's background
-                 * separates it from the active window's frame.
+                 * The ring goes round the bar, 2px in from the frame, so the
+                 * bar's background separates it from the active frame.
                  */
                 &:has(> .window__label .window__title:focus-visible) {
                     outline: var(--focus-ring-width) solid
@@ -153,11 +144,8 @@
             }
 
             /*
-             * The window on top, set by a window manager. The border is the
-             * text colour, over 3:1 on the desk in light and dark, and a
-             * different colour from the focus rings inside it. The outline
-             * doubles it, so it isn't colour alone, without moving the
-             * window's content.
+             * The border is the text colour, over 3:1 on the desk. The outline
+             * doubles it so it isn't colour alone.
              */
             &.window--active {
                 border-color: var(--color-text);
@@ -173,10 +161,8 @@
                 }
 
                 /*
-                 * A 2px rule under the bar: not colour alone, and it moves
-                 * nothing. The border is its first pixel and the shadow the
-                 * second. Forced colours drop shadows, so the border alone
-                 * shows there.
+                 * A 2px rule under the bar: the border and the shadow. Forced
+                 * colours drop shadows, so the border alone shows there.
                  */
                 .window__bar {
                     border-bottom-color: var(--color-text);
@@ -196,7 +182,6 @@
                 background: none;
             }
 
-            /* A <Button>, hidden until a window manager turns it on (it needs JS). */
             .window__close {
                 position: relative;
                 flex: none;
@@ -204,7 +189,7 @@
 
                 /*
                  * A 40px hit area around the 32px button. The bar's padding is
-                 * 4px, and the window clips what reaches past that.
+                 * 4px, and the window clips past that.
                  */
                 &::before {
                     content: "";
@@ -227,8 +212,8 @@
                 overscroll-behavior: contain;
 
                 /*
-                 * The frame shows the ring instead: the frame clips one drawn
-                 * outside the body, and the fade's mask hides one inside it.
+                 * The frame shows the ring: it clips one outside the body, and
+                 * the fade's mask hides one inside.
                  */
                 &:focus-visible {
                     outline: none;

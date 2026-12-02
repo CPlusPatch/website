@@ -24,7 +24,6 @@
             flex-direction: column;
         }
 
-        /* Everything but the sheet's own narrow case (see .sheet). */
         @media (width >= 40rem) and (height >= 32rem) {
             &:not(.dialog--inline) {
                 /* Preflight zeroes the margin that centres a modal. */
@@ -105,14 +104,12 @@
         .dialog__title {
             min-width: 0;
             margin: 0;
-            /* Centres a one-line title on the close button. */
             padding-block: calc((var(--control-height-md) - 1lh) / 2);
             font: var(--type-subheading);
             letter-spacing: normal;
             overflow-wrap: anywhere;
         }
 
-        /* A form that wraps the body and footer keeps them laid out as siblings. */
         .dialog__form {
             display: contents;
         }
@@ -127,7 +124,7 @@
             overflow-y: auto;
             overscroll-behavior: contain;
 
-            /* Focusable so a keyboard can scroll it; the ring sits inside the borders. */
+            /* Focusable so a keyboard can scroll it. */
             &:focus-visible {
                 outline-offset: -2px;
             }
@@ -151,15 +148,14 @@
             }
         }
 
-        /* On the sheet the actions share the width, as thumb-sized targets. */
         @media (width < 40rem), (height < 32rem) {
             &:not(.dialog--inline) {
-                /* Wide but short: no wider than the dialog would be as a modal. */
+                /* Wide but short: no wider than a modal would be. */
                 @media (width >= 40rem) {
                     max-width: var(--dialog-width);
                 }
 
-                /* A label too long for its share moves the buttons onto their own rows. */
+                /* A long label moves the buttons onto their own rows. */
                 .dialog__footer > * {
                     flex: 1 1 0;
                     min-inline-size: fit-content;

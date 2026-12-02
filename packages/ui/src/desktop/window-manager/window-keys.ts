@@ -1,6 +1,6 @@
 /**
- * Moving and resizing a window with the arrow keys, and the two hidden
- * elements that tell a screen reader about it. See the manager's module doc.
+ * Moving and resizing a window with the arrow keys, plus the hidden elements
+ * that tell a screen reader.
  *
  * @module
  */
@@ -14,23 +14,18 @@ import {
     type Managed,
 } from "./window-manager.ts";
 
-/** What the arrow keys read from and call on the manager. */
 export type WindowKeysDeps = {
     managed: ReadonlyMap<string, Managed>;
-    /** Where a window is now. */
     rectOf: (id: string) => Rect | undefined;
     desk: () => Size;
     cascade: () => Cascade;
-    /** Puts a window at `next`'s place. */
     move: (id: string, next: Rect) => void;
-    /** Gives a window `next`'s size. */
     resizeTo: (id: string, next: Rect) => void;
 };
 
-// Gives each manager's hint an id of its own.
+// Gives each manager's hint its own id.
 let hints = 0;
 
-/** Binds the arrow keys on `root` until `signal` aborts. */
 export const bindWindowKeys = (
     root: HTMLElement,
     deps: WindowKeysDeps,
@@ -53,7 +48,6 @@ export const bindWindowKeys = (
     }
 
     let announcing = 0;
-    /** Says what a key did. The text is cleared first, so the same one is read again. */
     const announce = (text: string) => {
         cancelAnimationFrame(announcing);
         status.textContent = "";
@@ -75,7 +69,6 @@ export const bindWindowKeys = (
             const rect = win && deps.rectOf(win.id);
             if (!win || !rect) return;
 
-            // The page would scroll otherwise.
             event.preventDefault();
             const name = win.title?.textContent?.trim() || win.id;
             const next = keyRect(

@@ -2,11 +2,7 @@
 import type { SVGAttributes } from "svelte/elements";
 import { type IconName, iconSvg, isIconName } from "../../icons.ts";
 
-/**
- * A built-in icon by name, such as `lucide:x`. Unlike the Astro icon, this
- * one has no astro-icon fallback: only the icons in icons.ts are drawn.
- * It forwards only `class` and `aria-hidden`.
- */
+/** A built-in icon by name. Forwards only `class` and `aria-hidden`. */
 interface Props extends Omit<SVGAttributes<SVGSVGElement>, "name"> {
     name: `lucide:${IconName}`;
 }

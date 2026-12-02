@@ -1,10 +1,7 @@
 /**
- * <Navbar>: exposes the menu checkbox's state as aria-expanded. The checkbox
- * keeps the menu working without JS; script only reflects it, since
- * aria-expanded can't follow :checked from CSS.
- *
- * Root: `.navbar`, containing `[data-navbar-toggle]` (the checkbox) and
- * `[data-navbar-menu]` (the menu, given an id if it has none).
+ * <Navbar>: mirrors the menu checkbox as aria-expanded, which CSS can't.
+ * Root `.navbar`, with `[data-navbar-toggle]` (the checkbox) and
+ * `[data-navbar-menu]` (given an id if it has none).
  */
 import { behaviour } from "../../lib/behaviour.ts";
 

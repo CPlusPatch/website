@@ -18,16 +18,10 @@ import CarouselPips from "./carousel-pips.astro";
  *   │ ‖ 02 / 04  ━ ━ ━ ━   < > │   footer: pause (autoplay only),
  *   └──────────────────────────┘           counter, pips, arrows
  *
- * A scroll-snapping track of arbitrary content in a panel. Controls sit in a
- * footer below the track, never over slide content. The track is as tall as
- * its tallest slide, so content is never clipped and the panel does not jump
- * between slides.
- *
- * Without JS it is just the track, which still swipes and scrolls natively;
- * the footer only drives it, so it stays hidden until the script runs.
- *
- * The script is split by concern: track.ts scrolls, pips.ts and
- * autoplay.ts build on it, and this file wires them to the footer.
+ * A scroll-snapping track of any content in a panel. Controls sit in a footer
+ * below the track, never over slides. The track is as tall as its tallest
+ * slide. Without JS it is just the track, which still swipes and scrolls; the
+ * footer stays hidden until the script runs.
  *
  * Slots:
  *   default    -- one <CarouselItem> per slide
@@ -35,19 +29,18 @@ import CarouselPips from "./carousel-pips.astro";
 interface Props extends HTMLAttributes<"section"> {
     /** Names the region for screen readers. */
     label: string;
-    /** Colours the current pip, and the panel's top rule in a warning, destructive or success tone. */
+    /** Colours the pip and top rule: warning, destructive or success. */
     tone?: Tone;
     /**
-     * Advance on a timer: seconds per slide, or `true` for 6. Off by
-     * default, as moving content distracts and is easy to miss. Follows the
-     * WAI-ARIA carousel pattern and WCAG 2.2.2:
+     * Seconds per slide, or `true` for 6. Off by default, as moving content is
+     * easy to miss. Follows WAI-ARIA carousel rules and WCAG 2.2.2:
      *
      * - A pause control, so rotation can always be stopped.
-     * - Rotation stops for good once the user takes over -- keyboard focus or
-     *   a press anywhere in the carousel -- and only the control restarts it.
-     * - Hovering, or the tab being hidden, holds it without stopping it.
+     * - Rotation stops for good once the user takes over, by focus or a press.
+     *   Only the pause control restarts it.
+     * - Hover or a hidden tab holds it without stopping.
      * - It starts stopped under prefers-reduced-motion.
-     * - Slide changes are only announced while it is stopped.
+     * - Slide changes are only announced while stopped.
      */
     autoplay?: boolean | number;
 }
@@ -80,10 +73,9 @@ const seconds = autoplaySeconds(autoplay);
     </div>
     <div class="carousel__footer" data-carousel-footer hidden>
         {/*
-         * The pattern puts this control first in the carousel's tab order so
-         * rotation stops before focus reaches the slides. Here the track
-         * comes first, but focusing anything in the carousel stops it, so
-         * the slides still never move under a keyboard user.
+         * The pattern puts this control first in tab order. Here focusing
+         * anything in the carousel stops rotation, so slides never move under a
+         * keyboard user.
          */}
         {seconds && (
             <PauseButton

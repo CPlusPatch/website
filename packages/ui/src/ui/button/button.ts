@@ -3,13 +3,10 @@ import type { Tone } from "../../lib/tone.ts";
 
 export type ButtonVariant = "solid" | "outline" | "ghost" | "link";
 
-/** `neutral` is for chrome that should not compete with content. */
+/** `neutral` is for chrome that shouldn't compete with content. */
 export type ButtonTone = Tone | "neutral";
 
-/**
- * `icon-sm` is a compact square, for actions inside a row or under content;
- * `icon-lg` a larger one, for a control that stands alone.
- */
+/** `icon-sm` is compact, for rows; `icon-lg` stands alone. */
 export type ButtonSize =
     | "sm"
     | "default"
@@ -25,7 +22,7 @@ export interface ButtonOptions {
     class?: ClassValue;
 }
 
-/** The classes of a <Button>. */
+/** The classes of a `<Button>`. */
 export const buttonClasses = ({
     variant = "solid",
     tone = "primary",
@@ -40,9 +37,6 @@ export const buttonClasses = ({
         className,
     );
 
-/**
- * Whether a <Button> renders as a link: when asked to, or, if not told
- * either way, when it has somewhere to go.
- */
+/** Whether a `<Button>` renders as a link: asked to, or it has an `href`. */
 export const isAnchor = (as?: "button" | "a", href?: unknown): boolean =>
     as === "a" || (as === undefined && Boolean(href));

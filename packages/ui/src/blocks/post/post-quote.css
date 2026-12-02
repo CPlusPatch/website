@@ -25,7 +25,6 @@
             --avatar-size: 1.25rem;
         }
 
-        /* One line, as the post's own header: avatar, name, handle, time. */
         .post-quote__header {
             display: flex;
             align-items: center;
@@ -87,7 +86,6 @@
             overflow: hidden;
         }
 
-        /* One link over the whole embed, as an attachment's name is. */
         &.post-quote--link {
             .post-quote__author::after {
                 content: "";
@@ -114,7 +112,6 @@
             }
         }
 
-        /* The same frame, with a mark in place of the header. */
         &.post-quote--unavailable {
             flex-direction: row;
             align-items: center;
@@ -132,7 +129,6 @@
             }
         }
 
-        /* Too little room for a stump of a handle. */
         @media (max-width: 24rem) {
             .post-quote__handle {
                 display: none;

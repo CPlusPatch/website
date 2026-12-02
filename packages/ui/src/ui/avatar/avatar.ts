@@ -7,17 +7,14 @@ export interface AvatarOptions {
     class?: ClassValue;
 }
 
-/** The classes of an <Avatar>. */
+/** The classes of an `<Avatar>`. */
 export const avatarClasses = ({
     size = "default",
     class: className,
 }: AvatarOptions = {}): string[] =>
     cx("avatar", `avatar--size-${size}`, className);
 
-/**
- * The letters shown where there is no picture: the first and last word's
- * first letters, so long names don't overflow the box.
- */
+/** The first letters of the first and last word, so long names fit. */
 export const initials = (name: string): string => {
     const words = name.split(/\s+/).filter(Boolean);
     return [words[0], words.length > 1 ? words.at(-1) : undefined]

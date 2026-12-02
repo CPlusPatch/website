@@ -25,11 +25,7 @@
             color: var(--color-on-accent);
             background-color: var(--tone);
 
-            /*
-             * Links take the bubble's colour; the underline marks them. The
-             * global hover's primary fill would vanish into a primary bubble,
-             * so the highlighter inverts the bubble instead.
-             */
+            /* Hover fill vanishes on primary bubbles: invert the bubble. */
             a {
                 color: inherit;
 

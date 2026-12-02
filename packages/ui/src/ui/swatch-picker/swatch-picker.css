@@ -22,7 +22,7 @@
 
         &.swatch-picker--labelled {
             display: grid;
-            /* Two columns where two of the longest names (in Mono's wide face) fit, else one. */
+            /* Two columns when the longest names fit, else one. */
             grid-template-columns: repeat(
                     auto-fit,
                     minmax(min(100%, 9.75rem), 1fr)
@@ -34,7 +34,7 @@
             opacity: 0.5;
         }
 
-        /* Floated, so the grid's gap applies below it like any other row. */
+        /* Floated, so the grid gap applies below it. */
         .swatch-picker__legend {
             float: left;
             grid-column: 1 / -1;
@@ -84,7 +84,7 @@
             }
         }
 
-        /* On one line unless it doesn't fit, then over two rather than cut short. */
+        /* Wraps to two lines rather than being cut short. */
         .swatch-picker__name {
             min-width: 0;
             overflow-wrap: break-word;
@@ -100,11 +100,7 @@
             border-radius: var(--radius);
             cursor: pointer;
 
-            /*
-             * The pick is a ring outside the swatch (3px out, so the colour stays
-             * whole). It's a border, not an outline, so it survives forced colours
-             * and the focus outline, which hugs the swatch, doesn't replace it.
-             */
+            /* A border ring outside the swatch, kept in forced colours. */
             &:has(:checked)::before {
                 content: "";
                 position: absolute;

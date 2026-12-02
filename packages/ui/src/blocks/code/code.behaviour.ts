@@ -1,11 +1,8 @@
 /**
- * <Code>: reveals the copy button and copies the block's text on press.
- * Without script there is no button rather than a dead one.
- *
- * Root: `.code` (the block's <figure>). Needs a `.code__copy` button (hidden
- * until script runs) and `pre code` to copy; optionally a `.code__status`
- * live region, which says "Copied". `data-copied` is set on the button for
- * two seconds afterwards, for the CSS.
+ * <Code>: copies the block's text on press. Root: `.code` (the <figure>).
+ * Needs a `.code__copy` button, which script reveals, and `pre code`. An
+ * optional `.code__status` live region says "Copied". `data-copied` is set on
+ * the button for two seconds.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 

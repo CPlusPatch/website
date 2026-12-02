@@ -1,10 +1,6 @@
 /**
- * <Dropdown> and <Launcher>: closes the panel once an in-page link inside it
- * has been followed, so a menu of anchors doesn't sit over the section it
- * jumped to. Opening, Esc, outside clicks and focus are the native popover's.
- *
- * Root: `.dropdown` containing a `.dropdown__panel` popover, or `.launcher`
- * containing a `.launcher__panel`.
+ * <Dropdown> and <Launcher>: closes the panel after an in-page link in it is
+ * followed. Roots are `.dropdown` and `.launcher`, with their panels.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 

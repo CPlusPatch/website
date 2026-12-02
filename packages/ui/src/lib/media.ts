@@ -1,7 +1,4 @@
-/**
- * Shared script for the audio and media players: the play toggle, seek bar
- * and time readout work the same for any <audio> or <video>.
- */
+/** Shared script for the audio and video players. */
 
 /** `m:ss`, or `h:mm:ss` from an hour up. */
 export const formatTime = (seconds: number) => {
@@ -22,11 +19,10 @@ export const fill = (range: HTMLInputElement) => {
 };
 
 /**
- * Sets a seek <Slider> from where `media` has got to, and returns the
- * duration it went by: 0 until the metadata loads, and for streams.
+ * Sets a seek <Slider> from `media`. Returns its duration: 0 for streams and
+ * before the metadata loads.
  */
 export const renderSeek = (media: HTMLMediaElement, seek: HTMLInputElement) => {
-    // Infinite for streams, NaN until the metadata loads
     const duration = Number.isFinite(media.duration) ? media.duration : 0;
     seek.max = String(duration);
     seek.value = String(media.currentTime);
@@ -39,10 +35,8 @@ export const renderSeek = (media: HTMLMediaElement, seek: HTMLInputElement) => {
 };
 
 /**
- * Turns `preload="none"` into "metadata" once the page has loaded and gone
- * idle, so the time readout gets its duration without the request competing
- * with the page's own. For an Ogg file, "metadata" can mean the whole file, as
- * the duration is only in its last page.
+ * Upgrades `preload="none"` to "metadata" once the page is idle, so the
+ * request doesn't compete with the page. Ogg may then fetch the whole file.
  */
 const preloadWhenIdle = (media: HTMLMediaElement, signal: AbortSignal) => {
     if (media.preload !== "none") return;
@@ -61,9 +55,6 @@ const preloadWhenIdle = (media: HTMLMediaElement, signal: AbortSignal) => {
 /**
  * Swaps the browser's controls for ours and keeps them in sync. Returns a
  * function that stops that and gives the browser's controls back.
- *
- * Players render their <audio> with `preload="none"`, so it does not load
- * with the page; this asks for the metadata once the page is idle.
  */
 export const bindTransport = (
     media: HTMLMediaElement,

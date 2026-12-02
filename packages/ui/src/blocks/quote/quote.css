@@ -15,10 +15,7 @@
         margin: 0;
         padding: var(--space-md-lg);
 
-        /*
-         * The quote itself, a step up from the byline under it, and kept to a
-         * readable line however wide the quote is laid out.
-         */
+        /* A step up from the byline, kept to a readable line length. */
         .quote__body {
             max-inline-size: var(--measure);
             margin: 0;
@@ -45,13 +42,7 @@
         }
     }
 
-    /*
-     * In a wide container the featured quote is set a step larger and its
-     * byline moves into a column beside it, so a full-width panel is filled
-     * by the quote and its source instead of by one over-long line. Narrow,
-     * it is an ordinary quote: larger type there would leave too few words
-     * to a line.
-     */
+    /* Wide, the featured quote is larger with its byline beside it. */
     @container (min-width: 50rem) {
         .quote--featured {
             display: grid;

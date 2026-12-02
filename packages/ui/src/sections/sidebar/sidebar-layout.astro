@@ -2,13 +2,8 @@
 import type { HTMLAttributes } from "astro/types";
 
 /**
- * Content with a <Sidebar> beside it on wide screens and above it on narrow
- * ones. Put the sidebar in the `sidebar` slot.
- *
- * Owns the breakpoint, as a container query, so it follows the space the
- * layout gets rather than the viewport. The Sidebar in its `sidebar` slot
- * stays open and sticky only while there is room for two columns; any other
- * Sidebar nested in the content is unaffected.
+ * Content with a <Sidebar> beside it on wide screens, above it on narrow ones.
+ * Only the `sidebar` slot's Sidebar goes open and sticky.
  */
 type Props = HTMLAttributes<"div">;
 

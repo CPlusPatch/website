@@ -2,9 +2,8 @@
 import type { HTMLAttributes } from "astro/types";
 
 /**
- * A row of <Attachment>s that scrolls sideways, snapping to each one, with
- * the overflowing edges faded out. Horizontal attachments get a fixed width
- * here instead of filling the row; set --attachment-width to change it.
+ * A row of <Attachment>s that scrolls sideways and snaps to each one. Set
+ * --attachment-width to change the fixed width of horizontal ones.
  */
 interface Props extends HTMLAttributes<"div"> {
     /**
@@ -12,7 +11,7 @@ interface Props extends HTMLAttributes<"div"> {
      * focusable, so keyboard users can scroll a row with no links or actions.
      */
     label?: string;
-    /** Stacks the attachments full width instead of scrolling a strip; use it inside a post's media. */
+    /** Stacks the attachments full width, not as a scrolling strip. */
     stacked?: boolean;
 }
 

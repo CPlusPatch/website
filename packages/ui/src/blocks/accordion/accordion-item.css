@@ -50,16 +50,9 @@
         }
 
         /*
-         * The open/close animation. A 0fr to 1fr grid row rather than
-         * `block-size: auto`, which only Chromium can transition (it needs
-         * interpolate-size). content-visibility is what <details> flips to hide
-         * its content; allow-discrete holds it visible until closing ends.
-         * Browsers without ::details-content toggle instantly.
-         *
-         * Safari (WebKit 27) drops the content-visibility transition and closes
-         * instantly; opening still animates. Hiding with `visibility` instead
-         * would animate there too, but find-in-page could then no longer match
-         * text in closed items.
+         * A 0fr to 1fr grid row animates, as `block-size: auto` only does in
+         * Chromium. Safari closes instantly. Hiding with `visibility` would
+         * animate there too, but breaks find-in-page for closed items.
          */
         &::details-content {
             display: grid;

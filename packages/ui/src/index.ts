@@ -1,9 +1,6 @@
 /**
  * The framework-neutral part of the library: types, class builders and
- * helpers. Safe to import anywhere, the server included: nothing in it
- * touches the DOM until a function is called. Behaviours, which bind script
- * to markup, are separate (`@cpluspatch/ui/behaviours`), so a page only
- * ships the ones it uses.
+ * helpers. Safe on the server: nothing touches the DOM until called.
  */
 
 export * from "./blocks/carousel/carousel.ts";

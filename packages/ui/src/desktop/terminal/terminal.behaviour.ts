@@ -1,15 +1,7 @@
 /**
- * <Terminal> with `interactive`: a command line with history. What the
- * commands are is the page's business, so `run` is passed in; this does the
- * input, the history, and appending rows.
- *
- * Root: `[data-terminal]`. Needs a direct-child `<template>` holding one
- * row (`.terminal__pair` with a `.terminal__command` and a
- * `.terminal__output`), rows as direct `.terminal__pair` children, and a
- * `.terminal__input` row, before which new rows go, with an <input> in it.
- * Rows already there seed the history.
- *
- * Not part of initAll (see index.ts), as it can't work without `run`.
+ * The command line of an `interactive` <Terminal>, with history.
+ * Root `[data-terminal]`, with a `<template>` row and `.terminal__pair` and
+ * `.terminal__input` rows. The page passes `run`. Not in `initAll`.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { CLEAR, type TerminalOptions } from "./terminal.ts";
@@ -21,7 +13,6 @@ interface TerminalState {
     stop?: () => void; // Stops the program still running (see Program)
 }
 
-/** Adds a row for the command, and returns its output, for a program to fill. */
 const appendRow = (root: HTMLElement, command: string, output: string) => {
     const row = (
         root.querySelector<HTMLTemplateElement>(
@@ -45,7 +36,6 @@ const terminal = behaviour<HTMLElement, TerminalOptions>(
         }
         const { run } = options;
 
-        // Seed from SSR'd rows so pre-rendered commands are navigable
         const history = Array.from(
             root.querySelectorAll(".terminal__command"),
             (el) => el.textContent ?? "",
@@ -130,8 +120,7 @@ const terminal = behaviour<HTMLElement, TerminalOptions>(
             { signal },
         );
 
-        // The rows it added stay, as they are the reader's record; the
-        // program still running does not.
+        // The rows stay as the reader's record, but a running program doesn't.
         return () => {
             state.stop?.();
             state.stop = undefined;

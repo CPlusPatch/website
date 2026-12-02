@@ -8,9 +8,8 @@
 
 @layer ui.components {
     /*
-     * No frame of its own: the carousel's panel is the frame. A grid, so slotted
-     * content stretches to the tallest slide in both axes without being forced
-     * to a fixed height (and clipped below it).
+     * No frame of its own: the panel is the frame. A grid, so slotted content
+     * stretches to the tallest slide without a fixed height.
      */
     .carousel-item {
         display: grid;

@@ -4,15 +4,11 @@ import Icon from "../../ui/icon/icon.astro";
 import SidebarNav from "./sidebar-nav.astro";
 
 /**
- * A <SidebarNav> in a collapsible frame.
- *
- * A native <details>, so on its own, or in a narrow <SidebarLayout>, it is a
- * collapsed menu that opens without JS. In a wide SidebarLayout it is always
- * open and sticks beside the content, its links scrolling within it; set
- * --sidebar-top to clear a sticky header above it.
+ * A <SidebarNav> in a native <details>, open and sticky in a wide layout.
+ * Set --sidebar-top to clear a sticky header.
  */
 interface Props extends HTMLAttributes<"details"> {
-    /** Names the navigation, and labels the toggle on narrow screens. */
+    /** Names the navigation and labels the narrow-screen toggle. */
     label: string;
 }
 

@@ -8,8 +8,8 @@
 
 @layer ui.components {
     /*
-     * Each item spans two tracks of a grid twice as fine as its columns, so a
-     * leftover item can start half a column in, which centres its row.
+     * Items span two tracks of a grid twice as fine, so a short row centres by
+     * starting half a column in.
      */
     .card-grid {
         display: grid;

@@ -4,12 +4,8 @@ import type { HTMLAttributes } from "svelte/elements";
 import { initKbd } from "./kbd.behaviour.ts";
 
 /**
- * A key, or a combination pressed together. A single key goes in the
- * children; a combination goes in `keys`, each as its own keycap inside
- * one <kbd>, as HTML nests them.
- *
- * Modifiers are written the PC way (Alt, Shift, Ctrl, Meta). With JS, Apple
- * devices see their own symbols instead (⌥ ⇧ ⌃ ⌘), with no plus between.
+ * A key in the children, or a combination in `keys`, one keycap each. Keys
+ * use PC names, which Apple devices see as symbols with JS.
  */
 interface Props extends HTMLAttributes<HTMLElement> {
     keys?: string[];

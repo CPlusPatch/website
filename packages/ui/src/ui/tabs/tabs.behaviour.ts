@@ -1,12 +1,8 @@
 /**
- * <TabList>: selects a tab on click or arrow key, and shows its panel.
- *
+ * <TabList>: selects a tab on click or arrow key and shows its panel.
  * Root: `.tab-list`, holding `[role=tablist]` with one `[role=tab]` per tab.
- * Each tab's `aria-controls` is the id of its panel, which can be anywhere in
- * the document. The root gets `data-ready`, which the CSS waits for before
- * it shows the tabs.
- * A change fires a bubbling `tabchange` event on the root, with the tab's
- * `data-value` in `detail.value`.
+ * The root gets `data-ready`, which the CSS waits for. A change fires a
+ * bubbling `tabchange` event with the tab's `data-value` in `detail.value`.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { nextTabIndex } from "./tab-list.ts";

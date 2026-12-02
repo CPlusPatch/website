@@ -1,11 +1,7 @@
 /**
- * <Marquee>: marks it `data-offscreen` while out of view, so its CSS can
- * pause the loop there, and takes the duplicate groups' focusable content
- * out of the tab order.
- *
- * Root: `.marquee`, whose `.marquee__group[aria-hidden="true"]` children are
- * the duplicates. They are aria-hidden but deliberately not inert (inert
- * would stop them reacting to hover).
+ * <Marquee>: sets `data-offscreen` out of view and takes the duplicates'
+ * focusable content out of the tab order. Root: `.marquee`, with
+ * `.marquee__group[aria-hidden="true"]` duplicates (not inert, so hover works).
  */
 
 import { behaviour } from "../../lib/behaviour.ts";

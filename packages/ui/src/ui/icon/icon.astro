@@ -4,16 +4,10 @@ import { Icon as AstroIcon } from "astro-icon/components";
 import { iconSvg, isIconName } from "../../icons.ts";
 
 /**
- * An icon by name, such as `lucide:x`. The names the library draws itself
- * (see icons.ts) render from its own SVG, so they work with no icon
- * package; any other name is looked up by astro-icon, which the site
- * configures with the sets it wants. This is the only place the adapter
- * touches astro-icon.
- *
- * A built-in icon forwards only `class` and `aria-hidden`.
+ * An icon by name, such as `lucide:x`. Built-ins render inline and forward
+ * only `class` and `aria-hidden`. Other names go to astro-icon.
  */
 interface Props extends HTMLAttributes<"svg"> {
-    /** `set:name`, as astro-icon takes it. */
     name: string;
 }
 

@@ -1,10 +1,6 @@
 /**
- * <Kbd>: on Apple devices, swaps the PC modifier names for their symbols
- * (⌥ ⇧ ⌃ ⌘) and drops the plus between them.
- *
- * Root: `.kbd`. Each `.kbd__key[data-key]` inside holds a key name
- * (Alt, Shift, Ctrl, Meta); other keys are left alone. The root gets
- * `data-apple` when any were swapped, for the CSS.
+ * <Kbd> behaviour: swaps PC modifier names for symbols on Apple devices. Root
+ * `.kbd` holds `.kbd__key[data-key]`; it gets `data-apple` when swapped.
  */
 import { behaviour } from "../../lib/behaviour.ts";
 import { isApple } from "../../lib/shortcuts.ts";

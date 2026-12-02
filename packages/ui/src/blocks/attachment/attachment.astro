@@ -17,26 +17,20 @@ export type AttachmentSize = "sm" | "default" | "lg";
 export type AttachmentOrientation = "horizontal" | "vertical";
 
 /**
- * A file or image attached to a message or form: its media, name and
- * metadata, its upload state, and optional actions.
+ * A file or image on a message or form, with its upload state and actions.
  *
- * The default slot is the description (type, size, progress). It is also
- * where the state is put into words: colour and shimmer alone don't reach a
- * screen reader, so an error should say what went wrong.
- *
- * With `href`, the name becomes a link stretched over the whole card, so the
- * card opens the file while the `actions` slot's buttons stay separately
- * clickable above it. Use `size="icon-sm"` buttons there.
+ * The default slot is the description. It also puts the state into words, as
+ * colour alone doesn't reach a screen reader. With `href` the whole card links
+ * to the file. `actions` buttons stay clickable above it (`size="icon-sm"`).
  */
 interface Props extends HTMLAttributes<"div"> {
-    /** The file name. */
     title: string;
     /** Icon shown when there is no `image`. Defaults to a generic file. */
     icon?: string;
     /** A preview, for images. Decorative: the title names the file. */
     image?: ImageMetadata | ImageSource;
     state?: AttachmentState;
-    /** Upload progress from 0 to 100, drawn along the bottom edge while uploading. */
+    /** Upload progress, 0 to 100, drawn along the bottom edge. */
     progress?: number;
     size?: AttachmentSize;
     /** Media beside the name, or above it (for image previews). */
@@ -45,7 +39,7 @@ interface Props extends HTMLAttributes<"div"> {
     tone?: Tone;
     /** Opens or downloads the file when the card is clicked. */
     href?: string;
-    /** Download the link rather than navigate to it, optionally as this file name. */
+    /** Downloads the link, optionally as this file name. */
     download?: boolean | string;
 }
 

@@ -3,7 +3,6 @@ import { type ClassValue, cx } from "../../lib/classes.ts";
 export interface ComboboxOption {
     value: string;
     label: string;
-    /** A toolkit icon name, such as `lucide:heart`. */
     icon?: string;
 }
 
@@ -11,31 +10,29 @@ export interface ComboboxOption {
 export const comboboxClasses = (className?: ClassValue): string[] =>
     cx("combobox", className);
 
-/** The classes of a <Combobox>'s listbox: a popover that floats by the field. */
+/** The classes of a <Combobox>'s listbox. */
 export const comboboxListClasses = (): string[] =>
     cx("combobox__listbox", "floating");
 
-/** The prefix of the listbox and option ids: `id`, or one made from `name` so renders match. */
+/** The id prefix of the listbox and options: `id`, or made from `name`. */
 export const comboboxPrefix = (id: string | undefined, name: string): string =>
     id ?? `combobox-${name}`;
 
-/** The id of the listbox: the input's `aria-controls` points at it. */
 export const comboboxListId = (prefix: string): string => `${prefix}-listbox`;
 
-/** The CSS anchor name of a combobox's field, one per combobox so a list floats by its own. */
+/** The CSS anchor name of a combobox's field. */
 export const comboboxAnchor = (prefix: string): string =>
     // Escaped, not replaced, so ids like `a.b` and `a-b` don't share a name.
     `--combobox-${prefix.replace(/[^A-Za-z0-9_-]/g, "\\$&")}`;
 
-/** The id of an option, by its place in all the options: `aria-activedescendant` points at it. */
+/** The id of an option, for `aria-activedescendant`. */
 export const comboboxOptionId = (prefix: string, index: number): string =>
     `${prefix}-option-${index}`;
 
-/** Whether an option shows its value beside its label: not when they only differ in case. */
+/** Whether an option shows its value beside its label. */
 export const showsValue = (option: ComboboxOption): boolean =>
     option.value.toLowerCase() !== option.label.toLowerCase();
 
-/** The options whose label or value has the query in it, in any case. */
 export const filterOptions = <T extends { value: string; label: string }>(
     options: readonly T[],
     query: string,
@@ -49,10 +46,7 @@ export const filterOptions = <T extends { value: string; label: string }>(
     );
 };
 
-/**
- * Where a key moves the active option to, with -1 for none: the arrows wrap.
- * Home and End are the caret's while the list is closed, so they only act open.
- */
+/** Where a key moves the active option, or -1. Home/End need it open. */
 export const nextActiveIndex = (
     key: string,
     index: number,
@@ -76,9 +70,8 @@ export const nextActiveIndex = (
 };
 
 /**
- * Where the active option starts when the list opens, with -1 for none.
- * A typed filter starts on its first match. Otherwise the pick is active if it's shown.
- * `typed` is the input's text, or undefined when the list was opened without typing.
+ * The active option when the list opens, or -1: the first typed match, else
+ * the shown pick.
  */
 export const startIndex = (
     shown: readonly { value: string }[],
@@ -94,10 +87,7 @@ export const startIndex = (
     return typed === undefined ? -1 : 0;
 };
 
-/**
- * Whether a keydown is Ctrl or Meta with `key`, and nothing else. Not a held
- * key, a key mid-composition or one another handler already took.
- */
+/** Ctrl or Meta with `key` alone, and not already handled or composed. */
 export const matchesShortcut = (
     event: Pick<
         KeyboardEvent,
@@ -121,7 +111,6 @@ export const matchesShortcut = (
     !event.altKey &&
     !event.shiftKey;
 
-/** The value of `aria-keyshortcuts` for a shortcut key. */
 export const keyShortcuts = (key: string): string => {
     const upper = key.toUpperCase();
 
@@ -143,9 +132,8 @@ const clamp = (value: number, min: number, max: number): number =>
     Math.max(min, Math.min(value, max));
 
 /**
- * Where a floating list goes, in viewport px, where CSS anchor positioning is missing.
- * Under the field, or above it when there's no room under and more above.
- * Its inline-start edge lines up with the field's, and it stays `margin` inside the viewport.
+ * Where a floating list goes without CSS anchor positioning: under the field
+ * or above it, `margin` inside the viewport.
  */
 export const placeList = (
     field: Box,

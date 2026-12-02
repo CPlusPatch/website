@@ -26,7 +26,6 @@
             color: var(--color-text);
             background-color: var(--color-surface-raised);
             border: var(--border-width) solid var(--color-border-strong);
-            /* A thicker bottom edge, so it reads as a keycap. */
             border-bottom-width: 2px;
             border-radius: var(--radius);
         }

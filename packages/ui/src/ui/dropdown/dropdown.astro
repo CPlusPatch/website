@@ -16,50 +16,30 @@ import {
 } from "./dropdown.ts";
 
 /**
- * A button that opens a panel of anything in the default slot. Built on the
- * native popover attribute, so it opens, closes on Esc or an outside click,
- * and returns focus without JS.
- *
- * Anchored under its button where CSS anchor positioning is supported, and
- * centred on screen elsewhere. A tall panel scrolls within the space it has.
- * Following an in-page link inside it closes it (a line of script), so a
- * menu of anchors doesn't sit over the section it jumped to.
+ * A button that opens a panel of anything in the default slot, on the native
+ * popover attribute. Anchored under the button where CSS anchor positioning
+ * works, else centred.
  */
 interface BaseProps extends HTMLAttributes<"div"> {
-    /** Unique on the page: ties the button to its panel (which gets this id). */
+    /** Unique on the page; ties the button to its panel. */
     id: string;
-    /** The button's text. */
     label: string;
-    /** Shown before the label. */
     icon?: string;
-    /** Heading inside the panel, with a close button beside it. */
     title?: string;
-    /** Which edge of the button the panel lines up with. */
     align?: DropdownAlign;
-    /** The button's hover text, as `title` on the root would also show over the panel. */
+    /** Button hover text. On the root it would show over the panel. */
     triggerTitle?: string;
-    /**
-     * The button's accessible name, for when the visible label needs context.
-     * It must contain the visible label (WCAG 2.5.3).
-     */
+    /** Accessible name; must contain the visible label (WCAG 2.5.3). */
     triggerLabel?: string;
     variant?: ButtonVariant;
     tone?: ButtonTone;
-    /** The button's size: one of the text sizes, as it always has a label. */
     size?: Extract<ButtonSize, "sm" | "default" | "lg">;
-    /**
-     * Below this container width, the button drops its chevron and shows
-     * its label to screen readers only, leaving the icon.
-     */
+    /** Below this container width, only the icon shows. */
     collapseBelow?: DropdownCollapse;
 }
 
 type Props = BaseProps &
-    (
-        | { hideLabel?: false }
-        /** The button shows the icon and chevron, and the label is for screen readers only. */
-        | { hideLabel: true; icon: string }
-    );
+    ({ hideLabel?: false } | { hideLabel: true; icon: string });
 
 const {
     id,

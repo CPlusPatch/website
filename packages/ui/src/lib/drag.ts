@@ -16,7 +16,7 @@ export interface Sample {
 /** A press has moved far enough up or down to be a drag, not a tap. */
 export const startsDrag = (dy: number): boolean => Math.abs(dy) >= DRAG_START;
 
-/** The speed, in px per ms, of the pointer moving up (negative down), over the last FLICK_WINDOW ms. */
+/** Pointer speed up in px per ms, negative when down, over FLICK_WINDOW. */
 export const upwardSpeed = (samples: Sample[], now: number): number => {
     const recent = samples.filter(({ time }) => now - time <= FLICK_WINDOW);
     const first = recent[0];

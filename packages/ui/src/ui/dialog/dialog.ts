@@ -4,7 +4,6 @@ export type DialogSize = "sm" | "md";
 
 export interface DialogOptions {
     size?: DialogSize;
-    /** Shown in the flow of the page, not as a modal. */
     inline?: boolean;
     class?: ClassValue;
 }
@@ -18,7 +17,7 @@ export const dialogClasses = ({
     cx(
         "dialog",
         "panel",
-        // The sheet locks page scroll while open, which an inline dialog must not do.
+        // The sheet locks page scroll, which an inline dialog must not do.
         !inline && "sheet",
         `dialog--${size}`,
         inline && "dialog--inline",
