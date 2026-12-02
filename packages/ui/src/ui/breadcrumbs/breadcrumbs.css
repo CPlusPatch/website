@@ -1,0 +1,70 @@
+@layer ui.preflight,
+    ui.tokens,
+    ui.themes,
+    ui.base,
+    ui.layout,
+    ui.components,
+    ui.utilities;
+
+@layer ui.components {
+    .breadcrumbs {
+        min-width: 0;
+        font: var(--type-ui);
+    }
+
+    .breadcrumbs__list {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .breadcrumbs__item {
+        display: flex;
+        align-items: center;
+        flex: none;
+        min-width: 0;
+
+        /* The separator is decoration; the empty alt keeps it unread. */
+        & + &::before {
+            content: "/" / "";
+            margin-inline: var(--space-xs);
+            color: var(--color-text-muted);
+        }
+
+        &:last-child {
+            flex: 0 1 auto;
+        }
+    }
+
+    /* One size and weight for every crumb, whatever its element. */
+    .breadcrumbs__crumb {
+        margin: 0;
+        font: inherit;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+    }
+
+    a.breadcrumbs__crumb {
+        text-decoration: none;
+
+        /* The site's a:hover fills the link with the primary. */
+        &:hover {
+            color: var(--color-text);
+            background-color: transparent;
+            text-decoration: underline;
+        }
+
+        @media (forced-colors: active) {
+            color: LinkText;
+        }
+    }
+
+    .breadcrumbs__crumb--current {
+        min-width: 0;
+        overflow: hidden;
+        color: var(--color-text);
+        text-overflow: ellipsis;
+    }
+}

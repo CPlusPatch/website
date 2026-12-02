@@ -8,6 +8,7 @@ import { badges, badges88x31 } from "./badges.ts";
 import { bench } from "./bench.ts";
 import { blueprintFrame } from "./blueprint-frame.ts";
 import { bottomSheet } from "./bottom-sheet.ts";
+import { breadcrumbs } from "./breadcrumbs.ts";
 import { buttons } from "./buttons.ts";
 import { cardGrid } from "./card-grid.ts";
 import { cards } from "./cards.ts";
@@ -54,6 +55,7 @@ export const groups: StoryGroup[] = [
     ...buttons,
     ...badges,
     ...kbd,
+    ...breadcrumbs,
     ...layout,
     ...status,
     ...avatars,

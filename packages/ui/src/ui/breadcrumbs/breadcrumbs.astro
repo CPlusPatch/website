@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+    type BreadcrumbItem,
+    type BreadcrumbTag,
+    breadcrumbClasses,
+    breadcrumbsClasses,
+} from "./breadcrumbs.ts";
+
+export type { BreadcrumbItem, BreadcrumbTag };
+
+/** A trail of links ending in the current page, which is never a link. */
+type Props = HTMLAttributes<"nav"> & {
+    items: BreadcrumbItem[];
+    currentTag?: BreadcrumbTag;
+    label?: string;
+};
+
+const {
+    items,
+    currentTag = "span",
+    label = "Breadcrumb",
+    class: className,
+    ...rest
+} = Astro.props;
+const Current = currentTag;
+---
+
+<nav class:list={breadcrumbsClasses(className)} aria-label={label} {...rest}>
+    <ol class="breadcrumbs__list">
+        {items.map((item, i) => (
+            <li class="breadcrumbs__item">
+                {i < items.length - 1 && item.href ? (
+                    <a class:list={breadcrumbClasses(false)} href={item.href}>
+                        {item.label}
+                    </a>
+                ) : (
+                    <Current
+                        class={breadcrumbClasses(true).join(" ")}
+                        aria-current="page"
+                        title={item.label}
+                    >
+                        {item.label}
+                    </Current>
+                )}
+            </li>
+        ))}
+    </ol>
+</nav>

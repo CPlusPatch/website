@@ -18,6 +18,7 @@ type Component = (args: any) => any;
 export type PortName =
     | "badge"
     | "bottom-sheet"
+    | "breadcrumbs"
     | "button"
     | "combobox"
     | "control-row"

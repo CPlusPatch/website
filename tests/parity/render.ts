@@ -1,6 +1,7 @@
 // Loaded by Vite's ssrLoadModule, which compiles .astro and .svelte.
 import AstroBadge from "@cpluspatch/ui/ui/badge/badge.astro";
 import AstroBottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.astro";
+import AstroBreadcrumbs from "@cpluspatch/ui/ui/breadcrumbs/breadcrumbs.astro";
 import AstroButton from "@cpluspatch/ui/ui/button/button.astro";
 import AstroCombobox from "@cpluspatch/ui/ui/combobox/combobox.astro";
 import AstroControlRow from "@cpluspatch/ui/ui/control-row/control-row.astro";
@@ -40,6 +41,7 @@ type Port = Component<Record<string, unknown>>;
 const PAIRS = new Map<Story["component"], Port>([
     [AstroBadge, PORTS.badge],
     [AstroBottomSheet, PORTS["bottom-sheet"]],
+    [AstroBreadcrumbs, PORTS.breadcrumbs],
     [AstroButton, PORTS.button],
     [AstroCombobox, PORTS.combobox],
     [AstroControlRow, PORTS["control-row"]],
