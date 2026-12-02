@@ -135,3 +135,10 @@ export const parseWidth = (
 
     return Number.isFinite(rem) && rem > 0 ? rem : undefined;
 };
+
+/**
+ * A width as parseWidth() reads it back, to the readout's one decimal: a
+ * dragged width is a float like 27.4000015258789.
+ */
+export const storedWidth = (width: number | "fill"): string =>
+    width === "fill" ? width : String(Math.round(width * 10) / 10);

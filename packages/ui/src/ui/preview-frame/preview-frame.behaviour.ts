@@ -28,6 +28,7 @@ import {
     type PreviewWidth,
     parseWidth,
     snapWidth,
+    storedWidth,
     widthText,
 } from "./preview-frame.ts";
 
@@ -111,7 +112,7 @@ const previewFrame = behaviour(".preview-frame", (root, signal) => {
             if (dragging) value = snapWidth(value, widths, min, max);
             chosen = isFillWidth(value, max) ? "fill" : value;
             render();
-            if (storageKey) write(storageKey, String(chosen));
+            if (storageKey) write(storageKey, storedWidth(chosen));
         },
         { signal },
     );

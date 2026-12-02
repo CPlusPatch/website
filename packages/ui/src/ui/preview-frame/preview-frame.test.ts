@@ -6,6 +6,7 @@ import {
     pageWidth,
     parseWidth,
     snapWidth,
+    storedWidth,
     widthText,
 } from "./preview-frame.ts";
 
@@ -105,4 +106,10 @@ Deno.test("a stored width is a positive number or fill", () => {
     assertEquals(parseWidth(""), undefined);
     assertEquals(parseWidth("wide"), undefined);
     assertEquals(parseWidth("-4"), undefined);
+});
+
+Deno.test("a width is stored to one decimal, or as fill", () => {
+    assertEquals(storedWidth(27.4000015258789), "27.4");
+    assertEquals(storedWidth(32), "32");
+    assertEquals(storedWidth("fill"), "fill");
 });
