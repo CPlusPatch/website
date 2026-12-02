@@ -352,8 +352,8 @@ onMount(() => {
 .bench {
     container: bench / inline-size;
     min-width: 0;
-    /* Shared with the bar so its divider meets the stage's border. */
-    --bench-columns: minmax(12rem, 16rem) minmax(0, 1fr) minmax(14rem, 20rem);
+    /* Shared with the bar so its divider meets the stage's border. 22rem fits Jump's placeholder. */
+    --bench-columns: minmax(12rem, 16rem) minmax(0, 1fr) minmax(14rem, 22rem);
 }
 
 .bench__panel {

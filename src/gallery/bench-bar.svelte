@@ -163,8 +163,12 @@ const {
 }
 
 .bench-bar__jump {
-    flex: 0 1 14rem;
+    flex: 1;
     min-width: 0;
+}
+
+.bench-bar__side .bench-bar__jump > :global(.bench-jump) {
+    width: 100%;
 }
 
 .bench-bar :global(.bench-bar__crumb) {
@@ -179,8 +183,11 @@ const {
     --bar-gap: var(--space-xs);
 }
 
+/* Wide enough for "10 of 22", so the arrows don't move between components. */
 .bench-bar__position {
+    min-width: 8ch;
     margin: 0;
+    text-align: center;
     font-family: var(--font-mono);
     white-space: nowrap;
 }
@@ -231,6 +238,10 @@ const {
 
     .bench-bar__jump--compact + .bench-bar__pager {
         margin-inline-start: 0;
+    }
+
+    .bench-bar__position {
+        min-width: 5ch;
     }
 
     /* Visually hidden, not display: none, so a screen reader still reads "1 of 22". */
