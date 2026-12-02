@@ -4,7 +4,8 @@ import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 
 /**
  * The bar's field for going to another component: type a name and press
- * Enter, or press Ctrl+K from anywhere. Picking one loads its page.
+ * Enter, or press Ctrl+K from anywhere. Picking one loads its page. It starts
+ * empty: the title beside it already names this page.
  */
 type Props = {
     /** Every component, in gallery order. The value is its page's id. */
@@ -18,21 +19,16 @@ const { options, current }: Props = $props();
 const go = (id: string) => {
     if (id !== current) location.assign(`/gallery/${id}/`);
 };
-
-// So typing after Ctrl+K replaces the current component's id.
-const selectText = (event: FocusEvent) => {
-    if (event.target instanceof HTMLInputElement) event.target.select();
-};
 </script>
 
-<div class="bench-jump" onfocusin={selectText}>
+<div class="bench-jump">
     <Combobox
         name="gallery-jump"
         label="Jump to component"
         placeholder="Jump to component…"
         shortcut="k"
         {options}
-        value={current}
+        value=""
         onchange={go}
     />
 </div>

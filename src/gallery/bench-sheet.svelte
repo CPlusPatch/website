@@ -112,7 +112,8 @@ const pick = (next: Pick) => {
         onchange={openFromPeek}
         onclick={pressTab}
     />
-    <BottomSheetBody>
+    <!-- Not a tab stop: the tab panel inside it is one already. -->
+    <BottomSheetBody tabindex={-1}>
         <TabPanel
             class="bench-sheet__panel stack"
             tabs={ID}

@@ -264,9 +264,10 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
         white-space: nowrap;
         border: var(--border-width) solid var(--color-border-strong);
 
+        /* Fill only: a state draws a border or a fill, not both. */
         &[aria-current] {
             background-color: var(--pick-fill);
-            border-color: var(--color-primary);
+            border-color: transparent;
         }
 
         @media (hover: hover) {

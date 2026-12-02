@@ -107,9 +107,10 @@ const close = (event: Event) =>
             {/each}
         </OptionList>
     </Dropdown>
+    <!-- A lone "Off" wouldn't say what is off. -->
     <Dropdown
         id={`${name}-compare-menu`}
-        label={compareLabel}
+        label={compare === "off" ? "Compare" : compareLabel}
         triggerLabel={`Compare: ${compareLabel}`}
         size="sm"
     >
