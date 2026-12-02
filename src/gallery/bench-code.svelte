@@ -96,10 +96,10 @@ onDestroy(() => clearTimeout(timer));
     font-size: var(--font-size-xs);
     color: var(--color-text-muted);
     text-align: end;
-}
 
-.bench-code__status--failed {
-    color: var(--color-destructive);
+    &.bench-code__status--failed {
+        color: var(--color-destructive);
+    }
 }
 
 .bench-code__source {

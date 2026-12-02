@@ -140,9 +140,9 @@ onDestroy(link.destroy);
 
 .bench-footer__status {
     color: var(--color-text-muted);
-}
 
-.bench-footer__status--failed {
-    color: var(--color-destructive);
+    &.bench-footer__status--failed {
+        color: var(--color-destructive);
+    }
 }
 </style>

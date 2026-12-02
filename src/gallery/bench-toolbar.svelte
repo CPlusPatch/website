@@ -113,11 +113,11 @@ const {
     padding: var(--space-sm);
     background-color: var(--color-bg);
     border-block-end: var(--border-width) solid var(--border-color);
-}
 
-.bench-toolbar--compact {
-    box-sizing: border-box;
-    width: 100%;
+    &.bench-toolbar--compact {
+        box-sizing: border-box;
+        width: 100%;
+    }
 }
 
 .bench-toolbar__end {

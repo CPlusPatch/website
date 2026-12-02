@@ -97,10 +97,10 @@ const leave = (event: FocusEvent) => {
 .bench-jump {
     width: 14rem;
     max-width: 100%;
-}
 
-.bench-jump--compact {
-    width: auto;
+    &.bench-jump--compact {
+        width: auto;
+    }
 }
 
 .bench-jump--compact .bench-jump__field {

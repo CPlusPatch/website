@@ -98,10 +98,62 @@ const pick = (next: Pick) => {
 .bench-list {
     min-width: 0;
     font-size: var(--font-size-sm);
-}
 
-.bench-list--wide {
-    min-height: 100%;
+    &.bench-list--wide {
+        min-height: 100%;
+    }
+
+    &.bench-list--narrow {
+        display: none;
+        background-color: var(--color-surface);
+        border: var(--border-width) solid var(--border-color);
+        border-radius: var(--radius);
+
+        summary {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: var(--space-sm);
+            padding: var(--space-xs) var(--space-sm);
+            cursor: pointer;
+
+            :global(.bench-list__chevron) {
+                flex-shrink: 0;
+                transition: rotate var(--transition);
+            }
+        }
+
+        .bench-list__current {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--color-text-muted);
+        }
+
+        &[open] summary :global(.bench-list__chevron) {
+            rotate: 180deg;
+        }
+
+        .bench-list__folded {
+            max-height: 50vh;
+            padding: var(--space-sm);
+            overflow-y: auto;
+            border-top: var(--border-width) solid var(--border-color);
+        }
+    }
+
+    &.bench-list--wide {
+        @container bench (width < 52rem) {
+            display: none;
+        }
+    }
+
+    &.bench-list--narrow {
+        @container bench (width < 52rem) {
+            display: block;
+        }
+    }
 }
 
 .bench-list--wide .bench-list__search {
@@ -135,55 +187,5 @@ const pick = (next: Pick) => {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-}
-
-.bench-list--narrow {
-    display: none;
-    background-color: var(--color-surface);
-    border: var(--border-width) solid var(--border-color);
-    border-radius: var(--radius);
-
-    summary {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: var(--space-sm);
-        padding: var(--space-xs) var(--space-sm);
-        cursor: pointer;
-
-        :global(.bench-list__chevron) {
-            flex-shrink: 0;
-            transition: rotate var(--transition);
-        }
-    }
-
-    .bench-list__current {
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        color: var(--color-text-muted);
-    }
-
-    &[open] summary :global(.bench-list__chevron) {
-        rotate: 180deg;
-    }
-
-    .bench-list__folded {
-        max-height: 50vh;
-        padding: var(--space-sm);
-        overflow-y: auto;
-        border-top: var(--border-width) solid var(--border-color);
-    }
-}
-
-@container bench (width < 52rem) {
-    .bench-list--wide {
-        display: none;
-    }
-
-    .bench-list--narrow {
-        display: block;
-    }
 }
 </style>

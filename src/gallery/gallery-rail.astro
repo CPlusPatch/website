@@ -113,16 +113,16 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
     font-size: var(--font-size-sm);
     background-color: var(--color-surface);
     border-inline-end: var(--border-width) solid var(--border-color);
+}
 
-    /* The field and the status read as one unit, apart from the list. */
-    .gallery-rail__search {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-xs);
+/* The field and the status read as one unit, apart from the list. */
+.gallery-rail__search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
 
-        &[hidden] {
-            display: none;
-        }
+    &[hidden] {
+        display: none;
     }
 }
 
@@ -133,6 +133,13 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
     color: var(--color-text-muted);
+
+    /* Space when empty would push the chips down; the count shows while filtering. */
+    &:empty {
+        @container (width < 52rem) {
+            min-height: 0;
+        }
+    }
 }
 
 .gallery-rail__nav ul {
@@ -229,11 +236,6 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
         padding: var(--space-sm) var(--space-md);
         border-inline-end: 0;
         border-block-end: var(--border-width) solid var(--border-color);
-    }
-
-    /* Space when empty would push the chips down; the count shows while filtering. */
-    .gallery-rail__status:empty {
-        min-height: 0;
     }
 
     /* Room for the focus ring, which the row would clip. */

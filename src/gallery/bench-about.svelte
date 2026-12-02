@@ -82,14 +82,14 @@ const allTags = $derived([...tags, ...storyTags]);
         cursor: pointer;
     }
 
-    :global(.bench-about__chevron) {
-        flex-shrink: 0;
-        transition: rotate var(--transition);
-    }
-
     &[open] :global(.bench-about__chevron) {
         rotate: 90deg;
     }
+}
+
+:global(.bench-about__chevron) {
+    flex-shrink: 0;
+    transition: rotate var(--transition);
 }
 
 .bench-about__heading {

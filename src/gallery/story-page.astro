@@ -124,13 +124,13 @@ html[data-gallery-outline] :is(.story-preview, .story-preview *) {
     max-width: var(--story-width, none);
     margin-inline: auto;
     padding: var(--space-md);
-}
 
-/* A small story otherwise sits at the top of a tall stage, over empty space. */
-.story-page--centre {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100dvh;
+    /* A small story otherwise sits at the top of a tall stage, over empty space. */
+    &.story-page--centre {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100dvh;
+    }
 }
 </style>

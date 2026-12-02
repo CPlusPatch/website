@@ -363,6 +363,33 @@ onMount(() => {
     grid-template-rows: auto minmax(0, 1fr);
     height: 100dvh;
     background-color: var(--color-bg);
+
+    /* The sheet is fixed; the stage ends above its peek height. */
+    &.bench__panel--sheet {
+        box-sizing: border-box;
+        padding-block-end: var(--bottom-sheet-peek, 0px);
+        /* The sheet's own timing, closing first. */
+        transition: padding-block-end 250ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    /* At full the sheet covers the page on purpose. */
+    &.bench__panel--half {
+        padding-block-end: calc(var(--bottom-sheet-viewport, 100dvh) / 2);
+        transition-duration: 400ms;
+    }
+
+    &.bench__panel--sheet {
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    &:not(.bench__panel--sheet) {
+        @container bench (width < 52rem) {
+            display: block;
+            height: auto;
+        }
+    }
 }
 
 .bench__columns {
@@ -402,26 +429,6 @@ onMount(() => {
     padding: var(--space-md);
 }
 
-/* The sheet is fixed; the stage ends above its peek height. */
-.bench__panel--sheet {
-    box-sizing: border-box;
-    padding-block-end: var(--bottom-sheet-peek, 0px);
-    /* The sheet's own timing, closing first. */
-    transition: padding-block-end 250ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-/* At full the sheet covers the page on purpose. */
-.bench__panel--half {
-    padding-block-end: calc(var(--bottom-sheet-viewport, 100dvh) / 2);
-    transition-duration: 400ms;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .bench__panel--sheet {
-        transition: none;
-    }
-}
-
 .bench__panel--sheet .bench__columns {
     grid-template-columns: minmax(0, 1fr);
 }
@@ -442,11 +449,6 @@ onMount(() => {
 
 /* Narrow without JS: the page scrolls. */
 @container bench (width < 52rem) {
-    .bench__panel:not(.bench__panel--sheet) {
-        display: block;
-        height: auto;
-    }
-
     .bench__panel:not(.bench__panel--sheet) .bench__columns {
         display: block;
     }

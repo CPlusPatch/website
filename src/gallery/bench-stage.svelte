@@ -151,10 +151,6 @@ $effect(() => {
     min-width: 0;
     background-color: var(--color-surface);
 
-    :global(.bench-stage__frame) {
-        flex: 1 0 auto;
-    }
-
     :global(.preview-frame__body) {
         background-image: radial-gradient(
             var(--color-border-strong) 1px,
@@ -189,5 +185,9 @@ $effect(() => {
         height: 20rem;
         border: 0;
     }
+}
+
+:global(.bench-stage__frame) {
+    flex: 1 0 auto;
 }
 </style>

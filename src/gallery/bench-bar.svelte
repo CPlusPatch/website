@@ -165,6 +165,13 @@ const {
 .bench-bar__jump {
     flex: 1;
     min-width: 0;
+
+    &.bench-bar__jump--compact {
+        @container bench (width < 52rem) {
+            flex: none;
+            margin-inline-start: auto;
+        }
+    }
 }
 
 .bench-bar__side .bench-bar__jump > :global(.bench-jump) {
@@ -227,13 +234,8 @@ const {
         display: none;
     }
 
-    .bench-bar__pager,
-    .bench-bar__jump--compact {
+    .bench-bar__pager {
         margin-inline-start: auto;
-    }
-
-    .bench-bar__jump--compact {
-        flex: none;
     }
 
     .bench-bar__jump--compact + .bench-bar__pager {

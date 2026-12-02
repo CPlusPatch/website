@@ -237,10 +237,10 @@ const close = (event: Event) =>
         width: min(14rem, 100vw - 2 * var(--space-md));
         padding: var(--space-xs);
     }
+}
 
-    :global(.bench-compact__more) {
-        margin-inline-start: auto;
-    }
+:global(.bench-compact__more) {
+    margin-inline-start: auto;
 }
 
 .bench-compact__panel {
@@ -274,10 +274,10 @@ const close = (event: Event) =>
     margin: 0;
     padding-inline: var(--space-sm);
     color: var(--color-text-muted);
-}
 
-.bench-compact__status--failed {
-    color: var(--color-destructive);
+    &.bench-compact__status--failed {
+        color: var(--color-destructive);
+    }
 }
 
 .bench-compact__scheme {

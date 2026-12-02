@@ -96,9 +96,9 @@ const parts = $derived([
     code {
         overflow-wrap: anywhere;
     }
-}
 
-.bench-props__note--small {
-    font-size: var(--font-size-xs);
+    &.bench-props__note--small {
+        font-size: var(--font-size-xs);
+    }
 }
 </style>

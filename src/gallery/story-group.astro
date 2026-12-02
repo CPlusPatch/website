@@ -34,15 +34,15 @@ const cell = (min: number | "full" = 16) =>
 
 .story-group {
     container-type: inline-size;
+}
 
-    .story-group__grid {
-        display: grid;
-        grid-template-columns: repeat(
-                auto-fill,
-                minmax(min(var(--cell), 100%), 1fr)
-            );
-        gap: var(--space-md);
-        align-items: start;
-    }
+.story-group__grid {
+    display: grid;
+    grid-template-columns: repeat(
+            auto-fill,
+            minmax(min(var(--cell), 100%), 1fr)
+        );
+    gap: var(--space-md);
+    align-items: start;
 }
 </style>
