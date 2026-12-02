@@ -20,6 +20,9 @@
             "preset": "recommended",
             "correctness": {
                 "useImportExtensions": "error"
+            },
+            "style": {
+                "noDescendingSpecificity": "off"
             }
         }
     },

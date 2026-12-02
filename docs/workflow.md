@@ -8,13 +8,13 @@ Before calling a change done, look at it in the bench's Look tab (themes, styles
 
 ## Checks
 
-| Command                 | What it runs                                                                                                        |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `deno run check`        | Biome, `astro check`, `svelte-check`, the theme contrast check, unit tests and the Svelte parity tests. Same as CI. |
-| `deno run lint:fix`     | Fixes most format and lint problems                                                                                 |
-| `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/` and `src/`                                            |
-| `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                      |
-| `deno run gallery:diff` | Shows what a change does to every story                                                                             |
+| Command                 | What it runs                                                                                                                               |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `deno run check`        | Biome, the CSS nesting check, `astro check`, `svelte-check`, the theme contrast check, unit tests and the Svelte parity tests. Same as CI. |
+| `deno run lint:fix`     | Fixes most format and lint problems                                                                                                        |
+| `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/`, `src/` and `scripts/`                                                       |
+| `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                                             |
+| `deno run gallery:diff` | Shows what a change does to every story                                                                                                    |
 
 ## Gallery tests
 

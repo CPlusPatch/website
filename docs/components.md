@@ -34,7 +34,7 @@ Copy a similar component and start from there. Each part has its own file:
 
 | File                                                | Contents                                                                                                 |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, every selector under the component's BEM class                      |
+| `packages/ui/src/<tier>/<name>/<name>.css`          | Plain CSS in `@layer ui.components`, with BEM classes laid out as in [CSS](#css)                         |
 | `packages/ui/src/<tier>/<name>/<name>.ts`           | Everything pure: class lists (`buttonClasses`), ids, types, constants, state maths like `nextTabIndex`   |
 | `packages/ui/src/<tier>/<name>/<name>.behaviour.ts` | Only binds the DOM, written with `behaviour(selector, setup)`. It imports what it needs from `<name>.ts` |
 | `packages/ui/src/<tier>/<name>/<name>.astro`        | Thin markup over the above                                                                               |
@@ -54,6 +54,34 @@ Rules every component follows:
 - For an accent color, take a `tone` prop, add the `tone-*` class and use `var(--tone)`.
 - It works without JavaScript. A control that needs JS stays hidden until the script runs.
 - Animations stop under `prefers-reduced-motion: reduce`.
+
+## CSS
+
+The block (`.card`) and each part (`.card__title`) are top-level rules, so a part's selector stays one class and is easy to override. States, modifiers (`&.card--wide`), pseudo-elements, classless tags and `@media` or `@container` nest inside them. `deno run css:check` enforces this for every `.css`, `.astro` and `.svelte` file, and `check` runs it.
+
+```css
+.card {
+    padding: var(--space-md);
+
+    &.card--wide {
+        grid-column: 1 / -1;
+    }
+
+    &[aria-busy="true"] .card__title {
+        color: transparent;
+    }
+}
+
+.card__title {
+    font: var(--type-label);
+
+    @media (max-width: 30rem) {
+        font-size: var(--font-size-sm);
+    }
+}
+```
+
+Biome's `noDescendingSpecificity` is off, since it flags a part's rule that follows its block's state rules, as `.card__title` does above.
 
 ## Layout
 
