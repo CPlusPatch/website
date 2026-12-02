@@ -1,8 +1,6 @@
 /**
- * The music for <Radio>: the tracks `deno run radio` downloaded into
- * radio/ (see packages/mixtape and radio-tracks.txt), which are gitignored
- * as they are not ours. Without any, as on CI unless it is given them, the
- * radio has no tracks.
+ * The <Radio> tracks from `deno run radio`, in gitignored radio/. They are
+ * not ours, so never publish them. Without them, as on CI, there are none.
  */
 import type { ComponentProps } from "astro/types";
 import type Radio from "../components/blocks/radio/radio.astro";

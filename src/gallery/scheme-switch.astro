@@ -2,18 +2,13 @@
 import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.astro";
 
 /**
- * The gallery page's own light and dark switch, in its bars. It sets
- * `data-scheme` on the page's <html>, and never on the stage's frames: those
- * follow the bench's Look. The pick is kept for the tab in sessionStorage
- * (`gallery-scheme`), which gallery-layout.astro's head applies before paint.
+ * The gallery page's own light and dark switch. It sets `data-scheme` on the
+ * page's <html> only. The pick is kept in sessionStorage (`gallery-scheme`).
  */
 type Props = {
     /**
-     * The radio group's name. `scheme` is the one the colour override reads
-     * through :has() (styles/overrides.ts), so the pick works with no script,
-     * and the one the script below drives. The Display menu is off gallery
-     * pages, so nothing else uses it there. Any other name makes the switch
-     * inert, for a story on a page that has the real one.
+     * The radio group's name. Must be `scheme`, which the colour override
+     * reads through :has(). Any other name makes the switch inert.
      */
     name?: string;
 };
@@ -57,7 +52,7 @@ const show = (scheme: string) => {
 };
 
 show(saved() ?? system());
-// A checked radio pins the scheme through :has(), so follow the system until a pick.
+// A checked radio pins the scheme, so follow the system until a pick.
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (!saved()) show(system());
 });

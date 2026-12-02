@@ -18,10 +18,7 @@ export const contrast = (a: string, b: string): number => {
     return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 };
 
-/**
- * Bisect lightness until the colour hits a target contrast against `against`.
- * `darker` picks which side of the background to search.
- */
+/** Bisects lightness to hit a target contrast. `darker` picks the side. */
 export const solveLightness = (
     target: number,
     against: string,
@@ -29,8 +26,7 @@ export const solveLightness = (
     hue: number,
     darker: boolean,
 ): string => {
-    // Lightness moves contrast monotonically once we know which side of the
-    // background we are on, so a plain bisection is enough.
+    // Contrast is monotonic once the side of the background is known.
     let lo = 0;
     let hi = 1;
     for (let i = 0; i < 40; i++) {

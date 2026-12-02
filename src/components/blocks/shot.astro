@@ -1,11 +1,7 @@
 ---
 /**
- * A framed screenshot at 16:10. Given a `light` capture as well as the
- * `src` (the dark one), it's a pair and only the reader's scheme shows. With
- * no `src`, it frames whatever is slotted in, like a drawing.
- *
- * Styles for it on a page go on a wrapper, or are `:global`: a class passed
- * here doesn't carry the caller's style scope.
+ * A framed 16:10 screenshot. With `light` and `src`, only the reader's scheme
+ * shows. Style it from a wrapper or `:global`, not a class passed in.
  */
 import Image from "@cpluspatch/ui/ui/image/image.astro";
 import type { ComponentProps, HTMLAttributes } from "astro/types";
@@ -15,10 +11,8 @@ type Source = ComponentProps<typeof Image>["src"];
 type Props = Omit<HTMLAttributes<"div">, "class"> & {
     /** The capture, or its dark one when `light` is given. */
     src?: Source;
-    /** The same capture in the light scheme. */
     light?: Source;
     alt?: string;
-    /** Widths to resize to. */
     widths?: number[];
     sizes?: string;
     class?: string;
@@ -34,7 +28,6 @@ const {
     ...rest
 } = Astro.props;
 
-// Each scheme's image, in the order they appear
 const images = src
     ? light
         ? ([
@@ -67,7 +60,6 @@ const images = src
     border: var(--border-width) solid var(--border-color);
     border-radius: var(--radius);
 
-    /* Captures and drawings alike fill the frame */
     :global(.shot__img),
     > :global(svg) {
         display: block;
@@ -77,10 +69,7 @@ const images = src
         object-position: top;
     }
 
-    /*
-     * A capture in each scheme shows the reader's: the system's, unless
-     * the Display menu's Mode picks one (as data-scheme, or its radio).
-     */
+    /* Show the reader's scheme: the system's, unless the Display menu sets one. */
     :global(.shot__img--dark) {
         display: none;
     }

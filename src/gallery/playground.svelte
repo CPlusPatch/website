@@ -11,17 +11,15 @@ import PortView from "./port-view.svelte";
 import type { PortName } from "./story.ts";
 
 /**
- * A controlled story, live: its Svelte port with the story's props, icon and
- * slot, and the controls' values on top. The values come from the page's
- * query on load, then from `gallery-play` messages (play-frame.ts), which
- * the page mirrors into its URL. Nothing reloads.
+ * A controlled story, live. Values come from the query, then from
+ * `gallery-play` messages (play-frame.ts).
  */
 type Props = {
     port: PortName;
     props: Record<string, unknown>;
     controls: Control[];
     icon?: string;
-    /** The story's slot text. Not `slot`, which Astro reads as a named slot. */
+    /** The slot text. Not `slot`, which Astro reads as a named slot. */
     text?: string;
 };
 
@@ -37,7 +35,7 @@ const iconName = $derived(
 );
 const content = $derived(typeof values.slot === "string" ? values.slot : text);
 
-// The look params (theme, scheme, style, spacing, radius, font-size) stay: they are the page's.
+// Look params stay: they belong to the page.
 const mirror = (query: string) => {
     const params = new URLSearchParams(location.search);
     for (const { key } of controls) params.delete(key);

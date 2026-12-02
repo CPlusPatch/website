@@ -20,9 +20,8 @@ import {
 } from "./widths.ts";
 
 /**
- * The toolbar on a narrow bench: the width and the compare mode as menus, and
- * the rest behind a More menu. It has the same settings as the wide toolbar's
- * controls (see BenchToolbar), in less room.
+ * The narrow bench's toolbar: width and compare as menus, the rest under
+ * More. Same settings as BenchToolbar, in less room.
  */
 type Props = {
     width: number | "fill" | null;
@@ -58,7 +57,7 @@ const {
     name,
 }: Props = $props();
 
-// A width wider than the stage can't be picked, and a disabled row can't be shown, so it's left out.
+// Widths wider than the stage can't be picked, so they're left out.
 const widths = $derived(
     widthOptions(maxRem).filter((option) => !option.disabled),
 );
@@ -226,7 +225,6 @@ const close = (event: Event) =>
 </div>
 
 <style>
-/* The menus in one row, with the More menu at the end. */
 .bench-compact {
     display: flex;
     align-items: center;

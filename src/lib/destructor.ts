@@ -1,7 +1,8 @@
-/*
- * The page's one physics simulation, shared by the gravity gun
- * (components/blocks/destructor.astro) and the terminal's `lego` command, so
- * both throw things into the same world. Browser only.
+/**
+ * The page's one physics simulation, shared by the gravity gun and the
+ * terminal's `lego` command. Browser only.
+ *
+ * @module
  */
 
 import type { Destructor } from "@cpluspatch/destructor";
@@ -12,10 +13,7 @@ let running = false;
 /** Whether the simulation exists yet, rather than still loading or not asked for. */
 export const isDestructorRunning = (): boolean => running;
 
-/**
- * The simulation, started the first time it's asked for. It gets the page's
- * gravity gun, if it has one, and lands things on that block's ground.
- */
+/** Starts the simulation on first use. Uses the gravity gun's ground, if any. */
 export const loadDestructor = (): Promise<Destructor> =>
     (simulation ??= import("@cpluspatch/destructor").then(({ Destructor }) => {
         const root = document.querySelector<HTMLElement>(".destructor");

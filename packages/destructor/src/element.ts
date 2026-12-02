@@ -15,13 +15,10 @@ import {
     type Size,
 } from "./transform.ts";
 
-/** How far a hovered element lifts, in px. */
 const HOVER_LIFT = 4;
 
-/** What an element needs, once thrown, to follow its body. */
 interface Extraction {
     body: Matter.Body;
-    /** Border box, unscaled. */
     size: Size;
     scale: number;
     /** Body centre relative to the element's, for text-bounded bodies. */
@@ -33,7 +30,6 @@ const centerOf = (rect: DOMRect): Position => ({
     y: rect.y + rect.height / 2,
 });
 
-/** A page element the gravity gun can pull out and throw around. */
 export class PhysicsElement {
     private extraction: Extraction | null = null;
     /** Inline transform from before the hover lift; null while not lifted. */
@@ -55,7 +51,6 @@ export class PhysicsElement {
         return this.extraction !== null;
     }
 
-    /** Lifts the element while the gun points at it. */
     setHover(hovered: boolean): void {
         if (this.isExtracted || hovered === (this.preHoverTransform !== null)) {
             return;
@@ -75,10 +70,7 @@ export class PhysicsElement {
         }
     }
 
-    /**
-     * Whether a point already known to be over the element is over the part
-     * that can be grabbed: its text, for text-bounded elements.
-     */
+    /** Whether a point over the element is on its grabbable part. */
     isOverGrabRegion(clientX: number, clientY: number): boolean {
         if (!this.textBounded) return true;
 
@@ -91,10 +83,7 @@ export class PhysicsElement {
         );
     }
 
-    /**
-     * Swaps the element for a placeholder, moves it into `container` and
-     * returns the body it should follow from now on.
-     */
+    /** Swaps in a placeholder and moves the element into `container`. */
     extract(container: HTMLElement, showPlaceholder: boolean): Matter.Body {
         if (this.extraction) return this.extraction.body;
         const { element } = this;
@@ -148,7 +137,6 @@ export class PhysicsElement {
         return body;
     }
 
-    /** Leaves a placeholder holding its spot in the page layout. */
     private swapForPlaceholder(
         size: Size,
         inline: boolean,
@@ -189,7 +177,6 @@ export class PhysicsElement {
         element.classList.add(CLASS.extracted);
     }
 
-    /** Moves the element to where its body is. */
     updateTransform(force = false): void {
         if (!this.extraction) return;
         const { body, size, scale, offset } = this.extraction;

@@ -5,7 +5,6 @@ import { status } from "../data/status.ts";
 import Layout from "../layouts/base.astro";
 ---
 
-{/* The status board on its own, filling the screen, without the navbar. */}
 <Layout
     title="Status"
     description="Whether the services I self-host are up, live from Prometheus."
@@ -25,7 +24,6 @@ import Layout from "../layouts/base.astro";
 </Layout>
 
 <style>
-/* At least the screen's height, the board filling what the bar leaves. */
 .status-page {
     --stack-gap: var(--space-sm);
 

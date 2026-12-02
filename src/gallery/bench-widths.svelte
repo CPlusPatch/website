@@ -2,20 +2,15 @@
 import SegmentedControl from "@cpluspatch/ui/ui/segmented-control/segmented-control.svelte";
 import { checkedWidth, pickedWidth, remText, widthOptions } from "./widths.ts";
 
-/**
- * The stage's width: the named widths and Fill as a segmented control, then
- * the width in rem. A width that is none of them checks nothing. The bench
- * sets the frame, and tells this the width it has.
- */
+/** The stage's width: named widths and Fill, then the width in rem. */
 type Props = {
-    /** The stage frame's width in rem, "fill" at the container's, or null before it's known. */
+    /** The frame's width in rem, "fill", or null before it's known. */
     value: number | "fill" | null;
-    /** The width in rem, also at Fill, for the readout. */
     rem: number | null;
-    /** The widest the frame goes in rem, or null before it's known. A wider named width is disabled. */
+    /** The widest the frame goes in rem. A wider named width is disabled. */
     maxRem: number | null;
     onpick: (width: number | "fill") => void;
-    /** Prefix of the control name. Unique among the controls in a page. */
+    /** Prefix of the control name. Unique in a page. */
     name?: string;
 };
 
@@ -54,7 +49,7 @@ const text = $derived(remText(rem));
     min-width: 0;
 }
 
-/* Wide enough for "53.1 rem", so the toolbar doesn't shift as it changes. */
+/* Fits "53.1 rem", so the toolbar doesn't shift. */
 .bench-widths__readout {
     min-width: 8ch;
     color: var(--color-text-muted);

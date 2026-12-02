@@ -3,8 +3,8 @@ import { stories } from "./stories.ts";
 
 /**
  * Without JavaScript, every story still shows something, keeps hidden what
- * its markup hides (the controls a script reveals: a class setting
- * `display` beats the bare `[hidden]` rule), and its <details> still open.
+ * its markup hides (a class setting `display` beats `[hidden]`), and opens
+ * its <details>.
  */
 test.use({ javaScriptEnabled: false });
 
@@ -23,7 +23,7 @@ for (const story of stories) {
         );
         expect(shown, "[hidden] elements that show").toEqual([]);
 
-        // Handles, not locators: opening one changes which match
+        // Handles, not locators: opening one changes the match.
         for (const summary of await preview
             .locator("details:not([open]) > summary")
             .elementHandles()) {

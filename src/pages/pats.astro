@@ -1,6 +1,6 @@
 ---
-// Only the parts of the DSFR this page uses, in its dependency order: the
-// whole of it is over 800 kB of CSS, all of it render-blocking.
+// Only the DSFR parts this page uses, in dependency order: all of it is
+// over 800 kB of render-blocking CSS.
 import "@gouvfr/dsfr/dist/core/core.main.min.css";
 import "@gouvfr/dsfr/dist/component/link/link.main.min.css";
 import "@gouvfr/dsfr/dist/component/button/button.main.min.css";
@@ -16,8 +16,7 @@ import "@gouvfr/dsfr/dist/component/skiplink/skiplink.main.min.css";
 import "@gouvfr/dsfr/dist/component/header/header.main.min.css";
 import "@gouvfr/dsfr/dist/component/footer/footer.main.min.css";
 import "@gouvfr/dsfr/dist/scheme/scheme.min.css";
-// The faces above the fold, fetched with the HTML so they are in before the
-// first paint: swapping them in later reflows the text and moves the form.
+// Fetched with the HTML so a late font swap doesn't reflow the form.
 import marianneBold from "@gouvfr/dsfr/dist/fonts/Marianne-Bold.woff2?url";
 import marianneRegular from "@gouvfr/dsfr/dist/fonts/Marianne-Regular.woff2?url";
 import Layout from "../layouts/plain.astro";
@@ -25,7 +24,6 @@ import Layout from "../layouts/plain.astro";
 const serviceTitle = "Ministère des câlins et de la tendresse";
 const serviceDescription = "Rendre le pays plus doux, un câlin à la fois.";
 
-// Remix Icon paths (ri-home-2-line, ri-flag-line), drawn inline like the old page.
 const quickLinks = [
     {
         label: "Accueil",
@@ -384,8 +382,6 @@ const qualifiers = [
 </Layout>
 
 <script>
-// The core, then the scripts of the components that have any: the header's
-// menu is a modal.
 import "@gouvfr/dsfr/dist/core/core.module.min.js";
 import "@gouvfr/dsfr/dist/component/button/button.module.min.js";
 import "@gouvfr/dsfr/dist/component/checkbox/checkbox.module.min.js";
@@ -403,7 +399,6 @@ if (new URLSearchParams(location.search).get("sent") === "true") {
 </script>
 
 <style>
-/* The groups sit 1.25rem apart, as with Tailwind's space-y-5 on the old page. */
 #pats-form > div:not([data-pats-error]) {
     margin-bottom: 1.25rem;
 }

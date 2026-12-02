@@ -3,20 +3,16 @@ import type { HTMLAttributes } from "astro/types";
 import type { Story } from "./story.ts";
 import StoryNode from "./story-node.astro";
 
-/**
- * A component's tile on the gallery index: a small live preview of one story,
- * its title and how many stories it has. The whole tile is the link.
- */
+/** A component's tile on the index: a live preview, title and story count. */
 interface Props extends Omit<HTMLAttributes<"div">, "title"> {
     /** The component's page. */
     href: string;
-    /** The component's title. */
     title: string;
     /** How many stories the component has. */
     count: number;
     /** The story to preview. */
     story: Story;
-    /** Ids to leave on the tile, where old `/gallery/#<id>` links land without JS. */
+    /** Ids on the tile, for old `/gallery/#<id>` links that land without JS. */
     anchors?: string[];
 }
 
@@ -78,7 +74,7 @@ const {
     top: 0;
 }
 
-/* A scaled-down preview, centred and cut to the box: a glimpse, not a working copy. */
+/* A scaled-down preview, cut to the box: a glimpse, not a working copy. */
 .gallery-tile__thumb {
     --thumb-scale: 0.5;
 
@@ -113,9 +109,8 @@ const {
 }
 
 /*
- * Full size, then scaled to fit, so it centres in the whole thumbnail.
- * Off-screen previews skip layout and paint until scrolled near. That's here,
- * not on the tile, whose paint containment would clip the focus ring.
+ * Off-screen previews skip layout and paint. This is on the preview, not the
+ * tile, as the tile's paint containment would clip the focus ring.
  */
 .gallery-tile__preview {
     content-visibility: auto;

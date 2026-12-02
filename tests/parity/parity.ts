@@ -1,4 +1,4 @@
-// Not named *.test.ts, so `deno test` skips it: it needs more permissions (see test:parity).
+// Not *.test.ts, so `deno test` skips it. It needs more permissions.
 import { getViteConfig } from "astro/config";
 import { ELEMENT_NODE, type Node, parse, TEXT_NODE } from "ultrahtml";
 import { createServer } from "vite";
@@ -59,15 +59,15 @@ const normalise = (nodes: Node[]): (Tree | string)[] => {
     return out;
 };
 
-// Whitespace beside a Svelte {#if} or {#each}, found by its hydration markers. It's
-// formatting, as whitespace beside a {…} in Astro is, which Astro drops.
+// Whitespace beside a Svelte {#if} or {#each}, found by its hydration
+// markers. It's formatting, like Astro's, which Astro drops.
 const SVELTE_BLOCK_EDGE = /\s+(?=<!--\[)|(?<=<!--\]-->)\s+/g;
 
-// Astro's dev server adds a <script> for a component's behaviour. Svelte ports run it in an $effect.
+// Astro's dev server adds a behaviour <script>. Svelte runs it in an $effect.
 const ASTRO_SCRIPT =
     /<script type="module" src="[^"]*\?astro&type=script[^"]*"><\/script>/g;
 
-// Stripped before parsing: ultrahtml drops the text that sits right before a comment.
+// Stripped first: ultrahtml drops text that sits before a comment.
 const stripComments = (html: string): string =>
     html
         .replace(ASTRO_SCRIPT, "")

@@ -2,9 +2,8 @@ import { bindTransport } from "@cpluspatch/ui/lib/media.ts";
 import { reducedMotion } from "@cpluspatch/ui/lib/motion.ts";
 
 /**
- * Plays a <Radio>'s tracklist. The transport (play, seek, time) is the
- * shared one from @cpluspatch/ui (lib/media.ts); this adds moving between tracks, and keeps
- * the "now playing" part and the OS's media controls up to date.
+ * Plays a <Radio>'s tracklist. The transport is the shared one from
+ * @cpluspatch/ui (lib/media.ts). This adds track changes and media controls.
  */
 export const bindRadio = (root: HTMLElement) => {
     const part = <T extends HTMLElement = HTMLElement>(name: string) =>
@@ -43,7 +42,6 @@ export const bindRadio = (root: HTMLElement) => {
 
     /** Loads a track, playing it if asked or if one was already playing. */
     const select = (index: number, play = !audio.paused) => {
-        // Round again from the end to the top, and back.
         current = (index + tracks.length) % tracks.length;
         const track = tracks[current] as HTMLAnchorElement;
         for (const other of tracks) other.removeAttribute("aria-current");
@@ -65,10 +63,8 @@ export const bindRadio = (root: HTMLElement) => {
         else select(current - 1);
     };
 
-    // Shuffles the list itself, so what is shown is what plays: the playing
-    // track stays on top and the rest follow in a new random order. The rows
-    // slide to their places (FLIP: measured, moved, then animated from where
-    // they were).
+    // Shuffles the rows themselves, so the list shows the play order. They
+    // FLIP-animate: measured, moved, then animated back from where they were.
     const rowOf = (track: HTMLElement) => track.closest("li") as HTMLLIElement;
     part("shuffle").addEventListener("click", () => {
         const first = tracks[0];

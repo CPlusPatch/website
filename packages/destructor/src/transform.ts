@@ -8,10 +8,7 @@ export interface Size {
     height: number;
 }
 
-/**
- * Rotation (radians) and uniform scale of a 2D transform matrix. Skew and
- * non-uniform scale are lost, which is fine for the transforms pages use.
- */
+/** Rotation (radians) and uniform scale of a 2D matrix. Skew is lost. */
 export const decompose = ({
     m11,
     m12,
@@ -29,9 +26,8 @@ export const decompose = ({
 };
 
 /**
- * CSS transform that puts a `size` element, laid out at the origin, on a body
- * at `position` turned by `angle`. `offset` is where the body's centre sits
- * relative to the element's, before scaling.
+ * The CSS transform that puts a `size` element at `position` on a body turned
+ * by `angle`. `offset` is the body's centre, before scaling.
  */
 export const bodyTransform = (
     position: Position,

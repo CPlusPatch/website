@@ -5,12 +5,9 @@ import { Icon } from "astro-icon/components";
 import video from "../../../video/jammin.mp4";
 
 /**
- * The /jammin prank: a button that plays a music video full-screen, and from
- * the drop on, puts what the visitor's browser and IP give away on top of it
- * a line at a time, in time with the music.
- *
- * Narrower than this, the lines wouldn't fit, so it asks for a bigger screen
- * instead and loads nothing. Keep it in step with the media queries below.
+ * The /jammin prank: a video full-screen, with the visitor's browser and IP
+ * details dropped over it in time with the music. Keep MIN_WIDTH in step
+ * with the media queries below.
  */
 const MIN_WIDTH = "(min-width: 40rem)";
 ---
@@ -102,7 +99,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-jammin]")) {
                 font-variant-numeric: tabular-nums;
             }
 
-            /* No size from the server: a slice of the bar sweeping across instead. */
+            /* No size from the server, so a bar sweeps across instead. */
             :global(.jammin__progress--indeterminate) {
                 --progress-value: 0.25;
                 overflow: hidden;
@@ -123,7 +120,6 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-jammin]")) {
         }
     }
 
-    /* The video, filling the screen, with the lines centred over it. */
     .jammin__stage {
         position: fixed;
         inset: 0;

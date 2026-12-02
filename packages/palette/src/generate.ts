@@ -6,10 +6,7 @@ import { solveLightness } from "./contrast.ts";
 import { hex, maxChroma } from "./oklch.ts";
 import type { Pair, PaletteConfig, Scheme, Theme, Tier } from "./types.ts";
 
-/**
- * Token name (without the `--color-` prefix) -> value, in the order a new
- * stylesheet should list them.
- */
+/** Token name (without `--color-`) to value, in stylesheet order. */
 export type Tokens = Map<string, Pair>;
 
 const bySchemes = (fn: (s: Scheme) => string): Pair => ({
@@ -59,15 +56,13 @@ export const generate = (
         tokens.set(name, value);
     }
 
-    // Roles are walked twice so the stylesheet reads usable tier, then its
-    // foreground, then the decoration-only tier -- not role by role.
+    // Walk the roles per tier, not role by role: usable, foreground, decoration.
     for (const [name, hue] of Object.entries<number>(hues)) {
         tokens.set(name, roleTier("role", hue));
         tokens.set(`${name}-hover`, roleTier("hover", hue));
     }
 
-    // One foreground for every filled surface -- valid precisely because the
-    // role tier shares a lightness. If you break that invariant, this breaks too.
+    // One foreground for every filled surface: valid because tiers share a lightness.
     tokens.set("on-accent", bySchemes(bgOf));
 
     for (const [name, hue] of Object.entries<number>(hues)) {

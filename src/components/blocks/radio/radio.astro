@@ -10,13 +10,8 @@ import RadioCover from "./radio-cover.astro";
 import RadioTracklist from "./radio-tracklist.astro";
 
 /**
- * A playlist in the style of <AudioPlayer>: the playing track with its
- * cover, a play toggle flanked by previous and next, a shuffle button, a
- * seek bar, and the tracklist. Tracks play one after another, round again from the top.
- *
- * Without JS it is the browser's own player for the first track, and the
- * tracklist links to each file. Caps on its height (max-block-size) scroll
- * the tracklist, keeping the player in view above it.
+ * A playlist in the style of <AudioPlayer>. Without JS, the browser's player
+ * plays the first track and the tracklist links to each file.
  */
 interface Props extends HTMLAttributes<"figure"> {
     tracks: {
@@ -30,8 +25,7 @@ interface Props extends HTMLAttributes<"figure"> {
     name?: string;
     tone?: Tone;
     /**
-     * Its own bordered panel. Turn off inside something that already frames
-     * it, like a CornerWindow.
+     * Its own bordered panel. Turn off inside a frame, like a CornerWindow.
      */
     framed?: boolean;
 }
@@ -180,7 +174,6 @@ const [first] = optimised;
         color: var(--color-text-muted);
     }
 
-    /* Only one of the two shows, by whether it's playing. */
     &:not([data-playing]) :global(.radio__on-air),
     &[data-playing] :global(.radio__off-air) {
         display: none;

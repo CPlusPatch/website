@@ -13,12 +13,9 @@ export const showAll = async (page: Page) => {
 };
 
 /**
- * Pages that never leave the preview server: anything off-origin (the live
- * stories' feeds) is refused, so a run doesn't depend on the network and the
- * stories show what they show when their feed is down.
- *
- * `problems` gathers what a page complained about while it was open:
- * console errors, uncaught exceptions, and its own requests that failed.
+ * Pages refuse off-origin requests, so a run doesn't depend on the network.
+ * `problems` gathers the page's console errors, uncaught exceptions and
+ * failed requests of its own.
  */
 export const test = base.extend<{ problems: string[] }>({
     page: async ({ page, baseURL }, use) => {
@@ -34,14 +31,14 @@ export const test = base.extend<{ problems: string[] }>({
         const ours = (url: string) => url.startsWith(origin);
         const problems: string[] = [];
         page.on("console", (message) => {
-            // A refused feed is logged too; that one is on us, not the page.
+            // A refused feed is logged too, and that's not the page's fault.
             if (message.type() === "error" && ours(message.location().url)) {
                 problems.push(`console: ${message.text()}`);
             }
         });
         page.on("pageerror", (error) => problems.push(`uncaught: ${error}`));
         page.on("requestfailed", (request) => {
-            // Media is fetched in ranges and dropped when it has enough.
+            // Media is fetched in ranges and dropped once it has enough.
             if (!ours(request.url()) || request.resourceType() === "media") {
                 return;
             }

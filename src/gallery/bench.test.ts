@@ -321,7 +321,6 @@ Deno.test("changed values lists the controls that aren't the story's own, in ord
         { key: "variant", value: "soft-edge" },
         { key: "tone", value: "danger" },
     ]);
-    // A value that isn't one of the choices falls back to the default.
     assertEquals(changedValues(variant, "variant=nope"), []);
 });
 

@@ -3,10 +3,8 @@ import type { Story } from "./story.ts";
 import StoryNode from "./story-node.astro";
 
 /**
- * A story, centred in a box of its own width: the same box in a gallery
- * cell, a table cell and the story's own page, so container queries and
- * layout match everywhere. Without a story, the slot goes in the box (the
- * play page's live story).
+ * A story centred in a box of its own width, the same wherever it shows, so
+ * container queries match. Without a story, the slot fills the box.
  */
 interface Props {
     story?: Story;

@@ -2,15 +2,10 @@
 import Combobox from "@cpluspatch/ui/ui/combobox/combobox.svelte";
 import type { ComboboxOption } from "@cpluspatch/ui/ui/combobox/combobox.ts";
 
-/**
- * The bar's field for going to another component: type a name and press
- * Enter, or press Ctrl+K from anywhere. Picking one loads its page. It starts
- * empty: the title beside it already names this page.
- */
+/** The bar's jump field. Ctrl+K focuses it. */
 type Props = {
-    /** Every component, in gallery order. The value is its page's id. */
+    /** Every component, in gallery order. */
     options: ComboboxOption[];
-    /** The id of the component whose page this is. */
     current: string;
 };
 

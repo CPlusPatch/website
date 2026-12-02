@@ -5,16 +5,14 @@ import type { ComponentProps } from "astro/types";
 import { Icon } from "astro-icon/components";
 
 /**
- * A way to reach someone: the whole card is a link, with the icon, the name
- * and the handle under it. `copy` adds a button that copies that value, shown
- * once the script runs as copying needs it.
+ * A way to reach someone: a card that's one link. `copy` adds a button that
+ * copies that value, shown once the script runs.
  */
 interface Props extends ComponentProps<typeof Card> {
     name: string;
     href: string;
     icon: string;
     handle?: string;
-    /** What the copy button puts on the clipboard. */
     copy?: string;
 }
 
@@ -101,12 +99,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
 </script>
 
 <style>
-/*
- * Surface, border and tone come from <Card>. This file lays out the
- * icon tile, name and handle, and stretches the link over the whole card.
- * The card is its own container: stacked when narrow (four across), a row
- * once there is room (phone, two across).
- */
 .contact-method.card {
     position: relative;
     padding: 0;
@@ -123,14 +115,12 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
         color: inherit;
         text-decoration: none;
 
-        /* Links fill with the primary on hover; the card shows it by its
-           border and title instead, so keep the link itself clear. */
+        /* The card shows hover by its border and title, not a link fill. */
         &:hover {
             color: inherit;
             background-color: transparent;
         }
 
-        /* The link covers the card; the copy button sits above it. */
         &::after {
             content: "";
             position: absolute;
@@ -148,7 +138,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
         }
     }
 
-    /* The icon sits in a tile tinted with the tone. */
     .contact-method__tile {
         display: grid;
         place-items: center;
@@ -179,8 +168,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
     .contact-method__handle {
         font: var(--type-body-sm);
         font-family: var(--font-mono);
-        /* Muted, but nearer the text colour: on the card's raised surface the
-           plain muted colour falls under 4.5:1 in several dark themes. */
+        /* Plain muted falls under 4.5:1 on the raised surface in dark themes. */
         color: color-mix(
             in oklab,
             var(--color-text) 60%,
@@ -189,9 +177,7 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
         overflow-wrap: anywhere;
     }
 
-    /* Top-right when stacked, centred on the tile and in line with the
-       content's end edge. An invisible hit area reaches the touch minimum
-       without crowding the card. */
+    /* The invisible hit area reaches the touch minimum without crowding. */
     :global(.contact-method__copy) {
         position: absolute;
         inset-block-start: calc(
@@ -210,7 +196,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
         }
     }
 
-    /* Room for it beside the text once the card is a row. */
     @container contact-method (min-width: 18rem) {
         .contact-method__link {
             grid-template-columns: auto minmax(0, 1fr);
@@ -218,7 +203,6 @@ for (const button of document.querySelectorAll<HTMLButtonElement>(
             align-items: start;
         }
 
-        /* Keeps a one- or two-line text block centred on the tile. */
         .contact-method__text {
             justify-content: center;
             min-block-size: 2.75rem;

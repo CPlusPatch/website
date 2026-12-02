@@ -1,11 +1,7 @@
 /// <reference types="deno" />
-/**
- * What the downloader scripts share (reel for videos, mixtape for music):
- * reading their options and URL lists, running yt-dlp and ffmpeg, and
- * trying again when a site fails.
- */
+/** What the reel and mixtape downloaders share. */
 
-/** Takes `--name <value>` out of `args`, returning the value if it was there. */
+/** Takes `--name <value>` out of `args` and returns the value. */
 export const takeOption = (
     args: string[],
     name: string,
@@ -14,7 +10,7 @@ export const takeOption = (
     return index === -1 ? undefined : args.splice(index, 2)[1];
 };
 
-/** Like takeOption, for a number, ending the script if it isn't one. */
+/** Like `takeOption`, for a number. Exits if it isn't one. */
 export const takeNumber = (args: string[], name: string, fallback: number) => {
     const value = Number(takeOption(args, name) ?? fallback);
     if (!Number.isFinite(value) || value < 0) {
@@ -24,10 +20,7 @@ export const takeNumber = (args: string[], name: string, fallback: number) => {
     return value;
 };
 
-/**
- * URLs as given, with list files read in their place. A list file has one
- * URL per line; blank lines and lines starting with # are skipped.
- */
+/** URLs, with list files read in their place: one URL per line, `#` skips. */
 export const readUrls = (sources: string[]) =>
     sources.flatMap((source) =>
         /^https?:\/\//.test(source)
@@ -38,10 +31,7 @@ export const readUrls = (sources: string[]) =>
                   .filter((line) => line && !line.startsWith("#")),
     );
 
-/**
- * Runs a command, returning whether it worked. Its errors show as they
- * happen.
- */
+/** Runs a command and returns whether it worked. */
 export const run = async (command: string, commandArgs: string[]) =>
     (
         await new Deno.Command(command, {
@@ -51,7 +41,7 @@ export const run = async (command: string, commandArgs: string[]) =>
         }).output()
     ).success;
 
-/** Runs a command, returning what it printed, or undefined if it failed. */
+/** Runs a command and returns its output, or undefined if it failed. */
 export const capture = async (command: string, commandArgs: string[]) => {
     const result = await new Deno.Command(command, {
         args: commandArgs,
@@ -61,7 +51,6 @@ export const capture = async (command: string, commandArgs: string[]) => {
     return result.success ? new TextDecoder().decode(result.stdout) : undefined;
 };
 
-/** yt-dlp's arguments, with its chatter turned off. */
 export const ytdlp = (ytdlpArgs: string[]) => [
     "--quiet",
     "--no-warnings",
@@ -78,9 +67,8 @@ export const exists = (path: string) => {
 };
 
 /**
- * Runs a task until it gives a result, trying again after a pause that
- * doubles each time, up to `retries` more times. Sites fail now and then
- * (a 403, a dropped connection) and work on the next go.
+ * Runs `task` again up to `retries` times, pausing twice as long each time:
+ * sites fail now and then.
  */
 export const attempt = async <T>(
     retries: number,

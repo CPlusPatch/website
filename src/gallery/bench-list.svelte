@@ -4,22 +4,14 @@ import SearchField from "@cpluspatch/ui/ui/search-field/search-field.svelte";
 import { type BenchGroup, filterGroups, type Pick } from "./bench.ts";
 import BenchSection from "./bench-section.svelte";
 
-/**
- * The bench's story list: a filter, then a section per group. It's drawn
- * twice, a plain list and a <details> for narrow benches. Which shows
- * depends on the width of an ancestor container named `bench`
- * (bench.svelte); without one, it's the plain list. `sheet` draws only a
- * plain list, for the bench's bottom sheet.
- */
+/** The story list: a plain list, or a <details> on narrow benches. */
 type Props = {
     groups: BenchGroup[];
     /** The current item's id (pickId). */
     current: string;
-    /** What the narrow list's summary says is picked. */
     label?: string;
-    /** What the filter starts with. Filtering never changes the pick. */
     filter?: string;
-    /** Only the plain list, with no shortcut on the filter. */
+    /** Draws only the plain list, with no shortcut on the filter. */
     sheet?: boolean;
     onpick: (pick: Pick) => void;
 };
@@ -108,15 +100,13 @@ const pick = (next: Pick) => {
     font-size: var(--font-size-sm);
 }
 
-/* Fills the column, so the footnote sits at its foot when the list is short. */
 .bench-list--wide {
     min-height: 100%;
 }
 
-/* The wide list's column scrolls, so the filter stays in view at its top. */
 .bench-list--wide .bench-list__search {
     position: sticky;
-    /* Up into the column's padding, so rows don't show above it. */
+    /* Into the column's padding, so rows don't show above it. */
     top: calc(-1 * var(--space-sm));
     z-index: 1;
     margin-block-start: calc(-1 * var(--space-sm));
@@ -187,7 +177,6 @@ const pick = (next: Pick) => {
     }
 }
 
-/* Narrow: the list folds into a <details> above the stage. */
 @container bench (width < 52rem) {
     .bench-list--wide {
         display: none;

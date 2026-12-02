@@ -1,7 +1,5 @@
 /**
- * How the bench changes a play page's props without reloading its frame
- * (see playground.svelte): it posts the new query, and the page says when
- * it's ready to take one.
+ * Changes a play page's props without reloading its frame. See playground.svelte.
  */
 
 export type PlayMessage = { type: "gallery-play"; query: string };
@@ -27,7 +25,6 @@ export const isReadyMessage = (data: unknown): boolean =>
 /** The ready message a play page posts to the page around it. */
 export const readyMessage = () => ({ type: READY });
 
-/** A page's URL as its path and its query, without the `?`. */
 export const splitUrl = (url: string): { path: string; query: string } => {
     const at = url.indexOf("?");
 
@@ -36,10 +33,7 @@ export const splitUrl = (url: string): { path: string; query: string } => {
         : { path: url.slice(0, at), query: url.slice(at + 1) };
 };
 
-/**
- * A frame's page URL: the page with the params and the query. The query's
- * keys win over the params', as a control's value over the page's look.
- */
+/** A frame's page URL. The query's keys win over the params'. */
 export const frameUrl = (
     path: string,
     params: Record<string, string>,
@@ -56,9 +50,8 @@ export const sendQuery = (frame: HTMLIFrameElement, query: string): void =>
     frame.contentWindow?.postMessage(playMessage(query), location.origin);
 
 /**
- * Keeps sending a frame the query `current()` gives, whenever its page loads
- * or says it's ready: a message sent earlier would be lost on a page that
- * hasn't started yet. Returns what stops it.
+ * Sends a frame the query `current()` gives whenever its page loads or says
+ * it's ready, since an earlier message is lost. Returns what stops it.
  */
 export const followQuery = (
     frame: HTMLIFrameElement,

@@ -1,4 +1,4 @@
-// Loaded through Vite's ssrLoadModule (see parity.ts), which compiles the .astro and .svelte imports.
+// Loaded by Vite's ssrLoadModule, which compiles .astro and .svelte.
 import AstroBadge from "@cpluspatch/ui/ui/badge/badge.astro";
 import AstroBottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.astro";
 import AstroButton from "@cpluspatch/ui/ui/button/button.astro";
@@ -62,7 +62,7 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroToggle, PORTS.toggle],
 ]);
 
-/** `icon` values in a story's props, which the Svelte icon only draws if built in. */
+/** `icon` values in a story's props that the Svelte icon can draw. */
 const icons = (value: unknown): string[] => {
     if (Array.isArray(value)) return value.flatMap(icons);
     if (typeof value !== "object" || value === null) return [];
@@ -72,7 +72,7 @@ const icons = (value: unknown): string[] => {
     );
 };
 
-/** Each story with a port, nested ones too, named by their path of story names. */
+/** Each story with a port, nested ones too, named by its story path. */
 const walk = (story: Story, path: string): [string, Story, Port][] => {
     const found = PAIRS.get(story.component);
     const nested = [
@@ -102,7 +102,7 @@ export const renderCases = async (): Promise<RenderedCase[]> => {
                         !isIconName(icon.slice("lucide:".length)),
                 );
 
-                // The gallery always gives the component a default slot, even an empty one.
+                // The gallery always passes a default slot, even an empty one.
                 const html = await container.renderToString(StorySlot, {
                     props: { story },
                 });

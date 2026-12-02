@@ -13,9 +13,8 @@ import { isDefaultLook, type Look } from "./look.ts";
 import { resetLook } from "./reset-look.ts";
 import type { Tag } from "./story.ts";
 
-/** The bench's inspector: the component, then tabs for what's on the stage, and its code. */
+/** The bench's inspector, with tabs for the stage's props and code. */
 type Props = {
-    /** The component's title. */
     title: string;
     description?: string;
     sources: string[];

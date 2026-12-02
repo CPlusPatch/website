@@ -6,9 +6,8 @@ import StoryPreview from "./story-preview.astro";
 import StoryTags from "./story-tags.astro";
 
 /**
- * One story on its stage: a caption bar with its name, a Props panel (a
- * <details>, so no JS) and a link to the story's own page, above the story
- * on the backdrop the bench's Backdrop setting picks (story-page.astro).
+ * One story on its stage: a caption with its name, a Props panel and a link
+ * to the story's page, above the story on the bench's backdrop.
  */
 interface Props {
     group: string;
@@ -25,7 +24,6 @@ const path = storyPath(group, name);
 <figure class="story" id={id} data-story={id}>
     <figcaption class="story__caption">
         <span class="story__title cluster">
-            {/* A link to itself: where to point someone at this story. */}
             <a class="story__name" href={`#${id}`}>{title}</a>
             <StoryTags tags={story.tags ?? []} />
         </span>
@@ -65,7 +63,6 @@ const path = storyPath(group, name);
     /* The Props panel lays over the stage, above anything the story raises. */
     isolation: isolate;
 
-    /* The story a link jumped to. */
     &:target {
         border-color: var(--color-primary);
         box-shadow: 0 0 0 1px var(--color-primary);
@@ -86,9 +83,8 @@ const path = storyPath(group, name);
 }
 
 /*
- * Only the story's own tags: its group's are in the page or section header.
- * The name wraps rather than truncates, and the tags follow it, on the next
- * line when they don't fit.
+ * Only the story's own tags; the group's are in the header. The name wraps,
+ * and the tags follow it on the next line when they don't fit.
  */
 .story__title {
     --cluster-gap: 0 var(--space-xs);

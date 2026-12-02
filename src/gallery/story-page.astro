@@ -6,19 +6,13 @@ import Layout from "../layouts/base.astro";
 import { PREVIEW_WIDTHS } from "./widths.ts";
 
 /**
- * A gallery page with nothing on it but stories: one story, or one group
- * of them. For opening from the gallery, and for tests and diffs to load
- * by URL.
- *
- * Query parameters pick the look: ?theme, ?style, ?scheme=light|dark,
- * ?spacing, ?radius and ?font-size (an override's option, as in
- * styles/overrides.ts), and ?width=<phone, tablet, tiny, or rem>. Without
- * them the page has the default look, as saved Display choices don't apply.
+ * A gallery page with only a story, or a group of them, for loading by URL.
+ * Query params pick the look: ?theme, ?style, ?scheme, ?spacing, ?radius,
+ * ?font-size and ?width. Without them the page has the default look.
  */
 interface Props {
     title: string;
     description: string;
-    /** The one story's id, for a page of one. */
     story?: string;
     /** Centre the story in the window, for one that doesn't fill its width. */
     centre?: boolean;
@@ -97,12 +91,10 @@ const options = {
 </Layout>
 
 <script>
-// The page-wide easter eggs the dialogue stories run.
 import "./dialogue-actions.ts";
 </script>
 
 <style is:global>
-/* The stage setting's backdrops: the page, and a group page's stages. */
 html[data-gallery-stage="dots"] body,
 html[data-gallery-stage="dots"] .story__stage {
     background-color: var(--color-bg);
@@ -118,7 +110,6 @@ html[data-gallery-stage="surface"] .story__stage {
     background-color: var(--color-surface);
 }
 
-/* Every box a story draws, outlined: for checking alignment and spacing. */
 html[data-gallery-outline] :is(.story-preview, .story-preview *) {
     outline: 1px dashed
         color-mix(in oklab, var(--color-primary) 55%, transparent);
@@ -127,7 +118,6 @@ html[data-gallery-outline] :is(.story-preview, .story-preview *) {
 </style>
 
 <style>
-/* The gallery's padding, and its width when the page asks for one. */
 .story-page {
     box-sizing: border-box;
     width: 100%;

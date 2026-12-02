@@ -6,14 +6,10 @@ import type { Snippet } from "svelte";
 import BenchJump from "./bench-jump.svelte";
 
 /**
- * The bar across the top of the bench, and the page's only one. On the wide
- * layout it has the bench's three columns: the way back to the gallery and
- * the component with its category and menu over the list, the pager over
- * the stage, and the jump field and the page's colour switch over the
- * inspector.
+ * The bench's top bar, the page's only one. Wide, it spans the bench's
+ * three columns.
  */
 type Props = {
-    /** The component's title, which is the page's heading. */
     title: string;
     /** The component's category, which the title's link goes back to. */
     category: { id: string; title: string };
@@ -25,7 +21,6 @@ type Props = {
     next?: { href: string; title: string };
     /** Every component, for the jump field (see BenchJump). */
     jump: ComboboxOption[];
-    /** The id of the component whose page this is. */
     current: string;
     /** The Components menu, from the page, shown after the title. */
     menu?: Snippet;
@@ -121,7 +116,7 @@ const {
 </div>
 
 <style>
-/* The wide bar has the bench's columns, so the pager and Jump stay put and the divider meets the stage's border. */
+/* Pager and Jump stay put, and the divider meets the stage's border. */
 .bench-bar {
     display: grid;
     grid-template-columns: var(--bench-columns);
@@ -226,7 +221,6 @@ const {
     width: var(--control-height-md);
 }
 
-/* Narrow: one row of the home link, the title, the menu and the pager. */
 @container bench (width < 52rem) {
     .bench-bar {
         display: flex;

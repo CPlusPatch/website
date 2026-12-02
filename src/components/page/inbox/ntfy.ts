@@ -9,7 +9,7 @@ export interface NtfyMessage {
     title?: string;
 }
 
-/** A refused message, with the HTTP status it was refused with. */
+/** A message the topic refused, with its HTTP status. */
 export class SendError extends Error {
     constructor(readonly status: number) {
         super(`ntfy ${status}`);
@@ -23,7 +23,7 @@ const headerValue = (text: string) => {
     return `=?UTF-8?B?${btoa(String.fromCharCode(...bytes))}?=`;
 };
 
-/** Sends a message to the topic, throwing a SendError if it is refused. */
+/** Sends a message; throws a SendError if the topic refuses it. */
 export const send = async (
     topic: string,
     message: string,

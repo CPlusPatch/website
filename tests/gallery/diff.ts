@@ -1,14 +1,8 @@
 /**
  * `deno run gallery:diff [--ref <commit>] [--out <dir>] [--strict]`
  *
- * Builds the gallery at a git ref (HEAD by default) and in the working
- * tree, then says which stories changed: their HTML, and what each group's
- * page looks like in light and dark, wide and phone-sized. Writes a report
- * to <out>/index.html (.gallery-diff by default) and a summary to the
- * console. Exits 0 whatever changed, unless --strict.
- *
- * Nothing is kept between runs: the ref is checked out into a worktree
- * inside <out>, built there, and removed at the end.
+ * Diffs the gallery at a git ref (HEAD) against the working tree, in HTML and
+ * looks, into <out>/index.html. Exits 0 whatever changed, unless --strict.
  */
 import { spawn, spawnSync } from "node:child_process";
 import {
@@ -47,10 +41,8 @@ const git = (...a: string[]) => {
     return run.stdout.trim();
 };
 
-/** Runs a command, quietly; prints its output only if it fails. */
 const run = (cmd: string, a: string[], cwd: string) =>
     new Promise<void>((done, fail) => {
-        // The same for both builds: the movie only comes from CI.
         const env = { ...process.env };
         delete env.PUBLIC_MOVIE_URL;
         const child = spawn(cmd, a, { cwd, env });
@@ -69,7 +61,6 @@ const run = (cmd: string, a: string[], cwd: string) =>
         });
     });
 
-/** Hard links a folder's files into another, or copies them across disks. */
 const linkTree = (from: string, to: string) => {
     mkdirSync(to, { recursive: true });
     for (const entry of readdirSync(from, { withFileTypes: true })) {
@@ -97,7 +88,6 @@ const out = resolve(root, args.out);
 const tree = join(out, "ref-tree");
 const dists = { ref: join(tree, "dist"), head: join(root, "dist") };
 
-// Only what an earlier run wrote, never the folder itself.
 const clean = () => {
     if (existsSync(tree)) {
         spawnSync("git", ["worktree", "remove", "--force", tree]);
@@ -111,7 +101,6 @@ for (const old of ["index.html", "html", "shots"]) {
 }
 mkdirSync(out, { recursive: true });
 
-/** HTML and screenshot results, for the report and the summary. */
 interface Changed {
     id: string;
     diff: string;
@@ -123,10 +112,7 @@ interface Shot {
     size?: string;
 }
 
-/**
- * A story's HTML, down to what it renders: the <main> it sits in, without
- * script bodies, build hashes or Astro's scoping attributes, one tag a line.
- */
+/** A story's rendered <main>, without script bodies, hashes or scoping. */
 function storyHtml(dist: string, story: Story) {
     const file = join(dist, "gallery/story", story.id, "index.html");
     if (!existsSync(file)) return undefined;
@@ -135,7 +121,6 @@ function storyHtml(dist: string, story: Story) {
     return main
         .replaceAll(/(<script\b[^>]*>)[\s\S]*?<\/script>/g, "$1…</script>")
         .replaceAll(
-            // name.HASH.ext, and name.HASH_VARIANT.ext for optimised images
             /(\/_astro\/[^"'\s?)]*?)\.[\w-]{8}(?:_[\w-]+)?\.(\w+)/g,
             "$1.#.$2",
         )
@@ -151,7 +136,6 @@ function compareHtml(before: Story[], after: Story[]) {
     const dir = join(out, "html");
     mkdirSync(dir, { recursive: true });
     for (const story of after) {
-        // A live story shows whatever its feed had when it was built.
         if (!old.has(story.id) || story.tags.includes("live")) continue;
         const a = storyHtml(dists.ref, story);
         const b = storyHtml(dists.head, story);
@@ -176,7 +160,6 @@ function compareHtml(before: Story[], after: Story[]) {
     };
 }
 
-/** The looks each group is pictured in. */
 const LOOKS = [
     { scheme: "light", width: "desktop", px: 1280 },
     { scheme: "dark", width: "desktop", px: 1280 },
@@ -184,11 +167,7 @@ const LOOKS = [
     { scheme: "dark", width: "phone", px: 512 },
 ];
 
-/**
- * Each build is served from disk under its own made-up origin; anything
- * else, and all media, is refused, so neither side waits on the network
- * or on how far a video got.
- */
+/** Each build is served from disk under its own origin. Else is refused. */
 const ORIGINS = {
     ref: "http://ref.gallery.test",
     head: "http://head.gallery.test",
@@ -198,7 +177,6 @@ async function compareShots(before: Story[], after: Story[]) {
     const groups = [...new Set(after.map((s) => s.group))].filter((g) =>
         before.some((s) => s.group === g),
     );
-    // Hidden, not removed, so the stories around them stay put.
     const hide = [...before, ...after]
         .filter((s) => s.tags.includes("live"))
         .map((s) => `[data-story="${s.id}"]`);
@@ -237,8 +215,7 @@ async function compareShots(before: Story[], after: Story[]) {
         await page.goto(`${ORIGINS[side]}${path}`);
         if (css) await page.addStyleTag({ content: css });
         await showAll(page);
-        // Lazy images in boxes that aren't shown (a closed <details>, a
-        // slide off to the side) never load by themselves.
+        // Lazy images in hidden boxes never load by themselves.
         await page.evaluate(async () => {
             await document.fonts.ready;
             const images = [...document.images];
@@ -252,7 +229,7 @@ async function compareShots(before: Story[], after: Story[]) {
             fullPage: true,
             animations: "disabled",
             caret: "hide",
-            // GIFs play on whatever the motion setting.
+            // GIFs play whatever the motion setting.
             mask: [page.locator('video, canvas, img[src$=".gif"]')],
         });
     };
@@ -303,11 +280,7 @@ async function compareShots(before: Story[], after: Story[]) {
     return results.sort((x, y) => x.id.localeCompare(y.id));
 }
 
-/**
- * Compares two screenshots in the browser, on a canvas: how many pixels
- * differ by more than a shade, and a picture of where (red over a faded
- * copy of the new one). Pictures of different sizes count as changed.
- */
+/** Diffs two screenshots pixel by pixel. A size change counts as changed. */
 async function pixelDiff(page: Page, a: Buffer, b: Buffer) {
     await page.goto("about:blank");
     return page.evaluate(
@@ -473,11 +446,10 @@ function summarise(
     console.log(lines.join("\n"));
 }
 
-// Last, once everything above is defined.
 const short = sha.slice(0, 8);
 try {
     git("worktree", "add", "--detach", tree, sha);
-    // The media that isn't in git, so both builds have the same.
+    // Media that isn't in git, so both builds have the same.
     const ignored = git(
         "-C",
         root,

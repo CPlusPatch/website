@@ -3,11 +3,7 @@ import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { PORTS } from "./ports.ts";
 import type { PortName } from "./story.ts";
 
-/**
- * A story's Svelte port with its props, then the icon and the text as its
- * content. The playground draws the story with it, and the bench's preview
- * tiles draw each choice.
- */
+/** A story's Svelte port, with its props, icon and text as content. */
 type Props = {
     port: PortName;
     props: Record<string, unknown>;

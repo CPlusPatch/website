@@ -1,7 +1,4 @@
-/**
- * The Svelte ports that render a controlled story live (see Story.port and
- * playground.svelte). Only Svelte imports, since a client island loads it.
- */
+/** The Svelte ports that render a controlled story live. See Story.port. */
 
 import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
 import BottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.svelte";

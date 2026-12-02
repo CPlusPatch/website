@@ -1,11 +1,6 @@
 /*
- * The gallery's components: its story groups sorted into one page each, at
- * /gallery/<id>/. Most components are a single group; a few gather several
- * (Buttons has its variant and tone, its sizes and its groups).
- *
- * Checked when the module loads: every group belongs to exactly one
- * component, a component's groups share its category, and every story name
- * can be part of a URL (each story has a page, at storyPath()).
+ * The gallery's components: story groups sorted into one page each. Checked
+ * on load: each group sits in one component, and each story name fits a URL.
  */
 
 import { normaliseControls } from "./controls.ts";
@@ -39,7 +34,7 @@ interface Several {
     groups: string[];
 }
 
-/** Components of several groups. Every other group is a component of its own. */
+/** Components of several groups. Other groups stand alone. */
 const SEVERAL: Several[] = [
     {
         id: "buttons",
@@ -128,8 +123,6 @@ export const components: GalleryComponent[] = CATEGORIES.flatMap((category) => {
     return list;
 });
 
-// The checks: unique ids, every group placed once, one category each, and
-// story names that are unique in their group and fit in a URL.
 for (const group of groups) {
     const names = new Set<string>();
     for (const { name } of group.stories) {
@@ -175,7 +168,6 @@ for (const group of groups) {
     }
 }
 
-/** The components sorted into categories, in gallery order. */
 export const categories = CATEGORIES.map((category) => ({
     ...category,
     components: components.filter((c) => c.category === category.id),
@@ -198,10 +190,7 @@ const ROOT = moduleOf(StoryPreview)?.replace(
     "",
 );
 
-/**
- * A group's component file, as a path from the repo root: the file its first
- * story renders, which Astro records on the compiled component.
- */
+/** A group's component file, as a repo-root path, from its first story. */
 export const sourceOf = (group: StoryGroup) => {
     if (!ROOT?.endsWith("/")) {
         throw new Error("Can't find the repo root from story-preview.astro");
@@ -237,10 +226,7 @@ type StoryEntry = {
     tags: Tag[];
 };
 
-/**
- * Every story with a page of its own, in gallery order, with where to find
- * it: what the story pages are built from, and the manifest lists.
- */
+/** Every story with a page of its own, in gallery order, and its sources. */
 export const allStories = (): StoryEntry[] =>
     components.flatMap((component) =>
         component.groups.flatMap((group) =>

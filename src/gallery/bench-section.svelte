@@ -3,15 +3,10 @@ import Button from "@cpluspatch/ui/ui/button/button.svelte";
 import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { type BenchGroup, type Pick, pickId, pickPath } from "./bench.ts";
 
-/**
- * One group of the bench's story list: its title, how many stories it shows,
- * a link to all of them on the stage, then one row per story. Each link
- * targets the stage frame, so it works without JS.
- */
+/** A group of the story list. Its links work without JS. */
 type Props = {
-    /** The group, with the stories to show. */
     group: BenchGroup;
-    /** How many stories the group has in all, when `group` is filtered. */
+    /** How many stories the group has, when `group` is filtered. */
     total?: number;
     /** The current item's id (pickId). */
     current: string;
@@ -125,10 +120,10 @@ ul {
     text-decoration: none;
     overflow-wrap: anywhere;
     border-inline-start: 2px solid transparent;
-    /* WCAG 2.2's minimum target size, as the rows touch. */
+    /* WCAG 2.2 minimum target size. */
     min-height: 1.5rem;
 
-    /* Also replaces the global link hover's highlighter fill. */
+    /* Replaces the global link hover's highlighter fill. */
     @media (hover: hover) {
         &:hover {
             color: var(--color-text);
@@ -153,7 +148,7 @@ ul {
         min-height: var(--control-height-sm);
     }
 
-    /* Forced colours paint every link's spare border, which would mark them all. */
+    /* Forced colours would paint every link's spare border. */
     @media (forced-colors: active) {
         forced-color-adjust: none;
         color: LinkText;
@@ -173,17 +168,13 @@ ul {
     }
 }
 
-/* The link to all the stories, pushed to the end of the row. */
 .bench-section :global(.bench-section__all) {
     flex-shrink: 0;
     margin-inline-start: auto;
 }
 
-/*
- * The current pick looks like a pressed ghost button (button.css), which a
- * link can't be: aria-pressed isn't valid on one. Unlayered, so it also
- * outranks the button's hover.
- */
+/* Pressed ghost look: aria-pressed isn't valid on a link. */
+/* Unlayered, so it beats the button's hover. */
 .bench-section :global(.bench-section__all[aria-current]) {
     --button-fg: var(--button-color-hover);
     --button-bg: color-mix(in oklab, var(--button-color) 18%, transparent);

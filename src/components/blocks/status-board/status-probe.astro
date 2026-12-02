@@ -10,15 +10,9 @@ import {
     statusTone,
 } from "./feed.ts";
 
-/**
- * A cell of a <StatusBoard>: a probe's name and target, its latest
- * response time while up or its state otherwise, and a timeline of its
- * latest results, oldest first.
- * The board draws the beats, and its script keeps the row up to date.
- */
+/** A probe's cell in a `<StatusBoard>`, with its recent results. */
 interface Props extends Probe {
     feed?: StatusFeed;
-    /** Results on the timeline. */
     beats: number;
 }
 
@@ -54,10 +48,6 @@ const { latency, label, tone } = stateOf(feed, name);
 </li>
 
 <style>
-/*
- * The name and target, the state beside them, and the timeline across the
- * bottom. A cell sizes from its own width.
- */
 .status-probe {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -76,7 +66,6 @@ const { latency, label, tone } = stateOf(feed, name);
         border-color: var(--color-destructive);
     }
 
-    /* The latency on the name's baseline. */
     .status-probe__name,
     .status-probe__state {
         align-self: first baseline;
@@ -108,14 +97,12 @@ const { latency, label, tone } = stateOf(feed, name);
             min-width: 0;
         }
 
-        /* A narrow cell keeps the latest 20. */
         @container (max-width: 11rem) {
             .status-board__beat:nth-child(-n + 10) {
                 display: none;
             }
         }
 
-        /* The newest, coming in. */
         .status-board__beat:last-child {
             animation: status-probe-beat 0.3s ease-out;
 
@@ -125,7 +112,6 @@ const { latency, label, tone } = stateOf(feed, name);
         }
     }
 
-    /* Its response time while up, and its state otherwise. */
     .status-probe__state {
         grid-area: state;
         display: flex;

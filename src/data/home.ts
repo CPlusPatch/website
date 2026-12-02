@@ -1,7 +1,4 @@
-/**
- * The front page's content.
- * The sections in components/page/ read it from here.
- */
+/** The front page's content, read by the sections in components/page/. */
 
 import type Heatmap from "@cpluspatch/ui/blocks/heatmap/heatmap.astro";
 import type MediaCard from "@cpluspatch/ui/blocks/media-card/media-card.astro";
@@ -48,9 +45,8 @@ export const inboxNote =
     "Anything you send here goes to my phone, without your name. It also appears in the feed below for anyone who has this page open.";
 
 /**
- * The anonymous inbox on the contact page: messages are PUT to the ntfy
- * topic, which pushes them to my phone, and the same topic's event stream
- * feeds the live list.
+ * The anonymous inbox. Messages are PUT to an ntfy topic, which pushes
+ * them to my phone; the topic's event stream feeds the live list.
  */
 export const inbox = {
     topic: "https://ntfy.sh/3MFIHQw4F23Gs7dz",
@@ -87,9 +83,8 @@ export const figures = {
 } satisfies Record<string, ComponentProps<typeof Stat>>;
 
 /**
- * Placeholder: a year of commits, a level from 0 to 4 for each day, Sunday to
- * Saturday down each week's column. Made up, but the same on every build:
- * busier midweek, quieter at weekends.
+ * Placeholder levels, 0 to 4 per day, Sunday to Saturday down each week.
+ * Made up, but the same on every build.
  */
 const activity = Array.from({ length: 52 * 7 }, (_, i) => {
     const noise = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
@@ -389,7 +384,6 @@ export const projects: (Omit<ComponentProps<typeof MediaCard>, "header"> & {
 /** The projects that are parts of Versia, shown under it, not in the list. */
 export const versiaParts = projects.filter(({ versia }) => versia);
 
-/** The rest of the projects. */
 export const otherProjects = projects.filter(({ versia }) => !versia);
 
 type Links = NonNullable<(typeof projects)[number]["links"]>;
@@ -401,9 +395,8 @@ export const ownLinks = (links: Links = []): Links =>
     links.filter(({ href }) => !versiaHrefs.has(href));
 
 /**
- * Verity's chat (see interactive-message.astro). His lines are in
- * verity.json, which is plain JSON as that is what the build imports.
- * Options that name an `action` run a page effect (dialogue-actions.ts).
+ * Verity's chat, from verity.json (plain JSON, as the build imports it).
+ * Options with an `action` run a page effect (dialogue-actions.ts).
  */
 export const chat: DialogueNode = verity;
 

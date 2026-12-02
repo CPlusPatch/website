@@ -2,11 +2,9 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 
 type Case = {
-    /** The story, `<group>/<story>`. */
     id: string;
     trigger: (page: Page) => ReturnType<Page["locator"]>;
     panel: (page: Page) => ReturnType<Page["locator"]>;
-    /** Opens with ArrowDown, as a combobox's list does. */
     key?: boolean;
 };
 
@@ -15,7 +13,6 @@ const options = (page: Page) => page.getByRole("button", { name: "Options" });
 const apps = (page: Page) => page.getByRole("button", { name: "Apps" });
 const help = (page: Page) => page.getByRole("button", { name: "Help" });
 
-/** Every story that opens an overlay near an edge of the viewport. */
 const CASES: Case[] = [
     {
         id: "combobox/right-edge",
@@ -75,9 +72,8 @@ const CASES: Case[] = [
 const WIDTHS = [1280, 390];
 
 /**
- * The cases that fail today, by `<browser> <story> <width>`, and what's
- * wrong: the baseline from 2026-11-30, for the overlay fixes to clear. A
- * case that stops failing must leave it.
+ * The failing cases by `<browser> <story> <width>`, and why. A case that
+ * stops failing must leave it.
  */
 const OVERLAY_FAILS: Record<string, string> = {};
 
@@ -104,7 +100,7 @@ for (const { id, trigger, panel, key } of CASES) {
             if (key) await page.keyboard.press("ArrowDown");
             const box = panel(page);
             await expect(box).toBeVisible();
-            // A sheet slides in, and its box is only where it ends up once that's done.
+            // A sheet slides in, so its box is final only once that's done.
             await box.evaluate((el) =>
                 Promise.all(el.getAnimations().map((each) => each.finished)),
             );
@@ -118,7 +114,6 @@ for (const { id, trigger, panel, key } of CASES) {
             } = rect as NonNullable<typeof rect>;
             const after = await size();
 
-            // 1px of rounding is allowed.
             expect(
                 Math.abs(after.scrollWidth - before.scrollWidth),
             ).toBeLessThanOrEqual(1);

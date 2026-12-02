@@ -1,27 +1,20 @@
 /**
- * The controls of a story, as plain data: what the bench lets a reader set,
- * and the query string that carries the values to the play page.
- *
- * Pure and browser-safe: the play page and the bench both import it, so it
- * only imports types from story.ts.
+ * A story's controls as plain data, and the query string that carries their
+ * values. Browser-safe: it imports only types from story.ts.
  */
 
 import { isIconName } from "../../packages/ui/src/icons.ts";
 import { TONES } from "../../packages/ui/src/lib/tone.ts";
 import type { Story } from "./story.ts";
 
-/**
- * How the inspector draws a choice: tone swatches, tiles that preview the
- * component with each value, or tiles of boxes that grow with the value.
- */
+/** How the inspector draws a choice: swatches, previews or sized tiles. */
 export type ChoiceWidget = (typeof WIDGETS)[number];
 
 const WIDGETS = ["swatches", "preview", "sizes"] as const;
 
 /**
- * How a prop is controlled: a list of strings to choose from (with a widget
- * to draw it, if the default doesn't fit), or one of the other kinds by
- * name. `slot` and `icon` stand for the story's own content.
+ * A prop's control: a list of strings to choose from (with a widget, if the
+ * default doesn't fit), or a named kind. `slot` and `icon` are content.
  */
 export type ControlDecl =
     | readonly string[]
@@ -49,7 +42,7 @@ export const MAX_TEXT = 200;
 
 const ICON_PREFIX = "lucide:";
 
-/** Whether `name` is empty (no icon) or a built-in icon, as `lucide:<name>`. */
+/** Whether `name` is empty or a built-in icon, as `lucide:<name>`. */
 const isIcon = (name: string) =>
     name === "" ||
     (name.startsWith(ICON_PREFIX) &&
@@ -63,14 +56,11 @@ type Controlled = Pick<
     "name" | "props" | "icon" | "slot" | "controls" | "port"
 >;
 
-/**
- * A story's controls as a list in declared order, each with its default.
- * Throws for one the story doesn't fit.
- */
+/** A story's controls in declared order. Throws if one doesn't fit it. */
 export const normaliseControls = (story: Controlled): Control[] => {
     const entries = Object.entries(story.controls ?? {});
 
-    // The live page draws the icon with the Svelte icon, which has fewer than Astro's.
+    // The live page's Svelte icon set is smaller than Astro's.
     if (entries.length > 0 && !isIcon(story.icon ?? ""))
         throw new Error(`"${story.name}": ${story.icon} isn't a built-in icon`);
 
@@ -150,10 +140,7 @@ export const normaliseControls = (story: Controlled): Control[] => {
     });
 };
 
-/**
- * The props a story's port is rendered with: the story's own, then the
- * controls' values. `slot` and `icon` are content, so they aren't props.
- */
+/** The props a story's port gets: its own, then the control values. */
 export const portProps = (
     props: Record<string, unknown>,
     controls: Control[],
@@ -186,10 +173,7 @@ const parseOne = (control: Control, raw: string | null): string | boolean => {
     }
 };
 
-/**
- * The value of every control, read from a query string. A key that's
- * missing or has a bad value gets the control's default.
- */
+/** Every control's value from a query, defaulted when missing or bad. */
 export const parseControls = (
     controls: Control[],
     search: string,
@@ -204,10 +188,7 @@ export const parseControls = (
     );
 };
 
-/**
- * A query string (no leading `?`) with the values that differ from their
- * defaults, in control order. Empty when all are defaults.
- */
+/** A query string (no `?`) with the values that differ from their defaults. */
 export const controlQuery = (
     controls: Control[],
     values: ControlValues,

@@ -3,31 +3,19 @@
 /**
  * Usage: cli.ts <URL or list file>... --out <dir> [options]
  *
- * Downloads short videos for <Shorts>, in the order given: each one's
- * video, cut to 9:16 as H.264 with AAC sound, at no more than 30 frames
- * a second; its thumbnail, cut to match, for the poster; its title,
- * channel and likes; and the channel's avatar.
- * yt-dlp fetches and ffmpeg converts, so both need to be installed.
+ * Downloads Shorts videos in order, as 9:16 H.264 with AAC, each with a
+ * poster, title, channel details and avatar. Needs yt-dlp and ffmpeg.
+ * A list file has one URL per line; `#` lines are comments. Videos already
+ * in <dir> are skipped, so a list can be re-run.
  *
- * A list file has one URL per line; blank lines and lines starting with #
- * are skipped. Videos already in <dir> are not downloaded again, so a list
- * can grow over time and be re-run.
+ *   --height <n>        frame height in pixels, even (default 1024)
+ *   --fit <mode>        cover (crop, default) or contain (letterbox)
+ *   --crf <n>           picture quality, lower is better (default 30)
+ *   --max-duration <s>  skip longer videos (default 180)
+ *   --retries <n>       retries when a fetch fails (default 3)
  *
- *   --height <n>         frame height in pixels, even; the width is 9/16
- *                        of it (default 1024, for a
- *                        feed about 350 wide)
- *   --fit <mode>         cover: fill the frame, cropping a picture of
- *                        another shape; contain: the whole picture, on
- *                        black (default cover)
- *   --crf <n>            picture quality, lower is better (default 30)
- *   --max-duration <s>   skip anything longer (default 180, as YouTube)
- *   --retries <n>        times to try again when fetching a video fails,
- *                        as it does now and then (default 3)
- *
- * Writes, per video, <dir>/<id>.mp4 and <id>.jpg; each channel's avatar
- * as <dir>/avatars/<channel id>.jpg; and <dir>/manifest.json, which lists
- * the videos in order with their details, and is what the site reads.
- * Files of videos no longer listed are left alone.
+ * Writes <id>.mp4 and <id>.jpg, avatars/<channel id>.jpg and manifest.json,
+ * which the site reads.
  */
 
 import {
@@ -90,7 +78,6 @@ const ffmpeg = (
         output,
     ]);
 
-/** A still image as a JPEG. */
 const still = (input: string, output: string, w: number, h: number) =>
     ffmpeg(input, output, w, h, ["-frames:v", "1", "-q:v", "3"]);
 
@@ -119,17 +106,13 @@ interface Entry {
     id: string;
     url: string;
     title: string;
-    /** Like an @handle, without the @. */
     channel: string;
     /** The channel's id, naming its file in avatars/. */
     avatar?: string;
     likes: number;
 }
 
-/**
- * The channel's avatar, once per channel. YouTube lists it among the
- * channel page's thumbnails; elsewhere, the squarest one stands in.
- */
+/** The channel's avatar: its page's, else the squarest thumbnail. */
 const fetchAvatar = async (info: Info) => {
     if (!info.channel_id || !info.channel_url) return undefined;
     const path = `${out}/avatars/${info.channel_id}.jpg`;
@@ -174,8 +157,7 @@ const fetchVideo = async (json: string, base: string) => {
                 `${dir}/info.json`,
                 "--format",
                 "bv*+ba/b",
-                // The smallest stream that is still as wide as the frame
-                // (res is the shorter side), and the lightest sound.
+                // Smallest stream still as wide as the frame; lightest sound.
                 "--format-sort",
                 `res:${width},+abr`,
                 "--write-thumbnail",
@@ -240,9 +222,8 @@ const fetchVideo = async (json: string, base: string) => {
 };
 
 /**
- * Downloads one video, unless it already is, and describes it. Each try
- * asks the site again: the links in an old answer expire, and a 403 on one
- * does not go away by trying it again.
+ * Downloads one video unless it's already there, and describes it. Each try
+ * asks the site again, since the links in an old answer expire.
  */
 const download = async (url: string): Promise<Entry | undefined> => {
     let info: Info | undefined;

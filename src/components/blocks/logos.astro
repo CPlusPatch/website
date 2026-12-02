@@ -9,10 +9,7 @@ interface Item {
     name: string;
 }
 
-/**
- * Logo marquee. Items are distributed round-robin across rows,
- * odd rows scroll in the opposite direction.
- */
+/** Logo marquee. Items go round-robin across rows, odd rows scroll back. */
 interface Props {
     items: Item[];
     rows?: number;
@@ -29,7 +26,6 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
 
 <div class="logos stack">
     <div class="logos__controls">
-        {/* One control for every lane */}
         <PauseButton target=".logos" />
     </div>
     <div class="logo-marquee stack">
@@ -74,7 +70,6 @@ const lanes = Array.from({ length: rowCount }, (_, r) =>
         min-width: 0;
         overflow: hidden;
         contain: inline-size;
-        /* Fade out the edges */
         mask-image: linear-gradient(
             to right,
             transparent,

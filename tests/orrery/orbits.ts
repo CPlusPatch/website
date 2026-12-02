@@ -6,7 +6,7 @@ import { expect, type Page } from "@playwright/test";
  */
 export const openOrbits = async (page: Page) => {
     await page.goto("/orbits/");
-    // The app gives up waiting for its assets after 8 s, and WebGL runs in software here
+    // The app gives up on assets after 8 s, and WebGL is slow here.
     await expect(page.locator(".orrery__loading")).toHaveCount(0, {
         timeout: 20_000,
     });
@@ -14,7 +14,7 @@ export const openOrbits = async (page: Page) => {
     await expect(page.locator(".orrery__panel[inert]")).toHaveCount(0);
 };
 
-/** Selects a body with the search, the way a person would: `/`, a name, Enter. */
+/** Selects a body through the search, as a person would. */
 export const selectBody = async (page: Page, name: string) => {
     await page.keyboard.press("/");
     await page.getByRole("combobox", { name: "Find a body" }).fill(name);

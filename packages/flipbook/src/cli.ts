@@ -1,28 +1,11 @@
 #!/usr/bin/env -S deno run --allow-read --allow-write --allow-run
 /// <reference types="deno" />
 /**
- * Usage: cli.ts <video file or URL> --out <dir> [options]
- *
- * Shrinks a video for the terminal's players: a picture only a few dozen
- * pixels across, in full colour, with its soundtrack inside as mono Opus.
- * The browser decodes and streams it, so it suits anything up to a whole
- * film. A URL is downloaded with yt-dlp first; ffmpeg does the rest, so both
- * need to be installed.
- *
- *   --columns <n>         width in pixels, even (default 40)
- *   --rows <n>            height in pixels, even (default 30)
- *   --fps <n>             frames per second (default: the video's own)
- *   --fit <mode>          contain: the whole picture, centred on black;
- *                         cover: fill the frame, cropping the picture
- *                         (default contain)
- *   --crf <n>             picture quality, lower is better (default 35)
- *   --audio-bitrate <n>   in kbps (default 16: clear speech, lo-fi music)
- *   --no-audio            skip the soundtrack
- *
- * Writes <dir>/video.webm.
+ * Shrinks a video to a few dozen pixels across, with a mono Opus soundtrack.
+ * A URL is downloaded with yt-dlp first. yt-dlp and ffmpeg must be installed.
  */
 
-// A module, for top-level await, though it exports nothing.
+// Makes this a module, for top-level await.
 export {};
 
 const usage = "Usage: cli.ts <video file or URL> --out <dir> [options]";
@@ -71,12 +54,10 @@ const run = async (command: string, commandArgs: string[]) => {
     }
 };
 
-/** A local copy of the video, and a way to clean up after it. */
 const fetchVideo = async (): Promise<[path: string, done: () => void]> => {
     if (!/^https?:\/\//.test(source)) return [source, () => {}];
     const dir = await Deno.makeTempDir();
     console.log(`Downloading ${source}`);
-    // Small, with sound: it is about to become a few dozen pixels wide.
     await run("yt-dlp", [
         "--quiet",
         "--no-warnings",

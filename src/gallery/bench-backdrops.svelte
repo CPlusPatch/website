@@ -4,8 +4,8 @@ import OptionList from "@cpluspatch/ui/ui/option-list/option-list.svelte";
 import type { Backdrop } from "./bench.ts";
 
 /**
- * What the stories stand on, as radio rows with a swatch of each, for a
- * panel. The bench keeps the pick and applies it in the frame.
+ * The backdrop picker: radio rows, each with a swatch. The bench applies
+ * the pick in the frame.
  */
 type Props = {
     stage: Backdrop;
@@ -43,7 +43,6 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
 </OptionList>
 
 <style>
-/* Each backdrop as a small square of what the stories stand on. */
 .bench-backdrops__swatch {
     display: block;
     box-sizing: border-box;
@@ -66,7 +65,7 @@ const BACKDROPS: { value: Backdrop; label: string }[] = [
     background-size: 6px 6px;
 }
 
-/* A square of the page on it, as --color-bg and --color-surface are too close to tell apart alone. */
+/* A page square: --color-bg and --color-surface are too close alone. */
 .bench-backdrops__swatch--surface {
     background:
         linear-gradient(var(--color-bg), var(--color-bg)) center / 0.5rem 0.5rem

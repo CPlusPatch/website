@@ -1,9 +1,9 @@
-/**
- * The desktop page's own content (src/pages/desktop.astro). The rest comes
- * from data/home.ts, which it shares with the front page.
- */
+/** The desktop page's content. The rest is shared with data/home.ts. */
 
-/** A project's viewer window id, from its title: "Versia Protocol" is `p-versia-protocol`. */
+/**
+ * A project's viewer window id, from its title: "Versia Protocol" is
+ * `p-versia-protocol`.
+ */
 export const projectId = (title: string): string =>
     `p-${title
         .toLowerCase()
@@ -11,9 +11,8 @@ export const projectId = (title: string): string =>
         .replace(/^-|-$/g, "")}`;
 
 /**
- * The top-level apps, in the page's order. The launcher and the desk icons
- * list them. The windows in src/pages/desktop.astro keep their own title and
- * icon: tests/gallery/desktop.spec.ts checks the two agree.
+ * The top-level apps, in order. The windows in src/pages/desktop.astro
+ * repeat their title and icon; tests/gallery/desktop.spec.ts checks them.
  */
 export const apps = [
     { id: "w-readme", title: "README", icon: "lucide:file-text" },

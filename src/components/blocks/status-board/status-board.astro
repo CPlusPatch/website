@@ -12,18 +12,11 @@ import {
 import StatusProbe from "./status-probe.astro";
 
 /**
- * A status board: a headline beside counts of hosts, endpoints and firing
- * alerts, over a grid of each host's probes (see <StatusProbe>). Only what
- * isn't up says so in words.
- * Anything in the default slot is noted in the footer, like the source.
+ * A status board: a headline, counts and each host's probes (see
+ * <StatusProbe>). The default slot goes in the footer, like the source.
  *
- * With JS, it loads the status feed at `src`, then again every `interval`
- * milliseconds while in view, with a button beside the key to pause it. If
- * the feed can't be loaded or is out of date, it says so. Without JS, or
- * until the feed loads, it shows `feed`, or the probes with no results.
- *
- * With `fill`, it grows to the height it's given, as on a page of its own,
- * with taller timelines.
+ * With JS, it reloads the feed at `src` every `interval` ms while in view, and
+ * keeps its last results if the feed fails. Without JS it shows `feed`.
  */
 interface Props extends HTMLAttributes<"figure"> {
     hosts: ProbeHost[];
@@ -106,7 +99,7 @@ const overview = [
             >
                 <h3 class="status-board__host-name text-meta">
                     <span class="status-board__host-label">{name}</span>
-                    {/* Shown only while the host is down. */}
+
                     <span class="status-board__host-down">down</span>
                     {about && <span class="status-board__about">{about}</span>}
                 </h3>
@@ -143,9 +136,8 @@ for (const root of document.querySelectorAll<HTMLElement>(
 <style>
 .status-board {
     /*
-     * Up beats muted, so a failure stands out from a wall of them. Down is
-     * full height, up shorter and no data shortest, so they read without
-     * colour too.
+     * Up beats are muted so a failure stands out. Down is full height, up
+     * shorter, and no data shortest, so they read without colour too.
      */
     --beat-up: color-mix(
         in oklab,
@@ -171,10 +163,7 @@ for (const root of document.querySelectorAll<HTMLElement>(
     /* Laid out from the board's width, not the page's. */
     container-type: inline-size;
 
-    /*
-     * A beat, in the cells' timelines. Global, as the cells are their own
-     * component and the script moves beats.
-     */
+    /* Global: the script moves beats in cells, which are their own component. */
     :global(.status-board__beat) {
         align-self: end;
         height: 40%;
@@ -296,10 +285,7 @@ for (const root of document.querySelectorAll<HTMLElement>(
         display: inline;
     }
 
-    /*
-     * The probes as cells, as many to a line as fit, in the same columns for
-     * every host.
-     */
+    /* Probes as cells, in the same columns for every host. */
     .status-board__probes {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
@@ -323,9 +309,8 @@ for (const root of document.querySelectorAll<HTMLElement>(
     }
 
     /*
-     * At the height it's given, as on a page of its own: taller timelines and
-     * a larger headline, to be read from further away, and the footer at the
-     * end.
+     * At the given height: taller timelines and a larger headline, for reading
+     * from further away.
      */
     &.status-board--fill {
         --beat-height: 1.5rem;

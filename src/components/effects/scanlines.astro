@@ -8,10 +8,7 @@
         inset: 0;
         z-index: var(--z-scanlines);
         pointer-events: none;
-        /*
-         * One 3px line tiled down the page, not a repeating-linear-gradient,
-         * which WebKit repaints on every scrolled frame.
-         */
+        /* A tiled 3px line: WebKit repaints a repeating gradient per frame. */
         background:
             linear-gradient(
                 to bottom,

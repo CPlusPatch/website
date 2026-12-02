@@ -12,11 +12,8 @@ import BenchTiles from "./bench-tiles.svelte";
 import { type Control, MAX_TEXT } from "./controls.ts";
 
 /**
- * One control of a story's: its prop's name and value on a line, and the
- * widget for its kind below. A choice is a segmented control (or a select
- * when the values don't fit the column), or what its `widget` says; a
- * boolean is a toggle, text an input and an icon a combobox. `onchange` is
- * called with the new value. Text commits on Enter or blur, since each
+ * One control: its prop's name and value, then the widget for its kind.
+ * `onchange` gets the new value. Text commits on Enter or blur, since each
  * change is a history entry.
  */
 type Props = {

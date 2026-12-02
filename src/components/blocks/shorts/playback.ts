@@ -3,9 +3,8 @@ import { reducedMotion } from "@cpluspatch/ui/lib/motion.ts";
 import type { Feed } from "./feed.ts";
 
 /**
- * Plays a <Shorts> feed. The current short plays while the feed is on
- * screen and the tab is in view, unless it was paused by hand; the others
- * are paused and rewound, so each starts from the top, as on YouTube.
+ * Plays a <Shorts> feed. The current short plays while the feed is on screen
+ * and the tab is visible, unless paused by hand. The rest are rewound.
  */
 export const bindPlayback = (root: HTMLElement, feed: Feed) => {
     const shorts = [...root.querySelectorAll<HTMLElement>("[data-short]")];
@@ -46,8 +45,8 @@ export const bindPlayback = (root: HTMLElement, feed: Feed) => {
     };
 
     /**
-     * Starts loading a short and its poster, which wait until then (see
-     * short.astro). Once is enough: the browser keeps what it has.
+     * Starts loading a short and its poster, which wait for this (see
+     * short.astro). Once is enough.
      */
     const prepare = (video: HTMLVideoElement | undefined) => {
         if (!video || video.preload === "auto") return;
@@ -56,9 +55,8 @@ export const bindPlayback = (root: HTMLElement, feed: Feed) => {
     };
 
     /**
-     * Plays the current short if it should be, and pauses all the rest.
-     * While the feed is on screen, the current one loads, and the next too,
-     * so a swipe to it does not wait.
+     * Plays the current short if it should be, and pauses the rest. While the
+     * feed is on screen, the next short loads too, so a swipe is instant.
      */
     const sync = () => {
         if (onScreen) {
@@ -104,7 +102,7 @@ export const bindPlayback = (root: HTMLElement, feed: Feed) => {
         ) as HTMLInputElement;
 
         video.controls = false;
-        // Clicks land on the overlay, so the picture is not a tab stop of its own.
+        // Clicks hit the overlay, so the picture isn't a tab stop.
         video.tabIndex = -1;
         video.addEventListener("click", toggle);
         playButton.addEventListener("click", toggle);

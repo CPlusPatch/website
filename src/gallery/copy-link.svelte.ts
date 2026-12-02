@@ -2,13 +2,10 @@ export const COPIED = "Copied";
 export const COPY_FAILED = "Couldn't copy. Copy the address bar instead.";
 
 const COPIED_MS = 1500;
-// A failure tells the reader what to do instead, so it stays long enough to read.
+// A failure's advice stays long enough to read.
 const FAILED_MS = 5000;
 
-/**
- * Copies the page's address and says what happened, for a live region. The
- * status clears itself. Call `destroy` when the component goes.
- */
+/** Copies the page's address and announces the result. `destroy` stops it. */
 export class CopyLink {
     status = $state("");
     failed = $state(false);

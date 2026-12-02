@@ -9,20 +9,13 @@ import BenchControls from "./bench-controls.svelte";
 import BenchTags from "./bench-tags.svelte";
 import type { ControlValues } from "./controls.ts";
 
-/**
- * The inspector's Props tab: a story's controls, with a note on the props
- * the story sets that the controls don't reach. With no story picked it
- * says what the group has and where the controls are.
- */
+/** The inspector's Props tab: a story's controls and a note on the rest. */
 type Props = {
     group: BenchGroup;
-    /** The story on stage, if one is. */
     story?: BenchStory;
-    /** The story's control values. */
     values: ControlValues;
     /** Whether JS has run, which the controls need. */
     mounted: boolean;
-    /** The controls' values after a pick. */
     onchange: (values: ControlValues) => void;
 };
 
@@ -32,12 +25,12 @@ const count = $derived(
     `${group.stories.length} ${group.stories.length === 1 ? "story" : "stories"}`,
 );
 const fixed = $derived(story ? fixedProps(story) : []);
-// "a", "a and b", "a, b and c": en-GB has no Oxford comma.
+// en-GB has no Oxford comma: "a, b and c".
 const LIST = new Intl.ListFormat("en-GB", {
     style: "long",
     type: "conjunction",
 });
-// The full stop is a part too, since whitespace in the template would put a space before it.
+// The full stop is a part, as template whitespace would space it.
 const parts = $derived([
     ...LIST.formatToParts(fixed),
     { type: "literal", value: "." },

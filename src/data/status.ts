@@ -1,6 +1,4 @@
-/**
- * The status board's content, on the front page and the status page.
- */
+/** The status board's content, for the front page and status page. */
 import type { ComponentProps } from "astro/types";
 import type StatusBoard from "../components/blocks/status-board/status-board.astro";
 

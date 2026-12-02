@@ -3,10 +3,7 @@ import SidebarGroup from "@cpluspatch/ui/sections/sidebar/sidebar-group.astro";
 import SidebarLink from "@cpluspatch/ui/sections/sidebar/sidebar-link.astro";
 import { categories, storyCount } from "./components.ts";
 
-/**
- * A link to each component's page, by category, with its story count, for
- * the bench's Components menu.
- */
+/** Links to each component's page, by category, with its story count. */
 type Props = {
     /** The component whose page this is. */
     current?: string;

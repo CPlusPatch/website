@@ -5,10 +5,7 @@ import TabPanel from "@cpluspatch/ui/ui/tabs/tab-panel.astro";
 import { BODY, type Story, type StoryGroup, story } from "../story.ts";
 import Stack from "../story-stack.astro";
 
-/**
- * The box a sheet sits in. `contain: layout` makes it the containing block of
- * the fixed sheet, and --bottom-sheet-viewport sizes the snaps against it.
- */
+/** The box a sheet sits in. `contain: layout` makes it the sheet's container. */
 const BOX =
     "position: relative; contain: layout; overflow: hidden; height: 30rem; border: var(--border-width) dashed var(--color-border); --bottom-sheet-viewport: 100%;";
 

@@ -1,7 +1,4 @@
-/**
- * Matter.js internals that exist at runtime but that @types/matter-js leaves
- * out, typed in one place instead of with scattered @ts-expect-errors.
- */
+/** Matter.js internals that @types/matter-js leaves out, typed in one place. */
 
 import Matter from "matter-js";
 
@@ -11,10 +8,7 @@ interface MouseHandlers {
     mouseup(event: MouseEvent): void;
 }
 
-/**
- * The mouse listens on the container, which never gets pointer events (it
- * has pointer-events: none), so the gun feeds it the ones it wants it to see.
- */
+/** The container has pointer-events: none, so the gun feeds it events. */
 export const mouseHandlers = (mouse: Matter.Mouse): MouseHandlers =>
     mouse as unknown as MouseHandlers;
 

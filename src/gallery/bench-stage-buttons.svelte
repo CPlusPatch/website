@@ -5,15 +5,10 @@ import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import type { Backdrop } from "./bench.ts";
 import BenchBackdrops from "./bench-backdrops.svelte";
 
-/**
- * The stage's own settings as icon buttons: what the stories stand on (a
- * menu), outlines on every box in them (a toggle) and the page opened alone
- * (a link). The bench keeps the settings and applies them in the frame.
- */
+/** The stage's settings as icon buttons. The bench keeps and applies them. */
 type Props = {
     stage: Backdrop;
     outline: boolean;
-    /** The pick's page with the look, for Open alone. */
     href: string;
     onstage: (stage: Backdrop) => void;
     onoutline: (outline: boolean) => void;
@@ -66,7 +61,6 @@ const { stage, outline, href, onstage, onoutline, name }: Props = $props();
     --bar-gap: var(--space-xs);
 }
 
-/* A narrow menu, with the rows nearly to its edge. */
 .bench-stage-buttons :global(.dropdown__panel) {
     width: 10rem;
     padding: var(--space-xs);

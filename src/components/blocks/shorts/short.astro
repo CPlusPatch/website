@@ -9,28 +9,8 @@ import { formatLikes, likesLabel } from "./actions.ts";
 import ShortButton from "./short-button.astro";
 
 /**
- * Short shape:
- *
- *   ┌─────────────────┐
- *   │ ▶ 🔊            │   controls: play, mute
- *   │                 │
- *   │      video      │
- *   │              ♥  │   rail: like, dislike, share and
- *   │              👎 │         the channel's avatar again
- *   │ ◉ @channel [+] ◉│   info: avatar, channel, subscribe
- *   │ Title           │         and title, over a scrim
- *   ├━━━━━━━━─────────┤   seek
- *   └─────────────────┘
- *
- * One video in a <Shorts> feed, filling it edge to edge. The overlay is
- * drawn over the picture in every theme, so it takes the dark scheme.
- *
- * Nothing of the video loads, not even its poster, until the feed's script
- * asks for it as it comes up, so a long feed costs nothing up front.
- *
- * Without JS it is the browser's own player, with the title over the top
- * where it clears the native controls, loading once pressed; the rest
- * needs the script and stays hidden until it runs.
+ * One video in a <Shorts> feed, filling it edge to edge. Nothing loads until
+ * the feed's script asks, and without JS it's the browser's own player.
  */
 interface Props extends HTMLAttributes<"article"> {
     src: string;
@@ -120,7 +100,7 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
             aria-label="Share"
             data-short-share
         />
-        {/* The sound's tile, which is the channel's own: a repeat, so hidden. */}
+        {/* The channel's own sound tile is a repeat, so it's hidden. */}
         <Avatar
             class="short__sound"
             src={avatar}
@@ -167,8 +147,8 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
 .short {
     display: grid;
     /*
-     * One cell, the frame's size: auto tracks would grow to a wide channel
-     * row, and the video would keep its shape, past the frame both ways.
+     * One cell the frame's size: auto tracks grow to a wide channel row, and
+     * the video keeps its shape past the frame.
      */
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     flex: none;
@@ -184,9 +164,8 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
     scroll-snap-stop: always;
 
     /*
-     * All on one layer, so the overlay paints over the picture by coming
-     * after it: a video with native controls paints over siblings without
-     * a layer of their own.
+     * One layer: a video with native controls paints over siblings without
+     * a layer of its own, so the overlay comes after it.
      */
     > * {
         grid-area: 1 / 1;
@@ -205,9 +184,8 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
     }
 
     /*
-     * Fades out to nothing on its own once data-flash is set, and the
-     * script restarts it by re-setting it. Under reduced motion it never
-     * shows; the toggle's own icon still says which state it is in.
+     * Fades out by itself once data-flash is set. The script restarts it by
+     * re-setting the attribute. Under reduced motion it never shows.
      */
     .short__flash {
         place-self: center;
@@ -334,9 +312,8 @@ const posterImage = poster && (await getImage({ src: poster, width: 540 }));
     }
 
     /*
-     * Along the bottom edge, thin until hovered or focused, when it thickens
-     * and the thumb shows, so it is easier to grab. The track is the
-     * Slider's own, with a light rest for the picture under it.
+     * Along the bottom edge: thin until hovered or focused, then thick, so it's
+     * easier to grab. The track is the Slider's, over a light rest.
      */
     .short__seek {
         --thumb: 0.75rem;

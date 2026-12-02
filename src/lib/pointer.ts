@@ -1,14 +1,10 @@
 /**
- * Shared pointer tracking for the fx layers. Importing it is enough: it
- * writes the mouse's client position, in px and unitless, as --pointer-x and
- * --pointer-y on every [data-pointer] element, at most once per frame.
+ * Writes the mouse position to --pointer-x and --pointer-y on each
+ * [data-pointer] element, once per frame. Mouse only.
  *
- * Written on the subscribers rather than on :root, because an inherited
- * custom property changed on :root restyles the whole page on every move.
+ * Not on :root, which would restyle the whole page on every move.
  *
- * Mouse only: touch and pen have no hover position to follow. Leaving the
- * window parks the position far off-screen, as does the CSS starting value
- * each subscriber should declare (`--pointer-x: -9999` and the same for y).
+ * @module
  */
 
 const OFFSCREEN = -9999;

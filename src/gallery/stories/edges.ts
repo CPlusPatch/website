@@ -1,8 +1,4 @@
-/**
- * The style of a box as tall and wide as the viewport (less the page's
- * padding) with its one child at an edge or corner of it: for an overlay
- * that must flip or clamp to stay on screen.
- */
+/** A viewport-sized box with its child at an edge or corner, for overlays. */
 export const atEdge = (
     block: "start" | "center" | "end",
     inline: "start" | "end",

@@ -13,7 +13,7 @@ const FORBIDDEN: Record<string, string[]> = {
     orrery: [],
 };
 
-/** Packages whose test files may import catalog, for the built-in scenarios as fixtures. */
+/** Packages whose tests may import catalog, for the built-ins as fixtures. */
 const CATALOG_IN_TESTS = new Set(["sim", "render"]);
 
 const IMPORT = /\b(?:from|import|new URL)\s*\(?\s*["']([^"']+)["']/g;
@@ -21,7 +21,6 @@ const IMPORT = /\b(?:from|import|new URL)\s*\(?\s*["']([^"']+)["']/g;
 // Comments can quote an import, like `from "three"` in prose.
 const COMMENT = /\/\*[\s\S]*?\*\/|\/\/.*$/gm;
 
-/** The package or library a specifier points at, or `null` for anything else. */
 const targetOf = (path: string, specifier: string): string | null => {
     if (specifier.startsWith(".")) {
         const resolved = new URL(specifier, `file:///${path}`).pathname;
@@ -37,7 +36,6 @@ const targetOf = (path: string, specifier: string): string | null => {
     );
 };
 
-/** One line for each import that breaks the package rules. */
 export const violations = (files: SourceFile[]): string[] => {
     const found: string[] = [];
 
@@ -187,10 +185,10 @@ Deno.test("a .svelte file outside orrery is reported", () => {
     );
 });
 
-/** The comparisons that single out a body by its preset, model or id. Code should read its data instead. */
+/** Comparisons that single out a body by preset, model or id. */
 const SPECIAL_CASE = /\bpreset ===|\bmodel ===|\.id === "/;
 
-/** One `path:line` for each special case of a preset, model or id in `files`' code. */
+/** One `path:line` for each special case in `files`' code. */
 export const specialCases = (files: SourceFile[]): string[] => {
     const found: string[] = [];
 

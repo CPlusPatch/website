@@ -7,24 +7,18 @@ import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
 import type { CompareMode } from "./compare.ts";
 import { LOOK_OPTIONS, type Look } from "./look.ts";
 
-/**
- * The inspector's look settings: the theme, mode, style, spacing, radius and
- * font size of the stage and the compare panes. Each is a row of the
- * toolkit's control-row, and the bench applies the look in the frames only.
- * The mode is Compare's while it shows light and dark.
- */
+/** The inspector's look settings, applied in the frames only. */
 type Props = {
     look: Look;
     compare: CompareMode;
-    /** The look after a change, or a reset. */
     onchange: (look: Look) => void;
-    /** Prefix of the radio names and the note id. Unique among the looks in a page. */
+    /** Prefix of the radio names and the note id. Unique in a page. */
     name?: string;
 };
 
 const { look, compare, onchange, name = "bench-look" }: Props = $props();
 
-// Each style's display font, as its stylesheet sets it (styles/looks/).
+// Each style's display font, as in styles/looks/.
 const STYLE_FONTS: Record<string, string> = {
     poster: "var(--font-big-shoulders, var(--font-base))",
     soft: "var(--font-nunito, system-ui, sans-serif)",
@@ -32,7 +26,6 @@ const STYLE_FONTS: Record<string, string> = {
     mono: "var(--font-mono)",
 };
 
-// The glyphs' values, in the order they read: closer to wider, small to large.
 const SPACING_GAPS: Record<string, number> = {
     compact: 2.5,
     default: 4,
@@ -43,7 +36,7 @@ const FONT_SIZES: Record<string, string> = {
     default: "var(--font-size-lg)",
     large: "var(--font-size-2xl)",
 };
-// Corner radii in the glyph's 16px box. The default's is dashed, as it's the style's own.
+// Corner radii in the glyph's 16px box. The default's is dashed.
 const CORNERS: Record<string, number> = {
     default: 5,
     square: 0,
@@ -77,7 +70,6 @@ const schemes = $derived(compare === "schemes");
 const pick = (key: keyof Look) => (event: Event) =>
     onchange({ ...look, [key]: (event.target as HTMLInputElement).value });
 
-// A corner of the box, from its bottom edge round to its right edge.
 const corner = (radius: number) =>
     radius === 0
         ? "M2 14V2H14"
@@ -230,7 +222,7 @@ const corner = (radius: number) =>
 <style>
 .bench-look {
     min-width: 0;
-    /* Keeps the tile pickers from stretching when the inspector is full width. */
+    /* Stops the tile pickers stretching in a full-width inspector. */
     max-inline-size: 24rem;
 }
 
@@ -238,7 +230,6 @@ const corner = (radius: number) =>
     margin: 0;
 }
 
-/* Side by side, or one under the other where the column is too narrow. */
 .bench-look__pair {
     display: flex;
     flex-wrap: wrap;

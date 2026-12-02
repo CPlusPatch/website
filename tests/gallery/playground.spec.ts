@@ -4,18 +4,15 @@ import { expect, test } from "./fixtures.ts";
 import { type Story, stories } from "./stories.ts";
 
 /**
- * Every controlled story's live page, stepped through its controls the way
- * the bench does: one load, then a `gallery-play` message per step. Each
- * choice and boolean combination is checked, with the other controls at
- * their defaults, then each text control at its longest. A step must pass
- * axe and leave the page loaded, and the page must stay free of errors.
+ * Every controlled story's live page, stepped through its controls as the
+ * bench does: one load, then a `gallery-play` message per step. Each step
+ * must pass axe and leave the page loaded and free of errors.
  */
 type Control = NonNullable<Story["controls"]>[number];
 type Values = Record<string, string | boolean>;
 
 const WORDS = "Lorem ipsum dolor sit amet ";
 
-/** Every choice and boolean combination, then each text control at MAX_TEXT. */
 const steps = (controls: Control[]): Values[] => {
     const defaults = Object.fromEntries(
         controls.map(({ key, value }) => [key, value]),
@@ -50,7 +47,6 @@ const steps = (controls: Control[]): Values[] => {
     return [...combinations, ...long];
 };
 
-/** What the bench sends: the values that aren't defaults, in control order. */
 const query = (controls: Control[], values: Values) => {
     const params = new URLSearchParams();
     for (const { key, value } of controls) {

@@ -1,19 +1,7 @@
-/*
- * The component matrix.
+/**
+ * Every component state worth looking at, for /gallery and the tests.
  *
- * stories/ is the single list of every component state worth looking at.
- * /gallery renders it, and lists it at /gallery/manifest.json for anything
- * else that needs the matrix (visual or a11y tests, say).
- *
- * This is simplistic on purpose to avoid the complexity of a full storybook.
- * It does not attempt to express every possible prop combination, only the
- * ones that are likely to be useful to a developer.
- *
- * Composites nest through `children` (the default slot) and `slots` (named
- * slots), each holding more stories -- see the carousel.
- *
- * Groups are sorted into components (components.ts), each of which gets a
- * page at /gallery/<component>/.
+ * @module
  */
 
 import type { ComponentProps } from "astro/types";
@@ -23,14 +11,10 @@ import type {
 } from "svelte";
 import type { ChoiceWidget, ControlDecl } from "./controls.ts";
 
-/** Any `.astro` component. */
 // biome-ignore lint/suspicious/noExplicitAny: matches astro's own ComponentProps constraint
 type Component = (args: any) => any;
 
-/**
- * The ports that can render a story live (PORTS in ports.ts, which can't be
- * imported here: Deno's tests can't load its Svelte files, even for a type).
- */
+/** Live ports from PORTS. Not imported: Deno's tests can't load Svelte. */
 export type PortName =
     | "badge"
     | "bottom-sheet"
@@ -56,46 +40,30 @@ export type PortName =
     | "toggle";
 
 export interface Story {
-    /**
-     * Unique within its group, and URL-safe (STORY_NAME): it is the last
-     * part of the story's own page, and of its `data-story` hook.
-     */
+    /** Unique in its group and URL-safe (STORY_NAME). */
     name: string;
-    /**
-     * A sentence saying what the story shows, like "Large with icon". Set it
-     * when the one derived from the name (storyTitle) doesn't say it.
-     */
+    /** Overrides the title storyTitle derives from the name. */
     title?: string;
     component: Component;
     props: Record<string, unknown>;
-    /** Icon rendered before the slot content, for components that take one in a slot. */
+    /** Icon rendered before the slot content. */
     icon?: string;
     /** Slot content, as raw HTML. */
     slot?: string;
     /** Stories rendered in the default slot, after `slot`. */
     children?: Story[];
-    /** Stories rendered in named slots. */
     slots?: Record<string, Story[]>;
     /** What sets this story apart for tests (TAGS), on top of its group's. */
     tags?: Tag[];
-    /**
-     * What the bench lets a reader set, by prop (see ControlDecl). The
-     * story's own props, `icon` and `slot` are the defaults, and it's
-     * rendered live through its `port`.
-     */
+    /** Props the bench can set (see ControlDecl), rendered through `port`. */
     controls?: Record<string, ControlDecl>;
-    /** The Svelte component that renders the story live. Needed with `controls`. */
+    /** The Svelte component that renders the story live, with `controls`. */
     port?: PortName;
 }
 
 /**
- * What tests need to know about a story before they look at it:
- *
- * - `animated`: it keeps moving on its own, past a short CSS entrance,
- *   with nobody touching it, so freeze it (reduced motion) or wait before
- *   comparing pictures of it.
- * - `live`: what it shows comes from elsewhere at runtime and changes
- *   between loads, so don't compare it at all.
+ * Test hints. `animated` keeps moving after the entrance, so freeze it or wait
+ * before comparing pictures. `live` changes between loads, so don't compare it.
  */
 export const TAGS = ["animated", "live"] as const;
 
@@ -126,14 +94,11 @@ export interface StoryGroup {
     title: string;
     category: CategoryId;
     description?: string;
-    /**
-     * Minimum gallery cell width, in rem, or "full" for one full-width cell
-     * per row. Wider components need more. Defaults to 16.
-     */
+    /** Minimum cell width in rem, or "full" for one per row. Default 16. */
     min?: number | "full";
     /** Tags (TAGS) every one of its stories has. */
     tags?: Tag[];
-    /** The component's file from the repo root, where Astro can't say (a Svelte one). */
+    /** Repo-root path of a Svelte component, which Astro can't report. */
     source?: string;
     stories: Story[];
 }
@@ -151,7 +116,7 @@ type ControlFor<V> =
     | ([Extract<V, boolean>] extends [never] ? never : "boolean")
     | (string extends V ? "text" : never);
 
-/** The controls a story of a component may have: its props, `slot` and `icon`. */
+/** A component's story controls: its props, `slot` and `icon`. */
 type Controls<P> = {
     [K in Exclude<keyof P, "slot" | "icon">]?: ControlFor<NonNullable<P[K]>>;
 } & { slot?: "text"; icon?: "icon" };
@@ -161,7 +126,7 @@ type StoryContent<P> = Omit<
     "name" | "component" | "props" | "controls"
 > & { controls?: Controls<P> };
 
-// The generic Controls<P> can't be shown to fit Story's loose `controls`, so it's cast here.
+// Controls<P> doesn't fit Story's loose `controls`, so it's cast.
 const build = (
     name: string,
     component: Component,
@@ -181,9 +146,8 @@ const build = (
 });
 
 /**
- * Builds a story with its props checked against the component's own Props
- * type -- so a renamed or mistyped prop fails `astro check` rather than
- * silently rendering the default.
+ * Builds a story whose props are checked against the component's Props type,
+ * so a mistyped prop fails `astro check` instead of rendering the default.
  */
 export const story = <T extends Component>(
     name: string,
@@ -192,10 +156,7 @@ export const story = <T extends Component>(
     content: StoryContent<ComponentProps<T>> = {},
 ): Story => build(name, component, props, content);
 
-/**
- * story() for a Svelte component, which Astro renders on the server like
- * its own. It isn't hydrated, so callbacks in its props never run.
- */
+/** story() for a Svelte component. Not hydrated, so its callbacks never run. */
 // biome-ignore lint/suspicious/noExplicitAny: a component's props are contravariant, so only any fits them all
 export const svelteStory = <T extends SvelteComponent<any>>(
     name: string,
@@ -214,7 +175,7 @@ export const slug = (s: string) =>
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "");
 
-/** A story's title: its own, or its name as a sentence ("disabled-member" is "Disabled member"). */
+/** A title from the name: "disabled-member" is "Disabled member". */
 export const storyTitle = (story: Pick<Story, "name" | "title">): string => {
     if (story.title) return story.title;
     const words = story.name.replaceAll("-", " ");

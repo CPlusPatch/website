@@ -2,10 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 
-/**
- * The window manager on /desktop: plain sections without JS or on a phone,
- * stacked, draggable windows with it.
- */
+/** The window manager on /desktop: stacked without JS, draggable with it. */
 const APPS = [
     "w-readme",
     "w-terminal",
@@ -22,13 +19,12 @@ const APPS = [
     "w-toys",
 ];
 
-/** How much of a window must stay on the desk (`GRIP` in desktop/window-manager/window-layout.ts). */
+/** Same as `GRIP` in window-layout.ts. */
 const GRIP = 96;
 
-/** The margin kept at the desk's far edges (the desk bar's padding). */
 const MARGIN = 16;
 
-/** How far a cascade step is (`DEFAULT_CASCADE.step`). */
+/** Same as `DEFAULT_CASCADE.step`. */
 const STEP = 32;
 
 type Rect = { x: number; y: number; width: number; height: number };
@@ -47,10 +43,7 @@ const box = async (locator: Locator) => {
     return found;
 };
 
-/**
- * Whether `GRIP` px of a title bar stay visible with `over` on top of it, or
- * its top `step` px, the library's idea of a bar (`barShows` in desktop/window-manager/window-layout.ts).
- */
+/** Same as `barShows` in window-layout.ts. */
 const barShows = (bar: Rect, over: Rect) => {
     const overlaps =
         Math.min(bar.x + bar.width, over.x + over.width) >
@@ -71,7 +64,6 @@ const barShows = (bar: Rect, over: Rect) => {
 const zIndex = (locator: Locator) =>
     locator.evaluate((el) => Number(getComputedStyle(el).zIndex));
 
-/** Opens every window, one after another, the way a link to it does. */
 const openAll = async (page: Page) => {
     for (const id of APPS) {
         await page.evaluate((target) => {
@@ -85,10 +77,8 @@ const openAll = async (page: Page) => {
     }
 };
 
-/** The ids of the windows that are open. */
 const openIds = async (page: Page) => [...(await openBoxes(page)).keys()];
 
-/** The boxes of the windows that are open, by id. */
 const openBoxes = async (page: Page) => {
     const boxes = new Map<string, Awaited<ReturnType<typeof box>>>();
     for (const id of APPS) {
@@ -98,7 +88,6 @@ const openBoxes = async (page: Page) => {
     return boxes;
 };
 
-/** The window's title bar and top edge are on the desk, enough to be grabbed. */
 const reachable = async (page: Page, id: string) => {
     const desk = await box(page.locator(".desk"));
     const win = await box(page.locator(`#${id}`));
@@ -115,18 +104,14 @@ const reachable = async (page: Page, id: string) => {
     );
 };
 
-/** The taskbar's window buttons. */
 const buttons = (page: Page) => page.locator("#taskbar-windows button");
 
-/** The button of one window. */
 const buttonOf = (page: Page, id: string) =>
     page.locator(`#taskbar-windows button[data-window="${id}"]`);
 
-/** The titles on the taskbar's window buttons, in order. */
 const buttonTitles = (page: Page) =>
     page.locator("#taskbar-windows .taskbar__label").allTextContents();
 
-/** Follows a link to a window, as one on the page does. */
 const follow = (page: Page, id: string) =>
     page.evaluate((target) => {
         const link = document.createElement("a");
@@ -136,7 +121,6 @@ const follow = (page: Page, id: string) =>
         link.remove();
     }, id);
 
-/** The window's button is last in the list and current, and its title has focus. */
 const expectOpenedLast = async (page: Page, id: string) => {
     const titles = await buttons(page).evaluateAll((els) =>
         els.map((el) => (el as HTMLElement).dataset.window),
@@ -148,7 +132,6 @@ const expectOpenedLast = async (page: Page, id: string) => {
     await expect(page.locator(`#${id}-title`)).toBeFocused();
 };
 
-/** The `aria-current` window buttons' windows. */
 const currents = (page: Page) =>
     page
         .locator("#taskbar-windows button[aria-current]")
@@ -287,9 +270,8 @@ for (const [width, height] of [
     }) => {
         await open(page, width, height);
 
-        // README is on top, so only it can cover Terminal's bar. A narrowed
-        // desk (see the desk icons) may overlap the pair, with Terminal
-        // behind and higher by one step.
+        // A narrowed desk may overlap the pair, with Terminal behind and
+        // higher by one step.
         const bar = await box(page.locator("#w-terminal .window__bar"));
         const win = await box(page.locator("#w-readme"));
 
@@ -309,8 +291,6 @@ for (const [width, height] of [
     }) => {
         await open(page, width, height);
 
-        // README is on top, so only it can cover Terminal's title. Terminal's
-        // own rect may reach under README's title, which still shows.
         const terminal = await box(page.locator("#w-terminal-title"));
         const readme = await box(page.locator("#w-readme"));
         const covered =
@@ -365,7 +345,6 @@ test("no two open windows share a top-left corner after opening them all by link
     expect(new Set(corners).size).toBe(corners.length);
 });
 
-/** The size a window would open at, without the desk's room limiting it. */
 const naturalSize = (page: Page, id: string) =>
     page.evaluate((target) => {
         const el = document.getElementById(target);
@@ -418,10 +397,8 @@ test("opening each closed window in turn leaves no sliver between edges, and eac
             }
         }
 
-        // The pair open at load is narrowed to fit side by side, so it's exempt.
-        // The height floor is lower: the desk icons' column leaves fewer free
-        // spots, so Radio lands lower down. A window can be shrunk by a
-        // quarter to line up with the others or to fit the room left.
+        // The pair open at load is narrowed to fit, so it's exempt. A window
+        // can shrink by a quarter to line up or fit the room left.
         for (const target of opened.slice(2)) {
             const natural = await naturalSize(page, target);
             const win = boxes.get(target);
@@ -544,7 +521,7 @@ test("loading a URL with a window's hash opens that window on top", async ({
 test("a window that was never resized returns to its width when the desk grows back", async ({
     page,
 }) => {
-    // 40vw is 768px here, more than the 760px desk below
+    // 40vw is 768px here, more than the 760px desk
     await open(page, 1920, 1000);
     const before = (await box(page.locator("#w-readme"))).width;
 
@@ -684,7 +661,6 @@ test("the manager turns off below 760px after load, and on again above it", asyn
     await expect(page.locator(".window--framed")).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveClass(/wm/);
     await expect(page.locator(".desk")).not.toHaveClass(/window-manager--on/);
-    // The plain page again: nothing the manager added is left.
     await expect(page.locator(".desk > .window[hidden]")).toHaveCount(0);
     await expect(page.locator(".desk > .window[style]")).toHaveCount(0);
     await expect(page.locator(".window--active")).toHaveCount(0);
@@ -745,7 +721,6 @@ test("Escape typed in the terminal's input doesn't close its window", async ({
     await expect(page.locator("#w-terminal")).toBeVisible();
 });
 
-/** Open `id` as a link press would, with no pointer, and wait for it. */
 const openFromScript = async (page: Page, id: string) => {
     await page.evaluate((target) => {
         location.hash = target;
@@ -836,7 +811,6 @@ test("a project opened from Projects doesn't cover the link that opened it, and 
     }
 });
 
-/** Opens a window from the launcher menu, as a reader does. */
 const fromLauncher = async (page: Page, id: string) => {
     await page.locator(".launcher__trigger").click();
     await page.locator(`#launcher a[href="#${id}"]`).click();
@@ -844,7 +818,6 @@ const fromLauncher = async (page: Page, id: string) => {
     await expect(page.locator("#launcher")).toBeHidden();
 };
 
-/** Whether two boxes share any area. */
 const overlap = (a: Rect, b: Rect) =>
     a.x < b.x + b.width &&
     b.x < a.x + a.width &&
@@ -884,7 +857,7 @@ for (const [width, height] of [
         for (const id of ["w-projects", "w-radio", "w-chat"]) {
             await fromLauncher(page, id);
 
-            // A thin overlap hides a sliver of a window and reads as a mistake.
+            // A thin overlap hides a sliver of a window.
             const boxes = [...(await openBoxes(page))];
             for (const [i, [a, first]] of boxes.entries()) {
                 for (const [b, second] of boxes.slice(i + 1)) {
@@ -941,7 +914,6 @@ for (const width of [960, 1000, 1024]) {
         await expect(page.locator("#w-readme")).toBeVisible();
         await expect(page.locator("#w-terminal")).toBeVisible();
 
-        // A scroll container with more content than room scrolls it.
         const cropped = await page.evaluate(() =>
             ["w-readme", "w-terminal"].flatMap((id) => {
                 const body = document.querySelector(`#${id} .window__body`);
@@ -1096,7 +1068,6 @@ test("dragging a title bar moves the window, and not out of reach", async ({
     }
 });
 
-/** Drags a window's title bar by an offset. */
 const drag = async (page: Page, id: string, dx: number, dy: number) => {
     const bar = await box(page.locator(`#${id} .window__bar`));
     const [x, y] = [bar.x + bar.width / 2, bar.y + bar.height / 2];
@@ -1107,7 +1078,6 @@ const drag = async (page: Page, id: string, dx: number, dy: number) => {
     await page.mouse.up();
 };
 
-/** Whether the window is fully on the desk, inside its margins. */
 const onDesk = async (page: Page, id: string) => {
     const desk = await box(page.locator(".desk"));
     const win = await box(page.locator(`#${id}`));
@@ -1124,7 +1094,6 @@ const onDesk = async (page: Page, id: string) => {
     ).toBeGreaterThanOrEqual(MARGIN - 1);
 };
 
-/** Drags Terminal as far down and right as the grip allows. */
 const dragAway = async (page: Page) => {
     await drag(page, "w-terminal", 4000, 4000);
 
@@ -1153,7 +1122,6 @@ test("tabbing into a window dragged off the desk brings it back inside the margi
     await open(page);
     await dragAway(page);
 
-    // README has a control or two after its last link.
     await page.locator("#w-readme a").last().focus();
     await expect(async () => {
         await page.keyboard.press("Tab");
@@ -1196,7 +1164,7 @@ test("a window can't be dragged past the desk's left or top edge, but can go off
     await drag(page, "w-terminal", -4000, -4000);
     const topLeft = await box(page.locator("#w-terminal"));
 
-    // Room for the focus ring: FOCUS_RING in desktop/window-manager/window-layout.ts
+    // Same as `FOCUS_RING` in window-layout.ts.
     expect(topLeft.x - desk.x).toBeCloseTo(4, 0);
     expect(topLeft.y - desk.y).toBeCloseTo(4, 0);
 
@@ -1252,7 +1220,6 @@ test("shrinking the viewport and growing it back restores every window, after a 
     }).toPass();
 });
 
-/** Presses a key `times` times. */
 const press = async (page: Page, key: string, times = 1) => {
     for (let i = 0; i < times; i++) await page.keyboard.press(key);
 };
@@ -1321,7 +1288,7 @@ test("holding Ctrl and Left stops at the minimum width, and Ctrl and Right at th
     await press(page, "Control+Shift+ArrowUp", 30);
     const least = await box(page.locator("#w-terminal"));
 
-    // --window-min-width and --window-min-height in desktop/window-manager/window-manager.css
+    // Same as `--window-min-width` and `--window-min-height`.
     expect(least.width).toBe(256);
     expect(least.height).toBe(160);
 
@@ -1349,7 +1316,7 @@ test("the arrow keys can't move a window past the desk's left or top edge", asyn
     await press(page, "Shift+ArrowUp", 30);
 
     const win = await box(page.locator("#w-terminal"));
-    // Room for the focus ring: FOCUS_RING in desktop/window-manager/window-layout.ts
+    // Same as `FOCUS_RING` in window-layout.ts.
     expect(win.x - desk.x).toBeCloseTo(4, 0);
     expect(win.y - desk.y).toBeCloseTo(4, 0);
 });
@@ -1408,7 +1375,7 @@ test("each key says what it did in the status region, and the title is described
         `${name} can't move further that way`,
     );
 
-    // The same text again is cleared first, so it's read again.
+    // Clearing the same text first makes it read again.
     await status(page).evaluate((el) => {
         const seen: string[] = [];
         new MutationObserver(() => seen.push(el.textContent ?? "")).observe(
@@ -1478,7 +1445,7 @@ test("at 761px wide the pair open at load isn't narrowed to crop its content", a
 }) => {
     await open(page, 761, 800);
 
-    // Three quarters of the 576px they open at: NARROWEST in desktop/window-manager/window-layout.ts
+    // Three quarters of the 576px they open at (`NARROWEST`).
     for (const id of ["w-readme", "w-terminal"]) {
         expect(
             (await box(page.locator(`#${id}`))).width,
@@ -1495,7 +1462,7 @@ test("shrinking the viewport keeps every window reachable on the desk", async ({
 
     await page.setViewportSize({ width: 800, height: 500 });
 
-    // The desk's observer re-clamps a frame or so after the resize.
+    // The desk's observer re-clamps a frame after the resize.
     await expect(async () => {
         const desk = await box(page.locator(".desk"));
         for (const id of APPS) {
@@ -1716,7 +1683,6 @@ test("the desk icons are at the desk's right edge, and no window open at load co
     expect(icons).toHaveLength(8);
 
     for (const icon of icons) {
-        // The column's right edge is the window margin from the desk's.
         expect(
             Math.abs(desk.x + desk.width - (icon.x + icon.width) - MARGIN),
         ).toBeLessThanOrEqual(1);
@@ -1790,7 +1756,6 @@ test("a window dragged, minimised, restored after a smaller desk, and the desk g
                 await buttonOf(page, "w-readme").click();
             }
             await expect(page.locator("#w-readme")).toBeVisible();
-            // Let the desk's resize settle before reading the box.
             await expect(async () => {
                 const desk = await box(page.locator(".desk"));
                 expect(desk.width).toBe(size.width);
@@ -1831,7 +1796,6 @@ test("the Display menu and the launcher open above the taskbar, in the viewport,
         await expect(page.locator(panel)).toBeHidden();
     }
 
-    // --space-xs is 4px.
     expect(bottoms[0]).toBeCloseTo(bar.y - 4, 0);
     expect(Number.isInteger(bottoms[0])).toBe(true);
     expect(bottoms[1]).toBe(bottoms[0]);
@@ -1881,7 +1845,7 @@ test("with five windows open at 800 by 600, every taskbar button has the window'
     }
 });
 
-/** Opens the eight apps (not the project viewers), so the taskbar holds eight buttons. */
+/** Opens the eight apps, not the project viewers. */
 const openApps = async (page: Page) => {
     const apps = [
         "w-readme",
@@ -1958,7 +1922,6 @@ test("a minimised window's button has a dashed outline, and on hover it takes th
         await button.evaluate((el) => getComputedStyle(el).outlineStyle),
     ).toBe("dashed");
 
-    // The click left the pointer on the button.
     await page.mouse.move(640, 300);
     const muted = await colour(button);
     const text = await colour(buttonOf(page, "w-terminal"));
@@ -1988,7 +1951,6 @@ test("Back to the site has a tooltip and, in the taskbar, a window button's box 
     const button = await style(buttonOf(page, "w-terminal"));
     const rest = await style(home);
 
-    // Both stretch to the bar.
     expect(rest.height).toBe(button.height);
     expect(rest.padding).toBe(button.padding);
 
@@ -2027,7 +1989,6 @@ test("a desk icon's focus ring sits inside the column's box, so it isn't clipped
 
     const column = await box(page.locator(".desk-icons"));
     const found = await box(link);
-    // The ring is 2px wide, on the link's edge.
     const ring = 2;
 
     expect(found.x - ring).toBeGreaterThanOrEqual(column.x);
@@ -2050,7 +2011,6 @@ test("if the script never runs after the head script adds html.wm, the desk keep
     await expect(page.locator("html")).toHaveClass(/wm/);
     await expect(page.locator(".desk")).not.toHaveClass(/window-manager--on/);
 
-    // 46rem, centred.
     const desk = await box(page.locator(".desk"));
 
     expect(desk.width).toBe(736);
@@ -2244,7 +2204,7 @@ test("a focused active button's ring ends 3px or more above its bottom, so the a
 
     const button = buttonOf(page, "w-readme");
     await expect(button).toHaveAttribute("aria-current", "true");
-    // A key press first, so the script's focus counts as keyboard focus.
+    // A key press first, so the focus counts as keyboard focus.
     await page.keyboard.press("Tab");
     await button.focus();
     await expect(button).toBeFocused();
@@ -2273,14 +2233,12 @@ test("with the last of thirteen windows on top, narrowing the window shrinks the
     await expect.poll(() => spill(page)).toBeLessThan(1);
 });
 
-/** Opens one app from the launcher. */
 const launch = async (page: Page, index: number) => {
     await page.locator(".launcher__trigger").click();
     await page.locator(".launcher__link").nth(index).click();
     await expect(page.locator("#launcher")).toBeHidden();
 };
 
-/** How far the current button lies outside the window list's visible box, in px. */
 const spill = (page: Page) =>
     page.evaluate(() => {
         const list = document.querySelector("#taskbar-windows");
@@ -2347,9 +2305,7 @@ test("a crowded window list fades the edge with more buttons past it, and a list
     expect(await fades()).toEqual({ start: 0, end: 0 });
 
     await openAll(page);
-    // The newest button is last, so the list is scrolled to its end.
     const atEnd = await fades();
-    // The keyframes read --scroll-fade, one button and a gap wide.
     expect(atEnd.start).toBe(48);
     expect(atEnd.end).toBe(0);
 
@@ -2369,7 +2325,7 @@ test("at 800 by 600 with every window open, part of a button's icon or label is 
 
     const fade = await fadeWidth(page);
     const list = page.locator("#taskbar-windows");
-    // Icons and labels only: a button's padding under the fade is no cue.
+    // Icons and labels only: padding under the fade is no cue.
     const covered = (edge: "left" | "right") =>
         list.evaluate(
             (el, [side, width]) => {
@@ -2483,9 +2439,8 @@ for (const scheme of ["light", "dark"] as const) {
             return violations
                 .map((v) => ({
                     id: v.id,
-                    // The README's heatmap scrolls inside its window, and its
-                    // scroller isn't focusable. That's the heatmap's, not the
-                    // window manager's.
+                    // The heatmap's scroller isn't focusable, which isn't the
+                    // window manager's doing.
                     targets: v.nodes
                         .map((n) => JSON.stringify(n.target))
                         .filter(
@@ -2516,13 +2471,11 @@ test("the desktop logs no errors", async ({ page, problems }) => {
     expect(problems).toEqual([]);
 });
 
-/** The width of the window list's edge fades, in px. */
 const fadeWidth = (page: Page) =>
     page.locator("#taskbar-windows").evaluate((list) => {
         const probe = document.createElement("div");
         probe.style.inlineSize =
             getComputedStyle(list).getPropertyValue("--scroll-fade");
-        // The list is a flex row, which would shrink it.
         probe.style.flex = "none";
         list.append(probe);
         const width = probe.offsetWidth;
@@ -2550,8 +2503,7 @@ test("tabbing through a crowded window list keeps each focused button inside the
             const bounds = list.getBoundingClientRect();
             const rect = focused.getBoundingClientRect();
 
-            // The fade at an end the list is scrolled to is 0, so a button
-            // can touch that edge.
+            // The fade at an end the list is scrolled to is 0.
             const room = list.scrollWidth - list.clientWidth;
             const start = list.scrollLeft <= 0 ? 0 : width;
             const end = list.scrollLeft >= room - 1 ? 0 : width;
@@ -2570,8 +2522,8 @@ test("tabbing through a crowded window list keeps each focused button inside the
 
         expect(found?.id).toBe(id);
         expect(found?.inside, `${id} inside`).toBe(true);
-        // The browser scrolls a focused button into view only when it's cut
-        // off, so one may sit partly under the fade.
+        // A focused button scrolls in only when cut off, so it may sit
+        // under the fade.
         expect(found?.clear ?? 0, `${id} clear`).toBeGreaterThanOrEqual(
             (found?.width ?? 0) / 2,
         );
@@ -2605,7 +2557,6 @@ test("a vertical wheel over a crowded window list scrolls it sideways, and a lis
         await page.mouse.wheel(0, 200);
     };
 
-    // Two windows fit: the page's wheel is not taken.
     await wheel();
     expect(await left()).toBe(0);
 
@@ -2616,7 +2567,6 @@ test("a vertical wheel over a crowded window list scrolls it sideways, and a lis
     await wheel();
     await expect.poll(left).toBeGreaterThan(0);
 
-    // At the end it scrolls toward, the event isn't cancelled.
     const cancelled = await list.evaluate((el) => {
         el.scrollLeft = el.scrollWidth;
         const event = new WheelEvent("wheel", {
@@ -2630,7 +2580,6 @@ test("a vertical wheel over a crowded window list scrolls it sideways, and a lis
     });
     expect(cancelled).toBe(false);
 
-    // And at the start, for the way back.
     const cancelledUp = await list.evaluate((el) => {
         el.scrollLeft = 0;
         const event = new WheelEvent("wheel", {
@@ -2675,7 +2624,6 @@ test("in forced colours a hovered desk icon is outlined, and a focused one keeps
     await link.hover();
     expect(await outline()).toEqual({ style: "solid", offset: "-1px" });
 
-    // Focused by key while still hovered.
     await link.focus();
     await page.keyboard.press("Shift+Tab");
     await page.keyboard.press("Tab");

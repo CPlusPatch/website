@@ -3,7 +3,6 @@ import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
 import { TAG_HINTS } from "./bench.ts";
 import type { Tag } from "./story.ts";
 
-/** A badge for each tag, with what it means as the hint. */
 type Props = {
     tags: Tag[];
 };

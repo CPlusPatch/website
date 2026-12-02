@@ -1,12 +1,6 @@
 /**
- * Films the Orrery shot by shot from `shots.ts` into `.video/`, on a fake clock: every frame is
- * 1/60 s of app time however long it takes to capture.
- *
- * Needs `deno run preview --port 4322` on a fresh build. Flags:
- * - `--only <id>` films one shot.
- * - `--from <id>` films that shot and the ones after it.
- * - `--stills` also saves one PNG a second, under `.video/stills/<id>/`.
- * - `--cut-only` skips filming and joins the shots already filmed.
+ * Films the Orrery shots into `.video/` on a fake clock, 1/60 s a frame.
+ * Flags: `--only <id>`, `--from <id>`, `--stills`, `--cut-only`.
  *
  * @module
  */
@@ -24,7 +18,6 @@ const flag = (name: string) => {
     return index < 0 ? undefined : process.argv[index + 1];
 };
 
-/** Runs ffmpeg, writing `input` to its stdin if given, and fails on a non-zero exit. */
 const ffmpeg = (args: string[]) => {
     const child = spawn(
         "ffmpeg",
@@ -45,7 +38,6 @@ const ffmpeg = (args: string[]) => {
     return { stdin: child.stdin, done };
 };
 
-/** Opens the page on the fake clock and waits, in real time, until it has loaded. */
 const open = async (browser: Browser): Promise<Page> => {
     const context = await browser.newContext({
         viewport: { width: WIDTH, height: HEIGHT },
@@ -63,7 +55,7 @@ const open = async (browser: Browser): Promise<Page> => {
     await page.clock.pauseAt(START);
     await page.goto(URL);
 
-    // Assets arrive in real time, so step the fake clock slowly until the overlay has gone.
+    // Assets load in real time, so step the fake clock until the overlay goes.
     while (
         (await page.locator(".orrery__loading").count()) > 0 ||
         pending > 0
@@ -73,7 +65,7 @@ const open = async (browser: Browser): Promise<Page> => {
     }
 
     await page.keyboard.press("l");
-    // Keys after a drag give the canvas a focus ring, which means nothing with no cursor.
+    // Keys after a drag focus the canvas, and a ring means nothing here.
     await page.addStyleTag({
         content: ".orrery__canvas canvas { outline: none !important; }",
     });
@@ -84,24 +76,19 @@ const open = async (browser: Browser): Promise<Page> => {
     return page;
 };
 
-/** Waits in real time for requests the setup started, like a body's maps. */
 const idle = async (page: Page) => {
     const pending = new Set();
     page.on("request", (r) => pending.add(r));
     page.on("requestfinished", (r) => pending.delete(r));
     page.on("requestfailed", (r) => pending.delete(r));
 
-    // Give lazy loads a few frames to start.
     for (let i = 0; i < 10 || pending.size > 0; i++) {
         await page.clock.runFor(1000 / FPS);
         await new Promise((resolve) => setTimeout(resolve, 20));
     }
 };
 
-/**
- * Moves CSS animations and transitions to the fake clock's time. They run on real time, and a
- * frame takes far longer than 1/60 s to capture, so a fade would otherwise be over in a frame.
- */
+/** Moves CSS animations onto the fake clock, which real time would outrun. */
 const stepAnimations = (page: Page) =>
     page.evaluate(() => {
         const now = performance.now();
@@ -162,7 +149,7 @@ const film = async (browser: Browser, shot: Shot, stills: boolean) => {
         action,
     }));
 
-    // Cues before 0 run unfilmed, so a move is already under way at the cut.
+    // Cues before 0 run unfilmed, so a move is under way at the cut.
     const first = Math.min(0, ...running.map(({ start }) => start));
 
     if (stills) await mkdir(`${OUT}/stills/${shot.id}`, { recursive: true });
@@ -199,13 +186,12 @@ const film = async (browser: Browser, shot: Shot, stills: boolean) => {
     await page.context().close();
 };
 
-/** Joins the shots, fades in and out, and lays the music under them. */
 const cut = async () => {
     const inputs = SHOTS.flatMap((shot) => [
         "-i",
         `${OUT}/shots/${shot.id}.mp4`,
     ]);
-    // xfade needs both inputs on one timebase, and concat changes it.
+    // xfade needs one timebase on both inputs, and concat changes it.
     const joins = SHOTS.map((_, i) => `[${i}:v]settb=AVTB[s${i}]`);
     let seconds = SHOTS[0]?.seconds ?? 0;
     let joined = "[s0]";

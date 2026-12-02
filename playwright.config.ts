@@ -2,11 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4322;
 
-/**
- * The checks that don't lean on Chromium's newer CSS (anchor positioning)
- * or its timing, in the other two engines. In CI only: they're slow, and
- * rarely the first to find a problem.
- */
+/** Checks that don't need Chromium's newer CSS or timing. CI only (slow). */
 const OTHER_ENGINES = [
     {
         name: "firefox",
@@ -37,7 +33,7 @@ export default defineConfig({
         reducedMotion: "reduce",
     },
     webServer: {
-        // --ignore-lock: keeps the server in the foreground, for Playwright to run and stop
+        // --ignore-lock keeps the server in the foreground for Playwright.
         command: `deno run preview --port ${PORT} --ignore-lock`,
         url: `http://localhost:${PORT}/gallery/manifest.json`,
         reuseExistingServer: !process.env.CI,
@@ -51,7 +47,7 @@ export default defineConfig({
         {
             name: "orrery",
             testDir: "tests/orrery",
-            // The canvas baselines stay out of git: they're made locally, on a clean tree
+            // Baselines are made locally on a clean tree, not committed.
             snapshotPathTemplate: ".baselines/orrery/{arg}{ext}",
             use: devices["Desktop Chrome"],
         },

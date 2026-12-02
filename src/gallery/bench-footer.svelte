@@ -5,10 +5,8 @@ import { onDestroy } from "svelte";
 import { COPIED, CopyLink } from "./copy-link.svelte.ts";
 
 /**
- * The line under the stage: which pick it shows, the control values that
- * aren't the story's own, and a button that copies the bench's link. The
- * button needs JS, so it waits for `mounted`; the id is there without it.
- * It says what happened in words, including when the copy fails.
+ * The line under the stage: the pick's id, changed values, and a copy
+ * button. The button waits for `mounted`, since it needs JS.
  */
 type Props = {
     /** The pick's id: `<group>/<story>`, or the group's for all its stories. */
@@ -100,7 +98,7 @@ onDestroy(link.destroy);
     min-width: 0;
 }
 
-/* Cut with an ellipsis, and first: its shrink factor outweighs the chips'. The full id is its title and the frame's. */
+/* Cut first, with an ellipsis: its shrink factor outweighs the chips'. */
 .bench-footer__id {
     flex: 0 100 auto;
     min-width: 8ch;
@@ -126,7 +124,7 @@ onDestroy(link.destroy);
 /* A box of their own, so the highlight isn't the only sign they differ. */
 .bench-footer__chip {
     padding: calc(var(--space-xs) / 2) var(--space-sm);
-    /* Primary text on the tint misses 4.5:1 in a few themes, so the tint and the border carry the highlight. */
+    /* Primary text on the tint fails 4.5:1 in some themes. */
     color: var(--color-text);
     background-color: var(--pick-fill);
     border: var(--border-width) solid var(--color-primary);

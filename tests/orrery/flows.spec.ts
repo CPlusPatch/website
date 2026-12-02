@@ -6,8 +6,7 @@ import { openOrbits, selectBody } from "./orbits.ts";
  * The things a person does in the Orrery: pick a body, edit it, burn it,
  * add one, switch scenario and search. Each ends with a clean console.
  *
- * Mars is the body to change: its period only moves when its orbit does,
- * where its distance and speed move with the clock.
+ * Mars is edited: its period changes with the orbit, not the clock.
  */
 const card = (page: Page) =>
     page.getByRole("region", { name: "Selected body" });
@@ -32,7 +31,7 @@ test("the inspector shows the selected body and follows a child chip", async ({
         card(page).getByRole("heading", { name: "Mars Odyssey", level: 2 }),
     ).toBeVisible();
     await expect(card(page)).toContainText("around Mars");
-    // It has no moons or stats, and the empty body would leave a gap above the actions.
+    // No moons or stats: the empty body would leave a gap above the actions.
     await expect(card(page).locator(".orrery__inspector-body")).toBeHidden();
     expect(problems).toEqual([]);
 });
@@ -178,7 +177,7 @@ test("an invalid eccentricity shows its error and keeps the form open", async ({
     await card(page).getByRole("button", { name: "Edit" }).click();
     const field = page.getByRole("spinbutton", { name: "Eccentricity" });
     await field.fill("1.5");
-    // The error shows on blur, and it moves the Apply button, so click only after.
+    // The error shows on blur and moves Apply, so click after it.
     await field.blur();
     await expect(field).toHaveAttribute("aria-invalid", "true");
     await card(page).getByRole("button", { name: "Apply" }).click();
@@ -450,7 +449,7 @@ test("the date editor sets the clock, and Esc and a bad month keep it as it was"
     await expect(dateEditor(page)).toBeHidden();
     await expect(shownDate(page)).toHaveAttribute("datetime", /^2030-06-15T/);
 
-    // Reduced motion starts the clock held, and Esc has to put back a running one.
+    // Reduced motion holds the clock. Esc has to put a running one back.
     await runButton(page).click();
     await expect(runButton(page)).toHaveAccessibleName("Running. Hold time");
 

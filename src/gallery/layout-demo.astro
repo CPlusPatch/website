@@ -1,10 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 
-/**
- * A plain box for the layout stories (the library has no component for a
- * layout class): the root of a primitive, or an item in one.
- */
+/** A plain box for layout stories: a primitive's root, or an item in one. */
 interface Props extends HTMLAttributes<"div"> {
     /** Makes this the root: the primitive's class, filling its cell. */
     layout?: "stack" | "cluster" | "bar" | "grid" | "reel" | "scroll-fade";

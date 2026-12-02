@@ -5,20 +5,13 @@ import type { Copy } from "./compare.ts";
 import { applyStage, fit } from "./fit-frame.ts";
 import { followQuery, frameUrl, sendQuery, splitUrl } from "./play-frame.ts";
 
-/**
- * One compare pane under the stage: the pick's page in a frame, with a chip
- * naming what differs from the look. The frame is as wide as the stage's and
- * as tall as its page. A new query on a live story's page goes to the frame
- * as a message, so it doesn't reload (play-frame.ts).
- */
+/** One compare pane: the pick's page in a frame, with a chip for the change. */
 type Props = {
-    /** The pick's page (pickPath), with its query if it has one. */
+    /** The pick's page (pickPath), with its query. */
     url: string;
     /** The look's URL params. The pane's own and the query's win over them. */
     params?: Record<string, string>;
-    /** The pane's label and its own params. */
     pane: Copy;
-    /** The pick's id, for the frame's title. */
     title: string;
     /** The stage frame's width in px, once known. */
     width: number | null;
@@ -30,14 +23,14 @@ let frame: HTMLIFrameElement | undefined = $state();
 
 const parts = $derived(splitUrl(url));
 const paneParams = $derived({ ...params, ...pane.params });
-// In the markup, so the static story pages show the page. Later changes go through track().
+// In the markup, so the static story pages show the page.
 // svelte-ignore state_referenced_locally
 const initial = frameUrl(parts.path, paneParams, parts.query);
 
 export const setStage = (backdrop: Backdrop, outline: boolean) =>
     applyStage(frame, backdrop, outline);
 
-// The src is in the markup: a later query goes as a message, and a new look as a replace.
+// A later query goes as a message, and a new look as a replace.
 const track = (
     node: HTMLIFrameElement,
     next: { src: string; query: string; look: string },
@@ -64,7 +57,7 @@ const track = (
 <div class="bench-pane" style:--pane-width={width ? `${width}px` : "100%"}>
     <div class="bench-pane__frame">
         <BenchChip label={pane.label} params={paneParams} />
-        <!-- Inert: a pane is to look at, and has a page's landmarks and tab stops. -->
+        <!-- Inert: the page's landmarks and tab stops aren't for use here. -->
         <iframe
             bind:this={frame}
             inert
@@ -81,7 +74,6 @@ const track = (
 </div>
 
 <style>
-/* The column's backdrop shows in the gap above the frame, and beside a narrowed frame. */
 .bench-pane {
     min-width: 0;
     padding-block-start: var(--space-md);
@@ -93,7 +85,6 @@ const track = (
     background-size: var(--space-md) var(--space-md);
 }
 
-/* As tall as half the column at least, which the stage's frame is too. */
 .bench-pane__frame {
     position: relative;
     display: flex;
@@ -107,7 +98,7 @@ const track = (
         flex: 1 0 auto;
         width: 100%;
         min-height: var(--bench-stage-min, 0);
-        /* Until the page loads and fit() sizes it. */
+        /* Until fit() sizes it. */
         height: 12rem;
         border: 0;
     }

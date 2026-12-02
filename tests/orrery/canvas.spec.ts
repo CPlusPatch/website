@@ -3,7 +3,7 @@ import { openOrbits } from "./orbits.ts";
 
 /**
  * The default view looks the same as the baseline. The baseline isn't in git:
- * make it on a clean tree with `--update-snapshots`, then run again after a change.
+ * make it on a clean tree with `--update-snapshots`, then rerun.
  * The clock is faked, so the simulated time and the frame steps don't depend on
  * how fast the page loaded.
  */

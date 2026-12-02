@@ -1,8 +1,7 @@
-/*
- * Easter eggs that reach the whole page, run by the front page's chat
- * (components/page/dialogue-actions.ts), its terminal (blocks/terminal/) and
- * the gallery's dialogue stories (gallery/dialogue-actions.ts).
- * Browser only: call them from page scripts.
+/**
+ * Page-wide easter eggs. Browser only: call them from page scripts.
+ *
+ * @module
  */
 
 import { reducedMotion } from "@cpluspatch/ui/lib/motion.ts";
@@ -10,22 +9,16 @@ import Uwuifier from "uwuifier";
 import legoSound from "../data/lego/lego.mp3?url";
 import { loadDestructor } from "./destructor.ts";
 
-/** Text the reader never sees as words, and fields they may be typing in. */
+/** Elements whose text isn't words, and fields they type in. */
 const SKIPPED = "script, style, template, textarea, input, svg, code, pre";
 
 /**
- * Rewrites every visible piece of text on the page, and returns a function
- * that puts it all back. Only text nodes change, so markup, links and
- * listeners stay intact. Their surrounding whitespace is kept, as it is
- * layout rather than words. Only the text that changes is remembered.
- *
- * With `live`, text the page adds or changes later (a chat's replies, say)
- * is rewritten as it appears, until it is undone. `rewrite` has to give the
- * same result when run on its own output.
+ * Rewrites the page's text nodes and returns a function that undoes it. With
+ * `live`, text added later is rewritten too. `rewrite` must be idempotent.
  */
 const rewriteText = (rewrite: (text: string) => string, live = false) => {
     const originals = new Map<Text, string>();
-    // What each node was last set to here, to tell our writes from the page's.
+    // Tells our writes from the page's own.
     const written = new Map<Text, string>();
 
     const visit = (text: Text) => {
@@ -106,7 +99,6 @@ const swearFor = (word: string) => {
         hash = (hash * 31 + (char.codePointAt(0) ?? 0)) | 0;
     }
     const picked = choices[Math.abs(hash) % choices.length] ?? "fuck";
-    // Shouted words stay shouted, capitalised ones capitalised.
     if (word.length > 1 && word === word.toUpperCase()) {
         return picked.toUpperCase();
     }
@@ -117,10 +109,8 @@ const swearFor = (word: string) => {
 };
 
 /**
- * Violently rattles the page, every way at once, settling as it goes.
- * Each of the body's children shakes, along with anything in the top
- * layer (such as an open chat), which a shaking body would leave still.
- * With reduced motion, it does nothing.
+ * Shakes the page's children and the top layer, which a shaking body would
+ * leave still. With reduced motion, does nothing.
  */
 export const shake = async () => {
     if (reducedMotion()) return;
@@ -151,13 +141,11 @@ export const shake = async () => {
 };
 
 /**
- * Breaks the page apart like a Lego model: with the sound of one falling,
- * everything in view drops out of the page and tumbles down, to be picked up
- * by the gravity gun. With reduced motion, only the sound plays. Resolves
- * once it has fallen.
+ * Breaks the page apart like a Lego model, with the sound of one falling.
+ * With reduced motion, only the sound plays. Resolves once it has fallen.
  */
 export const lego = async () => {
-    // A failed play (say, audio blocked) only loses the sound, so it's ignored
+    // A blocked sound only loses the audio, so the error is ignored.
     new Audio(legoSound).play().catch(() => undefined);
     if (reducedMotion()) return;
     (await loadDestructor()).shatter();
@@ -168,25 +156,21 @@ export const uwuify = () =>
     rewriteText((text) => uwuifier.uwuifySentence(text));
 
 /**
- * Swaps every word on the page for a swear about as long. Returns a
- * function that undoes it.
+ * Swaps every word on the page for a swear about as long. Returns an undo.
  */
 export const swear = () =>
     rewriteText((text) => text.replace(/\p{L}+/gu, swearFor));
 
 /**
- * A word on its own, not part of an address, a path, a handle or a longer
- * word: nothing joined to it by a letter, digit, @, /, :, #, - or a dot
- * before it, and no @, / or - after it, nor a dot that carries on with more
- * (as in a domain). A dot ending a sentence is fine. So "cpluspatch.com"
- * and "github.com/CPlusPatch/site" are left alone, and "Heaven" is not "He".
+ * Matches a whole word, not part of an address, path, handle or longer word.
+ * "cpluspatch.com" stays as it is, and "Heaven" is not "He".
  */
 const standalone = (words: string) =>
     new RegExp(String.raw`(?<![\w@./:#-])(?:${words})(?![\w@/-]|\.\w)`, "g");
 const NAME = standalone("CPlusPatch");
 const HE = standalone("he|He|HE");
 
-/** The name and pronoun swapped, as "Jesse" and "she" (see `jesse`). */
+/** The name and pronoun swapped: "Jesse" and "she" (see `jesse`). */
 export const swapNames = (text: string) =>
     text
         .replace(NAME, "Jesse")
@@ -195,9 +179,8 @@ export const swapNames = (text: string) =>
         );
 
 /**
- * Does a funny, in the words on the page and in its title,
- * including text it adds later. Not in addresses or links.
- * Returns a function that undoes it.
+ * Applies the funny to the page's words and title, and to text added later.
+ * Not addresses or links. Returns a function that undoes it.
  */
 export const jesse = () => {
     const title = document.title;

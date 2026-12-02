@@ -4,9 +4,8 @@ import Self from "./story-node.astro";
 import StorySlot from "./story-slot.astro";
 
 /**
- * Renders one story, and recursively any stories nested in its slots. Kept
- * out of the gallery page so a nested component renders exactly like a
- * top-level one.
+ * Renders one story and the stories nested in its slots, so a nested one
+ * renders like a top-level story.
  */
 interface Props {
     story: Story;

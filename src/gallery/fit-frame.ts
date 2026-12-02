@@ -1,7 +1,4 @@
-/*
- * A frame can't size itself to its content, so this grows one to its page's
- * height. Used by the bench's stage and compare panes.
- */
+/* Grows a frame to its page's height, since a frame can't size to content. */
 
 import type { Backdrop } from "./bench.ts";
 import { STORY_NAME } from "./story.ts";
@@ -9,7 +6,7 @@ import { STORY_NAME } from "./story.ts";
 /** Past this, a story sized to the viewport would grow its frame forever. */
 export const MAX_HEIGHT = 2400;
 
-/** A link to a story or a group on a group's page: `#<group>`, `#<group>/<story>[?<query>]`. */
+/** A link to a story or group: `#<group>` or `#<group>/<story>[?<query>]`. */
 const NAME = STORY_NAME.source.slice(1, -1);
 const STORY_HASH = new RegExp(`^#${NAME}(?:/${NAME}(?:\\?[^#]*)?)?$`);
 
@@ -57,7 +54,7 @@ export const fit = (
     if (frame.contentDocument?.readyState === "complete") setup();
 };
 
-/** Sets the stage settings on a frame's page. The page reads them itself on load (story-page.astro). */
+/** Sets the stage settings on a frame's page (story-page.astro reads them). */
 export const applyStage = (
     frame: HTMLIFrameElement | undefined,
     backdrop: Backdrop,

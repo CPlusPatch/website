@@ -1,6 +1,6 @@
 /**
- * The status feed, and what a <StatusBoard> shows from it. Used both to
- * render the board and by its script, so nothing here touches the DOM.
+ * The status feed and what a <StatusBoard> shows from it. Nothing here
+ * touches the DOM, since the board and its script both use it.
  */
 import type { Tone } from "@cpluspatch/ui/lib/tone.ts";
 
@@ -20,13 +20,11 @@ export interface ProbeHost {
     probes: Probe[];
 }
 
-/** The status feed, as the infrastructure publishes it. */
 export interface StatusFeed {
     /** When it was written, in seconds since the epoch. */
     generatedAt: number;
     /** Whether each host is up, by name. */
     hosts: Record<string, boolean>;
-    /** How many alerts are firing. */
     alerts: number;
     probes: Record<
         string,

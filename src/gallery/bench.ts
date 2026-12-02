@@ -1,7 +1,4 @@
-/*
- * What the bench (bench.svelte) is given and how it picks: plain data, so
- * the Astro page can pass it as props, and pure functions on it.
- */
+/* Plain data for bench.svelte's props, and how a pick is found. */
 
 import {
     type Control,
@@ -15,21 +12,17 @@ import { type PortName, storyPath, type Tag } from "./story.ts";
 
 export type BenchStory = {
     name: string;
-    /** What the list shows (storyTitle). */
     title: string;
-    /** Its own tags and its group's. */
     tags: Tag[];
-    /** As markup, from storySource(). */
     source: string;
-    /** The component's display name, as storySource() shows it. */
     component: string;
-    /** One per controlled prop, in order; `value` is the story's own. */
+    /** One per controlled prop; `value` is the story's own. */
     controls: Control[];
     /** The page that renders a controlled story live (playPath). */
     play?: string;
-    /** The Svelte component that renders a controlled story live, for previews of a choice. */
+    /** The Svelte component that renders a controlled story live. */
     port?: PortName;
-    /** What a controlled story's live source starts from: its props, icon and slot. */
+    /** What a controlled story's live source starts from. */
     live?: { props: Record<string, unknown>; icon?: string; slot?: string };
 };
 
@@ -40,11 +33,7 @@ export type BenchGroup = {
     stories: BenchStory[];
 };
 
-/**
- * One story, or a group's "All stories" (`story` is null). `query` holds the
- * values of the story's controls that aren't its defaults (controlQuery),
- * and is empty for the story itself.
- */
+/** One story, or a group's "All stories" (`story` is null). */
 export type Pick = {
     group: string;
     story: string | null;
@@ -54,12 +43,7 @@ export type Pick = {
 const words = (text: string): string[] =>
     text.toLowerCase().split(/\s+/).filter(Boolean);
 
-/**
- * The groups with only the stories that match `query`: every word of it
- * (case aside) is in the story's title or name or the group's title, and a
- * group whose title has every word keeps all its stories. A group left with
- * none is dropped. A blank query matches everything.
- */
+/** The groups with the stories that match `query`, word by word. */
 export const filterGroups = (
     groups: BenchGroup[],
     query: string,
@@ -80,22 +64,17 @@ export const filterGroups = (
     });
 };
 
-/** What the stage's stories stand on. */
 export type Backdrop = "plain" | "dots" | "surface";
 
-/** What each tag means, for its badge's hint. */
+/** What each tag means, as its badge's hint. */
 export const TAG_HINTS: Record<Tag, string> = {
     animated: "Moves on its own",
     live: "Shows data fetched when it loads",
 };
 
-/** What the Code tab says when a whole group is on stage. */
 export const CODE_NOTE = "Pick a single story to see its code.";
 
-/**
- * The page a pick shows: a controlled story's live page with its query, any
- * other story's own page, or its group's.
- */
+/** The page a pick shows: the live page, else its own or its group's. */
 export const pickPath = (
     { group, story, query }: Pick,
     shown?: BenchStory,
@@ -110,11 +89,11 @@ export const pickPath = (
 export const pickId = ({ group, story }: Pick): string =>
     story ? `${group}/${story}` : group;
 
-/** The URL hash that names a pick: its id, then `?<query>` if it has one. */
+/** The URL hash that names a pick. */
 export const pickHash = (pick: Pick): string =>
     `#${pickId(pick)}${pick.query && pick.story ? `?${pick.query}` : ""}`;
 
-/** The pick a hash names, or nothing when it isn't one of these groups' own. */
+/** The pick a hash names, or nothing if it isn't one of these groups'. */
 export const parseHash = (
     groups: BenchGroup[],
     hash: string,
@@ -149,14 +128,11 @@ export const parseHash = (
     return { group: found.id, story, query };
 };
 
-/** A story's control values for a pick's query: the defaults where it sets none. */
+/** A story's control values for a pick's query, with defaults. */
 export const valuesOf = (story: BenchStory, query: string): ControlValues =>
     parseControls(story.controls, query);
 
-/**
- * A controlled story's markup with the values on it, or its own for any
- * other. The reserved keys `slot` and `icon` are content, not props.
- */
+/** A story's markup with its control values. `slot` and `icon` are content. */
 export const liveSource = (
     story: BenchStory,
     values: ControlValues,
@@ -182,7 +158,6 @@ export const liveSource = (
     );
 };
 
-/** The first story of the first group, which the stage opens on. */
 export const firstPick = (groups: BenchGroup[]): Pick => {
     const [group] = groups;
     if (!group) throw new Error("The bench has no groups");
@@ -194,10 +169,8 @@ export const firstPick = (groups: BenchGroup[]): Pick => {
     };
 };
 
-/** What a preview tile draws: a story's port, with the props on stage. */
 export type Preview = { port: PortName; props: Record<string, unknown> };
 
-/** A controlled story's preview with the values on it, if it has a port. */
 export const previewOf = (
     story: BenchStory,
     values: ControlValues,
@@ -209,10 +182,7 @@ export const previewOf = (
           }
         : undefined;
 
-/**
- * The names of the props a story sets but doesn't control, for the
- * inspector's footnote. A prop set to undefined isn't set.
- */
+/** The props a story sets but doesn't control. Undefined counts as unset. */
 export const fixedProps = (story: BenchStory): string[] => {
     const controlled = new Set(story.controls.map(({ key }) => key));
 
@@ -221,10 +191,7 @@ export const fixedProps = (story: BenchStory): string[] => {
         .map(([key]) => key);
 };
 
-/**
- * The controls as rows of the inspector. An icon next to a text control
- * share one row, since both are short.
- */
+/** The controls as inspector rows. An icon and a text control share one. */
 export const controlRows = (controls: Control[]): Control[][] => {
     const rows: Control[][] = [];
     for (const control of controls) {
@@ -243,10 +210,7 @@ export const controlRows = (controls: Control[]): Control[][] => {
     return rows;
 };
 
-/**
- * The control values that differ from the story's own, in control order,
- * as the footer's chips. Empty without a story or controls.
- */
+/** The control values that differ from the story's own, in control order. */
 export const changedValues = (
     story: BenchStory | undefined,
     query: string,
@@ -260,17 +224,15 @@ export const changedValues = (
         .map(({ key }) => ({ key, value: String(values[key]) }));
 };
 
-/** What the inspector and the sheet show about a pick. */
 export type Inspected = {
     story: BenchStory | undefined;
     values: ControlValues;
-    /** The story's markup with the control values on it. */
     source: string | undefined;
-    /** The story's tags that the component doesn't already have. */
+    /** The story's tags the component doesn't have. */
     storyTags: Tag[];
 };
 
-/** The story a pick names, with the values, source and tags the inspector shows for it. */
+/** The story a pick names, with what the inspector shows for it. */
 export const inspect = (
     group: BenchGroup,
     pick: Pick,

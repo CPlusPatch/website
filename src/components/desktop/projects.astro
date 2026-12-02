@@ -1,11 +1,7 @@
 ---
 /**
- * The Projects folder, and a viewer for each project. The folder's tiles
- * link to the viewers, which follow it on the page. Versia leads and has one
- * viewer for itself and its parts, as on the front page.
- *
- * Styles hang off wrappers inside each <Window>, not a class passed to it: a
- * class given to a component doesn't carry this file's style scope.
+ * The Projects folder and its viewers. Style the wrappers inside each
+ * <Window>: a class passed to a component is outside this file's scope.
  */
 
 import Window from "@cpluspatch/ui/desktop/window/window.astro";
@@ -24,7 +20,6 @@ import FlaviArt from "../page/flavi-art.astro";
 // Drawn rather than captured: Flavi is gone
 const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
 
-// Each viewer's icon, so its taskbar button isn't one of five alike.
 const icons: Record<string, string> = {
     Versia: "lucide:network",
     Website: "lucide:globe",
@@ -149,7 +144,6 @@ const tiles = [
 ))}
 
 <style>
-/* A file manager's icon view: framed thumbnails, names under them. */
 .folder {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -207,7 +201,6 @@ const tiles = [
     }
 }
 
-/* A shot beside the blurb and links, or over them in a narrow column. */
 .viewer {
     display: grid;
     gap: var(--space-md) var(--space-lg);
@@ -222,7 +215,6 @@ const tiles = [
     }
 }
 
-/* Versia's parts, ruled like the front page's: a line above, no box. */
 .parts {
     display: grid;
     gap: var(--space-md) var(--space-lg);

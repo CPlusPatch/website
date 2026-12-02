@@ -21,8 +21,7 @@ import { stack } from "../../data/technologies.ts";
 </Section>
 
 <style>
-/* A plain list by how often each is used, rather than a wall of logos: the
-grouping says more than the brands do */
+/* A plain list by use, not a wall of logos: the grouping says more. */
 .tech-stack {
     display: grid;
     width: 100%;
@@ -57,8 +56,7 @@ grouping says more than the brands do */
     font-size: var(--font-size-xl);
     line-height: var(--leading-snug);
 
-    /* Separated by a slash, kept with the item before it so no line starts
-    with one */
+    /* Slashes stay with the item before, so no line starts with one. */
     li:not(:last-child)::after {
         content: "/";
         margin-inline: 0.5em;
@@ -66,7 +64,6 @@ grouping says more than the brands do */
     }
 }
 
-/* The most used, set heavier */
 .tech-stack__group:first-child .tech-stack__items {
     font-weight: 600;
 }

@@ -6,17 +6,11 @@ import { grab, mouseHandlers } from "./matter.ts";
 /** Below this viewport width a touch press suggests a desktop, not a mouse. */
 const NARROW_VIEWPORT = 700;
 
-/** Debounce on the claws-close sound, in ms. */
 const CLOSE_DEBOUNCE = 200;
 
-/** How long after a touch a click still counts as that touch, in ms. */
 const TOUCH_CLICK_WINDOW = 1000;
 
-/**
- * When the page was last touched, from performance.now(). Tracked from the
- * moment this module loads, rather than from when the gun is created, so the
- * press that creates the simulation is classified too.
- */
+/** When the page was last touched, from performance.now(). */
 let touchedAt = Number.NEGATIVE_INFINITY;
 document.addEventListener(
     "touchstart",
@@ -26,14 +20,12 @@ document.addEventListener(
     { capture: true, passive: true },
 );
 
-/** Re-adds an attribute so a CSS animation keyed off it plays again. */
 const restartAnimation = (element: HTMLElement, attribute: string): void => {
     element.removeAttribute(attribute);
     void element.offsetWidth; // Force a style flush between the two
     element.setAttribute(attribute, "");
 };
 
-/** The gravity gun: the trigger, the cursor sprite and picking things up. */
 export class GravityGun {
     private readonly cursor: HTMLDivElement;
     private readonly sprite: HTMLDivElement;
@@ -69,9 +61,8 @@ export class GravityGun {
     }
 
     private listen(): void {
-        // While equipped, links, context menus and native drags would get in
-        // the way. Thrown elements are props, not controls, equipped or not:
-        // stopping their events here keeps the page's own handlers off them.
+        // Links, menus and native drags get in the gun's way, and thrown
+        // elements are props: stop their events here, equipped or not.
         for (const type of ["click", "contextmenu", "dragstart"]) {
             document.addEventListener(
                 type,
@@ -101,9 +92,8 @@ export class GravityGun {
     }
 
     /**
-     * Handles a press on the trigger: toggles the gun, or on touch screens
-     * explains that it needs a mouse. Public so a consumer that creates the
-     * simulation from a trigger click can forward that first click.
+     * Toggles the gun on a trigger press. Public so a consumer can forward the
+     * click that created the simulation.
      */
     press(event: MouseEvent): void {
         // detail is 0 for keyboard activation, which has no position
@@ -123,7 +113,6 @@ export class GravityGun {
 
     /** Whether the gun can't be aimed after this press: it needs a mouse. */
     private cannotAim(event: MouseEvent, keyboard: boolean): boolean {
-        // No mouse on this device at all
         if (!matchMedia("(any-pointer: fine)").matches) return true;
         if (keyboard) return false;
 
@@ -131,9 +120,8 @@ export class GravityGun {
         return (
             pointerType === "touch" ||
             pointerType === "pen" ||
-            // Touch emulation, and browsers whose click has no pointerType,
-            // can pass a tap's click off as a mouse's. The touchstart before
-            // it can't: a mouse never fires one.
+            // Touch emulation can pass a tap's click off as a mouse's. A mouse
+            // never fires touchstart, so the one before it is the tell.
             performance.now() - touchedAt < TOUCH_CLICK_WINDOW
         );
     }
@@ -157,7 +145,6 @@ export class GravityGun {
 
     private onMouseDown(event: MouseEvent): void {
         this.moveTo(event.clientX, event.clientY);
-        // A press on the trigger unequips the gun instead of firing it
         if (!this.equipped || this.trigger.contains(event.target as Node)) {
             return;
         }
@@ -187,7 +174,6 @@ export class GravityGun {
         if (this.equipped) this.setHovered(this.held ?? this.findTarget(x, y));
     }
 
-    /** The outermost grabbable element under the pointer. */
     private findTarget(x: number, y: number): PhysicsElement | null {
         let target: PhysicsElement | null = null;
         for (const element of document.elementsFromPoint(x, y)) {
@@ -226,7 +212,6 @@ export class GravityGun {
         this.sounds.play("pickup");
         this.sounds.play("holdloop");
 
-        // Grab it on this press, without waiting for the next one
         mouseHandlers(this.simulation.mouse).mousedown(event);
         grab(this.simulation.mouseConstraint, [target.body]);
     }
@@ -243,7 +228,7 @@ export class GravityGun {
         this.closeTimeout = undefined;
     }
 
-    /** Opens the claws, unless they were about to close: then they stay open. */
+    /** Opens the claws, or leaves them open if they are about to close. */
     private playOpen(): void {
         if (this.closeTimeout === undefined) {
             this.sounds.play("open");

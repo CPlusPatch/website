@@ -15,7 +15,6 @@ export const pictures = (n: number) =>
         }),
     );
 
-/** A <MediaGrid> of `n` pictures. */
 export const mediaGrid = (name: string, n: number, title?: string) =>
     story(name, MediaGrid, {}, { title, children: pictures(n) });
 

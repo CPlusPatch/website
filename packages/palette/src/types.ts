@@ -4,20 +4,13 @@ export const SCHEMES: readonly Scheme[] = ["light", "dark"];
 /** One value per colour scheme, emitted as `light-dark(light, dark)`. */
 export type PerScheme<T> = Record<Scheme, T>;
 
-/** A finished token: a CSS colour per scheme. */
 export type Pair = PerScheme<string>;
 
-/** An OKLCH colour as [lightness, chroma, hue in degrees]. */
 export type Lch = readonly [number, number, number];
 
 /**
- * The lightness tiers every role colour is generated at.
- *
- *   role    text and fills -- must stay dark enough (light) / light enough
- *           (dark) to clear 4.5:1 against --color-bg.
- *   hover   the same tier, pushed one step further from the background.
- *   accent  decoration ONLY: borders, rules, the offset shadow. ~2:1, so it
- *           must never carry text or a meaning-bearing icon.
+ * Lightness tiers for role colours. `role` is text and fills, `hover` is one
+ * step further from --color-bg, `accent` is decoration only (~2:1, never text).
  */
 export type Tier = "role" | "hover" | "accent";
 
@@ -46,9 +39,8 @@ export interface BorderSpec {
 }
 
 /**
- * What a theme may change. Tiers and the chroma policy live on the palette
- * instead, on purpose: they are what keeps every theme's role colours at the
- * same contrast, so a theme only picks hues and neutrals.
+ * What a theme may change. Tiers and chroma live on the palette, so every
+ * theme's role colours keep the same contrast.
  */
 export interface Theme<Role extends string = string> {
     name: string;

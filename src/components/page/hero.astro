@@ -36,11 +36,7 @@ import { neofetch, whoami } from "../blocks/terminal/terminal.ts";
 </section>
 
 <style>
-/*
- * As tall as its content plus some air, not the whole screen, so the next
- * section's heading is already in view on a tall display.
- */
-/* The wash of the accent sits behind the terminal. */
+/* As tall as its content plus air, so the next heading is in view. */
 .hero {
     --wash-at: 72% 50%;
     --stack-gap: var(--space-lg);
@@ -59,7 +55,6 @@ import { neofetch, whoami } from "../blocks/terminal/terminal.ts";
         align-items: center;
 
         @container (min-width: 60rem) {
-            /* Even, so each line fits */
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             gap: var(--space-lg);
         }
@@ -71,10 +66,7 @@ import { neofetch, whoami } from "../blocks/terminal/terminal.ts";
         align-items: flex-start;
         container: hero-intro / inline-size;
 
-        /*
-         * On the smallest phones, a little smaller, so each line
-         * still fits.
-         */
+        /* On the smallest phones, a little smaller so each line fits. */
         @container hero-intro (max-width: 20rem) {
             .text-poster {
                 font-size: min(
@@ -85,7 +77,7 @@ import { neofetch, whoami } from "../blocks/terminal/terminal.ts";
         }
     }
 
-    /* A line each, so the breaks fall between the greeting and sentences. */
+    /* A line each, so breaks fall between the greeting and sentences. */
     .hero__line {
         display: block;
     }

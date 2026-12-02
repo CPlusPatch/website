@@ -4,9 +4,8 @@ import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
 import { onDestroy } from "svelte";
 
 /**
- * A story's source as markup, with a button that copies it. The button
- * shows a check for a moment, and a live region beside it says what
- * happened in words, including when the copy fails.
+ * A story's source with a button that copies it. A live region says what
+ * happened, including when the copy fails.
  */
 type Props = {
     source: string;
@@ -15,7 +14,7 @@ type Props = {
 const { source }: Props = $props();
 
 const COPIED_MS = 1500;
-// A failure tells the reader what to do instead, so it stays long enough to read.
+// Long enough to read what to do instead.
 const FAILED_MS = 5000;
 const COPIED = "Copied";
 

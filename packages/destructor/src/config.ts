@@ -1,28 +1,18 @@
 export interface DestructorOptions {
     /**
-     * The element that toggles the gravity gun. It is styled by the consumer,
-     * off the state the gun writes onto it:
-     *
-     *   aria-pressed   "true" while the gun is equipped.
-     *   data-hint      "mouse" or "desktop" after a touch press, until the gun
-     *                  is next equipped: the gun needs a mouse.
-     *   data-wiggle    set again on every touch press, to restart an animation.
-     *
-     * Without one there's no gun, and only `shatter()` puts things in motion.
+     * Toggles the gun. The gun sets `aria-pressed`, `data-hint` and
+     * `data-wiggle` on it. Without one, only `shatter()` moves things.
      */
     trigger?: HTMLElement | null;
     /**
-     * Thrown elements land on its top edge, or on the bottom of the viewport
-     * if that is higher. Without one, the viewport bottom is the ground.
+     * Thrown elements land on the top edge, or the viewport bottom if higher.
      */
     ground?: Element | null;
-    /** Elements that can be picked up. */
     draggable?: string[];
     /** Elements that can never be picked up, even if `draggable` matches. */
     neverDraggable?: string[];
     /** Elements whose hit box is their text, not their whole box. */
     textBounded?: string[];
-    /** Elements larger than this are left in place. */
     maxSize?: { width: number; height: number };
     /** Draw the physics bodies, and outline grabbable elements once hovered. */
     debug?: boolean;

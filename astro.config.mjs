@@ -7,17 +7,11 @@ import browserslist from "browserslist";
 import { browserslistToTargets } from "lightningcss";
 
 export default defineConfig({
-    // Used for canonical and og:url links.
     site: "https://cpluspatch.com",
-    // src/icons must exist, or the dev server stops watching src/. See its README.
+    // src/icons must exist, or the dev server stops watching src/.
     integrations: [icon(), svelte()],
     build: {
-        // Every page's CSS goes in its <style>, so the first paint waits on
-        // the HTML alone rather than on stylesheet requests too. Measured with
-        // Lighthouse: ~150 ms sooner on the big pages (home, gallery, desktop),
-        // ~150 ms later on the small ones, whose HTML no longer fits in the
-        // first round trip; keeping head.css a file and inlining the rest was
-        // slower on both.
+        // Inlined CSS saves a round trip on big pages and costs small ones.
         inlineStylesheets: "always",
     },
     fonts: [
@@ -41,8 +35,7 @@ export default defineConfig({
             subsets: ["latin", "latin-ext"],
             fallbacks: ["monospace", "ui-monospace"],
         },
-        // Soft style only (packages/ui/src/styles/looks/soft.css). Not preloaded, so
-        // the files are only fetched once text is drawn with them.
+        // Soft style only, not preloaded: fetched once text uses them.
         {
             provider: fontProviders.fontsource(),
             name: "Nunito",
@@ -63,7 +56,7 @@ export default defineConfig({
             subsets: ["latin", "latin-ext"],
             fallbacks: ["monospace", "ui-monospace"],
         },
-        // Print style only (packages/ui/src/styles/looks/print.css), not preloaded
+        // Print style only, not preloaded
         {
             provider: fontProviders.fontsource(),
             name: "Source Serif 4",
@@ -74,20 +67,17 @@ export default defineConfig({
             subsets: ["latin", "latin-ext"],
             fallbacks: ["serif"],
         },
-        // Display face for page and section titles (--font-display)
         {
             provider: fontProviders.fontsource(),
             name: "Big Shoulders Display",
             cssVariable: "--font-big-shoulders",
             styles: ["normal"],
-            // Only --weight-display (800) is drawn in it: a single static
-            // file is a fraction of the size of the variable one.
+            // One static file is far smaller than the variable one.
             weights: ["800"],
             display: "swap",
             subsets: ["latin"],
             fallbacks: ["sans-serif"],
         },
-        // The orbit viewer only (src/pages/orbits.astro)
         {
             provider: fontProviders.fontsource(),
             name: "IBM Plex Sans Condensed",
@@ -116,10 +106,8 @@ export default defineConfig({
                 targets: browserslistToTargets(browserslist(">= 2%")),
             },
         },
-        // Imported only from client scripts, so the dev server finds them
-        // when a page first loads them. That re-bundles the deps under a new
-        // hash, and modules still asking for the old one get an empty 504,
-        // which drops their styles and breaks the page until a reload.
+        // Client-only imports. A re-bundle on first load gives old requests a
+        // 504 and drops the styles until a reload.
         optimizeDeps: {
             include: [
                 "uwuifier",
@@ -139,8 +127,7 @@ export default defineConfig({
         },
         server: {
             watch: {
-                // gallery:diff checks out and builds a whole second copy of
-                // the site in there; none of it is this one's source.
+                // gallery:diff builds a second copy of the site in here.
                 ignored: ["**/.gallery-diff/**"],
             },
         },

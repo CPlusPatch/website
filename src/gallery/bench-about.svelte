@@ -5,12 +5,10 @@ import { TAG_HINTS } from "./bench.ts";
 import type { Tag } from "./story.ts";
 
 /**
- * What the component is, folded away until asked for: its description, the
- * files it comes from and the tags of the component and the story. The
- * summary names the component and its first file.
+ * The component's details, folded away until asked for. The summary names
+ * the component and its first file.
  */
 type Props = {
-    /** The component's title. */
     title: string;
     description?: string;
     sources: string[];

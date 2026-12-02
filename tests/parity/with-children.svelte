@@ -4,7 +4,7 @@ import type { Component } from "svelte";
 type Props = {
     component: Component<Record<string, unknown>>;
     props: Record<string, unknown>;
-    /** Raw HTML, so the children add no wrapper element to the output. */
+    /** Raw HTML, so the children add no wrapper element. */
     html: string;
 };
 

@@ -33,10 +33,8 @@ export const neofetch =
 
 export const whoami = (): string => "jessew";
 
-/** Undoes the page's uwuification, while it's on. */
 let unUwu: (() => void) | undefined;
 
-/** Uwuifies the whole page, or puts it back if it already is. */
 export const uwu = (): string => {
     if (unUwu) {
         unUwu();
@@ -49,7 +47,6 @@ export const uwu = (): string => {
 
 export type Result = TerminalResult;
 
-/** Lists the themes, or switches to one, as the Display menu would. */
 export const theme = ([name]: string[]): string => {
     if (!name) {
         const current = currentTheme();
@@ -65,9 +62,8 @@ export const theme = ([name]: string[]): string => {
 };
 
 /**
- * The film for the `movie` command: the one `deno run movie` made, which is
- * gitignored, or else one hosted elsewhere at PUBLIC_MOVIE_URL, as CI sets.
- * Without either, the build has no `movie` command.
+ * The `movie` film, from the local build or PUBLIC_MOVIE_URL. Unset,
+ * there is no `movie` command.
  */
 const movie: string | undefined =
     Object.values(
@@ -78,7 +74,6 @@ const movie: string | undefined =
         }),
     )[0] || import.meta.env.PUBLIC_MOVIE_URL;
 
-/** Every command, in the order `help` lists them. */
 const commands: {
     names: string[];
     description: string;

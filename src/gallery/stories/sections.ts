@@ -18,8 +18,7 @@ const NAV_LINKS = [
     { href: "/blog", label: "Blog" },
 ];
 
-// The links point at ids that don't exist, so the page's scroll-spy
-// leaves them alone.
+// The links point at missing ids, so the scroll-spy leaves them alone.
 const SIDEBAR_GROUPS = [
     story(
         "guides",

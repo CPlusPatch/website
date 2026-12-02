@@ -6,9 +6,8 @@ const reducedMotion = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Makes either button on the banner start the video over the whole screen,
- * after which the visitor can't easily leave. With reduced motion, nothing
- * plays: the banner just says thanks.
+ * Either banner button starts the video full-screen. With reduced motion,
+ * nothing plays: the banner just says thanks.
  */
 export const bindJohn = (root: HTMLElement) => {
     const stage = root.querySelector<HTMLElement>("[data-john-stage]");

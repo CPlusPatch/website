@@ -18,13 +18,10 @@ import { groups } from "../../gallery/stories/index.ts";
 import { storyTitle } from "../../gallery/story.ts";
 
 /**
- * The gallery's front page, as a thumbnail index: a bar, a rail of the
- * categories with the filter, and a grid of every component as a tile with a
- * small live preview of its first story. It fills the viewport like the bench.
+ * The gallery's front page: a thumbnail index with a category rail and filter.
  */
 const stories = groups.reduce((n, group) => n + group.stories.length, 0);
 
-// The gallery used to be one page, with each group at /gallery/#<group-id>.
 const moved = Object.fromEntries(
     components.flatMap((component) =>
         component.groups.map((group) => [
@@ -34,12 +31,7 @@ const moved = Object.fromEntries(
     ),
 );
 
-/**
- * What the filter matches a tile on, lowercased: its names, its groups' and
- * stories' names and titles (so "autoplay" finds the carousel), its files,
- * its tags and its category. Tiles show no description or badge, so "site
- * only" is only here.
- */
+/** The text a tile's filter matches: names, titles, files, tags and category. */
 const searchText = (component: GalleryComponent, category: string) =>
     [
         component.id,
@@ -175,9 +167,7 @@ const railCategories = categories.map(({ id, title, icon, components }) => ({
 </GalleryLayout>
 
 <script>
-// The filter hides the tiles that don't have every word typed and the
-// categories left empty, and counts what's left. The rail marks the
-// category in view.
+// Hides tiles that miss a typed word, and empty categories.
 const rail = document.querySelector<HTMLElement>(".gallery-rail");
 const input = rail?.querySelector("input");
 const status = rail?.querySelector('[role="status"]');
@@ -223,7 +213,6 @@ if (rail && input && status && empty) {
             link?.toggleAttribute("data-empty", left === 0);
         }
         empty.hidden = shown > 0;
-        // No category is on the page to be in.
         if (shown === 0) {
             for (const link of rail.querySelectorAll("[aria-current]")) {
                 link.removeAttribute("aria-current");
@@ -296,7 +285,6 @@ if (rail && input && status && empty) {
 
 <style>
 .gallery-index {
-    /* The bench's first two columns, so the bar's divider meets the rail's edge. */
     --index-columns: minmax(12rem, 16rem) minmax(0, 1fr);
 }
 
@@ -305,7 +293,6 @@ if (rail && input && status && empty) {
     scroll-padding-block-start: calc(var(--header-height) + var(--space-md));
 }
 
-/* Sticky, like the bench's bar, with the same columns as the page under it. */
 .gallery-index__bar {
     position: sticky;
     top: 0;
@@ -430,7 +417,6 @@ if (rail && input && status && empty) {
     list-style: none;
 }
 
-/* Narrow: one column, with the rail a block under the bar. */
 @container (width < 52rem) {
     .gallery-index__bar {
         display: flex;

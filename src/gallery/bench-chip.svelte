@@ -1,10 +1,7 @@
 <script lang="ts">
 /**
- * The small label in the top-left corner of a compare pane, over its frame.
- * It takes the pane's theme and scheme, so it reads in the pane's own
- * colours. It's the first child of a tall flex column, and sticks to the
- * top of the scrolling column while that is in view. The frame's title
- * names the pane, so this is hidden from assistive technology.
+ * The label in a compare pane's corner. It takes the pane's theme and
+ * scheme, and is hidden from assistive tech: the frame's title names it.
  */
 type Props = {
     label: string;
@@ -33,11 +30,7 @@ const scheme = $derived(
 </div>
 
 <style>
-/*
- * Zero tall, as a sticky box stays inside its parent: it can't take room
- * from the frame, and its label hangs over the frame's top.
- * The stage sets the top to clear its sticky ruler.
- */
+/* Zero tall, so it takes no room from the frame; the label hangs over it. */
 .bench-chip {
     position: sticky;
     inset-block-start: var(--bench-chip-top, 0px);

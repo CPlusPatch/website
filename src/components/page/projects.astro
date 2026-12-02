@@ -17,10 +17,7 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
 
 <Section id="projects" title="Things I've made" alt>
     <div class="projects">
-        {/*
-            Versia is most of the work, so it leads as one piece with its
-            parts under it, and the rest follow as a list, not equal cards
-        */}
+        {/* Versia leads, with its parts under it; the rest are a list. */}
         <article class="versia" aria-labelledby="versia-title">
             <Shot
                 src={versia.shots.dark}
@@ -134,7 +131,7 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
         padding: 0;
         list-style: none;
 
-        /* Ghost buttons have no edge: line the first label up with the text */
+        /* Ghost buttons have no edge, so align the label with the text. */
         &.links--quiet {
             margin-top: auto;
 
@@ -144,7 +141,6 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
         }
     }
 
-    /* Screenshot and intro side by side once there's room, the parts under */
     .versia {
         display: grid;
         gap: var(--space-lg);
@@ -219,7 +215,6 @@ const art: Record<string, typeof FlaviArt> = { Flavi: FlaviArt };
         list-style: none;
         border-bottom: var(--border-width) solid var(--border-color);
 
-        /* Thumbnail, text and links in a row; links under the text when narrow */
         .other {
             display: grid;
             grid-template-columns: 6rem minmax(0, 1fr);

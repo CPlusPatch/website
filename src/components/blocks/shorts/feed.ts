@@ -1,10 +1,8 @@
 import { motion } from "@cpluspatch/ui/lib/motion.ts";
 
 /**
- * The shorts' scrolling: a feed that snaps to one short at a time, moved by
- * `goTo`, the arrows, the keys, or natively (swipe, wheel, trackpad), with
- * the current short derived from wherever it is, so they all agree. The
- * carousel's track (@cpluspatch/ui carousel/track.ts) is the same idea across.
+ * The shorts' scroll. The feed snaps to one short at a time, and the current
+ * short is read from its position, so every way of moving agrees.
  */
 
 export interface Feed {
@@ -13,8 +11,7 @@ export interface Feed {
     /** Clamped to the shorts, so `current + 1` at the end is safe. */
     goTo(index: number): void;
     /**
-     * Calls `listener` now, and again whenever the current short changes,
-     * with the one before it (-1 the first time).
+     * Calls `listener` now and on each change, with the previous index.
      */
     onChange(listener: (current: number, previous: number) => void): void;
     /** Says `message` to screen readers. */

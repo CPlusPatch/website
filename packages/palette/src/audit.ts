@@ -1,6 +1,4 @@
-/**
- * Contrast audit of generated tokens against the minimums they must meet.
- */
+/** Contrast audit of generated tokens against their minimums. */
 
 import { contrast } from "./contrast.ts";
 import type { Tokens } from "./generate.ts";
@@ -37,8 +35,7 @@ export const audit = (tokens: Tokens, theme: Theme): AuditRow[] => {
         }
         for (const name of Object.keys(theme.hues)) {
             const c = resolve(name);
-            // Each role must work as text on the page AND as a fill under
-            // --color-on-accent, so take the worse of the two.
+            // A role is text on the page and a fill under --color-on-accent.
             const worst = Math.min(contrast(c, bg), contrast(c, on));
             check(`${name} (text & fill)`, worst, TEXT_MIN);
         }

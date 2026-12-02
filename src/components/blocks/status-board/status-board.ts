@@ -11,7 +11,6 @@ import {
     summarise,
 } from "./feed.ts";
 
-/** Swaps an element's `tone-*` class for another. */
 const setTone = (el: Element | null | undefined, tone: State) => {
     if (!el) return;
     for (const name of [...el.classList]) {
@@ -33,10 +32,9 @@ const setStatus = (status: Element | null, text: string, tone: State) => {
 };
 
 /**
- * Shows the status feed at `data-src` on a <StatusBoard>: once now, then
- * every `data-interval` milliseconds while it is in view and not paused. If
- * the feed can't be loaded or is out of date, the board says so and keeps
- * the last results it had.
+ * Shows the feed at `data-src` on a <StatusBoard>: now, then every
+ * `data-interval` ms while in view. If it fails or goes stale, the board keeps
+ * its last results and says so.
  */
 export const bindStatusBoard = (root: HTMLElement) => {
     const src = root.dataset.src;
@@ -56,8 +54,8 @@ export const bindStatusBoard = (root: HTMLElement) => {
         const name = row.dataset.probe ?? "";
         const timeline = row.querySelector<HTMLElement>("[data-beats]");
         if (!timeline?.firstElementChild) return;
-        // The oldest beat moves to the end, so the newest comes in animated. A
-        // copy rather than a new element keeps the scoped styles' attribute
+        // Recycle the oldest beat so the newest animates in. A clone keeps the
+        // scoped styles' attribute.
         if (newer) {
             timeline.append(timeline.firstElementChild.cloneNode());
             timeline.firstElementChild.remove();

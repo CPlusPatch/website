@@ -33,40 +33,28 @@ import { frameUrl, splitUrl } from "./play-frame.ts";
 import type { Tag } from "./story.ts";
 
 /**
- * A component's stories as a workbench: the story list, a stage (one page of
- * stories in a frame) and an inspector. Without JS the list's links load
- * into the frame. With it, the pick is the URL hash (`#<group>/<story>`,
- * `#<group>/<story>?<query>` for a controlled story with values set, or
- * `#<group>` for all of a group's stories), and each pick is one history
- * entry. This owns the page-wide wiring (hash, history, the look the
- * frames show); the parts only take props.
- *
- * Below 52rem, with JS, the list and the inspector move into a bottom sheet
- * (BenchSheet) and the toolbar's controls into menus. The stacked layout
- * the CSS has for that width is what shows without JS.
+ * A component's stories: list, stage and inspector. The pick is the URL hash
+ * (`#<group>/<story>?<query>`), one history entry per pick.
  */
 type Props = {
-    /** The component's title, for the bar. */
     title: string;
     /** The component's category, for the bar. */
     category: { id: string; title: string };
-    /** Where the component sits in its category, for the bar. */
     position: { index: number; total: number };
     previous?: { href: string; title: string };
     next?: { href: string; title: string };
     /** Every component, for the bar's jump field. */
     jump: ComboboxOption[];
-    /** The id of the component whose page this is. */
     componentId: string;
-    /** The bar's Components menu, which comes from the page as an Astro slot. */
+    /** The bar's Components menu, from the page's Astro slot. */
     menu?: Snippet;
-    /** The bar's colour switch, from the page too. */
+    /** The bar's colour switch, from the page's Astro slot. */
     actions?: Snippet;
-    /** Only so the page's two named slots type-check: Astro types more than one child by this. */
+    /** Lets the page's two named slots type-check. */
     children?: Snippet;
     description?: string;
     sources: string[];
-    /** Whether the component lives in this site, not the library. */
+    /** Whether the component is in this site, not the library. */
     site: boolean;
     tags: Tag[];
     groups: BenchGroup[];
@@ -101,25 +89,22 @@ const isNarrow = (width: number) =>
         Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 let root: HTMLElement | undefined = $state();
-// Whether the bench is narrower than NARROW_REM, which JS sets; see the stacked CSS below for no-JS.
+// Whether the bench is narrower than NARROW_REM. Set by JS only.
 let narrow = $state(false);
-// The sheet's height, so the stage can end where the sheet starts.
 let sheetSnap = $state<Snap>("peek");
 let current = $state<Pick>(first);
 let stage: BenchStage | undefined = $state();
 let panes: (BenchPane | undefined)[] = $state([]);
-// The inspector's controls and the toolbar need JS, so they wait for this.
+// The inspector's controls and the toolbar wait for JS.
 let mounted = $state(false);
 let backdrop = $state<Backdrop>("plain");
 let outline = $state(false);
 let compare = $state<CompareMode>("off");
 let look = $state<Look>({ ...DEFAULT_LOOK });
-// The stage frame's width, which the compare panes follow.
 let stageWidth = $state<number | null>(null);
-// The same, as the toolbar says it: the preview frame's width in rem, and "fill" at the container's.
+// The preview frame's width in rem, or "fill", for the toolbar.
 let width = $state<number | "fill" | null>(null);
 let rem = $state<number | null>(null);
-// The widest the frame goes, in rem: a named width past it can't be set.
 let maxRem = $state<number | null>(null);
 
 const group = $derived(
@@ -128,14 +113,13 @@ const group = $derived(
 const id = $derived(pickId(current));
 const story = $derived(group.stories.find((s) => s.name === current.story));
 const path = $derived(pickPath(current, story));
-// The look reaches the frames as URL params, and not the bench page.
+// The look reaches the frames as URL params, not the bench page.
 const params = $derived(lookParams(look, compare));
-// The stage is one of the compare panes, and takes its own params over the look's.
+// The stage's own params win over the look's.
 const stagePane = $derived(stageCopy(compare, look));
 const stageParams = $derived({ ...params, ...stagePane?.params });
 const panesShown = $derived(copies(compare, look));
 const pathParts = $derived(splitUrl(path));
-// The page opened alone has the look too, as the stage has.
 const alone = $derived(frameUrl(pathParts.path, stageParams, pathParts.query));
 
 const fromHash = () => parseHash(groups, location.hash) ?? first;
@@ -185,7 +169,7 @@ const setLook = (next: Look) => {
     saveSetting("gallery-look", JSON.stringify(next));
 };
 
-// A story link in a frame, as its hash. True if it's one of this page's.
+// A story link in a frame, as its hash. True if it's this page's.
 const followHash = (hash: string) => {
     if (!parseHash(groups, hash)) return false;
     location.hash = hash;
@@ -222,11 +206,10 @@ onMount(() => {
     };
     window.addEventListener("hashchange", onHashChange);
 
-    // The same width the CSS container query uses, in rem of the root font size.
+    // Matches the CSS container query, in rem of the root font size.
     const observer = new ResizeObserver(([entry]) => {
         if (!entry) return;
         const next = isNarrow(entry.contentRect.width);
-        // The sheet remounts at its peek.
         if (next !== narrow) sheetSnap = "peek";
         narrow = next;
     });
@@ -306,7 +289,7 @@ onMount(() => {
                         }}
                     />
                     {#if mounted}
-                        <!-- Keyed on the path too: a new page needs a new frame, since a new src on a loaded one would add a history entry. -->
+                        <!-- Keyed on the path: a new src adds history. -->
                         {#each panesShown as pane, index (`${pane.label}${pathParts.path}`)}
                             <BenchPane
                                 bind:this={panes[index]}
@@ -372,14 +355,13 @@ onMount(() => {
 .bench {
     container: bench / inline-size;
     min-width: 0;
-    /* The wide columns, which the bar shares so its divider meets the stage's border. */
+    /* Shared with the bar so its divider meets the stage's border. */
     --bench-columns: minmax(12rem, 16rem) minmax(0, 1fr) minmax(14rem, 20rem);
 }
 
-/* The viewport: the bar, then the columns, each scrolling on its own. */
 .bench__panel {
     display: grid;
-    /* minmax(0, 1fr), so the bar's min-content can't widen the page on small phones. */
+    /* So the bar's min-content can't widen the page on small phones. */
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     height: 100dvh;
@@ -399,7 +381,6 @@ onMount(() => {
     overflow-y: auto;
 }
 
-/* The toolbar, then the stage and the compare panes scrolling under it. */
 .bench__stage {
     display: flex;
     flex-direction: column;
@@ -408,7 +389,7 @@ onMount(() => {
     border-inline: var(--border-width) solid var(--border-color);
 }
 
-/* A size container, so the stage's frame and each pane can be half its height (50cqh), with the ruler on top. */
+/* A size container, so the frame and each pane can be 50cqh. */
 .bench__scroll {
     flex: 1 1 auto;
     min-width: 0;
@@ -423,7 +404,7 @@ onMount(() => {
     padding: var(--space-md);
 }
 
-/* The sheet is fixed over the bottom and its parent (this) holds its peek height, so the stage ends above it. */
+/* The sheet is fixed; the stage ends above its peek height. */
 .bench__panel--sheet {
     box-sizing: border-box;
     padding-block-end: var(--bottom-sheet-peek, 0px);
@@ -431,7 +412,7 @@ onMount(() => {
     transition: padding-block-end 250ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* At half the sheet covers half the page, so the stage ends where it starts. At full it covers the page on purpose. */
+/* At full the sheet covers the page on purpose. */
 .bench__panel--half {
     padding-block-end: calc(var(--bottom-sheet-viewport, 100dvh) / 2);
     transition-duration: 400ms;
@@ -451,7 +432,7 @@ onMount(() => {
     border-inline: 0;
 }
 
-/* The toolbar's width menu sets the width here, so the ruler and the drag edge (and the room kept for it) go. */
+/* The width menu sets the width, so the ruler and drag edge go. */
 .bench__panel--sheet :global(.preview-frame) {
     padding-inline-end: 0;
 }
@@ -461,7 +442,7 @@ onMount(() => {
     display: none;
 }
 
-/* Narrow without JS: the page scrolls, with the list, the stage, then the inspector. */
+/* Narrow without JS: the page scrolls. */
 @container bench (width < 52rem) {
     .bench__panel:not(.bench__panel--sheet) {
         display: block;
@@ -473,12 +454,11 @@ onMount(() => {
     }
 
     .bench__panel:not(.bench__panel--sheet) .bench__stage {
-        /* A frame this tall at least, as the column has no height to fill. */
         --bench-stage-min: 24rem;
 
         border-inline: 0;
         border-block: var(--border-width) solid var(--border-color);
-        /* The page scrolls here, so the ruler doesn't stick; still relative, as the range is placed in it. */
+        /* The page scrolls, so the ruler doesn't stick. */
         --bench-ruler-position: relative;
     }
 
@@ -488,7 +468,6 @@ onMount(() => {
         overflow-y: visible;
     }
 
-    /* Its height is its content's here. */
     .bench__panel:not(.bench__panel--sheet) .bench__scroll {
         container-type: normal;
     }

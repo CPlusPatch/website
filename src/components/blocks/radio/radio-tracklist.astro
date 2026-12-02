@@ -3,10 +3,8 @@ import { Image } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
 
 /**
- * <Radio>'s tracklist. Each track links to its file, so it works without
- * JS; the script plays them in place instead, marking the current one
- * with aria-current. Each has its cover as a thumbnail, fetched as the
- * list is scrolled to it, or an empty square where there is none.
+ * <Radio>'s tracklist. Tracks link to their files, so it works without JS.
+ * The script plays them in place and marks the current one with aria-current.
  */
 interface Props extends HTMLAttributes<"ol"> {
     tracks: {
@@ -41,7 +39,6 @@ const { tracks, class: className, ...rest } = Astro.props;
             >
                 <span class="radio-tracklist__number text-meta">
                     <span data-radio-number>{index + 1}</span>
-                    {/* Bars that bounce while it plays. */}
                     <span class="radio-tracklist__bars" aria-hidden="true">
                         <span></span>
                         <span></span>
@@ -107,9 +104,8 @@ const { tracks, class: className, ...rest } = Astro.props;
     }
 
     /*
-     * Marked by a rule down its edge and its title in the tone, not by a
-     * tinted fill: a tint under tone-coloured and muted text pulls both
-     * under 4.5:1 in the darker themes.
+     * A rule and a tone title, not a tinted fill: a tint pulls the text under
+     * 4.5:1 in the darker themes.
      */
     &[aria-current="true"] {
         color: var(--tone);
@@ -119,7 +115,6 @@ const { tracks, class: className, ...rest } = Astro.props;
 
 .radio-tracklist__number {
     display: grid;
-    /* Centred, so one digit and two share the spare room between them. */
     justify-items: center;
     color: var(--color-text-muted);
     font-variant-numeric: tabular-nums;

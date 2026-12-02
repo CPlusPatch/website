@@ -3,10 +3,7 @@ import SidebarNav from "@cpluspatch/ui/sections/sidebar/sidebar-nav.astro";
 import Dropdown from "@cpluspatch/ui/ui/dropdown/dropdown.astro";
 import GalleryNav from "./gallery-nav.astro";
 
-/**
- * The Components menu: a link to each component, in a dropdown opened by a
- * small chevron button, for beside a title. Its id is the page's only one.
- */
+/** The Components menu, a chevron-opened dropdown of component links. */
 type Props = {
     /** Id of the component whose page this is. */
     current?: string;

@@ -3,15 +3,9 @@ import type { HTMLAttributes } from "astro/types";
 import { Icon } from "astro-icon/components";
 
 /**
- * A button drawn over a <Short>'s picture: an icon on a dark square, and
- * optionally a label under it, as in the rail.
- *
- * As a toggle (with aria-pressed), it shows it is pressed by swapping to
- * `pressedIcon` if it has one, or else by filling in its tone. Without
- * aria-pressed, `pressedIcon` shows while `data-done` is set instead, as
- * Share's tick does once the link is copied.
- *
- * Its square is --short-button-size across, defaulting to a large control.
+ * A button over a <Short>'s picture: an icon on a dark square, with an
+ * optional label. Toggles with aria-pressed swap to `pressedIcon`, or fill in
+ * their tone. Without aria-pressed, `data-done` shows `pressedIcon`.
  */
 interface Props extends Omit<HTMLAttributes<"button">, "type"> {
     icon: string;

@@ -1,6 +1,6 @@
 /**
- * The shorts' actions, which only change the buttons themselves: like and
- * dislike, share, and subscribe. Nothing here touches playback.
+ * The shorts' actions: like, dislike, share and subscribe. They change only
+ * their buttons, not playback.
  */
 
 const compact = new Intl.NumberFormat("en", { notation: "compact" });

@@ -6,24 +6,15 @@ import BenchStageButtons from "./bench-stage-buttons.svelte";
 import BenchWidths from "./bench-widths.svelte";
 import { COMPARE_MODES, type CompareMode } from "./compare.ts";
 
-/**
- * The bench's toolbar over the stage: its width on the left, then the compare
- * mode and the stage's settings on the right. A compact toolbar has them as
- * menus (see BenchCompact). The controls need JS, so they wait for `mounted`, and the row
- * keeps its height until then.
- */
+/** The toolbar over the stage. Compact has its controls as menus. */
 type Props = {
-    /** Whether JS has run. */
     mounted: boolean;
     width: number | "fill" | null;
-    /** The stage frame's width in rem. */
     rem: number | null;
-    /** The widest the frame goes in rem, or null before it's known. */
     maxRem: number | null;
     compare: CompareMode;
     stage: Backdrop;
     outline: boolean;
-    /** The pick's page with the look, for Open alone. */
     href: string;
     onwidth: (width: number | "fill") => void;
     oncompare: (mode: CompareMode) => void;
@@ -106,13 +97,12 @@ const {
 </div>
 
 <style>
-/* Room for the controls, so the stage doesn't move when they appear. */
 .bench-toolbar {
     --cluster-gap: var(--space-xs) var(--space-md);
 
-    /* Never shrunk by the stage column, or a wrapped row hides under the stage. */
+    /* Else a wrapped row hides under the stage. */
     flex: none;
-    /* In a row (the story page), flex: none would keep it at its one-row width. */
+    /* Else flex: none keeps a row at its one-row width (story page). */
     max-width: 100%;
     min-height: calc(
         var(--control-height-sm) +
@@ -125,7 +115,6 @@ const {
     border-block-end: var(--border-width) solid var(--border-color);
 }
 
-/* The More menu goes to the end of a row, so the row is as wide as its place. */
 .bench-toolbar--compact {
     box-sizing: border-box;
     width: 100%;

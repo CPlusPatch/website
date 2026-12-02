@@ -1,6 +1,4 @@
 ---
-/** The README app: who I am, the rough figures, and a year of commits. */
-
 import Heatmap from "@cpluspatch/ui/blocks/heatmap/heatmap.astro";
 import Stat from "@cpluspatch/ui/blocks/stat/stat.astro";
 import Window from "@cpluspatch/ui/desktop/window/window.astro";
@@ -47,12 +45,11 @@ import { commits, details, figures, intro } from "../../data/home.ts";
 .readme__title {
     margin-bottom: var(--space-sm);
 
-    /* A line each, so the breaks fall between the greeting and sentences. */
+    /* A line each, so breaks fall between the greeting and sentences. */
     .readme__line {
         display: block;
     }
 
-    /* The page-sized greeting is too big for a window. */
     :global(.window--framed) & {
         font-size: min(
             calc(var(--font-size-4xl) * var(--display-scale)),
@@ -60,7 +57,6 @@ import { commits, details, figures, intro } from "../../data/home.ts";
         );
     }
 
-    /* On the smallest phones, a little smaller, so each line still fits. */
     @container (max-width: 20rem) {
         font-size: min(
             calc(var(--font-size-6xl) * var(--display-scale)),
@@ -86,12 +82,7 @@ import { commits, details, figures, intro } from "../../data/home.ts";
         margin-bottom: var(--space-md);
     }
 
-    /*
-     * In a window the graph is narrower than its 52 weeks at the usual
-     * smallest cell, which cropped the first month and the weekday names.
-     * Smaller cells fit them at the window's usual width. Narrower than that
-     * it scrolls, and the weekday names stay put.
-     */
+    /* Smaller cells keep the first month and weekday names in a window. */
     :global(.window--framed) & :global(.heatmap) {
         --heatmap-cell-min: 0.4375rem;
     }

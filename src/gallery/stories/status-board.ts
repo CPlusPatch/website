@@ -12,10 +12,7 @@ const names = status.hosts.flatMap(({ probes }) =>
 // Those with a response time: not the metrics
 const metrics = new Set(["PostgreSQL", "Redis"]);
 
-/**
- * A feed from a fixed time, with every probe up but those `failing`, which
- * fail their last `failures` beats.
- */
+/** A feed with every probe up but `failing`, which miss their last beats. */
 const feedWith = ({
     failing = [] as string[],
     failures = 4,

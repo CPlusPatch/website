@@ -1,7 +1,4 @@
-/**
- * Loads Plausible  The script itself already ignores localhost;
- * checking here as well keeps its request from being made.
- */
+/** Loads Plausible. The script ignores localhost, but this skips the request. */
 export function loadAnalytics(domain: string, src: string): void {
     const local =
         /^(localhost|127(\.\d+){0,2}\.\d+|\[::1?\])$/.test(location.hostname) ||

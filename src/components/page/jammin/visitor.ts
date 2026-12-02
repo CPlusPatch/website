@@ -1,7 +1,6 @@
 /**
- * What the /jammin page knows about whoever opens it: what any server they
- * connect to sees (their IP and what it says about them), and what their
- * browser tells every page it loads.
+ * What the /jammin page learns about the visitor: what servers they reach
+ * see, and what their browser tells every page.
  */
 
 /** A labelled line, like "City: Paris". */
@@ -28,10 +27,7 @@ interface Network {
 /** Gives up on a lookup service after this long, and tries the next. */
 const LOOKUP_TIMEOUT = 5000;
 
-/**
- * The lookup services, tried in order until one answers. Each turns its own
- * answer into a Network, or throws if it says the lookup failed.
- */
+/** Lookup services, tried in order until one answers. */
 // biome-ignore lint/suspicious/noExplicitAny: each service's own JSON, read field by field
 type Answer = Record<string, any>;
 
@@ -96,7 +92,6 @@ const lookUp = async (signal: AbortSignal): Promise<Network> => {
     return {};
 };
 
-/** The browser's name and version, from its user agent string. */
 const browserOf = (ua: string) => {
     // Most specific first: Edge and Opera also say Chrome, Chrome says Safari
     const known: [string, RegExp][] = [
@@ -114,7 +109,7 @@ const browserOf = (ua: string) => {
     return {};
 };
 
-/** Whether this is a phone or tablet. iPads say they're Macs, but have touch. */
+/** Phone or tablet. iPads say they're Macs, but have touch. */
 const isMobile = (ua: string) =>
     (navigator as { userAgentData?: { mobile: boolean } }).userAgentData
         ?.mobile ||
@@ -135,7 +130,6 @@ const gpuOf = (): { vendor?: string; renderer?: string } => {
     return gpu;
 };
 
-/** The current time where the visitor is. */
 const timeIn = (timezone?: string) => {
     try {
         return new Intl.DateTimeFormat(undefined, {
@@ -148,10 +142,7 @@ const timeIn = (timezone?: string) => {
     }
 };
 
-/**
- * Everything known about the visitor, one labelled line each, leaving out
- * whatever couldn't be found.
- */
+/** The visitor's known details, one labelled line each. */
 export const gatherLines = async (signal: AbortSignal): Promise<Line[]> => {
     const net = await lookUp(signal);
     const ua = navigator.userAgent;

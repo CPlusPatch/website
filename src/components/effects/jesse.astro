@@ -1,6 +1,5 @@
 <script>
-// Switches the page's names with the hidden Jesse switch in the Display menu
-// (see data/home.ts), which has no look of its own.
+// Switches the page's names with the hidden Jesse switch (see data/home.ts).
 import { jesse } from "../../lib/page-effects.ts";
 
 let undo: (() => void) | undefined;
@@ -23,6 +22,6 @@ document.addEventListener("change", (e) => {
 });
 // Once the menu has put back its saved choices, which fire no change.
 document.addEventListener("DOMContentLoaded", sync);
-// Back to a page kept whole in the cache, after the menu has done the same
+// Back to a page kept whole in the cache, after the menu has done the same.
 window.addEventListener("pageshow", (e) => e.persisted && setTimeout(sync));
 </script>

@@ -1,8 +1,8 @@
-/*
- * The bench's Look: the theme, mode, style, spacing, radius and font size of
- * the stage frame and the compare panes. It never touches the bench page.
- * A frame reads each as a URL param (story-page.astro). This is the pure
- * part; bench-look.svelte draws it.
+/**
+ * The bench's Look: the settings of the stage frame and compare panes, as
+ * URL params. Pure; bench-look.svelte draws it.
+ *
+ * @module
  */
 
 import { STYLES } from "@cpluspatch/ui/styles/looks/index.ts";
@@ -38,7 +38,6 @@ export const LOOK_OPTIONS: Record<keyof Look, Option[]> = {
     fontSize: overrideOptions("override-font-size"),
 };
 
-/** The URL param of each setting. */
 const PARAMS: Record<keyof Look, string> = {
     theme: "theme",
     scheme: "scheme",
@@ -84,8 +83,8 @@ export const parseLook = (saved: unknown): Look => {
 };
 
 /**
- * The URL params for a look, without the defaults. The schemes compare sets
- * each pane's scheme itself, so it takes none from the look.
+ * The URL params for a look, without the defaults. The scheme is left out:
+ * each compare pane sets its own.
  */
 export const lookParams = (
     look: Look,

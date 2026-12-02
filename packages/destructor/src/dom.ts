@@ -1,7 +1,4 @@
-/**
- * Properties left out when baking computed styles: styles.css controls them
- * on extracted elements, which it couldn't do against inline values.
- */
+/** Not baked inline: styles.css sets these on extracted elements. */
 const UNBAKED = new Set([
     "contain",
     "cursor",
@@ -16,10 +13,7 @@ const UNBAKED = new Set([
     "transition-timing-function",
 ]);
 
-/**
- * Clones an element for use as a layout placeholder. Media is swapped for an
- * empty box of the same size, so nothing is fetched or played twice.
- */
+/** A layout placeholder. Media becomes an empty box, so nothing plays twice. */
 export const clonePlaceholder = (element: HTMLElement): HTMLElement => {
     if (element.matches("img, video, iframe")) {
         const box = document.createElement("div");
@@ -68,14 +62,10 @@ export const forceSize = (
     }
 };
 
-/**
- * Inlines the computed style of an element and all its descendants, so it
- * keeps its look once moved out of the selectors that styled it.
- */
+/** Inlines computed styles down the tree, so an element keeps its look. */
 export const bakeComputedStyles = (root: HTMLElement): void => {
     const elements = [root, ...root.querySelectorAll<HTMLElement>("*")];
 
-    // Every element lists the same properties, so list them once
     const properties = Array.from(getComputedStyle(root)).filter(
         (property) => !UNBAKED.has(property),
     );
@@ -89,8 +79,7 @@ export const bakeComputedStyles = (root: HTMLElement): void => {
         );
     });
 
-    // One write per element: each setProperty() rewrites the style attribute,
-    // which took seconds when baking a whole page
+    // One write per element: a setProperty() per property took seconds a page.
     elements.forEach((element, i) => {
         const declarations = (baked[i] ?? []).map(
             ([property, value]) => `${property}:${value}`,
@@ -145,7 +134,6 @@ export const getCumulativeRotation = (element: HTMLElement): number => {
     return degrees;
 };
 
-/** Whether an element has text directly in it, not only in its children. */
 export const hasOwnText = (element: HTMLElement): boolean =>
     Array.from(element.childNodes).some(
         (node) =>

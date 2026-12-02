@@ -1,7 +1,7 @@
 import { setProgress } from "@cpluspatch/ui/ui/progress/progress.ts";
 import { gatherLines, type Line } from "./visitor.ts";
 
-/** Where the beat drops in the video, in seconds: the first line comes in. */
+/** Seconds into the video when the first line comes in. */
 const DROP = 13.166;
 /** Seconds between lines. */
 const BEAT = 0.5;
@@ -11,8 +11,8 @@ const dueAt = (time: number) =>
     time < DROP ? 0 : Math.floor((time - DROP) / BEAT) + 1;
 
 /**
- * Downloads `url` whole, reporting the fraction done as it goes, or null
- * throughout if the server doesn't say how big it is.
+ * Downloads `url` whole, reporting the fraction done, or null if the
+ * server doesn't send a size.
  */
 const download = async (
     url: string,
@@ -21,7 +21,7 @@ const download = async (
 ) => {
     const response = await fetch(url, { signal });
     if (!response.ok || !response.body) throw new Error(`${response.status}`);
-    // Compressed responses report the compressed size, which the bytes read won't match
+    // The size is the compressed one, so it won't match the bytes read.
     const size =
         response.headers.get("Content-Encoding") === null
             ? Number(response.headers.get("Content-Length"))
@@ -42,10 +42,7 @@ const download = async (
     });
 };
 
-/**
- * Shrinks `text` until it fits in `box`'s height: as lines come in, and
- * whenever the window changes size.
- */
+/** Shrinks `text` to fit `box`'s height, as lines come in and on resize. */
 const fitHeight = (box: HTMLElement, text: HTMLElement) => {
     const fit = () => {
         text.style.fontSize = "";
@@ -62,9 +59,8 @@ const fitHeight = (box: HTMLElement, text: HTMLElement) => {
 };
 
 /**
- * Runs the /jammin page: downloads the video whole and gathers what's known
- * about the visitor, then waits for a click to play it, the visitor's
- * details coming in over it in time with the music from the drop on.
+ * Runs the /jammin page: fetches the video and the visitor's details, then
+ * plays on click, with the details dropped in from the drop on.
  */
 export const bindJammin = (root: HTMLElement) => {
     const src = root.dataset.src;

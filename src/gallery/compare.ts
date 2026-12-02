@@ -1,9 +1,6 @@
 /*
- * The bench's compare panes: the current pick in light and dark, or in every
- * theme, as panes down the stage column. The stage is one of them. The panes
- * are frames of the pick's own page, not the stories rendered twice, since
- * many stories carry ids and named radios that would clash. This is the pure
- * part; bench-pane.svelte renders it.
+ * The compare panes: frames of the pick's page, as stories' ids and radio
+ * names would clash if rendered twice.
  */
 
 import { THEMES } from "@cpluspatch/ui/styles/themes/index.ts";
@@ -22,11 +19,7 @@ export interface Copy {
     params: Record<string, string>;
 }
 
-/**
- * What the stage is in a mode: its chip's label, and the params it adds to
- * the look's. None when off. The theme comes from the look, so Themes adds
- * no param.
- */
+/** A mode's chip label and params, or none when off. Themes adds no param. */
 export const stageCopy = (mode: CompareMode, look: Look): Copy | undefined => {
     switch (mode) {
         case "schemes":
@@ -41,10 +34,7 @@ export const stageCopy = (mode: CompareMode, look: Look): Copy | undefined => {
     }
 };
 
-/**
- * The panes under the stage. Only the compared setting goes in a pane's URL:
- * the rest come from the bench's look, which the bench adds.
- */
+/** The panes under the stage. Each URL sets only the compared setting. */
 export const copies = (mode: CompareMode, look: Look): Copy[] => {
     switch (mode) {
         case "schemes":

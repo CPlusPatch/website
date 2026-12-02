@@ -23,32 +23,24 @@ import { isDefaultLook, type Look } from "./look.ts";
 import { resetLook } from "./reset-look.ts";
 import type { Tag } from "./story.ts";
 
-/**
- * The bench's story list and inspector on a narrow bench: a bottom sheet
- * with a tab for each of Stories, Props, Look and Code. It peeks as the row
- * of tabs, and a tab opens it to half.
- */
+/** The list and inspector on a narrow bench, as a bottom sheet of tabs. */
 type Props = {
-    /** The component's title. */
     title: string;
     description?: string;
     sources: string[];
-    /** Whether the component lives in this site, not the library. */
+    /** Whether the component is in this site, not the library. */
     site: boolean;
     tags: Tag[];
     groups: BenchGroup[];
     group: BenchGroup;
     current: Pick;
-    /** Whether JS has run, which the controls and the look need. */
     mounted: boolean;
     look: Look;
-    /** The compare mode, which sets the look's Mode while it compares schemes. */
     compare: CompareMode;
     onpick: (pick: Pick) => void;
-    /** The controls' values after a pick. */
     oncontrols: (values: ControlValues) => void;
     onlook: (look: Look) => void;
-    /** The sheet's height: bindable, so the bench can end the stage where the sheet starts. */
+    /** The sheet's height, so the bench can end the stage where it starts. */
     snap?: Snap;
 };
 
@@ -79,7 +71,7 @@ const tabs = $derived([
     { value: "code", label: "Code" },
 ]);
 
-// The tab starts fresh when the bench crosses 52rem and the sheet remounts (deliberate).
+// The tab resets when the bench crosses 52rem and the sheet remounts.
 let tab = $state("props");
 let lookPanel: HTMLElement | undefined = $state();
 
@@ -197,12 +189,10 @@ const pick = (next: Pick) => {
 </BottomSheet>
 
 <style>
-/* On the panels' edge. */
 :global(.bench-sheet__tabs) {
     padding-inline: var(--space-md);
 }
 
-/* Four equal touch targets across the row. */
 :global(.bench-sheet__tabs .tab-list__tabs) {
     flex: 1;
 }
@@ -214,12 +204,12 @@ const pick = (next: Pick) => {
     padding-inline: var(--space-sm);
 }
 
-/* The toolkit's first-tab nudge lines its label up with a panel, which centred tabs don't need. */
+/* Undoes the toolkit's first-tab nudge, which centred tabs don't need. */
 :global(.bench-sheet__tabs .tab-list__tab:first-child:focus-visible) {
     outline-offset: -2px;
 }
 
-/* Padding on the panels, not the body, so a focus ring on the body stays inside it. */
+/* Padding on the panels, so a focus ring on the body stays inside. */
 :global(.bench-sheet__panel) {
     --stack-gap: var(--space-md);
 

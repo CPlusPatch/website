@@ -3,10 +3,8 @@ import SearchField from "@cpluspatch/ui/ui/search-field/search-field.astro";
 import { Icon } from "astro-icon/components";
 
 /**
- * The gallery index's rail: the filter field, a link to each category with
- * its component count, and the totals. The page's script (index.astro) runs
- * the filter and marks the category in view. Narrow, it's a block under the
- * bar: the field, then the categories as a row of chips.
+ * The gallery index's rail: the filter field, the categories and the totals.
+ * index.astro runs the filter. Narrow, the categories become a row of chips.
  */
 type Props = {
     categories: { id: string; title: string; icon: string; count: number }[];
@@ -20,7 +18,7 @@ type Props = {
     label?: string;
     /** Distinguishes the status line's id when a page has several rails. */
     id?: string;
-    /** A filter already typed, as the script leaves the rail: its text and what it counts. */
+    /** The filter text and what it counts, as the script leaves the rail. */
     filter?: {
         query: string;
         status: string;
@@ -59,9 +57,8 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
         </p>
     </search>
     {/*
-     * Shown as soon as it is parsed when there is JS, rather than when the
-     * module runs, which pushed the rest down after the first paint. What was
-     * typed by then is applied once it runs.
+     * Shown once parsed, so the rest doesn't jump after the first paint.
+     * Text typed before the script runs is applied once it does.
      */}
     <script is:inline>
     document.currentScript.previousElementSibling.hidden = false;
@@ -145,7 +142,7 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
 }
 
 .gallery-rail__link {
-    /* Holds the visually hidden unit, which the chip row's scroll would not clip otherwise. */
+    /* Keeps the visually hidden unit inside the chip row's scroll. */
     position: relative;
     display: flex;
     align-items: center;
@@ -157,7 +154,7 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
     border-inline-start: 2px solid transparent;
     transition: opacity var(--transition);
 
-    /* The global link hover fills the link with the primary, which fails contrast here. */
+    /* The global link hover's primary fill fails contrast here. */
     @media (hover: hover) {
         &:hover {
             color: var(--color-text);
@@ -177,17 +174,17 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
         border-inline-start-color: var(--color-primary);
     }
 
-    /* The raised fill is lighter than the rail, which some themes' muted text can't take. */
+    /* Some themes' muted text can't take the lighter raised fill. */
     &[aria-current] .gallery-rail__count {
         color: var(--color-text);
     }
 
-    /* Still a link, just with nothing to show while filtering. Colour, not opacity, which fails contrast. */
+    /* Colour, not opacity, since opacity fails contrast. */
     &[data-empty] {
         color: var(--color-text-muted);
     }
 
-    /* Forced colours paint every link's spare border, which would mark them all. */
+    /* Forced colours would paint every link's spare border. */
     @media (forced-colors: active) {
         forced-color-adjust: none;
         color: LinkText;
@@ -227,7 +224,6 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
     color: var(--color-text-muted);
 }
 
-/* Narrow: a block under the bar, with the categories as chips in a row of their own. */
 @container (width < 52rem) {
     .gallery-rail {
         overflow-y: visible;
@@ -241,10 +237,7 @@ const totals = `${plural(components, "component")} · ${plural(stories, "story",
         min-height: 0;
     }
 
-    /*
-     * Room for the focus ring, which the row would clip. The row runs to the
-     * screen's edge and fades there, so a chip past it always shows a part.
-     */
+    /* Room for the focus ring, which the row would clip. */
     .gallery-rail__nav {
         margin: calc(-1 * var(--space-xs));
         margin-inline-end: calc(-1 * var(--space-md));

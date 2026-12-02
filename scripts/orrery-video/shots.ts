@@ -1,7 +1,6 @@
 /**
- * The storyboard. Each shot starts from a fresh page; `setup` isn't filmed, so shots join by
- * hard cuts unless a shot sets `fade`. `cues` run at a time in seconds from the start of the
- * shot; a negative time runs before the cut, unfilmed.
+ * The storyboard. `setup` isn't filmed, so shots join by hard cuts unless one
+ * sets `fade`. Cue times are seconds into the shot; negative runs unfilmed.
  *
  * @module
  */
@@ -21,7 +20,7 @@ import {
 export type Shot = {
     id: string;
     seconds: number;
-    /** Seconds the previous shot dissolves into this one, taken from both. A hard cut without it. */
+    /** Seconds the previous shot dissolves into this one. Hard cut if unset. */
     fade?: number;
     setup: (page: Page) => Promise<void>;
     cues: [at: number, action: Action][];
@@ -29,13 +28,11 @@ export type Shot = {
 
 /** The music, read from outside the repo. */
 export const MUSIC = "/home/jessew/Shine [OVUABkBiRbk].opus";
-/** Where in the track the video starts, in seconds. */
 export const MUSIC_START = 48.2;
 
-/** The page's clock starts here, so positions and dates are the same on every run. */
+/** The clock starts here, so dates are the same on every run. */
 export const START = new Date("2026-11-27T12:00:00Z");
 
-/** Close on Saturn from above the ring plane at 1 h/s. */
 const nearSaturn = async (page: Page) => {
     await rate(page, 3600);
     await focus(page, "Saturn");
@@ -48,7 +45,6 @@ const nearSaturn = async (page: Page) => {
 /** Notches out from the opening view, which frames the planets out to Mars. */
 const ZOOM = 4;
 
-/** The planets out to Jupiter from above. */
 const innerSystem = async (page: Page, secondsPerSecond: number) => {
     await rate(page, secondsPerSecond);
     await zoom(page, ZOOM);
@@ -57,7 +53,6 @@ const innerSystem = async (page: Page, secondsPerSecond: number) => {
     await settle(page, 0.5);
 };
 
-/** Earth's day side, low over the equator, at 1 min/s. */
 const nearEarth = async (page: Page) => {
     await rate(page, 60);
     await focus(page, "Earth");
@@ -67,10 +62,7 @@ const nearEarth = async (page: Page) => {
     await settle(page, 0.5);
 };
 
-/**
- * `name` in the chase camera at `secondsPerSecond`, `hours` after the start, `notches` in from
- * where the chase camera puts it.
- */
+/** Chase camera on `name`, `hours` after the start. */
 const chase = async (
     page: Page,
     name: string,
@@ -87,7 +79,7 @@ const chase = async (
     await settle(page, 0.5);
 };
 
-/** Moves the camera to another body in one frame, so its card never shows. */
+/** Moves the camera in one frame, so the card never shows. */
 const refocus = (name: string): Action =>
     act(async (page) => {
         await pick(page, name);
@@ -95,7 +87,6 @@ const refocus = (name: string): Action =>
         await deselect(page);
     });
 
-/** Jupiter with the Galilean moons circling at 1 day/s. */
 const nearJupiter = async (page: Page) => {
     await rate(page, 86400);
     await focus(page, "Jupiter");
@@ -105,7 +96,6 @@ const nearJupiter = async (page: Page) => {
     await settle(page, 0.5);
 };
 
-/** Clicks a button on the selected body's card. */
 const cardButton = (name: string): Action =>
     act((page) =>
         page
@@ -114,21 +104,17 @@ const cardButton = (name: string): Action =>
             .click(),
     );
 
-/** Types `text` into the focused field, one character a cue apart from `at`. */
 const typed = (at: number, text: string): [number, Action][] =>
     [...text].map((char, i) => [at + i * 0.12, key(char)]);
 
-/** The groups in the Satellites menu. */
 const GROUPS = 9;
 
-/** Switches every group on in the open Satellites menu, one a cue apart from `at`. */
 const allSatellites = (at: number): [number, Action][] =>
     Array.from({ length: GROUPS }, (_, i) => [
         at + i * 0.2,
         act((page) => page.getByRole("menuitemcheckbox").nth(i).click()),
     ]);
 
-/** Loads a built-in scenario through the Scenarios dialog, unfilmed. */
 const loadScenario = async (page: Page, name: RegExp) => {
     await page.getByRole("button", { name: "Scenarios" }).click();
     await page.getByRole("button", { name }).click();
@@ -136,7 +122,6 @@ const loadScenario = async (page: Page, name: RegExp) => {
     await settle(page, 1);
 };
 
-/** A built-in scenario from above at `secondsPerSecond`, `notches` in from where it opens. */
 const scenario = async (
     page: Page,
     name: RegExp,
@@ -151,7 +136,6 @@ const scenario = async (
     await settle(page, 0.5);
 };
 
-/** A probe in the chase camera at `secondsPerSecond`, from the opening view. */
 const chaseProbe = async (
     page: Page,
     name: string,
@@ -177,7 +161,7 @@ export const SHOTS: Shot[] = [
         fade: 0.6,
         seconds: 6,
         setup: nearSaturn,
-        // Faster through the empty space between Saturn's moons and the planets.
+        // Faster through the empty space past Saturn's moons.
         cues: [
             [0, wheel({ notches: 16, seconds: 2 })],
             [2, wheel({ notches: 24, seconds: 1.2 })],
@@ -185,7 +169,6 @@ export const SHOTS: Shot[] = [
         ],
     },
     {
-        // Speeds up to 1 month/s, runs backwards, then goes live.
         id: "system",
         fade: 0.5,
         seconds: 10,
@@ -213,11 +196,11 @@ export const SHOTS: Shot[] = [
             ...allSatellites(0.8),
             [2.8, key("Escape")],
             [2.8, act(deselect)],
-            // After the menu, which a held drag would block; the wheel does nothing mid-drag too.
+            // After the menu, which a held drag would block.
             [2.9, wheel({ notches: 12, seconds: 4.1 })],
         ],
     },
-    // Probes in the chase camera, from Earth orbit out to Mars, timed so each is over the day side.
+    // Probes in the chase camera, timed so each is over the day side.
     {
         id: "iss",
         seconds: 5.5,
@@ -248,7 +231,6 @@ export const SHOTS: Shot[] = [
         cues: [[-1, drag({ dx: 120, dy: -15, seconds: 6.5 })]],
     },
     {
-        // Parker Solar Probe swings past the Sun at 1 day/s, 2 months on.
         id: "parker",
         seconds: 7,
         setup: async (page) => {
@@ -259,7 +241,7 @@ export const SHOTS: Shot[] = [
         cues: [],
     },
     {
-        // Mars gets a burn, then time runs up to 1 year/s and back down as it nears a full orbit.
+        // Mars gets a burn, then time runs up to 1 year/s and back down.
         id: "burn",
         seconds: 10,
         setup: async (page) => {
@@ -289,7 +271,7 @@ export const SHOTS: Shot[] = [
         cues: [[-1, drag({ dx: 160, dy: 0, seconds: 5 })]],
     },
     {
-        // The Scenarios dialog, dissolving into Gargantua as if it had been loaded.
+        // Scenarios dialog, dissolving into Gargantua as if it were loaded.
         id: "scenarios",
         fade: 0.5,
         seconds: 2.6,

@@ -19,10 +19,8 @@ export interface StylesheetUpdate {
 }
 
 /**
- * Bring the `--color-*` declarations between the start and end markers in
- * line with `tokens`. Values are rewritten in place, so hand-written comments
- * and ordering survive; declarations for tokens that no longer exist are
- * dropped, and new ones go just before the end marker.
+ * Rewrites the `--color-*` declarations between the markers to match `tokens`.
+ * Hand-written comments and order survive. New tokens go before the end marker.
  */
 export const updateStylesheet = (
     css: string,

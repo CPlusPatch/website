@@ -1,13 +1,10 @@
 ---
-// Inert until the simulation starts: it only styles what that adds to the page
+// Inert until the simulation starts: it only styles what that adds.
 import "@cpluspatch/destructor/styles.css";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {
-    /**
-     * Selector for the element thrown things land on, such as the site
-     * footer. Without one they land on the bottom of the viewport.
-     */
+    /** Selector for what thrown things land on. Defaults to the viewport bottom. */
     ground?: string;
 }
 
@@ -15,9 +12,8 @@ const { ground, class: className, ...rest } = Astro.props;
 ---
 
 {/*
- * The gravity gun from @cpluspatch/destructor. Its script is only fetched when
- * the trigger is first pressed; until then this is a plain toggle button.
- * The block itself is never grabbable, so the gun can't be thrown away.
+ * The gun from @cpluspatch/destructor. Its script loads on the first press.
+ * The block isn't grabbable, so the gun can't be thrown away.
  */}
 <div
     class:list={["destructor", "stack", className]}
@@ -50,7 +46,7 @@ const { ground, class: className, ...rest } = Astro.props;
 
     align-items: center;
 
-    /* aria-pressed, data-hint and data-wiggle are written by the package */
+    /* The package writes aria-pressed, data-hint and data-wiggle. */
     .destructor__trigger {
         width: 180px;
         aspect-ratio: 360 / 187;
@@ -62,7 +58,7 @@ const { ground, class: className, ...rest } = Astro.props;
         cursor: pointer;
         transition: scale var(--transition);
 
-        /* Sprite swaps are instant, like in the game */
+        /* Sprite swaps are instant, like in the game. */
         &:hover,
         &[data-hint] {
             background-image: url("../../images/destructor/gravgun-hover.webp");
@@ -88,16 +84,13 @@ const { ground, class: className, ...rest } = Astro.props;
             }
         }
 
-        /* It does nothing without JS, so it shouldn't look like it would */
+        /* It does nothing without JS, so it shouldn't look like it would. */
         @media (scripting: none) {
             pointer-events: none;
         }
     }
 
-    /*
-     * The gun needs a mouse; shown after a touch press, until it is equipped.
-     * Without JS, the <noscript> message shows instead.
-     */
+    /* The gun needs a mouse. Shown after a touch press, until it's equipped. */
     .destructor__hint {
         min-height: 1lh;
         color: var(--color-text-muted);
@@ -139,15 +132,15 @@ const trigger = document.querySelector<HTMLButtonElement>(
 );
 
 if (trigger) {
-    // Start fetching on intent, so the first press doesn't wait on it
+    // Fetch on intent, so the first press doesn't wait.
     trigger.addEventListener("pointerenter", loadDestructor, { once: true });
     trigger.addEventListener("focus", loadDestructor, { once: true });
 
     trigger.addEventListener(
         "click",
         async (event) => {
-            // Once running, the package listens to the trigger itself, so
-            // only a press that came before that needs passing on
+            // Once running, the package listens itself. Pass on only an
+            // earlier press.
             if (isDestructorRunning()) return;
             (await loadDestructor()).press(event);
         },

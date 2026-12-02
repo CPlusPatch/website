@@ -8,7 +8,7 @@ import Textarea from "@cpluspatch/ui/ui/textarea/textarea.astro";
 import { Icon } from "astro-icon/components";
 import { inbox } from "../../../data/home.ts";
 
-/** The message's own text, filled in by the script from the templates below. */
+/** Stands in for a message until the script fills it in. */
 const placeholder = { time: "00:00", datetime: "1970-01-01T00:00:00Z" };
 ---
 
@@ -186,7 +186,6 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-inbox]")) {
         gap: var(--space-xs) var(--space-md);
     }
 
-    /* The list fills the body and scrolls within it, whatever its height. */
     .inbox__body {
         position: relative;
         flex: 1;

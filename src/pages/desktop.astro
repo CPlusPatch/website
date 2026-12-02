@@ -1,10 +1,6 @@
 ---
 /**
- * JesseOS: the site as a desktop, an experiment beside the front page.
- *
- * For now, every app is a plain section of one long page, which is also how
- * the page reads without JS. The window manager will turn the same sections
- * into windows (see `<Window>` in @cpluspatch/ui).
+ * JesseOS: the site as a desktop. Without JS, each app is a plain section.
  */
 
 import InteractiveMessage from "@cpluspatch/ui/blocks/message/interactive-message.astro";
@@ -155,7 +151,6 @@ const items = apps.map(({ id, title, icon }) => ({
 </Layout>
 
 <script>
-// The page-wide easter eggs Verity's chat runs.
 import "../components/page/dialogue-actions.ts";
 
 import { initWindowManager } from "@cpluspatch/ui/desktop/window-manager/window-manager.behaviour.ts";
@@ -168,7 +163,6 @@ const taskbar = document.querySelector<HTMLElement>(".desk-bar");
 const wide = matchMedia(DESKTOP);
 let stop: (() => void) | undefined;
 
-// Also crossing the width after load, like rotating a tablet.
 const sync = () => {
     if (!desk) return;
 
@@ -195,7 +189,6 @@ wide.addEventListener("change", sync);
 </script>
 
 <style>
-/* The plain page: a header with the brand and links, over a column of apps. */
 :global(.desk-bar:not(.taskbar--on)) {
     width: min(100% - 2 * var(--space-md), 46rem);
     margin-inline: auto;
@@ -216,7 +209,6 @@ wide.addEventListener("change", sync);
     gap: var(--space-xs);
     font: var(--type-ui);
 
-    /* A 44px hit area, centred on the 18px of text. */
     &::before {
         content: "";
         position: absolute;
@@ -232,7 +224,6 @@ wide.addEventListener("change", sync);
     display: none;
 }
 
-/* A window button's box: 44px tall, with its hover fill instead of the link's. */
 :global(.taskbar--on) .desk-bar__home {
     align-self: stretch;
     min-block-size: 2.75rem;
@@ -286,7 +277,6 @@ wide.addEventListener("change", sync);
     }
 }
 
-/* A 44px hit area around the 28px button. */
 :global(.desk-bar .dropdown__trigger) {
     position: relative;
 
@@ -298,7 +288,6 @@ wide.addEventListener("change", sync);
     }
 }
 
-/* The clock and the icons belong to the window manager's desk. */
 :global(.desk-bar:not(.taskbar--on) .clock) {
     display: none;
 }
@@ -307,7 +296,6 @@ wide.addEventListener("change", sync);
     display: none;
 }
 
-/* One column of apps, like a long README, until the window manager runs. */
 .desk {
     flex: 1;
     width: min(100% - 2 * var(--space-md), 46rem);
@@ -357,9 +345,8 @@ wide.addEventListener("change", sync);
     --window-margin: var(--space-md);
 
     /*
-     * Until the window manager runs, so a failed script still leaves every
-     * window reachable: the plain column, which scrolls. It sets
-     * overflow: clip, which this must not beat.
+     * The plain column stays reachable if the script fails. Must not beat
+     * overflow: clip.
      */
     &:not(.window-manager--on) {
         overflow: auto;

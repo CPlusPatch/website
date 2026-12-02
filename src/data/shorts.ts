@@ -1,8 +1,6 @@
 /**
- * The videos for <Shorts>: the samples, which are ours, and the ones
- * `deno run shorts` downloaded, which are gitignored as they are not, so
- * never show those anywhere that is published. Without any, as on CI,
- * `downloaded` is empty.
+ * The <Shorts> videos: the samples, plus the gitignored downloads from
+ * `deno run shorts`, which are not ours. Never publish the downloads.
  */
 import type { ComponentProps } from "astro/types";
 import type Shorts from "../components/blocks/shorts/shorts.astro";

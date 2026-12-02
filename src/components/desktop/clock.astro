@@ -1,8 +1,7 @@
 ---
 /**
- * The time, as hours and minutes in the reader's locale. Hidden until its
- * script runs, since the server can't know the reader's time zone. It
- * updates on the minute and isn't announced.
+ * The time in the reader's locale. Hidden until the script runs, since
+ * the server can't know their time zone.
  */
 ---
 
@@ -24,7 +23,6 @@ const tick = () => {
         clock.hidden = false;
     }
 
-    // To the next minute, so the display never shows a stale one for long.
     setTimeout(tick, 60_000 - (now.getTime() % 60_000));
 };
 

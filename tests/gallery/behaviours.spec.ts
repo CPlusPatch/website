@@ -1,10 +1,7 @@
 import { THEMES } from "../../packages/ui/src/styles/themes/index.ts";
 import { expect, test } from "./fixtures.ts";
 
-/**
- * What the components do once their scripts run, one story each, through
- * the controls a reader would use.
- */
+/** What components do once their scripts run, through a reader's controls. */
 const open = (page: import("@playwright/test").Page, id: string) =>
     page.goto(`/gallery/story/${id}/`);
 
@@ -71,7 +68,6 @@ test("a preview frame's edge drags, and snaps to a width", async ({ page }) => {
     const grip = await edge.boundingBox();
     if (!frame || !grip) throw new Error("The frame isn't on the page");
 
-    // 32.3rem is within half a rem of Phone, 32rem.
     const grabbed = grip.x + grip.width / 2 - (frame.x + frame.width);
     await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
     await page.mouse.down();
@@ -118,7 +114,6 @@ test.describe("an autoplaying carousel", () => {
         await page.emulateMedia({ reducedMotion: "no-preference" });
         await open(page, "carousel/autoplay");
         const index = page.locator("[data-carousel-index]");
-        // Hover holds it too, so this keeps the pointer off it.
         await expect(index).toHaveText("02", { timeout: 6000 });
         await page.getByRole("button", { name: "Pause slideshow" }).focus();
         await page.keyboard.press("Enter");
@@ -176,7 +171,6 @@ test.describe("the index's filter", () => {
         await page.keyboard.press("/");
         await expect(input).toBeFocused();
 
-        // A story's name finds its component.
         await input.fill("carousel autoplay");
         await expect(cards).toHaveCount(1);
         await expect(cards).toContainText("Carousel");
@@ -242,7 +236,6 @@ test("a category link in the rail marks its category and scrolls to it", async (
     await expect(link).toHaveAttribute("aria-current", "true");
     await expect(rail.locator('[aria-current="true"]')).toHaveCount(1);
     await expect(page.locator("section#media")).toBeInViewport();
-    // The sticky bar doesn't cover its heading.
     const covered = await page.evaluate(() => {
         const bar = document.querySelector(".gallery-index__bar");
         const heading = document.querySelector("#media-title");
@@ -264,7 +257,6 @@ test.describe("a component's bench", () => {
         );
     const list = (page: import("@playwright/test").Page) =>
         page.getByRole("navigation", { name: "Stories" });
-    // By address, not name, so the story titles can change.
     const item = (page: import("@playwright/test").Page, id: string) =>
         list(page)
             .getByRole("link")
@@ -409,7 +401,6 @@ test.describe("a component's bench", () => {
         await expect(item(page, "button-size/sm")).toHaveCount(0);
         await expect(sections).toHaveCount(1);
         await expect(list(page).getByRole("status")).toBeEmpty();
-        // The filter doesn't move the pick.
         await expect(page).toHaveURL(/#button-size\/sm$/);
 
         await filter(page).fill("zzz");
@@ -475,7 +466,6 @@ test.describe("a component's bench", () => {
             .poll(() => frameButtonClass(page))
             .toContain("button--solid");
 
-        // Still there after the pick only if the frame didn't navigate.
         await stage(page).evaluate((frame: HTMLIFrameElement) => {
             (frame.contentWindow as Window & { marker?: boolean }).marker =
                 true;
@@ -609,7 +599,7 @@ test.describe("a component's bench", () => {
             .locator("main button");
         await expect(button).toBeEnabled();
 
-        // The switch's slider covers its input, so click what a reader sees.
+        // The slider covers the input, so click what a reader sees.
         await inspector(page)
             .locator("label.toggle")
             .filter({ has: page.getByRole("switch", { name: "disabled" }) })
@@ -664,7 +654,6 @@ test.describe("a component's bench", () => {
         await expect.poll(() => frameAttr(page, "galleryStage")).toBe("dots");
         await expect.poll(() => frameAttr(page, "galleryOutline")).toBe("");
 
-        // The frame's page reads the saved settings before it paints.
         await page.reload();
         await expect
             .poll(() => framePath(page))
@@ -735,7 +724,6 @@ test.describe("a component's bench", () => {
         await expect.poll(() => frameButton(page)).not.toBe(before);
         await expect(icon).toHaveValue("lucide:bookmark");
 
-        // None takes the icon off.
         await icon.fill("none");
         await icon.press("ArrowDown");
         await icon.press("Enter");
@@ -753,7 +741,7 @@ test.describe("a component's bench", () => {
             inspector(page).getByRole("combobox", { name: "icon" }),
         ).toBeVisible();
 
-        // The bench goes compact below 52rem, which is 832px at the 16px root.
+        // The bench goes compact below 52rem (832px).
         expect(
             await page.evaluate(
                 () => getComputedStyle(document.documentElement).fontSize,
@@ -823,7 +811,6 @@ test.describe("a component's bench", () => {
             "Couldn't copy. Select the code instead.",
         );
         await expect(status).toBeVisible();
-        // Longer than a success, which has gone by now.
         await page.waitForTimeout(2000);
         await expect(status).toBeVisible();
         await expect(status).toHaveText("", { timeout: 5000 });
@@ -954,7 +941,6 @@ test.describe("a component's bench", () => {
         ).toBeChecked();
         await expect(toolbar(page)).toContainText("32 rem");
 
-        // A key on the ruler goes to a width that is none of the presets.
         await range.focus();
         await page.keyboard.press("ArrowRight");
         await expect(content).toHaveCSS("width", "528px");
@@ -976,7 +962,7 @@ test.describe("a component's bench", () => {
         });
         const range = page.getByRole("slider", { name: "Preview width" });
 
-        // 27.1 rem at 1024px: Tiny (24) fits, Phone (32) and Tablet (48) don't.
+        // 27.1rem at 1024px: Tiny (24) fits, Phone (32) and Tablet (48) don't.
         await expect(range).toHaveAttribute("max", /^27\./);
         for (const name of ["Tablet", "Phone"]) {
             await expect(widths.getByRole("radio", { name })).toBeDisabled();
@@ -1149,7 +1135,6 @@ test.describe("a component's bench", () => {
         const colours = page.getByRole("group", { name: "Page colours" });
         const html = page.locator("html");
 
-        // The system scheme, light here, until a pick.
         await expect(
             colours.getByRole("radio", { name: "Light" }),
         ).toBeChecked();
@@ -1240,7 +1225,6 @@ test.describe("a component's bench", () => {
             await expect(inspector(page)).toHaveCount(0);
 
             const bar = await page.locator(".bench-bar").boundingBox();
-            // One row of the bar's 28px buttons and its padding.
             expect(bar?.height).toBeLessThan(64);
         });
 
@@ -1312,7 +1296,7 @@ test.describe("a component's bench", () => {
         });
 
         test("sets the stage's width from the width menu", async ({ page }) => {
-            // Past 24.4 rem wide, so that the named widths fit.
+            // Past 24.4rem, so the named widths fit.
             await page.setViewportSize({ width: 600, height: 844 });
             await page.goto("/gallery/buttons/#button-size/sm");
             const content = page.locator(
@@ -1380,7 +1364,6 @@ test.describe("a component's bench", () => {
             await page.goto("/gallery/buttons/#button-size/sm");
             const html = page.locator("html");
 
-            // The page's own scheme is dark before the menu is ever opened.
             await page.evaluate(() => {
                 document
                     .querySelector<HTMLInputElement>(
@@ -1453,7 +1436,7 @@ test.describe("a component's bench", () => {
             const scroll = page.locator(".bench__scroll");
             const overflow = () =>
                 scroll.evaluate((el) => el.scrollHeight - el.clientHeight);
-            // The group is taller than the stage, or the pick has nothing to shrink from.
+            // Else the pick has nothing to shrink from.
             await expect.poll(overflow).toBeGreaterThan(50);
 
             await sheetTab(page, "Stories").click();
@@ -1465,7 +1448,6 @@ test.describe("a component's bench", () => {
                 .poll(() => framePath(page))
                 .toBe("/gallery/story/button-size/sm/");
 
-            // The small story fits the stage, so nothing scrolls.
             await expect.poll(overflow).toBeLessThanOrEqual(1);
         });
 
@@ -1778,9 +1760,8 @@ test.describe("a search field", () => {
 });
 
 /**
- * Presses on `target` once it has stopped moving, moves up by `dy`
- * (down if negative) and lets go. Unless it's a `flick`, it pauses
- * before letting go, so the sheet lands on the nearest snap.
+ * Drags `target` up by `dy` (down if negative). Unless it's a `flick`, it
+ * pauses before letting go, so the sheet lands on the nearest snap.
  */
 const drag = async (
     page: import("@playwright/test").Page,
@@ -1830,7 +1811,6 @@ test.describe("bottom sheet", () => {
         await expect(sheet(page)).toHaveAttribute("data-snap", "peek");
         await expect(handle).toHaveAttribute("aria-expanded", "false");
 
-        // Enter opens to the snap it closed from.
         await page.keyboard.press("ArrowUp");
         await page.keyboard.press("ArrowUp");
         await page.keyboard.press("Home");
@@ -1966,7 +1946,6 @@ test.describe("sheet", () => {
         return dialog;
     };
 
-    /** Where the bottom edge of `locator` is, in px, once it has settled. */
     const bottomOf = async (locator: import("@playwright/test").Locator) => {
         const box = await locator.boundingBox();
 

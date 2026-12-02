@@ -2,11 +2,8 @@ import { expect, test } from "./fixtures.ts";
 import { stories } from "./stories.ts";
 
 /**
- * Everything in a story that Tab reaches shows that it has focus. Shows
- * means an outline, shadow or border changes when focus arrives: on the
- * element, on the boxes around it (a hidden radio's label), or inside it
- * (a button whose ring is on its body), or on their ::before or ::after
- * (a link that covers its card).
+ * Everything Tab reaches in a story shows focus: an outline, shadow or border
+ * changes on the element, a box around or inside it, or their pseudo-elements.
  */
 const PRESSES = 40;
 
@@ -23,7 +20,7 @@ for (const story of stories) {
             const seen = await page.evaluate(() => {
                 const el = document.activeElement as HTMLElement | null;
                 if (!el?.closest("#main") || el.id === "main") return null;
-                // Focus is inside a framed page, whose stories are tested on their own.
+                // A framed page's stories are tested on their own.
                 if (el.tagName === "IFRAME") return "";
                 const boxes: Element[] = [el, ...el.querySelectorAll("*")];
                 for (

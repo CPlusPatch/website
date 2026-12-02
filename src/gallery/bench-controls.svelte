@@ -4,10 +4,8 @@ import BenchControl from "./bench-control.svelte";
 import type { Control, ControlValues } from "./controls.ts";
 
 /**
- * The inspector's controls for a story, a row each (see BenchControl), with
- * an icon and a text control sharing one. Any change calls `onchange` with
- * every control's value, which the bench turns into a query (controlQuery).
- * The widgets need JS to do anything.
+ * The story's controls, one row each. Any change calls `onchange` with
+ * every value. The widgets need JS.
  */
 type Props = {
     controls: Control[];
@@ -58,7 +56,7 @@ const rows = $derived(controlRows(controls));
     gap: var(--space-sm);
 }
 
-/* The toolkit's select, input and combobox have no small size; match the small segmented controls. */
+/* No small size in the toolkit: match the segmented controls. */
 .bench-controls :global(.select),
 .bench-controls :global(.input),
 .bench-controls :global(.combobox__input) {

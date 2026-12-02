@@ -3,16 +3,9 @@ import { expect, showAll, test } from "./fixtures.ts";
 import { groups, tagged } from "./stories.ts";
 
 /**
- * Stories hold still when asked to, and say so when they won't. A group at
- * a time, all of it on screen, each story judged by its own cell.
- *
- * With reduced motion (the config's default), every story is still: no CSS
- * animation left running, and nothing in it changing a moment later. That
- * catches the JS-driven ones too (a count-up, autoplay), which
- * getAnimations() can't see.
- *
- * With motion on, a story that isn't tagged `animated` settles after its
- * entrance: the promise screenshot tests rely on.
+ * With reduced motion (the default), a story runs no CSS animation and nothing
+ * changes later, which catches JS-driven motion too. With motion on, a story
+ * not tagged `animated` settles after its entrance.
  */
 interface Look {
     running: string[];
@@ -20,7 +13,6 @@ interface Look {
     playing: boolean[];
 }
 
-/** Each story's cell as it is now, by story id; "page" for anything else. */
 const look = (page: Page) =>
     page.evaluate(() => {
         const looks: Record<string, Look> = {};
@@ -39,7 +31,6 @@ const look = (page: Page) =>
         }
         for (const animation of document.getAnimations()) {
             if (animation.playState !== "running") continue;
-            // Follows the reader's scroll, so it isn't motion on its own.
             if (animation.timeline instanceof ScrollTimeline) continue;
             const target = (animation.effect as KeyframeEffect | null)?.target;
             const cell = target?.closest<HTMLElement>("[data-story]");
@@ -53,7 +44,6 @@ const look = (page: Page) =>
         return looks;
     });
 
-/** What moved, between two looks a moment apart, in the given stories. */
 const moved = (
     first: Record<string, Look>,
     second: Record<string, Look>,

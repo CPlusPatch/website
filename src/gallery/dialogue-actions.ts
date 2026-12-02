@@ -1,7 +1,4 @@
-/*
- * The actions the gallery's dialogue stories run: a page-wide easter egg
- * or two, to show what a dialogue tree's `action` can reach.
- */
+/* The actions a dialogue story can run: a page-wide easter egg or two. */
 import { defineDialogueActions } from "@cpluspatch/ui/blocks/message/interactive-message.behaviour.ts";
 import { shake } from "../lib/page-effects.ts";
 

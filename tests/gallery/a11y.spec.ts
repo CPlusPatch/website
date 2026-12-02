@@ -3,13 +3,8 @@ import { expect, test } from "./fixtures.ts";
 import { groups } from "./stories.ts";
 
 /**
- * Every story passes axe in light and dark, and in two themes whose colours
- * stray furthest from the default. A group at a time: each run covers the
- * group's stories and nothing of the gallery around them, and says which
- * story each problem is in. The gallery's own pages get one run each,
- * whole. The other engines check the light look only: colours come out the
- * same in all three, so there they're after the names and roles each
- * engine works out.
+ * Every story passes axe in four looks, a group at a time. The other engines
+ * check the light look only: colours match, so they check names and roles.
  */
 const LOOKS = [
     "scheme=light",
@@ -18,21 +13,13 @@ const LOOKS = [
     "theme=dracula&scheme=dark",
 ];
 
-/**
- * Rules a group's page breaks only by holding all its stories at once, by
- * group id.
- */
+/** Rules a group's page breaks only by holding all its stories at once. */
 const TOGETHER: Record<string, string[]> = {
-    // A navbar per story, each with the same "Main" nav.
     navbar: ["landmark-unique"],
-    // Each story is a section named "README".
     window: ["landmark-unique"],
 };
 
-/**
- * Groups whose stories frame a story page, which has no <h1> (see
- * STORY_PAGE), by group id.
- */
+/** Groups whose stories frame a story page, which has no <h1>. */
 const FRAMED: Record<string, string[]> = {
     "bench-stage": ["page-has-heading-one"],
 };
@@ -68,11 +55,7 @@ for (const group of groups) {
     }
 }
 
-/**
- * Allowed, for every page under /gallery/story/: no <h1>. Those pages are
- * a story and nothing else, whose headings start where its real page would
- * have them; a heading above them would only throw their order off.
- */
+/** Allowed on every page under /gallery/story/: no <h1>. */
 const STORY_PAGE = ["page-has-heading-one"];
 
 for (const path of [

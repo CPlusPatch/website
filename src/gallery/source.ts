@@ -1,8 +1,7 @@
-/*
- * A story as readable markup, for its Props panel: `<Button variant="solid">
- * Primary</Button>`. Not runnable source, just what the story passes: big
- * values are cut short and anything that isn't data (a component, a
- * function) is named rather than printed.
+/**
+ * A story as readable markup for its Props panel. Not runnable source.
+ *
+ * @module
  */
 
 import type { Story } from "./story.ts";
@@ -12,10 +11,7 @@ const MAX_ITEMS = 4;
 const MAX_DEPTH = 2;
 const MAX_TAG = 40;
 
-/**
- * Astro names a compiled component after its file (`$$button-group`, or
- * without the $$); spell it as it is imported, ButtonGroup.
- */
+/** A compiled Astro component's name, spelled as it is imported. */
 const componentName = (fn: { name: string }) =>
     fn.name
         .replace(/^\$\$/, "")
@@ -74,15 +70,14 @@ const indent = (s: string) =>
         .map((line) => `    ${line}`)
         .join("\n");
 
-/** A story's icon and slot, as lines of markup. */
 export const contentSource = (icon?: string, slot?: string): string[] =>
     [icon && `<Icon name="${icon}" />`, slot && short(slot.trim())].filter(
         Boolean,
     ) as string[];
 
 /**
- * A component as markup: its display name, props and body lines. `storySource`
- * reads these from a story, and the bench from the live values of one.
+ * A component as markup. `storySource` reads it from a story, the bench from
+ * live values.
  */
 export const markup = (
     name: string,
@@ -115,7 +110,6 @@ export const markup = (
 export const displayName = (story: Story): string =>
     componentName(story.component);
 
-/** The story, and any it nests, as markup. */
 export const storySource = (story: Story): string =>
     markup(componentName(story.component), story.props, [
         ...contentSource(story.icon, story.slot),

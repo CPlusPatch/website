@@ -72,17 +72,14 @@ const SOUNDS: Record<SoundName, Sound> = {
     },
 };
 
-/**
- * A one-shot sound still loading after this long is dropped instead of
- * played late, out of sync with what triggered it.
- */
+/** A one-shot still loading after this long is dropped, not played late. */
 const STALE_AFTER_MS = 500;
 
 class Track {
     private readonly buffer: Promise<AudioBuffer | null>;
     private readonly gain: GainNode;
     private source: AudioBufferSourceNode | null = null;
-    /** Bumped by every play and stop, so a pending play knows it was superseded. */
+    /** Bumped by each play and stop, so a pending play knows it is stale. */
     private request = 0;
 
     constructor(
@@ -151,8 +148,7 @@ export class SoundEffects {
     }
 
     play(name: SoundName): void {
-        // A context created before any user gesture starts suspended. Every
-        // play comes from a mouse or touch handler, so resuming here works.
+        // Contexts start suspended, and every play comes from a gesture.
         if (this.context.state === "suspended") void this.context.resume();
 
         for (const other of SOUNDS[name].stops ?? []) {

@@ -1,34 +1,29 @@
 import type { PreviewWidth } from "@cpluspatch/ui/ui/preview-frame/preview-frame.ts";
 
-/**
- * Typical viewport widths, for the `?width=` of a story's page
- * (story-page.astro) and the preview frame's snap widths (PREVIEW_SNAPS).
- */
+/** Typical viewport widths, for `?width=` and the preview frame's snaps. */
 export const PREVIEW_WIDTHS = [
     { id: "tablet", name: "Tablet", width: "48rem" },
     { id: "phone", name: "Phone", width: "32rem" },
     { id: "tiny", name: "Tiny", width: "24rem" },
 ] as const;
 
-/** The widths as a preview frame's snap widths. */
 export const PREVIEW_SNAPS: PreviewWidth[] = PREVIEW_WIDTHS.map((width) => ({
     name: width.name,
     rem: Number.parseFloat(width.width),
 }));
 
-/** The snap widths, narrowest first, as they read in a list. */
+/** Snap widths, narrowest first. */
 export const SORTED_SNAPS: PreviewWidth[] = [...PREVIEW_SNAPS].sort(
     (a, b) => a.rem - b.rem,
 );
 
-/** One choice of the bench's width control. */
 export type WidthOption = {
     value: string;
     label: string;
     disabled?: boolean;
 };
 
-/** The named widths, narrowest first, then Fill. One wider than the stage (`maxRem`) is disabled. */
+/** Named widths, then Fill. One wider than the stage (`maxRem`) is disabled. */
 export const widthOptions = (maxRem: number | null): WidthOption[] => [
     ...SORTED_SNAPS.map((preset) => ({
         value: String(preset.rem),
@@ -51,7 +46,6 @@ export const checkedWidth = (
     return preset && String(preset.rem);
 };
 
-/** An option's value as the width it picks. */
 export const pickedWidth = (value: string): number | "fill" =>
     value === "fill" ? "fill" : Number(value);
 

@@ -2,7 +2,7 @@ import { motion } from "@cpluspatch/ui/lib/motion.ts";
 import type { NtfyMessage } from "./ntfy.ts";
 
 export interface Feed {
-    /** Adds a message, once: `mine` puts it on the sender's side, as theirs. */
+    /** Adds a message once; `mine` puts it on the sender's side. */
     add: (data: NtfyMessage, mine?: boolean) => void;
 }
 
@@ -14,9 +14,8 @@ const RETRY_MIN = 5000;
 const RETRY_MAX = 60000;
 
 /**
- * Follows the topic's event stream and lists each message, cloned from the
- * templates (one per side). Messages are anyone's, so their text only ever
- * goes in as textContent.
+ * Follows the topic's event stream and lists each message. Text only ever
+ * goes in as textContent: messages are anyone's.
  */
 export const bindInboxFeed = (root: HTMLElement): Feed | undefined => {
     const list = root.querySelector<HTMLElement>("[data-inbox-list]");
@@ -58,8 +57,7 @@ export const bindInboxFeed = (root: HTMLElement): Feed | undefined => {
 
     const add = (data: NtfyMessage, mine = false) => {
         const known = shown.get(data.id);
-        // The stream can deliver a message before its sender's request
-        // returns; it is theirs, so move it over.
+        // The stream can beat the sender's request to a message; move it.
         if (known && (known.mine || !mine)) return;
 
         const rendered = render(data, mine);
@@ -95,8 +93,7 @@ export const bindInboxFeed = (root: HTMLElement): Feed | undefined => {
         events.addEventListener("error", () => {
             failures++;
             show(failures >= OFFLINE_AFTER ? "offline" : "reconnecting");
-            // The browser retries on its own unless the server refused, in
-            // which case we do, less often the longer it keeps failing.
+            // The browser retries itself unless the server refused; then we back off.
             if (events?.readyState === EventSource.CLOSED) {
                 setTimeout(
                     connect,

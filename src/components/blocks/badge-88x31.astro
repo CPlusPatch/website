@@ -2,15 +2,12 @@
 import { Image } from "astro:assets";
 import type { HTMLAttributes } from "astro/types";
 
-/**
- * A 88x31 web badge: a small image linking to a site, opened in a
- * new tab.
- */
+/** An 88x31 web badge: an image linking to a site, opened in a new tab. */
 interface Props extends HTMLAttributes<"a"> {
     href: string;
     image: ImageMetadata;
     alt?: string;
-    /** Defaults to "pixelated" */
+    /** Defaults to "pixelated". */
     rendering?: "pixelated" | "smooth";
 }
 
