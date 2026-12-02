@@ -104,6 +104,19 @@ const SEVERAL: Several[] = [
             "A feed of short videos, and the button that sits over each one.",
         groups: ["shorts", "short-button"],
     },
+    {
+        id: "projects",
+        title: "Projects",
+        description: "A project's links, and a part of a project with its own.",
+        groups: ["project-part", "project-links"],
+    },
+    {
+        id: "inbox",
+        title: "Inbox",
+        description:
+            "The anonymous inbox's composer and live feed, as separate parts.",
+        groups: ["inbox-compose", "inbox-feed"],
+    },
 ];
 
 /** Path segments the gallery keeps for itself. */

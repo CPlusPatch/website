@@ -16,6 +16,7 @@ const LOOKS = [
 /** Rules a group's page breaks only by holding all its stories at once. */
 const TOGETHER: Record<string, string[]> = {
     "bench-bar": ["landmark-unique"],
+    "inbox-feed": ["landmark-unique"],
     navbar: ["landmark-unique"],
     window: ["landmark-unique"],
 };

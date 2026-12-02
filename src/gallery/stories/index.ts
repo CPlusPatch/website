@@ -24,6 +24,7 @@ import { forms } from "./forms.ts";
 import { galleryIndex } from "./gallery-index.ts";
 import { heatmap } from "./heatmap.ts";
 import { iconList } from "./icon-list.ts";
+import { inbox } from "./inbox.ts";
 import { kbd } from "./kbd.ts";
 import { layout } from "./layout.ts";
 import { logos } from "./logos.ts";
@@ -36,6 +37,7 @@ import { popoverHeader } from "./popover-header.ts";
 import { postStories } from "./posts.ts";
 import { previewFrame } from "./preview-frame.ts";
 import { progress } from "./progress.ts";
+import { projects } from "./projects.ts";
 import { quotes } from "./quotes.ts";
 import { radio } from "./radio.ts";
 import { ruler } from "./ruler.ts";
@@ -100,6 +102,8 @@ export const groups: StoryGroup[] = [
     ...terminal,
     ...destructor,
     ...statusBoard,
+    ...projects,
+    ...inbox,
     ...sections,
     ...bench,
     ...galleryIndex,
