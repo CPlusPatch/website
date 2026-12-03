@@ -33,7 +33,7 @@ The browser tests run with Playwright against `astro preview` on port 4322. Inst
 
 Locally only Chromium runs. CI also runs Firefox and WebKit for the no-JS, a11y, console and overlays checks, and keeps the HTML report on failure.
 
-After a build, `npx playwright test` reruns without rebuilding. Pass a spec (`npx playwright test a11y`) or a story (`-g "carousel/autoplay"`). The a11y, console and motion checks are named by group (`-g "carousel "`).
+After a build, `npx playwright test` reruns without rebuilding. Pass a spec (`npx playwright test a11y`) or a group (`-g "carousel "`). The sweeps load one page per group, so their tests are named by group, and a failure names the story.
 
 Some axe rules are off in `a11y.spec.ts`, each with a comment. Only turn one off when the gallery breaks it, not the component.
 

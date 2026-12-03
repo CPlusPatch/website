@@ -1,5 +1,5 @@
 import { expect, test } from "./fixtures.ts";
-import { stories } from "./stories.ts";
+import { groups } from "./stories.ts";
 
 /**
  * Without JavaScript, every story still shows something, keeps hidden what
@@ -8,34 +8,60 @@ import { stories } from "./stories.ts";
  */
 test.use({ javaScriptEnabled: false });
 
-for (const story of stories) {
-    test(story.id, async ({ page }) => {
-        await page.goto(story.path);
-        const preview = page.locator("#main .story-preview").first();
-        const box = await preview.boundingBox();
-        expect(box?.width, "story has width").toBeGreaterThan(0);
-        expect(box?.height, "story has height").toBeGreaterThan(0);
+for (const group of groups) {
+    test(group.id, async ({ page }) => {
+        await page.goto(group.path);
+        const problems: string[] = [];
 
-        const shown = await preview.evaluate((root) =>
-            [...root.querySelectorAll("[hidden]")]
-                .filter((element) => element.checkVisibility())
-                .map((element) => element.outerHTML.slice(0, 120)),
+        const cells = await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>("[data-story]")]
+                // A story can show others inside it: only the outer cells count.
+                .filter((cell) => !cell.parentElement?.closest("[data-story]"))
+                .map((cell) => {
+                    const preview = cell.querySelector(".story-preview");
+                    const box = preview?.getBoundingClientRect();
+                    return {
+                        story: cell.dataset.story ?? "",
+                        width: box?.width ?? 0,
+                        height: box?.height ?? 0,
+                        shown: [
+                            ...(preview?.querySelectorAll("[hidden]") ?? []),
+                        ]
+                            .filter((element) => element.checkVisibility())
+                            .map((element) => element.outerHTML.slice(0, 120)),
+                    };
+                }),
         );
-        expect(shown, "[hidden] elements that show").toEqual([]);
+        for (const { story, width, height, shown } of cells) {
+            if (!(width > 0)) problems.push(`${story}: story has no width`);
+            if (!(height > 0)) problems.push(`${story}: story has no height`);
+            for (const html of shown) {
+                problems.push(`${story}: [hidden] element shows: ${html}`);
+            }
+        }
+        expect(
+            cells.map((cell) => cell.story).sort(),
+            "a cell for every story",
+        ).toEqual(group.stories.map((story) => story.id).sort());
 
         // Handles, not locators: opening one changes the match.
-        for (const summary of await preview
-            .locator("details:not([open]) > summary")
+        for (const summary of await page
+            .locator(
+                "[data-story] .story-preview details:not([open]) > summary",
+            )
             .elementHandles()) {
             if (!(await summary.isVisible())) continue;
             await summary.click();
-            expect(
-                await summary.evaluate((s) =>
-                    s.parentElement?.hasAttribute("open"),
-                ),
-                "a <details> opens",
-            ).toBe(true);
+            const opened = await summary.evaluate((s) => ({
+                story: [
+                    ...document.querySelectorAll<HTMLElement>("[data-story]"),
+                ].find((cell) => cell.contains(s))?.dataset.story,
+                open: s.parentElement?.hasAttribute("open"),
+            }));
+            if (!opened.open)
+                problems.push(`${opened.story}: a <details> opens`);
         }
+        expect(problems).toEqual([]);
     });
 }
 

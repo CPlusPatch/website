@@ -1,7 +1,7 @@
 import { PREVIEW_WIDTHS } from "../../src/gallery/widths.ts";
 import { clips, NARROW } from "./clips.ts";
 import { expect, test } from "./fixtures.ts";
-import { groups, stories } from "./stories.ts";
+import { groups } from "./stories.ts";
 
 /** Stories with a box clipping its content at a narrow width, and why. */
 const CLIPS: Record<string, string> = {
@@ -39,9 +39,10 @@ const WIDTHS = PREVIEW_WIDTHS.map((w) => ({
     px: Number.parseFloat(w.width) * 16,
 }));
 
-for (const story of stories) {
-    test(story.id, async ({ page }) => {
-        await page.goto(story.path);
+for (const group of groups) {
+    test(`${group.id} fits every width`, async ({ page }) => {
+        await page.goto(group.path);
+        const found: string[] = [];
         for (const { id, px } of WIDTHS) {
             await page.setViewportSize({ width: px, height: 800 });
             const over = await page.evaluate(() => {
@@ -62,25 +63,41 @@ for (const story of stories) {
                     }
                     return false;
                 };
+                // A story can show others inside it: the outermost cell wins.
+                const cells = [
+                    ...document.querySelectorAll<HTMLElement>("[data-story]"),
+                ];
+                const named = new Map<string, string[]>();
                 const culprits = [
-                    ...document.querySelectorAll("#main *"),
+                    ...document.querySelectorAll(
+                        "[data-story], [data-story] *",
+                    ),
                 ].filter(
                     (el) =>
                         out(el) &&
                         !contained(el) &&
                         !(
-                            el.parentElement &&
-                            el.parentElement.id !== "main" &&
+                            el.parentElement?.closest("[data-story]") &&
                             out(el.parentElement)
                         ),
                 );
-                const named = culprits
-                    .slice(0, 3)
-                    .map((el) => el.className || el.tagName);
-                return named.length ? named : ["the page"];
+                for (const el of culprits) {
+                    const story =
+                        cells.find((cell) => cell.contains(el))?.dataset
+                            .story ?? "";
+                    const list = named.get(story) ?? [];
+                    if (list.length < 3)
+                        list.push(`${el.className || el.tagName}`);
+                    named.set(story, list);
+                }
+                const lines = [...named].map(
+                    ([story, list]) => `${story}: ${list.join(", ")}`,
+                );
+                return lines.length ? lines : ["the page"];
             });
-            expect(over, `at ${id} (${px}px)`).toEqual([]);
+            found.push(...over.map((line) => `${line} at ${id} (${px}px)`));
         }
+        expect(found).toEqual([]);
     });
 }
 
@@ -90,19 +107,24 @@ const MEASURED_ICON_LABELS = new Set([
 ]);
 
 /** An icon in a button centres on its label's capitals, not the line box. */
-for (const story of stories) {
-    test(`${story.id} centres a button's icon on its label's capitals`, async ({
-        page,
-    }) => {
-        await page.goto(story.path);
+for (const group of groups) {
+    test(`${group.id} centres button icons`, async ({ page }) => {
+        await page.goto(group.path);
         const off = await page.evaluate(() => {
             const canvas = document.createElement("canvas").getContext("2d");
             if (!canvas) throw new Error("no canvas");
             const results: string[] = [];
-            let checked = 0;
+            const checked: Record<string, number> = {};
+            // A story can show others inside it: the outermost cell wins.
+            const cells = [
+                ...document.querySelectorAll<HTMLElement>("[data-story]"),
+            ];
             for (const button of document.querySelectorAll(
-                ".button:not([aria-busy='true'])",
+                "[data-story] .button:not([aria-busy='true'])",
             )) {
+                const story =
+                    cells.find((cell) => cell.contains(button))?.dataset
+                        .story ?? "";
                 const svg = button.querySelector(":scope > svg");
                 const text = [...button.childNodes].find(
                     (node) =>
@@ -130,18 +152,19 @@ for (const story of stories) {
                 const cap = top + ascent - capHeight / 2;
                 const box = svg.getBoundingClientRect();
                 const icon = box.top + box.height / 2;
-                checked += 1;
+                checked[story] = (checked[story] ?? 0) + 1;
                 if (Math.abs(icon - cap) > 0.5) {
                     results.push(
-                        `${button.className}: icon ${icon.toFixed(2)}, capitals ${cap.toFixed(2)}`,
+                        `${story}: ${button.className}: icon ${icon.toFixed(2)}, capitals ${cap.toFixed(2)}`,
                     );
                 }
             }
             return { results, checked };
         });
         expect(off.results).toEqual([]);
-        if (MEASURED_ICON_LABELS.has(story.id)) {
-            expect(off.checked).toBeGreaterThan(0);
-        }
+        const unmeasured = group.stories
+            .map((story) => story.id)
+            .filter((id) => MEASURED_ICON_LABELS.has(id) && !off.checked[id]);
+        expect(unmeasured, "no button measured in").toEqual([]);
     });
 }
