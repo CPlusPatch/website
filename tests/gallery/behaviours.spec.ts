@@ -986,8 +986,8 @@ test.describe("a component's bench", () => {
         });
         const range = page.getByRole("slider", { name: "Preview width" });
 
-        // 27.1rem at 1024px: Tiny (24) fits, Phone (32) and Tablet (48) don't.
-        await expect(range).toHaveAttribute("max", /^27\./);
+        // 25.1rem at 1024px: Tiny (24) fits, Phone (32) and Tablet (48) don't.
+        await expect(range).toHaveAttribute("max", /^25\./);
         for (const name of ["Tablet", "Phone"]) {
             await expect(widths.getByRole("radio", { name })).toBeDisabled();
         }
