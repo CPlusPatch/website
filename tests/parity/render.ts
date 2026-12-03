@@ -28,7 +28,7 @@ import { render } from "svelte/server";
 import { isIconName } from "../../packages/ui/src/icons.ts";
 import { PORTS } from "../../src/gallery/ports.ts";
 import { groups } from "../../src/gallery/stories/index.ts";
-import type { Story } from "../../src/gallery/story.ts";
+import type { PortName, Story } from "../../src/gallery/story.ts";
 import StoryNode from "../../src/gallery/story-node.astro";
 import StorySlot from "../../src/gallery/story-slot.astro";
 import WithChildren from "./with-children.svelte";
@@ -39,6 +39,10 @@ type Port = Component<Record<string, unknown>>;
 export type RenderedCase = {
     /** `<group>/<story>`, as in the gallery manifest. */
     name: string;
+    port: PortName;
+    props: Record<string, unknown>;
+    /** The default slot's HTML, which the port gets as children. */
+    html: string;
     astro: string;
     svelte: string;
     /** Why the case can't be compared, if it can't. */
@@ -71,6 +75,10 @@ const PAIRS = new Map<Story["component"], Port>([
     [AstroTilePicker, PORTS["tile-picker"]],
     [AstroToggle, PORTS.toggle],
 ]);
+
+const PORT_NAMES = new Map(
+    Object.entries(PORTS).map(([name, port]) => [port, name as PortName]),
+);
 
 /** `icon` values in a story's props that the Svelte icon can draw. */
 const icons = (value: unknown): string[] => {
@@ -119,6 +127,9 @@ export const renderCases = async (): Promise<RenderedCase[]> => {
 
                 cases.push({
                     name,
+                    port: PORT_NAMES.get(svelte) as PortName,
+                    props: story.props,
+                    html,
                     astro: await container.renderToString(StoryNode, {
                         props: { story },
                     }),
