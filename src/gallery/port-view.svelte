@@ -1,7 +1,6 @@
 <script lang="ts">
 import Icon from "@cpluspatch/ui/ui/icon/icon.svelte";
-import { PORTS } from "./ports.ts";
-import type { PortName } from "./story.ts";
+import { PORTS, type PortName } from "./ports.ts";
 
 /** A story's Svelte port, with its props, icon and text as content. */
 type Props = {

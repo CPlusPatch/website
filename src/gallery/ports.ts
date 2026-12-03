@@ -1,4 +1,4 @@
-/** The Svelte ports that render a controlled story live. See Story.port. */
+/** The Svelte ports that render a controlled story live. See Story.svelte. */
 
 import Badge from "@cpluspatch/ui/ui/badge/badge.svelte";
 import BottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.svelte";
@@ -24,13 +24,12 @@ import Tile from "@cpluspatch/ui/ui/tile/tile.svelte";
 import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
 import Toggle from "@cpluspatch/ui/ui/toggle/toggle.svelte";
 import type { Component } from "svelte";
-import type { PortName } from "./story.ts";
 
 // Each port types its own props, which don't fit a map of any component's.
 const port = (component: unknown) =>
     component as Component<Record<string, unknown>>;
 
-export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
+export const PORTS = {
     badge: port(Badge),
     "bottom-sheet": port(BottomSheet),
     breadcrumbs: port(Breadcrumbs),
@@ -54,4 +53,21 @@ export const PORTS: Record<PortName, Component<Record<string, unknown>>> = {
     tile: port(Tile),
     "tile-picker": port(TilePicker),
     toggle: port(Toggle),
+} satisfies Record<string, Component<Record<string, unknown>>>;
+
+export type PortName = keyof typeof PORTS;
+
+const NAMES = new Map<unknown, PortName>(
+    Object.entries(PORTS).map(([name, component]) => [
+        component,
+        name as PortName,
+    ]),
+);
+
+/** The name PORTS keeps a story's Svelte port under. */
+export const portName = (component: unknown): PortName => {
+    const name = NAMES.get(component);
+    if (!name) throw new Error("The story's svelte component isn't in PORTS");
+
+    return name;
 };

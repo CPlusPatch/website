@@ -14,32 +14,6 @@ import type { ChoiceWidget, ControlDecl } from "./controls.ts";
 // biome-ignore lint/suspicious/noExplicitAny: matches astro's own ComponentProps constraint
 type Component = (args: any) => any;
 
-/** Live ports from PORTS. Not imported: Deno's tests can't load Svelte. */
-export type PortName =
-    | "badge"
-    | "bottom-sheet"
-    | "breadcrumbs"
-    | "button"
-    | "combobox"
-    | "control-row"
-    | "dropdown"
-    | "input"
-    | "kbd"
-    | "option-item"
-    | "option-list"
-    | "popover-header"
-    | "preview-frame"
-    | "ruler"
-    | "search-field"
-    | "segmented-control"
-    | "select"
-    | "swatch-picker"
-    | "tab-list"
-    | "tab-panel"
-    | "tile"
-    | "tile-picker"
-    | "toggle";
-
 export interface Story {
     /** Unique in its group and URL-safe (STORY_NAME). */
     name: string;
@@ -56,10 +30,11 @@ export interface Story {
     slots?: Record<string, Story[]>;
     /** What sets this story apart for tests (TAGS), on top of its group's. */
     tags?: Tag[];
-    /** Props the bench can set (see ControlDecl), rendered through `port`. */
+    /** Props the bench can set (see ControlDecl), rendered through `svelte`. */
     controls?: Record<string, ControlDecl>;
-    /** The Svelte component that renders the story live, with `controls`. */
-    port?: PortName;
+    /** The Svelte port that renders the story live, with `controls`. It must be in PORTS. */
+    // biome-ignore lint/suspicious/noExplicitAny: each port types its own props
+    svelte?: SvelteComponent<any>;
 }
 
 /**

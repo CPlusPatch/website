@@ -8,7 +8,7 @@ import {
 } from "./controls.ts";
 import { isPlayMessage, readyMessage } from "./play-frame.ts";
 import PortView from "./port-view.svelte";
-import type { PortName } from "./story.ts";
+import type { PortName } from "./ports.ts";
 
 /**
  * A controlled story, live. Values come from the query, then from

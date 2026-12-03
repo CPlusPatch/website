@@ -1,0 +1,37 @@
+import Accordion from "@cpluspatch/ui/blocks/accordion/accordion.astro";
+import AccordionItem from "@cpluspatch/ui/blocks/accordion/accordion-item.astro";
+import { BODY, type StoryGroup, story } from "@site/gallery/story.ts";
+
+const ITEMS = [
+    "What is this?",
+    "Does it need JavaScript?",
+    "A much longer question that wraps onto a second line at narrow widths?",
+];
+
+const items = (name?: string) =>
+    ITEMS.map((summary, i) =>
+        story(
+            `item-${i + 1}`,
+            AccordionItem,
+            { summary, name, open: i === 0 },
+            { slot: BODY },
+        ),
+    );
+
+export const groups: StoryGroup[] = [
+    {
+        id: "accordion",
+        title: "Accordion",
+        category: "content",
+        min: 24,
+        stories: [
+            story("default", Accordion, {}, { children: items() }),
+            story(
+                "exclusive",
+                Accordion,
+                { tone: "secondary" },
+                { children: items("exclusive"), title: "One open at a time" },
+            ),
+        ],
+    },
+];

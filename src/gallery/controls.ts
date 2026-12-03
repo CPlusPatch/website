@@ -53,7 +53,7 @@ const isList = (decl: ControlDecl): decl is readonly string[] =>
 
 type Controlled = Pick<
     Story,
-    "name" | "props" | "icon" | "slot" | "controls" | "port"
+    "name" | "props" | "icon" | "slot" | "controls" | "svelte"
 >;
 
 /** A story's controls in declared order. Throws if one doesn't fit it. */
@@ -113,7 +113,7 @@ export const normaliseControls = (story: Controlled): Control[] => {
             throw fail(`unknown widget "${widget}"`);
         }
         // The tiles draw the story through its port.
-        if (widget === "preview" && !story.port)
+        if (widget === "preview" && !story.svelte)
             throw fail(`"preview" needs the story to have a port`);
         if (widget === "swatches") {
             const other = values.find(

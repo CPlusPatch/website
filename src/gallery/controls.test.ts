@@ -132,7 +132,7 @@ Deno.test("a choice with a widget is checked like a list, and swatches need tone
             make(
                 { size: "sm" },
                 { size: { values: ["sm", "lg"], widget: "preview" } },
-                { port: "button" },
+                { svelte: component as unknown as Story["svelte"] },
             ),
         ).length,
         1,

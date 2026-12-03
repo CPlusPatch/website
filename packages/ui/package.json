@@ -21,17 +21,23 @@
         ".": "./src/index.ts",
         "./behaviours": "./src/behaviours.ts",
         "./styles.css": "./src/styles.css",
+        "./styles/*.stories.ts": null,
         "./styles/*": "./src/styles/*",
         "./lib/*": "./src/lib/*",
         "./components.css": "./src/components.css",
+        "./ui/*.stories.ts": null,
         "./ui/*": "./src/ui/*",
+        "./blocks/*.stories.ts": null,
         "./blocks/*": "./src/blocks/*",
+        "./sections/*.stories.ts": null,
         "./sections/*": "./src/sections/*",
+        "./desktop/*.stories.ts": null,
         "./desktop/*": "./src/desktop/*"
     },
     "files": [
         "src",
         "!src/**/*.test.ts",
+        "!src/**/*.stories.ts",
         "README.md",
         "COPYING",
         "COPYING.LESSER"

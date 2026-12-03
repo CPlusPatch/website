@@ -3,7 +3,7 @@ import Tile from "@cpluspatch/ui/ui/tile/tile.svelte";
 import TilePicker from "@cpluspatch/ui/ui/tile-picker/tile-picker.svelte";
 import type { Preview } from "./bench.ts";
 import PortView from "./port-view.svelte";
-import type { PortName } from "./story.ts";
+import type { PortName } from "./ports.ts";
 
 /** A choice as tiles: each shows its preview, or a box sized by its place. */
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
 const { name, label, prop, values, value, widget, preview }: Props = $props();
 
 // A <button> in a <label> is invalid, and an <a> with no href isn't focusable.
-const STATIC_PROPS: Partial<Record<PortName, Record<string, unknown>>> = {
+const STATIC_PROPS: Partial<Record<string, Record<string, unknown>>> = {
     button: { as: "a" },
 };
 
@@ -58,7 +58,7 @@ const boxStyle = (option: string) => {
                 <!-- inert: a click goes to the tile. -->
                 <span inert>
                     <PortView
-                        port={preview.port}
+                        port={preview.port as PortName}
                         props={previewProps(preview, option)}
                         text="Aa"
                     />

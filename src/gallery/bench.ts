@@ -8,7 +8,7 @@ import {
     portProps,
 } from "./controls.ts";
 import { contentSource, markup } from "./source.ts";
-import { type PortName, storyPath, type Tag } from "./story.ts";
+import { storyPath, type Tag } from "./story.ts";
 
 export type BenchStory = {
     name: string;
@@ -20,8 +20,8 @@ export type BenchStory = {
     controls: Control[];
     /** The page that renders a controlled story live (playPath). */
     play?: string;
-    /** The Svelte component that renders a controlled story live. */
-    port?: PortName;
+    /** The name in PORTS of the port that renders a controlled story live. */
+    port?: string;
     /** What a controlled story's live source starts from. */
     live?: { props: Record<string, unknown>; icon?: string; slot?: string };
 };
@@ -169,7 +169,7 @@ export const firstPick = (groups: BenchGroup[]): Pick => {
     };
 };
 
-export type Preview = { port: PortName; props: Record<string, unknown> };
+export type Preview = { port: string; props: Record<string, unknown> };
 
 export const previewOf = (
     story: BenchStory,

@@ -116,13 +116,15 @@ List each named slot in the component's doc comment. Check whether one is empty 
 
 ## Gallery stories
 
-Every component needs a story file in `src/gallery/stories/`, listed in `src/gallery/stories/index.ts`:
+Every component needs a story file, `<name>.stories.ts`, that exports its `groups`. It sits beside the component, in `packages/ui` or `src/`. Story files aren't shipped in the package. Add each group id to `ORDER` in `src/gallery/components.ts`, which sets the gallery order. The build fails on an id that is missing from `ORDER`, listed twice or without a group.
+
+A story file in `packages/ui` imports site files through the `@site/*` alias for `src/*`. One in `src/` uses relative paths.
 
 ```ts
 import Badge from "@cpluspatch/ui/ui/badge/badge.astro";
-import { type StoryGroup, story } from "../story.ts";
+import { type StoryGroup, story } from "@site/gallery/story.ts";
 
-export const badges: StoryGroup[] = [
+export const groups: StoryGroup[] = [
     {
         id: "badge",
         title: "Badges",
@@ -139,7 +141,7 @@ Add a story for each state worth looking at, not each combination of props. The 
 
 - A story's title is the name as a sentence (`disabled-member` is "Disabled member"). The bench's story list and the story pages show it. Set `title` in the fourth argument when that doesn't say what the story shows, like `{ title: "Large with icon" }`.
 - Put the group's own component in its first story: the gallery reads the group's source file from it.
-- To let the bench change a story's props live, add `controls` and a Svelte `port` (a name in `PORTS`, `src/gallery/ports.ts`). Each key of `controls` has a kind:
+- To let the bench change a story's props live, add `controls` and `svelte: <Port>`, the Svelte port itself, imported from its `.svelte` file. The port must be in `PORTS` (`src/gallery/ports.ts`). Each key of `controls` has a kind:
     - a list of strings to choose from: `variant: VARIANTS`
     - a list with a widget that draws it, `{ values: TONES, widget: "swatches" }`. `swatches` draws a colour swatch per tone, so every value must be a tone. `preview` draws a tile per value, with the story's component in that value. `sizes` draws a tile per value with a box that shrinks down the list, so list the biggest first.
     - `"boolean"`, for a boolean prop that the story sets

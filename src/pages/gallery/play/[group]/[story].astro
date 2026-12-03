@@ -3,6 +3,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { allStories } from "../../../../gallery/components.ts";
 import { normaliseControls } from "../../../../gallery/controls.ts";
 import Playground from "../../../../gallery/playground.svelte";
+import { portName } from "../../../../gallery/ports.ts";
 import { storyTitle } from "../../../../gallery/story.ts";
 import StoryPage from "../../../../gallery/story-page.astro";
 import StoryPreview from "../../../../gallery/story-preview.astro";
@@ -15,11 +16,16 @@ export const getStaticPaths = (() =>
     allStories().flatMap(({ group, story }) => {
         const controls = normaliseControls(story);
 
-        return story.port && controls.length > 0
+        return story.svelte && controls.length > 0
             ? [
                   {
                       params: { group: group.id, story: story.name },
-                      props: { group, story, controls, port: story.port },
+                      props: {
+                          group,
+                          story,
+                          controls,
+                          port: portName(story.svelte),
+                      },
                   },
               ]
             : [];

@@ -5,7 +5,7 @@
  */
 
 import type { BrowserCommand } from "vitest/node";
-import type { PortName } from "../../src/gallery/story.ts";
+import type { PortName } from "../../src/gallery/ports.ts";
 import type { RenderedCase } from "../parity/render.ts";
 
 /** A port's server HTML, with the props and slot HTML it was rendered from. */

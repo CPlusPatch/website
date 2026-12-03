@@ -13,6 +13,7 @@ import {
 } from "../../gallery/components.ts";
 import { normaliseControls } from "../../gallery/controls.ts";
 import GalleryLayout from "../../gallery/gallery-layout.astro";
+import { portName } from "../../gallery/ports.ts";
 import SchemeSwitch from "../../gallery/scheme-switch.astro";
 import { displayName, storySource } from "../../gallery/source.ts";
 import { playPath, storyTitle } from "../../gallery/story.ts";
@@ -71,7 +72,7 @@ const groups: BenchGroup[] = component.groups.map((group) => ({
             controls,
             ...(controls.length > 0 && {
                 play: playPath(group.id, story.name),
-                port: story.port,
+                port: portName(story.svelte),
                 live: {
                     props: story.props,
                     icon: story.icon,

@@ -4,7 +4,7 @@
  */
 
 import { normaliseControls } from "./controls.ts";
-import { groups } from "./stories/index.ts";
+import { portName } from "./ports.ts";
 import {
     CATEGORIES,
     type CategoryId,
@@ -119,6 +119,165 @@ const SEVERAL: Several[] = [
     },
 ];
 
+/** Every story group id, in gallery order. Within a category, groups keep it. */
+const ORDER = [
+    "button-variant",
+    "button-size",
+    "button-group",
+    "badge-variant",
+    "badge-size",
+    "kbd",
+    "breadcrumbs",
+    "stack",
+    "cluster",
+    "bar",
+    "grid",
+    "reel",
+    "scroll-fade",
+    "status",
+    "avatar",
+    "alert",
+    "card",
+    "media-card",
+    "dropdown",
+    "popover-header",
+    "corner-window",
+    "dialog",
+    "window",
+    "taskbar",
+    "launcher",
+    "desk-icons",
+    "progress",
+    "tabs",
+    "preview-frame",
+    "bottom-sheet",
+    "option-list",
+    "option-item",
+    "ruler",
+    "scroll-cue",
+    "toggle",
+    "select",
+    "input",
+    "search-field",
+    "textarea",
+    "segmented-control",
+    "swatch-picker",
+    "combobox",
+    "tile-picker",
+    "tile",
+    "control-row",
+    "attachment",
+    "attachment-vertical",
+    "attachment-group",
+    "quote",
+    "stat",
+    "heatmap",
+    "icon-list",
+    "masonry",
+    "accordion",
+    "code",
+    "message",
+    "message-bubble",
+    "message-group",
+    "interactive-message",
+    "post",
+    "post-boxed",
+    "logos",
+    "88x31",
+    "carousel",
+    "blueprint-frame",
+    "card-grid",
+    "contact-method",
+    "figure",
+    "media-grid",
+    "audio-player",
+    "media-player",
+    "radio",
+    "radio-tracklist",
+    "radio-cover",
+    "shorts",
+    "short-button",
+    "terminal",
+    "destructor",
+    "status-board",
+    "status-board-host",
+    "project-part",
+    "project-links",
+    "inbox-compose",
+    "inbox-feed",
+    "section",
+    "side-hero",
+    "navbar",
+    "footer",
+    "display-menu",
+    "sidebar",
+    "bench-bar",
+    "bench-footer",
+    "bench-jump",
+    "bench-section",
+    "bench-list",
+    "bench-stage",
+    "bench-toolbar",
+    "bench-widths",
+    "bench-stage-buttons",
+    "bench-pane",
+    "bench-chip",
+    "bench-backdrops",
+    "bench-inspector",
+    "bench-sheet",
+    "bench-about",
+    "bench-tags",
+    "bench-props",
+    "bench-controls",
+    "bench-control",
+    "bench-tiles",
+    "bench-code",
+    "port-view",
+    "bench-look",
+    "scheme-switch",
+    "gallery-tile",
+    "gallery-category",
+    "gallery-rail",
+    "story-cell",
+];
+
+const found = Object.entries(
+    import.meta.glob<{ groups?: StoryGroup[] }>(
+        ["/src/**/*.stories.ts", "/packages/ui/src/**/*.stories.ts"],
+        { eager: true },
+    ),
+).flatMap(([path, { groups }]) => {
+    if (!Array.isArray(groups)) throw new Error(`${path} exports no groups`);
+
+    return groups;
+});
+
+const rank = new Map<string, number>();
+for (const [index, id] of ORDER.entries()) {
+    if (rank.has(id)) throw new Error(`"${id}" is twice in ORDER`);
+    rank.set(id, index);
+}
+const seen = new Set<string>();
+for (const group of found) {
+    if (!rank.has(group.id)) {
+        throw new Error(`Story group "${group.id}" is missing from ORDER`);
+    }
+    if (seen.has(group.id)) {
+        throw new Error(`Story group "${group.id}" is defined twice`);
+    }
+    seen.add(group.id);
+}
+for (const id of ORDER) {
+    if (!seen.has(id)) {
+        throw new Error(`ORDER lists "${id}", which has no story group`);
+    }
+}
+
+/** Every story group, in ORDER. */
+export const groups: StoryGroup[] = found.toSorted(
+    (a, b) => (rank.get(a.id) ?? 0) - (rank.get(b.id) ?? 0),
+);
+
 /** Path segments the gallery keeps for itself. */
 const RESERVED = new Set(["story", "play"]);
 
@@ -169,11 +328,13 @@ for (const group of groups) {
     }
     for (const story of group.stories) {
         // Throws for a story whose controls don't fit it.
-        if (normaliseControls(story).length > 0 && !story.port) {
+        if (normaliseControls(story).length > 0 && !story.svelte) {
             throw new Error(
-                `"${story.name}" in "${group.id}" has controls but no port`,
+                `"${story.name}" in "${group.id}" has controls but no svelte port`,
             );
         }
+        // Throws for a port that isn't in PORTS.
+        if (story.svelte) portName(story.svelte);
     }
 }
 
