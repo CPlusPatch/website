@@ -8,13 +8,14 @@ Before calling a change done, look at it in the bench's Look tab (themes, styles
 
 ## Checks
 
-| Command                 | What it runs                                                                                                                               |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `deno run check`        | Biome, the CSS nesting check, `astro check`, `svelte-check`, the theme contrast check, unit tests and the Svelte parity tests. Same as CI. |
-| `deno run lint:fix`     | Fixes most format and lint problems                                                                                                        |
-| `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/`, `src/` and `scripts/`                                                       |
-| `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                                             |
-| `deno run gallery:diff` | Shows what a change does to every story                                                                                                    |
+| Command                 | What it runs                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deno run check`        | Biome, the CSS nesting check, `astro check`, `svelte-check`, the theme contrast check, unit tests, the Svelte parity tests and the browser tests. Same as CI. |
+| `deno run lint:fix`     | Fixes most format and lint problems                                                                                                                           |
+| `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/`, `src/` and `scripts/`                                                                          |
+| `deno run test:browser` | Component tests in Chromium: `*.browser.test.ts` files next to the code, run by Vitest                                                                        |
+| `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                                                                |
+| `deno run gallery:diff` | Shows what a change does to every story                                                                                                                       |
 
 ## Gallery tests
 
@@ -36,6 +37,21 @@ Locally only Chromium runs. CI also runs Firefox and WebKit for the no-JS, a11y,
 After a build, `npx playwright test` reruns without rebuilding. Pass a spec (`npx playwright test a11y`) or a group (`-g "carousel "`). The sweeps load one page per group, so their tests are named by group, and a failure names the story.
 
 Some axe rules are off in `a11y.spec.ts`, each with a comment. Only turn one off when the gallery breaks it, not the component.
+
+## Browser tests
+
+A `<name>.browser.test.ts` file next to a component tests it in a real Chromium with Vitest. `deno run test` skips these files. `vitest.config.ts` loads the toolkit CSS from `tests/browser/setup.ts`, and `deno run test:browser` runs them. Chromium comes from Playwright, as above.
+
+Render a Svelte port with `render` from `vitest-browser-svelte`. Render an Astro component with `renderAstro` from `tests/browser/render.ts`:
+
+```ts
+const { container, cleanup } = await renderAstro(
+    "packages/ui/src/ui/toggle/toggle.astro",
+    { props: { label: "Notifications" } },
+);
+```
+
+The path is from the repo root and slots are HTML strings. Node renders the HTML, because `.astro` files don't compile in the browser. The component's `<script>` doesn't run, so call its behaviour yourself, like `initPauseButtons(container)`, and undo it after the test. Call `cleanup` in `afterEach`. Find elements with `page.getByRole` and click with `userEvent` or a locator.
 
 ## Gallery diff
 

@@ -16,6 +16,9 @@
     },
     "linter": {
         "enabled": true,
+        "domains": {
+            "test": "none"
+        },
         "rules": {
             "preset": "recommended",
             "correctness": {
@@ -38,6 +41,14 @@
         }
     },
     "overrides": [
+        {
+            "includes": ["**/*.browser.test.ts"],
+            "linter": {
+                "domains": {
+                    "test": "recommended"
+                }
+            }
+        },
         {
             "includes": ["src/**", "packages/**"],
             "linter": {

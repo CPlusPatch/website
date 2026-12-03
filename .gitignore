@@ -48,3 +48,6 @@ src/data/radio/
 
 # frames and cuts made by `deno run video`
 /.video/
+
+# Vitest browser mode output
+/.vitest/
