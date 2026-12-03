@@ -42,7 +42,7 @@
     },
     "overrides": [
         {
-            "includes": ["**/*.browser.test.ts"],
+            "includes": ["**/*.browser.test.ts", "tests/parity/*.test.ts"],
             "linter": {
                 "domains": {
                     "test": "recommended"

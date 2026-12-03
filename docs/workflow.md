@@ -14,6 +14,7 @@ Before calling a change done, look at it in the bench's Look tab (themes, styles
 | `deno run lint:fix`     | Fixes most format and lint problems                                                                                                                           |
 | `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/`, `src/` and `scripts/`                                                                          |
 | `deno run test:browser` | Component tests in Chromium: `*.browser.test.ts` files next to the code, run by Vitest                                                                        |
+| `deno run test:parity`  | Checks that each Svelte port renders the same HTML as its Astro component, in every story. Vitest in Node, `tests/parity/`                                    |
 | `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                                                                |
 | `deno run gallery:diff` | Shows what a change does to every story                                                                                                                       |
 

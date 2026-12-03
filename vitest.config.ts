@@ -6,14 +6,33 @@ import { renderAstroCommand } from "./tests/browser/render-astro.command.ts";
 // Astro's Vite config, so .astro and .svelte files compile as they do in the site.
 export default getViteConfig({
     test: {
-        include: ["packages/**/*.browser.test.ts", "src/**/*.browser.test.ts"],
-        setupFiles: ["./tests/browser/setup.ts"],
-        browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright(),
-            instances: [{ browser: "chromium" }],
-            commands: { renderAstro: renderAstroCommand },
-        },
+        projects: [
+            {
+                extends: true,
+                test: {
+                    name: "browser",
+                    include: [
+                        "packages/**/*.browser.test.ts",
+                        "src/**/*.browser.test.ts",
+                    ],
+                    setupFiles: ["./tests/browser/setup.ts"],
+                    browser: {
+                        enabled: true,
+                        headless: true,
+                        provider: playwright(),
+                        instances: [{ browser: "chromium" }],
+                        commands: { renderAstro: renderAstroCommand },
+                    },
+                },
+            },
+            {
+                extends: true,
+                test: {
+                    name: "parity",
+                    include: ["tests/parity/*.test.ts"],
+                    environment: "node",
+                },
+            },
+        ],
     },
 });

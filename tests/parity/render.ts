@@ -1,4 +1,3 @@
-// Loaded by Vite's ssrLoadModule, which compiles .astro and .svelte.
 import AstroBadge from "@cpluspatch/ui/ui/badge/badge.astro";
 import AstroBottomSheet from "@cpluspatch/ui/ui/bottom-sheet/bottom-sheet.astro";
 import AstroBreadcrumbs from "@cpluspatch/ui/ui/breadcrumbs/breadcrumbs.astro";
@@ -32,10 +31,19 @@ import { groups } from "../../src/gallery/stories/index.ts";
 import type { Story } from "../../src/gallery/story.ts";
 import StoryNode from "../../src/gallery/story-node.astro";
 import StorySlot from "../../src/gallery/story-slot.astro";
-import type { RenderedCase } from "./types.ts";
 import WithChildren from "./with-children.svelte";
 
 type Port = Component<Record<string, unknown>>;
+
+/** One story rendered by its Astro component and by its Svelte port. */
+export type RenderedCase = {
+    /** `<group>/<story>`, as in the gallery manifest. */
+    name: string;
+    astro: string;
+    svelte: string;
+    /** Why the case can't be compared, if it can't. */
+    skip?: string;
+};
 
 // Icon has no stories of its own: the segmented control draws it.
 const PAIRS = new Map<Story["component"], Port>([
