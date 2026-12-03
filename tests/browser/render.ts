@@ -5,10 +5,16 @@
  */
 
 import { commands } from "vitest/browser";
+import type { DragOptions } from "./drag.command.ts";
 import type { RenderAstroOptions } from "./render-astro.command.ts";
 
 declare module "vitest/browser" {
     interface BrowserCommands {
+        drag: (
+            selector: string,
+            dy: number,
+            options?: DragOptions,
+        ) => Promise<void>;
         renderAstro: (
             path: string,
             options?: RenderAstroOptions,

@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { playwright } from "@vitest/browser-playwright";
 import { getViteConfig } from "astro/config";
+import { dragCommand } from "./tests/browser/drag.command.ts";
 import { renderAstroCommand } from "./tests/browser/render-astro.command.ts";
 
 // Astro's Vite config, so .astro and .svelte files compile as they do in the site.
@@ -21,7 +22,10 @@ export default getViteConfig({
                         headless: true,
                         provider: playwright(),
                         instances: [{ browser: "chromium" }],
-                        commands: { renderAstro: renderAstroCommand },
+                        commands: {
+                            drag: dragCommand,
+                            renderAstro: renderAstroCommand,
+                        },
                     },
                 },
             },
