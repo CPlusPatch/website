@@ -1,13 +1,9 @@
-import { afterEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import {
-    type Rendered,
-    renderAstro,
-} from "../../../../../tests/browser/render.ts";
+import { describeBoth } from "../../../../../tests/browser/both.ts";
 import { initComboboxes } from "./combobox.behaviour.ts";
+import Combobox from "./combobox.svelte";
 import type { ComboboxOption } from "./combobox.ts";
-
-const PATH = "packages/ui/src/ui/combobox/combobox.astro";
 
 // Longer than the behaviour's REFOCUS_MS.
 const AFTER_PICK_MS = 400;
@@ -46,25 +42,6 @@ const COMPONENTS: ComboboxOption[] = [
     { value: "dialog", label: "Dialog", group: "Overlays", meta: "5" },
 ];
 
-let rendered: Rendered | undefined;
-let unbind: (() => void) | undefined;
-
-afterEach(() => {
-    unbind?.();
-    rendered?.cleanup();
-});
-
-const setup = async (
-    props: Record<string, unknown>,
-): Promise<{ container: HTMLElement }> => {
-    rendered = await renderAstro(PATH, {
-        props: { id: "test-combobox", name: "test-combobox", ...props },
-    });
-    unbind = initComboboxes(rendered.container);
-
-    return { container: rendered.container };
-};
-
 const query = (container: HTMLElement, selector: string): Element => {
     const element = container.querySelector(selector);
     if (!element) throw new Error(`No ${selector}`);
@@ -79,287 +56,332 @@ const listOf = (container: HTMLElement) =>
 const texts = (elements: Element[]): (string | null)[] =>
     elements.map((element) => element.textContent?.trim() ?? null);
 
-const iconsCombobox = () =>
-    setup({ label: "Icon", options: ICONS, value: "heart" });
+describeBoth(
+    "combobox",
+    {
+        astro: "packages/ui/src/ui/combobox/combobox.astro",
+        svelte: Combobox,
+        init: initComboboxes,
+    },
+    (mount) => {
+        const setup = (props: Record<string, unknown>) =>
+            mount({
+                props: { id: "test-combobox", name: "test-combobox", ...props },
+            });
 
-test("a combobox filters as you type", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const list = listOf(container);
-    const options = page.getByRole("option");
-    await expect.element(input).toHaveValue("heart");
-    await expect.element(list).not.toBeVisible();
+        const iconsCombobox = () =>
+            setup({ label: "Icon", options: ICONS, value: "heart" });
 
-    await input.fill("ma");
+        test("a combobox filters as you type", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const list = listOf(container);
+            const options = page.getByRole("option");
+            await expect.element(input).toHaveValue("heart");
+            await expect.element(list).not.toBeVisible();
 
-    await expect.element(input).toHaveAttribute("aria-expanded", "true");
-    await expect
-        .poll(() => texts(options.elements()))
-        .toEqual(["Bookmark", "Maximize"]);
-    await expect.element(options.first()).toHaveAttribute("data-active", "");
+            await input.fill("ma");
 
-    await input.fill("zzz");
+            await expect
+                .element(input)
+                .toHaveAttribute("aria-expanded", "true");
+            await expect
+                .poll(() => texts(options.elements()))
+                .toEqual(["Bookmark", "Maximize"]);
+            await expect
+                .element(options.first())
+                .toHaveAttribute("data-active", "");
 
-    await expect.element(list).not.toBeVisible();
-    await expect
-        .element(page.getByRole("status"))
-        .toHaveTextContent("No matches");
-});
+            await input.fill("zzz");
 
-test("a combobox picks with the arrows and Enter", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const list = listOf(container);
-    const options = page.getByRole("option");
-    await input.fill("ma");
-    await userEvent.keyboard("{ArrowDown}");
-    await expect
-        .element(input)
-        .toHaveAttribute("aria-activedescendant", options.nth(1).element().id);
+            await expect.element(list).not.toBeVisible();
+            await expect
+                .element(page.getByRole("status"))
+                .toHaveTextContent("No matches");
+        });
 
-    await userEvent.keyboard("{Enter}");
+        test("a combobox picks with the arrows and Enter", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const list = listOf(container);
+            const options = page.getByRole("option");
+            await input.fill("ma");
+            await userEvent.keyboard("{ArrowDown}");
+            await expect
+                .element(input)
+                .toHaveAttribute(
+                    "aria-activedescendant",
+                    options.nth(1).element().id,
+                );
 
-    await expect.element(input).toHaveValue("maximize");
-    await expect.element(list).not.toBeVisible();
-    await expect
-        .element(page.elementLocator(query(container, ".combobox__icon svg")))
-        .toHaveAttribute("data-icon", "lucide:maximize");
+            await userEvent.keyboard("{Enter}");
 
-    await userEvent.keyboard("{ArrowDown}");
+            await expect.element(input).toHaveValue("maximize");
+            await expect.element(list).not.toBeVisible();
+            await expect
+                .element(
+                    page.elementLocator(
+                        query(container, ".combobox__icon svg"),
+                    ),
+                )
+                .toHaveAttribute("data-icon", "lucide:maximize");
 
-    await expect
-        .element(options.filter({ hasText: "Maximize" }))
-        .toHaveAttribute("aria-selected", "true");
-});
+            await userEvent.keyboard("{ArrowDown}");
 
-test("a combobox closes on Escape, then puts the pick back", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const list = listOf(container);
-    await input.fill("ma");
-    await expect.element(list).toBeVisible();
+            await expect
+                .element(options.filter({ hasText: "Maximize" }))
+                .toHaveAttribute("aria-selected", "true");
+        });
 
-    await userEvent.keyboard("{Escape}");
+        test("a combobox closes on Escape, then puts the pick back", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const list = listOf(container);
+            await input.fill("ma");
+            await expect.element(list).toBeVisible();
 
-    await expect.element(list).not.toBeVisible();
-    await expect.element(input).toHaveValue("ma");
+            await userEvent.keyboard("{Escape}");
 
-    await userEvent.keyboard("{Escape}");
+            await expect.element(list).not.toBeVisible();
+            await expect.element(input).toHaveValue("ma");
 
-    await expect.element(input).toHaveValue("heart");
-});
+            await userEvent.keyboard("{Escape}");
 
-test("a combobox puts the pick back when the focus leaves", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const list = listOf(container);
-    await input.fill("junk");
+            await expect.element(input).toHaveValue("heart");
+        });
 
-    await userEvent.tab();
+        test("a combobox puts the pick back when the focus leaves", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const list = listOf(container);
+            await input.fill("junk");
 
-    await expect.element(list).not.toBeVisible();
-    await expect.element(input).toHaveValue("heart");
-});
+            await userEvent.tab();
 
-test("a combobox picks by click", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const list = listOf(container);
-    await input.click();
-    await userEvent.keyboard("{ArrowDown}");
-    await expect.element(list).toBeVisible();
+            await expect.element(list).not.toBeVisible();
+            await expect.element(input).toHaveValue("heart");
+        });
 
-    await page.getByRole("option", { name: "Play" }).click();
+        test("a combobox picks by click", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const list = listOf(container);
+            await input.click();
+            await userEvent.keyboard("{ArrowDown}");
+            await expect.element(list).toBeVisible();
 
-    await expect.element(input).toHaveValue("play");
-    await expect.element(list).not.toBeVisible();
-});
+            await page.getByRole("option", { name: "Play" }).click();
 
-test("a combobox reopens on the pick, scrolled into view", async () => {
-    const { container } = await setup({
-        label: "Font",
-        options: FONTS,
-        value: "serif",
-    });
-    const input = page.getByRole("combobox", { name: "Font" });
-    const list = listOf(container);
-    await input.click();
-    await userEvent.keyboard("{ArrowDown}");
-    await page.getByRole("option", { name: "Display" }).click();
-    await expect.element(list).not.toBeVisible();
+            await expect.element(input).toHaveValue("play");
+            await expect.element(list).not.toBeVisible();
+        });
 
-    await userEvent.keyboard("{ArrowDown}");
+        test("a combobox reopens on the pick, scrolled into view", async () => {
+            const { container } = await setup({
+                label: "Font",
+                options: FONTS,
+                value: "serif",
+            });
+            const input = page.getByRole("combobox", { name: "Font" });
+            const list = listOf(container);
+            await input.click();
+            await userEvent.keyboard("{ArrowDown}");
+            await page.getByRole("option", { name: "Display" }).click();
+            await expect.element(list).not.toBeVisible();
 
-    const display = page.getByRole("option", { name: "Display" });
-    await expect
-        .element(input)
-        .toHaveAttribute("aria-activedescendant", display.element().id);
-    await expect
-        .poll(() => {
-            const option = display.element().getBoundingClientRect();
-            const box = list.element().getBoundingClientRect();
+            await userEvent.keyboard("{ArrowDown}");
 
-            return option.top >= box.top && option.bottom <= box.bottom;
-        })
-        .toBe(true);
-});
+            const display = page.getByRole("option", { name: "Display" });
+            await expect
+                .element(input)
+                .toHaveAttribute("aria-activedescendant", display.element().id);
+            await expect
+                .poll(() => {
+                    const option = display.element().getBoundingClientRect();
+                    const box = list.element().getBoundingClientRect();
 
-test("a combobox makes a hovered option the active one", async () => {
-    const { container } = await iconsCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const options = page.getByRole("option");
-    await input.click();
-    await userEvent.keyboard("{ArrowDown}");
+                    return option.top >= box.top && option.bottom <= box.bottom;
+                })
+                .toBe(true);
+        });
 
-    await options.nth(2).hover();
+        test("a combobox makes a hovered option the active one", async () => {
+            const { container } = await iconsCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const options = page.getByRole("option");
+            await input.click();
+            await userEvent.keyboard("{ArrowDown}");
 
-    await expect.element(options.nth(2)).toHaveAttribute("data-active", "");
-    expect(container.querySelectorAll("[data-active]")).toHaveLength(1);
-    await expect
-        .element(input)
-        .toHaveAttribute("aria-activedescendant", options.nth(2).element().id);
-});
+            await options.nth(2).hover();
 
-test("a combobox chevron toggles the list", async () => {
-    const { container } = await iconsCombobox();
-    const list = listOf(container);
-    const chevron = page.elementLocator(query(container, ".combobox__chevron"));
+            await expect
+                .element(options.nth(2))
+                .toHaveAttribute("data-active", "");
+            expect(container.querySelectorAll("[data-active]")).toHaveLength(1);
+            await expect
+                .element(input)
+                .toHaveAttribute(
+                    "aria-activedescendant",
+                    options.nth(2).element().id,
+                );
+        });
 
-    await chevron.click();
+        test("a combobox chevron toggles the list", async () => {
+            const { container } = await iconsCombobox();
+            const list = listOf(container);
+            const chevron = page.elementLocator(
+                query(container, ".combobox__chevron"),
+            );
 
-    await expect.element(list).toBeVisible();
+            await chevron.click();
 
-    await chevron.click();
+            await expect.element(list).toBeVisible();
 
-    await expect.element(list).not.toBeVisible();
-});
+            await chevron.click();
 
-const groupedCombobox = async () => {
-    const { container } = await setup({
-        label: "Component",
-        options: COMPONENTS,
-        placeholder: "Jump to component…",
-    });
-    const headings = () =>
-        texts(
-            [...container.querySelectorAll(".combobox__group-label")].filter(
-                (heading) => heading.getClientRects().length > 0,
-            ),
-        );
+            await expect.element(list).not.toBeVisible();
+        });
 
-    return {
-        input: page.getByRole("combobox", { name: "Component" }),
-        list: listOf(container),
-        headings,
-    };
-};
+        const groupedCombobox = async () => {
+            const { container } = await setup({
+                label: "Component",
+                options: COMPONENTS,
+                placeholder: "Jump to component…",
+            });
+            const headings = () =>
+                texts(
+                    [
+                        ...container.querySelectorAll(".combobox__group-label"),
+                    ].filter((heading) => heading.getClientRects().length > 0),
+                );
 
-test("a grouped combobox opens on click with every group under its heading", async () => {
-    const { input, list, headings } = await groupedCombobox();
-    await expect.element(list).not.toBeVisible();
+            return {
+                input: page.getByRole("combobox", { name: "Component" }),
+                list: listOf(container),
+                headings,
+            };
+        };
 
-    await input.click();
+        test("a grouped combobox opens on click with every group under its heading", async () => {
+            const { input, list, headings } = await groupedCombobox();
+            await expect.element(list).not.toBeVisible();
 
-    await expect.element(list).toBeVisible();
-    await expect.poll(headings).toEqual(["Actions", "Forms", "Overlays"]);
-    const forms = list
-        .getByRole("group", { name: "Forms" })
-        .getByRole("option");
-    expect(
-        texts(forms.elements()).map((text) => text?.replace(/\s+/g, "")),
-    ).toEqual(["Combobox6", "Slider3"]);
-});
+            await input.click();
 
-test("a grouped combobox opens on focus, but not again after a pick", async () => {
-    const { input, list } = await groupedCombobox();
-    input.element().focus();
-    await expect.element(list).toBeVisible();
+            await expect.element(list).toBeVisible();
+            await expect
+                .poll(headings)
+                .toEqual(["Actions", "Forms", "Overlays"]);
+            const forms = list
+                .getByRole("group", { name: "Forms" })
+                .getByRole("option");
+            expect(
+                texts(forms.elements()).map((text) =>
+                    text?.replace(/\s+/g, ""),
+                ),
+            ).toEqual(["Combobox6", "Slider3"]);
+        });
 
-    await page.getByRole("option", { name: /^Dialog/ }).click();
-    await expect.element(list).not.toBeVisible();
+        test("a grouped combobox opens on focus, but not again after a pick", async () => {
+            const { input, list } = await groupedCombobox();
+            input.element().focus();
+            await expect.element(list).toBeVisible();
 
-    input.element().blur();
-    input.element().focus();
+            await page.getByRole("option", { name: /^Dialog/ }).click();
+            await expect.element(list).not.toBeVisible();
 
-    await expect.element(list).not.toBeVisible();
-});
+            input.element().blur();
+            input.element().focus();
 
-test("a grouped combobox opens on a fresh focus once the pick is over", async () => {
-    const { input, list } = await groupedCombobox();
-    input.element().focus();
-    await page.getByRole("option", { name: /^Dialog/ }).click();
-    await expect.element(list).not.toBeVisible();
+            await expect.element(list).not.toBeVisible();
+        });
 
-    input.element().blur();
-    await new Promise((resolve) => setTimeout(resolve, AFTER_PICK_MS));
-    input.element().focus();
+        test("a grouped combobox opens on a fresh focus once the pick is over", async () => {
+            const { input, list } = await groupedCombobox();
+            input.element().focus();
+            await page.getByRole("option", { name: /^Dialog/ }).click();
+            await expect.element(list).not.toBeVisible();
 
-    await expect.element(list).toBeVisible();
-});
+            input.element().blur();
+            await new Promise((resolve) => setTimeout(resolve, AFTER_PICK_MS));
+            input.element().focus();
 
-test("a grouped combobox hides the heading of a group with no match", async () => {
-    const { input, headings } = await groupedCombobox();
+            await expect.element(list).toBeVisible();
+        });
 
-    await input.fill("o");
+        test("a grouped combobox hides the heading of a group with no match", async () => {
+            const { input, headings } = await groupedCombobox();
 
-    await expect.poll(headings).toEqual(["Actions", "Forms", "Overlays"]);
+            await input.fill("o");
 
-    await input.fill("slid");
+            await expect
+                .poll(headings)
+                .toEqual(["Actions", "Forms", "Overlays"]);
 
-    await expect.poll(headings).toEqual(["Forms"]);
-});
+            await input.fill("slid");
 
-test("a grouped combobox skips a heading on ArrowDown", async () => {
-    const { input } = await groupedCombobox();
-    await input.click();
-    await userEvent.keyboard("{ArrowDown}");
-    await expect
-        .poll(() => input.element().getAttribute("aria-activedescendant"))
-        .toMatch(/-option-0$/);
+            await expect.poll(headings).toEqual(["Forms"]);
+        });
 
-    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+        test("a grouped combobox skips a heading on ArrowDown", async () => {
+            const { input } = await groupedCombobox();
+            await input.click();
+            await userEvent.keyboard("{ArrowDown}");
+            await expect
+                .poll(() =>
+                    input.element().getAttribute("aria-activedescendant"),
+                )
+                .toMatch(/-option-0$/);
 
-    await expect
-        .element(page.getByRole("option", { name: /^Combobox/ }))
-        .toHaveAttribute("data-active", "");
-    await expect
-        .poll(() => input.element().getAttribute("aria-activedescendant"))
-        .toMatch(/-option-2$/);
-});
+            await userEvent.keyboard("{ArrowDown}{ArrowDown}");
 
-const shortcutCombobox = () =>
-    setup({
-        label: "Icon",
-        options: ICONS,
-        placeholder: "Jump to icon…",
-        shortcut: "k",
-    });
+            await expect
+                .element(page.getByRole("option", { name: /^Combobox/ }))
+                .toHaveAttribute("data-active", "");
+            await expect
+                .poll(() =>
+                    input.element().getAttribute("aria-activedescendant"),
+                )
+                .toMatch(/-option-2$/);
+        });
 
-test("a combobox opens on Ctrl+K from anywhere in the page", async () => {
-    const { container } = await shortcutCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const hint = page.elementLocator(query(container, ".combobox__hint"));
-    await expect
-        .element(input)
-        .toHaveAttribute("aria-keyshortcuts", "Control+K Meta+K");
-    await expect.element(hint).toHaveTextContent("Ctrl K");
+        const shortcutCombobox = () =>
+            setup({
+                label: "Icon",
+                options: ICONS,
+                placeholder: "Jump to icon…",
+                shortcut: "k",
+            });
 
-    await userEvent.keyboard("{Control>}k{/Control}");
+        test("a combobox opens on Ctrl+K from anywhere in the page", async () => {
+            const { container } = await shortcutCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const hint = page.elementLocator(
+                query(container, ".combobox__hint"),
+            );
+            await expect
+                .element(input)
+                .toHaveAttribute("aria-keyshortcuts", "Control+K Meta+K");
+            await expect.element(hint).toHaveTextContent("Ctrl K");
 
-    await expect.element(input).toHaveFocus();
-    await expect.element(listOf(container)).toBeVisible();
-    await expect.element(hint).not.toBeVisible();
-});
+            await userEvent.keyboard("{Control>}k{/Control}");
 
-test("a combobox lists every option on Ctrl+K, whatever it showed", async () => {
-    const { container } = await shortcutCombobox();
-    const input = page.getByRole("combobox", { name: "Icon" });
-    const all = container.querySelectorAll("[role=option]").length;
+            await expect.element(input).toHaveFocus();
+            await expect.element(listOf(container)).toBeVisible();
+            await expect.element(hint).not.toBeVisible();
+        });
 
-    await userEvent.keyboard("{Control>}k{/Control}");
+        test("a combobox lists every option on Ctrl+K, whatever it showed", async () => {
+            const { container } = await shortcutCombobox();
+            const input = page.getByRole("combobox", { name: "Icon" });
+            const all = container.querySelectorAll("[role=option]").length;
 
-    await expect.element(input).toHaveFocus();
-    expect(
-        container.querySelectorAll("[role=option]:not([hidden])"),
-    ).toHaveLength(all);
-});
+            await userEvent.keyboard("{Control>}k{/Control}");
+
+            await expect.element(input).toHaveFocus();
+            expect(
+                container.querySelectorAll("[role=option]:not([hidden])"),
+            ).toHaveLength(all);
+        });
+    },
+);

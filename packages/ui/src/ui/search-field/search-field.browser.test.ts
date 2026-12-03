@@ -1,84 +1,83 @@
-import { afterEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import {
-    type Rendered,
-    renderAstro,
-} from "../../../../../tests/browser/render.ts";
+import { describeBoth } from "../../../../../tests/browser/both.ts";
 import { initSearchFields } from "./search-field.behaviour.ts";
+import SearchField from "./search-field.svelte";
 
-const PATH = "packages/ui/src/ui/search-field/search-field.astro";
+describeBoth(
+    "search field",
+    {
+        astro: "packages/ui/src/ui/search-field/search-field.astro",
+        svelte: SearchField,
+        init: initSearchFields,
+    },
+    (mount) => {
+        const setup = async (props: Record<string, unknown>) => {
+            const { container } = await mount({
+                props: { label: "Filter stories", shortcut: "/", ...props },
+            });
+            const hint = container.querySelector(".search-field__hint");
+            if (!hint) throw new Error("No hint");
 
-let rendered: Rendered | undefined;
-let unbind: (() => void) | undefined;
+            return {
+                container,
+                input: page.getByRole("searchbox", { name: "Filter stories" }),
+                hint: page.elementLocator(hint),
+            };
+        };
 
-afterEach(() => {
-    unbind?.();
-    rendered?.cleanup();
-});
+        test("a search field takes focus on its shortcut, which hides the hint", async () => {
+            const { input, hint } = await setup({});
+            await expect
+                .element(input)
+                .toHaveAttribute("aria-keyshortcuts", "/");
+            await expect.element(hint).toBeVisible();
+            await expect.element(input).not.toHaveFocus();
 
-const setup = async (props: Record<string, unknown>) => {
-    rendered = await renderAstro(PATH, {
-        props: { label: "Filter stories", shortcut: "/", ...props },
-    });
-    unbind = initSearchFields(rendered.container);
-    const hint = rendered.container.querySelector(".search-field__hint");
-    if (!hint) throw new Error("No hint");
+            await userEvent.keyboard("/");
 
-    return {
-        container: rendered.container,
-        input: page.getByRole("searchbox", { name: "Filter stories" }),
-        hint: page.elementLocator(hint),
-    };
-};
+            await expect.element(input).toHaveFocus();
+            await expect.element(input).toHaveValue("");
+            await expect.element(hint).not.toBeVisible();
+        });
 
-test("a search field takes focus on its shortcut, which hides the hint", async () => {
-    const { input, hint } = await setup({});
-    await expect.element(input).toHaveAttribute("aria-keyshortcuts", "/");
-    await expect.element(hint).toBeVisible();
-    await expect.element(input).not.toHaveFocus();
+        test("a search field types the key when a field already has the focus", async () => {
+            const { input } = await setup({});
+            input.element().focus();
 
-    await userEvent.keyboard("/");
+            await userEvent.keyboard("/");
 
-    await expect.element(input).toHaveFocus();
-    await expect.element(input).toHaveValue("");
-    await expect.element(hint).not.toBeVisible();
-});
+            await expect.element(input).toHaveValue("/");
+        });
 
-test("a search field types the key when a field already has the focus", async () => {
-    const { input } = await setup({});
-    input.element().focus();
+        test("a search field clears on Escape and says so, and hides the hint while filled", async () => {
+            const { container, input, hint } = await setup({});
+            let inputs = 0;
+            container.addEventListener("input", () => inputs++);
 
-    await userEvent.keyboard("/");
+            await userEvent.keyboard("/");
+            await userEvent.keyboard("but");
+            await expect.element(input).toHaveValue("but");
 
-    await expect.element(input).toHaveValue("/");
-});
+            await userEvent.keyboard("{Escape}");
 
-test("a search field clears on Escape and says so, and hides the hint while filled", async () => {
-    const { container, input, hint } = await setup({});
-    let inputs = 0;
-    container.addEventListener("input", () => inputs++);
+            await expect.element(input).toHaveValue("");
+            await expect.element(input).toHaveFocus();
+            expect(inputs).toBe(4);
 
-    await userEvent.keyboard("/");
-    await userEvent.keyboard("but");
-    await expect.element(input).toHaveValue("but");
+            await userEvent.keyboard("{Escape}");
 
-    await userEvent.keyboard("{Escape}");
+            await expect.element(input).toHaveValue("");
 
-    await expect.element(input).toHaveValue("");
-    await expect.element(input).toHaveFocus();
-    expect(inputs).toBe(4);
+            input.element().blur();
 
-    await userEvent.keyboard("{Escape}");
+            await expect.element(hint).toBeVisible();
+        });
 
-    await expect.element(input).toHaveValue("");
+        test("a search field hides the hint on a filled field", async () => {
+            const { hint } = await setup({ value: "button" });
 
-    input.element().blur();
-
-    await expect.element(hint).toBeVisible();
-});
-
-test("a search field hides the hint on a filled field", async () => {
-    const { hint } = await setup({ value: "button" });
-
-    await expect.element(hint).not.toBeVisible();
-});
+            await expect.element(hint).not.toBeVisible();
+        });
+    },
+);
