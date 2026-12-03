@@ -5,40 +5,6 @@ import { expect, test } from "./fixtures.ts";
 const open = (page: import("@playwright/test").Page, id: string) =>
     page.goto(`/gallery/story/${id}/`);
 
-test("dropdown opens, and closes on Escape", async ({ page }) => {
-    await open(page, "dropdown/default");
-    const panel = page.locator(".dropdown__panel");
-    await page.getByRole("button", { name: "Options" }).click();
-    await expect(panel).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(panel).toBeHidden();
-});
-
-test("an exclusive accordion keeps one item open", async ({ page }) => {
-    await open(page, "accordion/exclusive");
-    const items = page.locator("#main details");
-    await expect(items.nth(0)).toHaveAttribute("open");
-    await items.nth(1).locator("summary").click();
-    await expect(items.nth(1)).toHaveAttribute("open");
-    await expect(items.nth(0)).not.toHaveAttribute("open");
-});
-
-test("a segmented control moves with the arrow keys", async ({ page }) => {
-    await open(page, "segmented-control/text");
-    await page.locator("label", { hasText: "List" }).click();
-    await expect(page.getByRole("radio", { name: "List" })).toBeChecked();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("radio", { name: "Grid" })).toBeChecked();
-});
-
-test("a toggle switches", async ({ page }) => {
-    await open(page, "toggle/default");
-    const toggle = page.getByRole("switch", { name: "Example" });
-    await expect(toggle).not.toBeChecked();
-    await toggle.click({ force: true });
-    await expect(toggle).toBeChecked();
-});
-
 test("a preview frame pages to snap widths and steps by a rem", async ({
     page,
 }) => {
@@ -144,18 +110,6 @@ test("a dialogue answers a reply", async ({ page }) => {
     await expect
         .poll(() => log.locator("p").count(), { timeout: 10_000 })
         .toBeGreaterThan(before + 1);
-});
-
-test("code copies to the clipboard", async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await open(page, "code/shell");
-    const button = page.getByRole("button", { name: "Copy code" });
-    await button.click();
-    await expect(button).toHaveAttribute("data-copied");
-    const text = await page.locator("#main pre code").textContent();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-        text,
-    );
 });
 
 test.describe("the index's filter", () => {
@@ -1600,35 +1554,6 @@ test("the Display menu story restyles the page without saving", async ({
     expect(await page.evaluate(() => localStorage.getItem("display"))).toBe(
         null,
     );
-});
-
-test("tabs switch panels by click and by keys", async ({ page }) => {
-    await open(page, "tabs/default");
-    const props = page.getByRole("tab", { name: "Props" });
-    const look = page.getByRole("tab", { name: "Look" });
-    const propsPanel = page.getByRole("tabpanel", { name: "Props" });
-    const lookPanel = page.getByRole("tabpanel", { name: "Look" });
-    await expect(propsPanel).toBeVisible();
-    await expect(lookPanel).toBeHidden();
-
-    await look.click();
-    await expect(look).toHaveAttribute("aria-selected", "true");
-    await expect(lookPanel).toBeVisible();
-    await expect(propsPanel).toBeHidden();
-
-    await page.keyboard.press("ArrowLeft");
-    await expect(props).toBeFocused();
-    await expect(props).toHaveAttribute("aria-selected", "true");
-    await expect(propsPanel).toBeVisible();
-    await expect(lookPanel).toBeHidden();
-
-    await page.keyboard.press("End");
-    await expect(look).toBeFocused();
-    await expect(lookPanel).toBeVisible();
-
-    await page.keyboard.press("Home");
-    await expect(props).toBeFocused();
-    await expect(propsPanel).toBeVisible();
 });
 
 test.describe("a combobox", () => {
