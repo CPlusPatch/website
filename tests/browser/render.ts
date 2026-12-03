@@ -6,6 +6,7 @@
 
 import { commands } from "vitest/browser";
 import type { DragOptions } from "./drag.command.ts";
+import type { LayoutCase } from "./layout-cases.command.ts";
 import type { PortCase } from "./port-cases.command.ts";
 import type { RenderAstroOptions } from "./render-astro.command.ts";
 
@@ -16,6 +17,7 @@ declare module "vitest/browser" {
             dy: number,
             options?: DragOptions,
         ) => Promise<void>;
+        layoutCases: () => Promise<LayoutCase[]>;
         portCases: () => Promise<PortCase[]>;
         renderAstro: (
             path: string,

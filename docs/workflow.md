@@ -14,7 +14,7 @@ Before calling a change done, look at it in the bench's Look tab (themes, styles
 | `deno run lint:fix`     | Fixes most format and lint problems                                                                                                                           |
 | `deno run test`         | Unit tests: `*.test.ts` files next to the code in `packages/`, `src/` and `scripts/`                                                                          |
 | `deno run test:browser` | Component tests in Chromium: `*.browser.test.ts` files next to the code, run by Vitest                                                                        |
-| `deno run test:parity`  | Checks that each Svelte port renders the same HTML as its Astro component, in every story. Vitest in Node, `tests/parity/`                                    |
+| `deno run test:parity`  | Checks that each Svelte port renders the same HTML as its Astro component, in every story, in Node. The browser project also checks layout                    |
 | `deno run test:gallery` | Builds the site and runs the browser tests in `tests/gallery/`                                                                                                |
 | `deno run gallery:diff` | Shows what a change does to every story                                                                                                                       |
 
@@ -42,6 +42,8 @@ Some axe rules are off in `a11y.spec.ts`, each with a comment. Only turn one off
 ## Browser tests
 
 A `<name>.browser.test.ts` file next to a component tests it in a real Chromium with Vitest. `deno run test` skips these files. `vitest.config.ts` loads the toolkit CSS from `tests/browser/setup.ts`, and `deno run test:browser` runs them. Chromium comes from Playwright, as above.
+
+`tests/parity/layout.browser.test.ts` renders each story's Astro HTML and Svelte HTML in a 40rem box and compares every element and text box, within 0.5 px. It catches whitespace between inline elements, which the HTML parity test ignores. A case that legitimately differs goes in its `SKIP` map with the reason.
 
 Render a Svelte port with `render` from `vitest-browser-svelte`. Render an Astro component with `renderAstro` from `tests/browser/render.ts`:
 
