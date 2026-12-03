@@ -38,17 +38,20 @@ export default defineConfig({
         url: `http://localhost:${PORT}/gallery/manifest.json`,
         reuseExistingServer: !process.env.CI,
     },
+    // Orrery first: its few slow tests are the longest chain, so they start at once.
     projects: [
-        {
-            name: "chromium",
-            testDir: "tests/gallery",
-            use: devices["Desktop Chrome"],
-        },
         {
             name: "orrery",
             testDir: "tests/orrery",
             // Baselines are made locally on a clean tree, not committed.
             snapshotPathTemplate: ".baselines/orrery/{arg}{ext}",
+            use: devices["Desktop Chrome"],
+            // Its canvas starves and times out with a worker on every core.
+            workers: 2,
+        },
+        {
+            name: "chromium",
+            testDir: "tests/gallery",
             use: devices["Desktop Chrome"],
         },
         ...(process.env.CI ? OTHER_ENGINES : []),

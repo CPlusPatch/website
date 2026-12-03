@@ -7,6 +7,27 @@ import { groups, tagged } from "./stories.ts";
  * changes later, which catches JS-driven motion too. With motion on, a story
  * not tagged `animated` settles after its entrance.
  */
+/** How long a story must stay unchanged after its entrances end, in ms. */
+const STILL_FOR = 500;
+
+/** Resolves once every animation that ends has ended. */
+const entrances = (page: Page) =>
+    page.evaluate(async () => {
+        // A frame first, so animations that start on scroll have started.
+        await new Promise(requestAnimationFrame);
+        const ending = document
+            .getAnimations()
+            .filter(
+                (animation) =>
+                    animation.playState === "running" &&
+                    !(animation.timeline instanceof ScrollTimeline) &&
+                    animation.effect?.getComputedTiming().endTime !==
+                        Number.POSITIVE_INFINITY,
+            );
+        // A cancelled animation rejects `finished`, and is over all the same.
+        await Promise.all(ending.map((a) => a.finished.catch(() => {})));
+    });
+
 interface Look {
     running: string[];
     html: string;
@@ -63,12 +84,13 @@ const moved = (
 
 for (const group of groups) {
     const ids = group.stories.map((story) => story.id);
-    test(`${group.id} reduced`, async ({ page }) => {
+    test(`${group.id} reduced`, async ({ page, quiet }) => {
         await page.goto(group.path);
         await showAll(page);
-        await page.waitForTimeout(750);
+        await quiet();
+        await entrances(page);
         const first = await look(page);
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(STILL_FOR);
         const second = await look(page);
         expect(moved(first, second, [...ids, "page"])).toEqual([]);
     });
@@ -77,13 +99,14 @@ for (const group of groups) {
         .filter((story) => !tagged(story, "animated"))
         .map((story) => story.id);
     if (!still.length) continue;
-    test(`${group.id} settles`, async ({ page }) => {
+    test(`${group.id} settles`, async ({ page, quiet }) => {
         await page.emulateMedia({ reducedMotion: "no-preference" });
         await page.goto(group.path);
         await showAll(page);
-        await page.waitForTimeout(750);
+        await quiet();
+        await entrances(page);
         const first = await look(page);
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(STILL_FOR);
         const second = await look(page);
         expect(moved(first, second, still)).toEqual([]);
     });
