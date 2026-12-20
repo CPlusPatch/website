@@ -45,8 +45,9 @@ export default defineConfig({
             // Baselines are made locally on a clean tree, not committed.
             snapshotPathTemplate: ".baselines/orrery/{arg}{ext}",
             use: devices["Desktop Chrome"],
-            // Its canvas starves and times out with a worker on every core.
-            workers: 2,
+            // Its canvas starves and times out with a worker on every core, or
+            // with two on CI's runners, which draw it without a GPU.
+            workers: process.env.CI ? 1 : 2,
         },
         {
             name: "chromium",
