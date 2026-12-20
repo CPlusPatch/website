@@ -339,6 +339,7 @@ test("a body that leaves its lifetime drops the focus and selection, and out of 
     page,
     problems,
 }) => {
+    test.slow(!!process.env.CI, "Loads the orrery twice, over 30 s on CI");
     await openOrbits(page);
 
     await page.evaluate(() => {
