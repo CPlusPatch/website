@@ -41,9 +41,8 @@ const render = async (autoplay?: number) => {
 
     const root = rendered.container;
     // The test mouse can rest over the new carousel, which would hold autoplay.
-    await new Promise(requestAnimationFrame);
-    root.querySelector(".carousel")?.dispatchEvent(
-        new PointerEvent("pointerleave"),
+    await userEvent.unhover(
+        page.elementLocator(root.querySelector(".carousel") as HTMLElement),
     );
     const index = root.querySelector("[data-carousel-index]") as HTMLElement;
 

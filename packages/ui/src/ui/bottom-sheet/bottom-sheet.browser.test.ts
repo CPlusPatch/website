@@ -116,7 +116,8 @@ describeBoth(
             await commands.drag(".bottom-sheet__handle", 150);
             await expect.element(root).toHaveAttribute("data-snap", "half");
 
-            await commands.drag(".bottom-sheet__handle", 600);
+            // Firefox drops the capture once the mouse leaves the test frame.
+            await commands.drag(".bottom-sheet__handle", 200);
             await expect.element(root).toHaveAttribute("data-snap", "full");
 
             await commands.drag(".bottom-sheet__handle", -400);
