@@ -6,11 +6,13 @@ const MEMORY = 12;
 /** Generations the activity is averaged over. */
 const WINDOW = 20;
 
-/** Average cells changing per generation, below which a board is calm. */
-const CALM = 30;
+// CALM and FLAT are shares of the board, tuned on the 52 by 7 SEED.
 
-/** Below this many cells differing from the row above, a board is flat. */
-const FLAT = 40;
+/** Average share of cells changing per generation, below which a board is calm. */
+const CALM = 30 / (52 * 7);
+
+/** Below this share of cells differing from the row above, a board is flat. */
+const FLAT = 40 / (52 * 7);
 
 /** A 52 by 7 soup picked to stay lively for about 200 generations. */
 const SEED = [
@@ -65,13 +67,15 @@ export const life = (
         if (changes.length > WINDOW) changes.shift();
         const calm =
             changes.length === WINDOW &&
-            changes.reduce((sum, n) => sum + n, 0) / WINDOW < CALM;
+            changes.reduce((sum, n) => sum + n, 0) / WINDOW <
+                CALM * alive.length;
         const flat =
             next.reduce(
                 (sum, cell, i) =>
                     sum + (cell ^ (next[(i + columns) % next.length] ?? 0)),
                 0,
-            ) < FLAT;
+            ) <
+            FLAT * alive.length;
 
         const state = next.join("");
         if (!next.includes(1) || seen.includes(state) || calm || flat) {
