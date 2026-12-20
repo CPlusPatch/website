@@ -76,7 +76,7 @@ jobs:
               with:
                   path: dist
 
-    # The gallery's browser tests (tests/gallery), in all three engines; a
+    # The browser tests (tests/gallery and tests/orrery), in all three engines; a
     # local run is Chromium only. Without the media downloads above, the
     # stories that use it fall back to their samples.
     gallery:
@@ -85,7 +85,18 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                shard: [1, 2, 3, 4]
+                # The orrery gets a runner to itself: beside other tests its canvas starves and times out.
+                include:
+                    - part: "1"
+                      args: --project=chromium --project=firefox --project=webkit --shard=1/4
+                    - part: "2"
+                      args: --project=chromium --project=firefox --project=webkit --shard=2/4
+                    - part: "3"
+                      args: --project=chromium --project=firefox --project=webkit --shard=3/4
+                    - part: "4"
+                      args: --project=chromium --project=firefox --project=webkit --shard=4/4
+                    - part: orrery
+                      args: --project=orrery
         steps:
             - uses: actions/checkout@v7
 
@@ -101,15 +112,15 @@ jobs:
               with:
                   browsers: chromium firefox webkit
 
-            # Builds the site, then tests a quarter of it
+            # Builds the site, then tests its part
             - name: Test
-              run: deno run test:gallery --shard=${{ matrix.shard }}/4
+              run: deno run test:gallery ${{ matrix.args }}
 
             - name: Upload blob report
               if: ${{ !cancelled() }}
               uses: actions/upload-artifact@v4
               with:
-                  name: blob-report-${{ matrix.shard }}
+                  name: blob-report-${{ matrix.part }}
                   path: blob-report
                   retention-days: 1
 
