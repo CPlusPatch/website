@@ -24,9 +24,8 @@ export default defineConfig({
     retries: process.env.CI ? 1 : 0,
     // Most of a run is waiting on pages, so locally a worker per core.
     workers: process.env.CI ? undefined : "100%",
-    reporter: process.env.CI
-        ? [["html", { open: "never" }], ["github"]]
-        : "list",
+    // CI shards the run; its gallery-report job merges the blobs into HTML.
+    reporter: process.env.CI ? [["blob"], ["github"]] : "list",
     use: {
         baseURL: `http://localhost:${PORT}`,
         // Still frames by default; motion.spec.ts turns motion back on

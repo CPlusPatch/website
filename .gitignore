@@ -39,6 +39,7 @@ src/data/radio/
 # Playwright
 /test-results/
 /playwright-report/
+/blob-report/
 
 # gallery:diff reports
 /.gallery-diff/

@@ -82,6 +82,10 @@ jobs:
     gallery:
         needs: check
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: [1, 2, 3, 4]
         steps:
             - uses: actions/checkout@v7
 
@@ -97,12 +101,43 @@ jobs:
               with:
                   browsers: chromium firefox webkit
 
-            # Builds the site, then tests it
+            # Builds the site, then tests a quarter of it
             - name: Test
-              run: deno run test:gallery
+              run: deno run test:gallery --shard=${{ matrix.shard }}/4
+
+            - name: Upload blob report
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@v4
+              with:
+                  name: blob-report-${{ matrix.shard }}
+                  path: blob-report
+                  retention-days: 1
+
+    # One HTML report from the shards' blob reports, when a shard failed.
+    gallery-report:
+        needs: gallery
+        if: ${{ !cancelled() && needs.gallery.result == 'failure' }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: denoland/setup-deno@v2
+              with:
+                  deno-version: v2.x
+
+            - name: Install dependencies
+              run: deno install --frozen
+
+            - uses: actions/download-artifact@v4
+              with:
+                  pattern: blob-report-*
+                  path: all-blob-reports
+                  merge-multiple: true
+
+            - name: Merge reports
+              run: node_modules/.bin/playwright merge-reports --reporter html all-blob-reports
 
             - name: Upload report
-              if: failure()
               uses: actions/upload-artifact@v4
               with:
                   name: playwright-report

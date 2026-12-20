@@ -33,7 +33,7 @@ The browser tests run with Playwright against `astro preview` on port 4322. Inst
 
 `behaviours.spec.ts` drives a few components the way a reader would, like the dropdown, the carousel and the terminal.
 
-Locally only Chromium runs. CI also runs Firefox and WebKit for the no-JS, a11y, console and overlays checks, and keeps the HTML report on failure.
+Locally only Chromium runs. CI also runs Firefox and WebKit for the no-JS, a11y, console and overlays checks. It splits the run over four shards and, when one fails, merges their reports into one HTML report, the `playwright-report` artifact.
 
 After a build, `npx playwright test` reruns without rebuilding. Pass a spec (`npx playwright test a11y`) or a group (`-g "carousel "`). The sweeps load one page per group, so their tests are named by group, and a failure names the story.
 
