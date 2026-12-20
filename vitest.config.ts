@@ -6,6 +6,13 @@ import { layoutCasesCommand } from "./tests/browser/layout-cases.command.ts";
 import { portCasesCommand } from "./tests/browser/port-cases.command.ts";
 import { renderAstroCommand } from "./tests/browser/render-astro.command.ts";
 
+/** Chromium locally; CI adds the other engines, as `playwright.config.ts` does. */
+const BROWSERS = (
+    process.env.CI
+        ? (["chromium", "firefox", "webkit"] as const)
+        : (["chromium"] as const)
+).map((browser) => ({ browser }));
+
 // Astro's Vite config, so .astro and .svelte files compile as they do in the site.
 export default getViteConfig(
     {
@@ -25,7 +32,7 @@ export default getViteConfig(
                             enabled: true,
                             headless: true,
                             provider: playwright(),
-                            instances: [{ browser: "chromium" }],
+                            instances: BROWSERS,
                             commands: {
                                 drag: dragCommand,
                                 layoutCases: layoutCasesCommand,

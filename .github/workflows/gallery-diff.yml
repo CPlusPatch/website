@@ -38,7 +38,9 @@ jobs:
               run: deno install --frozen
 
             - name: Install Chromium
-              run: node_modules/.bin/playwright install --with-deps chromium
+              uses: ./.github/actions/browsers
+              with:
+                  browsers: chromium
 
             # The summary goes on the run's page too; the report is the artifact.
             - name: Diff

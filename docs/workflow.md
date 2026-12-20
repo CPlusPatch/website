@@ -41,7 +41,7 @@ Some axe rules are off in `a11y.spec.ts`, each with a comment. Only turn one off
 
 ## Browser tests
 
-A `<name>.browser.test.ts` file next to a component tests it in a real Chromium with Vitest. `deno run test` skips these files. `vitest.config.ts` loads the toolkit CSS from `tests/browser/setup.ts`, and `deno run test:browser` runs them. Chromium comes from Playwright, as above.
+A `<name>.browser.test.ts` file next to a component tests it in a real Chromium with Vitest. `deno run test` skips these files. `vitest.config.ts` loads the toolkit CSS from `tests/browser/setup.ts`, and `deno run test:browser` runs them. Chromium comes from Playwright, as above. With `CI` set, as in CI, they run in Firefox and WebKit too; install those with `npx playwright install firefox webkit` to run `CI=1 deno run test:browser` locally.
 
 `tests/parity/layout.browser.test.ts` renders each story's Astro HTML and Svelte HTML in a 40rem box and compares every element and text box, within 0.5 px. It catches whitespace between inline elements, which the HTML parity test ignores. A case that legitimately differs goes in its `SKIP` map with the reason.
 

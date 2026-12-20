@@ -1,0 +1,29 @@
+name: Playwright browsers
+description: Installs Playwright's browsers
+
+inputs:
+    browsers:
+        description: Space-separated browser names
+        required: true
+
+runs:
+    using: composite
+    steps:
+        - id: version
+          shell: bash
+          run: echo "version=$(node_modules/.bin/playwright --version | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+
+        - id: cache
+          uses: actions/cache@v4
+          with:
+              path: ~/.cache/ms-playwright
+              key: playwright-${{ runner.os }}-${{ steps.version.outputs.version }}-${{ inputs.browsers }}
+
+        - if: steps.cache.outputs.cache-hit != 'true'
+          shell: bash
+          run: node_modules/.bin/playwright install --with-deps ${{ inputs.browsers }}
+
+        # The cache holds the browsers, not the system packages they need.
+        - if: steps.cache.outputs.cache-hit == 'true'
+          shell: bash
+          run: node_modules/.bin/playwright install-deps ${{ inputs.browsers }}
