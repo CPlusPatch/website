@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
+import { reduceMotion } from "../../../../../tests/browser/motion.ts";
 import {
     type Rendered,
     renderAstro,
@@ -53,16 +54,6 @@ const render = async (autoplay?: number) => {
     };
 };
 
-/** Makes the reduced-motion query match, or not, whatever the browser says. */
-const motion = (reduce: boolean) => {
-    const matchMedia = window.matchMedia.bind(window);
-    vi.spyOn(window, "matchMedia").mockImplementation((query) =>
-        query.includes("prefers-reduced-motion")
-            ? matchMedia(reduce ? "all" : "not all")
-            : matchMedia(query),
-    );
-};
-
 test("a carousel moves by button and by key", async () => {
     const { root, index } = await render();
     const prev = page.getByRole("button", { name: "Previous slide" });
@@ -81,14 +72,14 @@ test("a carousel moves by button and by key", async () => {
 });
 
 test("an autoplaying carousel starts paused with reduced motion", async () => {
-    motion(true);
+    reduceMotion(true);
     const { pause } = await render(0.2);
 
     await expect.element(pause).toHaveAttribute("aria-pressed", "true");
 });
 
 test("an autoplaying carousel turns, and stops when paused", async () => {
-    motion(false);
+    reduceMotion(false);
     const { index, pause } = await render(0.2);
     await expect.poll(index).toBe("02");
 
